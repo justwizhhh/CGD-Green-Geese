@@ -1,0 +1,116 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public class InputConfigurator : MonoBehaviour
+{
+    // This code would be used during the player select screen, where players can join and leave
+    // before gameplay begins
+
+    [Header("Input Settings")]
+    public List<string> InvalidDevices = new List<string>();
+
+    [Space(10)]
+    [Header("Menu Settings")]
+    public List<PlayerSelectSlotUI> UserSlotsUI = new List<PlayerSelectSlotUI>();
+    public GameObject PlayerConfirmText;
+    public string NextSceneName;
+
+    [Space(10)]
+    private List<User> user_inputs = new List<User>();
+
+    private PlayerInputManager input_manager;
+
+    private void Awake()
+    {
+        input_manager = GetComponent<PlayerInputManager>();
+    }
+
+    private void Start()
+    {
+        ToggleContinueText();
+    }
+
+    private void OnEnable()
+    {
+        input_manager.onPlayerJoined += GetConnectedPlayer;
+        input_manager.onPlayerLeft += GetDisconnectedPlayer;
+
+        InputSystem.onDeviceChange += CheckPlayerDevices;
+    }
+
+    private void OnDisable()
+    {
+        input_manager.onPlayerJoined -= GetConnectedPlayer;
+        input_manager.onPlayerLeft -= GetDisconnectedPlayer;
+
+        InputSystem.onDeviceChange -= CheckPlayerDevices;
+    }
+
+    private void ToggleContinueText()
+    {
+        PlayerConfirmText.SetActive(user_inputs.Count > 1);
+    }
+
+    public void CheckPlayerDevices(InputDevice device, InputDeviceChange change)
+    {
+        // If a player disconnects their controller, remove them the player select menu
+        if (change == InputDeviceChange.Disconnected)
+        {
+            GetDisconnectedPlayer(user_inputs.Find(x => x.input.devices.Count == 0).input);
+        }
+    }
+
+    public void GetConnectedPlayer(PlayerInput new_input)
+    {
+        User user = new_input.GetComponent<User>();
+        if (!user_inputs.Contains(user))
+        {
+            user_inputs.Add(user);
+            ToggleContinueText();
+            for (int i = 0; i < UserSlotsUI.Count; i++)
+            {
+                if (UserSlotsUI[i].AssignedUser == null)
+                {
+                    UserSlotsUI[i].AssignedUser = user;
+                    break;
+                }
+            }
+        }
+    }
+
+    public void GetDisconnectedPlayer(PlayerInput new_input)
+    {
+        User user = new_input.GetComponent<User>();
+        if (user_inputs.Contains(user))
+        {
+            user_inputs.Remove(new_input.GetComponent<User>());
+            ToggleContinueText();
+            for (int i = 0; i < UserSlotsUI.Count; i++)
+            {
+                if (UserSlotsUI[i].AssignedUser == user)
+                {
+                    UserSlotsUI[i].AssignedUser = null;
+                    break;
+                }
+            }
+
+            Destroy(new_input.gameObject);
+        }
+    }
+
+    private void Update()
+    {
+        // If all players are ready, player 1 can confirm to load the next scene
+        if (user_inputs.Count > 1)
+        {
+            if (user_inputs[0].MenuInput_Confirm)
+            {
+                Debug.Log("Start game!");
+                SceneManager.LoadScene(NextSceneName);
+            }
+        }
+    }
+}

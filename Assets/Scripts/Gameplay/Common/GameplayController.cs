@@ -6,6 +6,11 @@ using UnityEngine.SceneManagement;
 
 public class Gameplaycontroller : MonoBehaviour
 {
+    [Header("Level Settings")]
+    public Transform PlayerSpawnPoint;
+
+    [Space(10)]
+    [Header("Prefab Settings")]
     public GameObject PlayerPrefab;
 
     [Header("Demo Camera Settings")]
@@ -33,6 +38,7 @@ public class Gameplaycontroller : MonoBehaviour
             user.SwitchActionMap("Gameplay");
             
             PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
+            new_player.transform.position = PlayerSpawnPoint.position;
             players.Add(new_player);
 
             // DEMO - make sure the main cameras follow both players on-screen
@@ -43,29 +49,32 @@ public class Gameplaycontroller : MonoBehaviour
     private void Update()
     {
         // DEMO - demonstrate both topdown and combat cameras
-        if (DEMO_IsInCombatMode)
+        if (players.Count > 1)
         {
-            CombatCamera.gameObject.SetActive(true);
-            TopDownCamera.gameObject.SetActive(false);
-
-            foreach (PlayerController player in players)
+            if (DEMO_IsInCombatMode)
             {
-                player.IsInCombat = true;
+                CombatCamera.gameObject.SetActive(true);
+                TopDownCamera.gameObject.SetActive(false);
+
+                foreach (PlayerController player in players)
+                {
+                    player.IsInCombat = true;
+                }
+
+                players[0].CombatCameraTarget = players[1].gameObject;
             }
-
-            players[0].CombatCameraTarget = players[1].gameObject;
-        }
-        else
-        {
-            CombatCamera.gameObject.SetActive(false);
-            TopDownCamera.gameObject.SetActive(true);
-
-            foreach (PlayerController player in players)
+            else
             {
-                player.IsInCombat = false;
-            }
+                CombatCamera.gameObject.SetActive(false);
+                TopDownCamera.gameObject.SetActive(true);
 
-            players[1].CombatCameraTarget = players[0].gameObject;
+                foreach (PlayerController player in players)
+                {
+                    player.IsInCombat = false;
+                }
+
+                players[1].CombatCameraTarget = players[0].gameObject;
+            }
         }
     }
 }

@@ -3,6 +3,12 @@ using UnityEngine.InputSystem;
 
 public class User : MonoBehaviour
 {
+    // -----------------------------
+    //
+    // This object represents the global inputs of a player across the entire game, including menus and levels
+    //
+    // -----------------------------
+
     [Space(10)]
     [Header("UI Input Variables")]
     public bool MenuInput_Confirm;

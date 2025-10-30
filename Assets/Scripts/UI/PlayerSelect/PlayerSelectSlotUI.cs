@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlayerSelectSlotUI : MonoBehaviour
 {
-    public User AssignedUser;
+    public LocalUser AssignedUser;
 
     private TMP_Text text;
 

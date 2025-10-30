@@ -1,11 +1,10 @@
 using UnityEngine;
 
-public class BasePlayerMovementNode : MonoBehaviour
+public class BasePlayerMovementNode : BasePlayerNode
 {
     // -----------------------------
     //
     // Base class for movement node objects attached to the player
-    // These are child objects of the main 'PlayerController' object
     //
     // -----------------------------
 
@@ -23,35 +22,6 @@ public class BasePlayerMovementNode : MonoBehaviour
     // Private variables
     protected Vector3 prev_move_input;
     private bool is_grounded;
-
-    // Object references
-    protected PlayerController player;
-    protected PickUpMovementNode pick_up;
-
-    private void Awake()
-    {
-        pick_up = GetComponent<PickUpMovementNode>();
-    }
-
-    private void OnEnable()
-    {
-        pick_up.enabled = false;
-        player = GetComponentInParent<PlayerController>();
-        
-        transform.localPosition = Vector3.zero;
-    }
-
-    private void OnDisable()
-    {
-        if (player.gameObject.activeInHierarchy)
-        {
-            pick_up.enabled = true;
-            player = null;
-
-            transform.parent = null;
-            transform.localScale = Vector3.one;
-        }
-    }
 
     // ------------------------------------
     // General use functions

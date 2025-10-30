@@ -20,18 +20,18 @@ public class Gameplaycontroller : MonoBehaviour
 
     public bool DEMO_IsInCombatMode;
     
-    private List<User> users = new List<User>();
+    private List<LocalUser> users = new List<LocalUser>();
     private List<PlayerController> players = new List<PlayerController>();
 
     private void Awake()
     {
-        users = FindObjectsByType<User>(FindObjectsSortMode.None).ToList();
+        users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
     }
 
     private void Start()
     {
         // Assign every user a player character to take control of
-        foreach (User user in users)
+        foreach (LocalUser user in users)
         {
             SceneManager.MoveGameObjectToScene(user.gameObject, SceneManager.GetActiveScene());
 

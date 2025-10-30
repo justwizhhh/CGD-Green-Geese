@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class User : MonoBehaviour
+public class LocalUser : MonoBehaviour
 {
     // -----------------------------
     //
@@ -15,7 +15,10 @@ public class User : MonoBehaviour
 
     [Space(10)]
     [Header("Gameplay Input Variables")]
+    // Placeholder input variables, these will change once we have a more finalised control scheme
     public Vector2 GameplayInput_Movement;
+    public bool GameplayInput_Attack;
+    public bool GameplayInput_Interact;
     public bool GameplayInput_Jump;
     
     public PlayerInput input;
@@ -55,6 +58,16 @@ public class User : MonoBehaviour
             Mathf.Round(originalInput.y * 10) / 10);
 
         GameplayInput_Movement = truncatedInput;
+    }
+
+    public void OnAttack(InputValue value)
+    {
+        GameplayInput_Attack = value.isPressed;
+    }
+
+    public void OnInteract(InputValue value)
+    {
+        GameplayInput_Interact = value.isPressed;
     }
 
     public void OnJump(InputValue value)

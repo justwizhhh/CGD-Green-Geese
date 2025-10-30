@@ -19,7 +19,7 @@ public class InputConfigurator : MonoBehaviour
     public string NextSceneName;
 
     [Space(10)]
-    private List<User> user_inputs = new List<User>();
+    private List<LocalUser> user_inputs = new List<LocalUser>();
 
     private PlayerInputManager input_manager;
 
@@ -65,7 +65,7 @@ public class InputConfigurator : MonoBehaviour
 
     public void GetConnectedPlayer(PlayerInput new_input)
     {
-        User user = new_input.GetComponent<User>();
+        LocalUser user = new_input.GetComponent<LocalUser>();
         if (!user_inputs.Contains(user))
         {
             user_inputs.Add(user);
@@ -83,10 +83,10 @@ public class InputConfigurator : MonoBehaviour
 
     public void GetDisconnectedPlayer(PlayerInput new_input)
     {
-        User user = new_input.GetComponent<User>();
+        LocalUser user = new_input.GetComponent<LocalUser>();
         if (user_inputs.Contains(user))
         {
-            user_inputs.Remove(new_input.GetComponent<User>());
+            user_inputs.Remove(new_input.GetComponent<LocalUser>());
             ToggleContinueText();
             for (int i = 0; i < UserSlotsUI.Count; i++)
             {

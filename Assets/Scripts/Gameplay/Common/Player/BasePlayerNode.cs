@@ -23,7 +23,6 @@ public class BasePlayerNode : MonoBehaviour
         player = GetComponentInParent<PlayerController>();
 
         transform.localPosition = Vector3.zero;
-        Debug.Log("Position reset");
     }
 
     private void OnDisable()

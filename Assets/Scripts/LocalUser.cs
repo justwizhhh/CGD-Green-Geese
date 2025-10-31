@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,7 +12,9 @@ public class LocalUser : MonoBehaviour
 
     [Space(10)]
     [Header("UI Input Variables")]
-    public bool MenuInput_Confirm;
+    public Vector2 MenuInput_Movement;
+    public bool MenuInput_Submit;
+    public bool MenuInput_Cancel;
 
     [Space(10)]
     [Header("Gameplay Input Variables")]
@@ -23,11 +26,14 @@ public class LocalUser : MonoBehaviour
     
     public PlayerInput input;
 
+    public static List<LocalUser> Instances = new List<LocalUser>();
+
     private void Awake()
     {
         input = GetComponent<PlayerInput>();
 
         DontDestroyOnLoad(gameObject);
+        Instances.Add(this);
     }
 
     private void Start()
@@ -38,15 +44,35 @@ public class LocalUser : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        Instances.Remove(this);
+    }
+
     public void SwitchActionMap(string action_map_name)
     {
         input.SwitchCurrentActionMap(action_map_name);
     }
 
     // Menu inputs
+    public void OnNavigate(InputValue value)
+    {
+        Vector2 originalInput = value.Get<Vector2>();
+        Vector2 truncatedInput = new Vector2(
+            Mathf.Round(originalInput.x * 10) / 10,
+            Mathf.Round(originalInput.y * 10) / 10);
+
+        MenuInput_Movement = truncatedInput;
+    }
+
     public void OnSubmit(InputValue value)
     {
-        MenuInput_Confirm = value.isPressed;
+        MenuInput_Submit = value.isPressed;
+    }
+
+    public void OnCancel(InputValue value)
+    {
+        MenuInput_Cancel = value.isPressed;
     }
 
     // Gameplay inputs

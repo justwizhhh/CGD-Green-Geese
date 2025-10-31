@@ -106,7 +106,7 @@ public class InputConfigurator : MonoBehaviour
         // If all players are ready, player 1 can confirm to load the next scene
         if (user_inputs.Count > 1)
         {
-            if (user_inputs[0].MenuInput_Confirm)
+            if (user_inputs[0].MenuInput_Submit)
             {
                 Debug.Log("Start game!");
                 SceneManager.LoadScene(NextSceneName);

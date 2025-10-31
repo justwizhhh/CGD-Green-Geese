@@ -1,0 +1,71 @@
+using UnityEngine;
+using UnityEngine.Events;
+
+public class UIInputController : MonoBehaviour
+{
+    // -----------------------------
+    //
+    // This class takes LocalUser input and triggers UI button events based on them
+    //
+    // -----------------------------
+
+    public UnityEvent<int, Vector2> OnNavigateEvent = new UnityEvent<int, Vector2>();
+    public UnityEvent<int> OnConfirmEvent = new UnityEvent<int>();
+    public UnityEvent<int> OnCancelEvent = new UnityEvent<int>();
+
+    private int navigate_input_time;
+    private int confirm_input_time;
+    private int cancel_input_time;
+
+    private LocalUser user;
+
+    private void Awake()
+    {
+        user = GetComponentInParent<LocalUser>();
+    }
+
+    private void Update()
+    {
+        if (user.MenuInput_Movement != Vector2.zero)
+        {
+            if (navigate_input_time == 0)
+            {
+                OnNavigateEvent.Invoke(user.input.user.index, user.MenuInput_Movement);
+                user.MenuInput_Movement = Vector2.zero;
+            }
+            navigate_input_time++;
+        }
+        else
+        {
+            navigate_input_time = 0;
+        }
+
+        if (user.MenuInput_Submit)
+        {
+            if (confirm_input_time == 0)
+            {
+                OnConfirmEvent.Invoke(user.input.user.index);
+                user.MenuInput_Submit = false;
+            }
+            confirm_input_time++;
+        }
+        else
+        {
+            confirm_input_time = 0;
+        }
+
+        if (user.MenuInput_Cancel)
+        {
+            if (cancel_input_time == 0)
+            {
+                OnCancelEvent.Invoke(user.input.user.index);
+                user.MenuInput_Cancel = false;
+            }
+            cancel_input_time++;
+        }
+        else
+        {
+            cancel_input_time = 0;
+        }
+    }
+}

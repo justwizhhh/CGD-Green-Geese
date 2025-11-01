@@ -26,6 +26,7 @@ public class UIInputController : MonoBehaviour
 
     private void Update()
     {
+        // Moving around
         if (user.MenuInput_Movement != Vector2.zero)
         {
             if (navigate_input_time == 0)
@@ -40,6 +41,7 @@ public class UIInputController : MonoBehaviour
             navigate_input_time = 0;
         }
 
+        // Confirming a button select
         if (user.MenuInput_Submit)
         {
             if (confirm_input_time == 0)
@@ -54,6 +56,7 @@ public class UIInputController : MonoBehaviour
             confirm_input_time = 0;
         }
 
+        // Going back
         if (user.MenuInput_Cancel)
         {
             if (cancel_input_time == 0)

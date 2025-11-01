@@ -4,6 +4,12 @@ using UnityEngine.UI;
 
 public class MainMenuUI : BaseMenuUI
 {
+    // -----------------------------
+    //
+    // The game's main titlescreen menu (WIP)
+    //
+    // -----------------------------
+
     [Space(10)]
     public List<Button> MenuButtons = new List<Button>();
 

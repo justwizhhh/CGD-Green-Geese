@@ -3,6 +3,14 @@ using UnityEngine;
 
 public class BaseMenuUI : MonoBehaviour
 {
+    // -----------------------------
+    //
+    // A base class for all menu interfaces in the game
+    //
+    // Allows for menus to be interactible through Player 1 or through all Players in the game
+    //
+    // -----------------------------
+
     [Header("Generic Menu Settings")]
     public UIInputController InputPrefab;
     public bool IsUsedByAllUsers;

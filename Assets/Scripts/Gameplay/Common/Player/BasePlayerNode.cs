@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class BasePlayerNode : MonoBehaviour
@@ -22,7 +23,7 @@ public class BasePlayerNode : MonoBehaviour
         pick_up.enabled = false;
         player = GetComponentInParent<PlayerController>();
 
-        transform.localPosition = Vector3.zero;
+        OnNodeActive();
     }
 
     private void OnDisable()
@@ -34,6 +35,29 @@ public class BasePlayerNode : MonoBehaviour
 
             transform.parent = null;
             transform.localScale = Vector3.one;
+            OnNodeDetatch();
+        }
+    }
+
+    public virtual void OnNodeActive() 
+    {
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null) 
+        {
+            Destroy(rb);
+        }
+    }
+
+    public virtual void OnNodeDetatch() 
+    {
+        Rigidbody rb = GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.isKinematic = false;
+        }
+        else 
+        {
+            gameObject.AddComponent<Rigidbody>();
         }
     }
 }

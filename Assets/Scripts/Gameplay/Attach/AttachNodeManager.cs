@@ -2,6 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.Rendering;
+using System.Collections;
+using Unity.VisualScripting;
 
 public class AttachNodeManager : MonoBehaviour
 {
@@ -58,10 +60,15 @@ public class AttachNodeManager : MonoBehaviour
 
     private void Start()
     {
-        bodyUI = Instantiate(bodyUIPrefab).GetComponent<UIControllerAttachPopup>();
-        movementUI = Instantiate(movementPickupUIPrefab).GetComponent<UIControllerAttachPopup>();
-        weaponUI = Instantiate(weaponPickupUIPrefab).GetComponent<UIControllerAttachPopup>();
+        GameObject parent = new GameObject("UI Overlay");
+        parent.transform.parent = playerController.transform;
+        bodyUI = Instantiate(bodyUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
+        movementUI = Instantiate(movementPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
+        weaponUI = Instantiate(weaponPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
+
         //descriptionUI = Instantiate(descriptionUIPrefab);
+
+        DisableAllUI();
 
         CheckForStartingParts(movementAttachPoint, AttachPoint.Movement);
         CheckForStartingParts(attackAttachPoints[0], AttachPoint.Weapon1);
@@ -103,10 +110,11 @@ public class AttachNodeManager : MonoBehaviour
         }
         else
         {
-            movementAttachValue -= Time.fixedDeltaTime * (1 / attachTime);
+            movementAttachValue -= Time.fixedDeltaTime * (1 / fadeTime);
         }
 
-        movementUI.PopulateSliderValue(0, bodyAttachValue);
+        movementAttachValue = Mathf.Clamp01(movementAttachValue);
+        movementUI.PopulateSliderValue(0, movementAttachValue);
     }
 
     private void CheckInputBodyButtons() 
@@ -118,9 +126,10 @@ public class AttachNodeManager : MonoBehaviour
         }
         else 
         {
-            bodyAttachValue -= Time.fixedDeltaTime * (1 / attachTime);
+            bodyAttachValue -= Time.fixedDeltaTime * (1 / fadeTime);
         }
 
+        bodyAttachValue = Mathf.Clamp01(bodyAttachValue);
         bodyUI.PopulateSliderValue(0, bodyAttachValue);
 
     }
@@ -142,9 +151,10 @@ public class AttachNodeManager : MonoBehaviour
                 faceButtonAttachValues[i] -= Time.fixedDeltaTime * (1 / fadeTime);
             }
 
+            faceButtonAttachValues[i] = Mathf.Clamp01(faceButtonAttachValues[i]);
             weaponUI.PopulateSliderValue(i, faceButtonAttachValues[i]);
             
-            if (faceButtonAttachValues[i] > 1) 
+            if (faceButtonAttachValues[i] >= 1) 
             {
                 //Bind Object need reference to closest object attempts
                 Debug.Log($"Attach Object");
@@ -155,6 +165,8 @@ public class AttachNodeManager : MonoBehaviour
 
     private void DisplayUI() 
     {
+        DisableAllUI();
+
         System.Tuple<BasePlayerNode, float>[] nodes = CastForClosestNodes();
 
         foreach (var item in nodes)
@@ -169,6 +181,14 @@ public class AttachNodeManager : MonoBehaviour
 
     }
 
+    private void DisableAllUI() 
+    {
+        bodyUI.gameObject.SetActive(false);
+        movementUI.gameObject.SetActive(false);
+        weaponUI.gameObject.SetActive(false);
+        //descriptionUI.gameObject.SetActive(false);
+    }
+
     private void DisplayDescriptionUI(BasePlayerNode node) 
     {
         Debug.Log($"Closest Node is: {node.gameObject.ToString()}");
@@ -176,7 +196,24 @@ public class AttachNodeManager : MonoBehaviour
 
     private void DisplayControllerUI(BasePlayerNode node, float distance) 
     {
-        Debug.Log(node.gameObject.ToString());
+        if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
+        {
+            weaponUI.gameObject.SetActive(true);
+            weaponUI.boundObject = node.transform;
+            
+        }
+        else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
+        {
+            movementUI.gameObject.SetActive(true);
+            movementUI.boundObject = node.transform;
+        }
+        else if (node.GetType().IsSubclassOf(typeof(BasePlayerBrainNode)))
+        {
+            bodyUI.gameObject.SetActive(true);
+            bodyUI.boundObject = node.transform;
+        }
+        else
+            Debug.Log($"Couldn't find node type: {node.gameObject.ToString()}");
     }
 
     /// <summary>

@@ -20,7 +20,7 @@ public class LocalUser : MonoBehaviour
     [Header("Gameplay Input Variables")]
     // Placeholder input variables, these will change once we have a more finalised control scheme
     public Vector2 GameplayInput_Movement;
-    public bool[] GameplayInput_FaceButtons;
+    public bool[] GameplayInput_FaceButtons = new bool[4];
     public bool GameplayInput_leftBody;
     public bool GameplayInput_rightBody;
     public bool GameplayInput_movementDown;

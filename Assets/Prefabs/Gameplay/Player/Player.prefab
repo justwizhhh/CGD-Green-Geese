@@ -318,7 +318,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5023006831202607617}
-  - component: {fileID: 5809149339607706923}
+  - component: {fileID: 6485382955152939188}
   m_Layer: 0
   m_Name: AttachPoints
   m_TagString: Untagged
@@ -342,7 +342,7 @@ Transform:
   - {fileID: 1047694720384496207}
   m_Father: {fileID: 7601428662572697932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5809149339607706923
+--- !u!114 &6485382955152939188
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -351,9 +351,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 5429266527687071778}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6d5796d30a7f724d8dac44f4a2c2de9, type: 3}
+  m_Script: {fileID: 11500000, guid: f8c287b4f785e164991a0c047a819a25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  movementAttachPoint: {fileID: 1047694720384496207}
+  attackAttachPoints: []
+  pickupRadius: 1
+  pickupMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  controllerUIPrefab: {fileID: 0}
+  descriptionUIPrefab: {fileID: 0}
 --- !u!1001 &7892963019456737652
 PrefabInstance:
   m_ObjectHideFlags: 0

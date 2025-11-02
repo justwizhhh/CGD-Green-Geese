@@ -4,17 +4,56 @@ using System.Linq.Expressions;
 using UnityEngine.Rendering;
 using System.Linq;
 using Unity.VisualScripting;
+using UnityEngine.Windows.Speech;
 public class AttachNodeManager : MonoBehaviour
 {
+    public enum AttachPoint 
+    {
+        Movement,
+        Weapon1,
+        Weapon2,
+        Weapon3,
+        Weapon4
+    }
+
+    public Dictionary<AttachPoint, BasePlayerNode> _attachedNodes = new Dictionary<AttachPoint, BasePlayerNode>();
+
     [SerializeField] private Transform movementAttachPoint;
     [SerializeField] private Transform[] attackAttachPoints;
     [SerializeField] private float pickupRadius;
     [SerializeField] private LayerMask pickupMask;
-    [SerializeField] private GameObject controllerUIPrefab;
+    [SerializeField] private GameObject weaponPickupUIPrefab;
+    [SerializeField] private GameObject movementPickupUIPrefab;
+    [SerializeField] private GameObject bodyUIPrefab;
     [SerializeField] private GameObject descriptionUIPrefab;
 
-    private HashSet<GameObject> controllerUIPool = new HashSet<GameObject>();
+    //Individual UIs for each implementation
+    private GameObject bodyUI;
+    private GameObject movementUI;
+    private GameObject weaponUI;
+
     private GameObject descriptionUI;
+    
+
+    private void Start()
+    {
+        descriptionUI = Instantiate(descriptionUIPrefab);
+
+        CheckForStartingParts(movementAttachPoint, AttachPoint.Movement);
+        CheckForStartingParts(attackAttachPoints[0], AttachPoint.Weapon1);
+        CheckForStartingParts(attackAttachPoints[1], AttachPoint.Weapon2);
+        CheckForStartingParts(attackAttachPoints[2], AttachPoint.Weapon3);
+      
+    }
+
+    private void CheckForStartingParts(Transform part, AttachPoint point) 
+    {
+        BasePlayerNode node = part.GetComponentInChildren<BasePlayerNode>();
+        if (node != null)
+        {
+            _attachedNodes.Add(point, node);
+        }
+    }
 
     private void FixedUpdate()
     {
@@ -39,12 +78,12 @@ public class AttachNodeManager : MonoBehaviour
 
     private void DisplayDescriptionUI(BasePlayerNode node) 
     {
-        
+        Debug.Log($"Closest Node is: {node.gameObject.ToString()}");
     }
 
     private void DisplayControllerUI(BasePlayerNode node, float distance) 
     {
-        
+        Debug.Log(node.gameObject.ToString());
     }
 
     /// <summary>

@@ -11,10 +11,9 @@ GameObject:
   - component: {fileID: 6433218987281548442}
   - component: {fileID: 5394849510152372663}
   - component: {fileID: 4567498031575585760}
-  - component: {fileID: 3235207838526842737}
   - component: {fileID: 4768680467096653544}
   - component: {fileID: 749784756452275025}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Brain_Test
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 36a21ad402c7186469be18a3d5cd7bba, type: 2}
+  - {fileID: 2100000, guid: e18ded4b611aa8f4a9f0f261d2f29537, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -89,20 +88,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &3235207838526842737
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4061171035827515439}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5668c82e2473f544977ff1a7f5dc291, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PickUpDelayTime: 2
-  triggerCol: {fileID: 749784756452275025}
 --- !u!114 &4768680467096653544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,6 +100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364c5129afd867a44bccacf84f627021, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pick_up: 1
 --- !u!135 &749784756452275025
 SphereCollider:
   m_ObjectHideFlags: 0

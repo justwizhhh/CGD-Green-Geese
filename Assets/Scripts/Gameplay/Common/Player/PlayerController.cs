@@ -49,18 +49,6 @@ public class PlayerController : MonoBehaviour
             movement_node.UpdateMoveDirections();
             movement_node.UpdateGroundCheck();
         }
-
-        // Attack actions
-        if (attack_node != null)
-        {
-            attack_node.OnAttack(user.GameplayInput_Attack);
-        }
-
-        // Brain actions
-        if (brain_node != null)
-        {
-            brain_node.OnInteract(user.GameplayInput_Interact);
-        }
     }
 
     private void FixedUpdate()

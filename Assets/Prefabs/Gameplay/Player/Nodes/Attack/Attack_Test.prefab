@@ -11,10 +11,9 @@ GameObject:
   - component: {fileID: 1249378465392073889}
   - component: {fileID: 6738310058555494622}
   - component: {fileID: 3940108704715887389}
-  - component: {fileID: 1048540848890821111}
   - component: {fileID: 8712323577139223321}
   - component: {fileID: 5232315662693540794}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack_Test
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ccb016c040ae36b41a32d6bfcdbbd67a, type: 2}
+  - {fileID: 2100000, guid: d76d5dba59c8a824a8170635648a356c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -89,20 +88,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1048540848890821111
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1338017057013938776}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5668c82e2473f544977ff1a7f5dc291, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PickUpDelayTime: 2
-  triggerCol: {fileID: 5232315662693540794}
 --- !u!114 &8712323577139223321
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -115,6 +100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00558ded27d3fe04ea98f16315c55d70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pick_up: 1
 --- !u!135 &5232315662693540794
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -1,52 +1,76 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Linq.Expressions;
-using UnityEngine.Rendering;
 using System.Linq;
-using Unity.VisualScripting;
-using UnityEngine.Windows.Speech;
+using UnityEngine.Rendering;
+
 public class AttachNodeManager : MonoBehaviour
 {
-    public enum AttachPoint 
+    public enum AttachPoint
     {
-        Movement,
-        Weapon1,
-        Weapon2,
-        Weapon3,
-        Weapon4
+        Movement = 4,
+        Weapon0 = 0,
+        Weapon1 = 1,
+        Weapon2 = 2,
+        Weapon3 = 3
     }
 
     public Dictionary<AttachPoint, BasePlayerNode> _attachedNodes = new Dictionary<AttachPoint, BasePlayerNode>();
 
+    [Header("Attach Points")]
     [SerializeField] private Transform movementAttachPoint;
     [SerializeField] private Transform[] attackAttachPoints;
+
+    [Space]
+
+    [Header("Pickup Parameters")]
     [SerializeField] private float pickupRadius;
     [SerializeField] private LayerMask pickupMask;
+    [SerializeField] private float attachTime = 3;
+    [SerializeField] private float fadeTime = 3;
+
+    [Space]
+
+    [Header("UI Prefabs")]
     [SerializeField] private GameObject weaponPickupUIPrefab;
     [SerializeField] private GameObject movementPickupUIPrefab;
     [SerializeField] private GameObject bodyUIPrefab;
     [SerializeField] private GameObject descriptionUIPrefab;
 
     //Individual UIs for each implementation
-    private GameObject bodyUI;
-    private GameObject movementUI;
-    private GameObject weaponUI;
-
+    private UIControllerAttachPopup bodyUI;
+    private UIControllerAttachPopup movementUI;
+    private UIControllerAttachPopup weaponUI;
     private GameObject descriptionUI;
-    
+
+    //Counters for each attachment
+    private float[] faceButtonAttachValues = new float[4];
+    private float bodyAttachValue = 0;
+    private float movementAttachValue = 0;
+
+
+    // Internal
+    private PlayerController playerController;
+
+    private void Awake()
+    {
+        playerController = GetComponentInParent<PlayerController>();
+    }
 
     private void Start()
     {
-        descriptionUI = Instantiate(descriptionUIPrefab);
+        bodyUI = Instantiate(bodyUIPrefab).GetComponent<UIControllerAttachPopup>();
+        movementUI = Instantiate(movementPickupUIPrefab).GetComponent<UIControllerAttachPopup>();
+        weaponUI = Instantiate(weaponPickupUIPrefab).GetComponent<UIControllerAttachPopup>();
+        //descriptionUI = Instantiate(descriptionUIPrefab);
 
         CheckForStartingParts(movementAttachPoint, AttachPoint.Movement);
         CheckForStartingParts(attackAttachPoints[0], AttachPoint.Weapon1);
         CheckForStartingParts(attackAttachPoints[1], AttachPoint.Weapon2);
         CheckForStartingParts(attackAttachPoints[2], AttachPoint.Weapon3);
-      
+
     }
 
-    private void CheckForStartingParts(Transform part, AttachPoint point) 
+    private void CheckForStartingParts(Transform part, AttachPoint point)
     {
         BasePlayerNode node = part.GetComponentInChildren<BasePlayerNode>();
         if (node != null)
@@ -58,7 +82,76 @@ public class AttachNodeManager : MonoBehaviour
     private void FixedUpdate()
     {
         DisplayUI();
+
+        CheckInputs();
     }
+
+    private void CheckInputs()
+    {
+        CheckInputFaceButtons();
+
+        CheckInputBodyButtons();
+
+        CheckInputMovementButtons();
+    }
+
+    private void CheckInputMovementButtons() 
+    {
+        if (playerController.user.GameplayInput_movementDown)
+        {
+            movementAttachValue += Time.fixedDeltaTime * (1 / attachTime);
+        }
+        else
+        {
+            movementAttachValue -= Time.fixedDeltaTime * (1 / attachTime);
+        }
+
+        movementUI.PopulateSliderValue(0, bodyAttachValue);
+    }
+
+    private void CheckInputBodyButtons() 
+    {
+        if (playerController.user.GameplayInput_rightBody &&
+            playerController.user.GameplayInput_leftBody) 
+        {
+            bodyAttachValue += Time.fixedDeltaTime * (1 / attachTime);
+        }
+        else 
+        {
+            bodyAttachValue -= Time.fixedDeltaTime * (1 / attachTime);
+        }
+
+        bodyUI.PopulateSliderValue(0, bodyAttachValue);
+
+    }
+    private void CheckInputFaceButtons() 
+    {
+        if (!weaponUI.gameObject.activeInHierarchy)
+            return;
+
+        bool[] faceButtons = playerController.user.GameplayInput_FaceButtons;
+
+        for (int i = 0; i < faceButtons.Length; i++)
+        {
+            if (faceButtons[i])
+            {
+                faceButtonAttachValues[i] += Time.fixedDeltaTime * (1 /attachTime);
+            }
+            else 
+            {
+                faceButtonAttachValues[i] -= Time.fixedDeltaTime * (1 / fadeTime);
+            }
+
+            weaponUI.PopulateSliderValue(i, faceButtonAttachValues[i]);
+            
+            if (faceButtonAttachValues[i] > 1) 
+            {
+                //Bind Object need reference to closest object attempts
+                Debug.Log($"Attach Object");
+            }
+        }
+    }
+
 
     private void DisplayUI() 
     {
@@ -93,7 +186,9 @@ public class AttachNodeManager : MonoBehaviour
     private System.Tuple<BasePlayerNode, float>[] CastForClosestNodes() 
     {
         Ray ray = new Ray(transform.position, transform.forward);
-        RaycastHit[] hitObjects = Physics.SphereCastAll(ray, pickupRadius, Mathf.Infinity, pickupMask);
+        RaycastHit[] hitObjects = Physics.SphereCastAll(ray, pickupRadius, pickupRadius, pickupMask);
+
+        //DebugDrawExtensions.DrawWireSphere(ray.origin, pickupRadius, Color.red, 0.01f);
 
         List<System.Tuple<BasePlayerNode, float>> nearbyPlayerNodes = new List<System.Tuple<BasePlayerNode, float>>();
 

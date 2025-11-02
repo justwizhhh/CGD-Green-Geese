@@ -10,18 +10,13 @@ public class BasePlayerNode : MonoBehaviour
     //
     // -----------------------------
 
+    public bool pick_up = true;
     protected PlayerController player;
-    protected PlayerNodePickup pick_up;
-
-    private void Awake()
-    {
-        pick_up = GetComponent<PlayerNodePickup>();
-    }
 
     private void OnEnable()
     {
-        pick_up.enabled = false;
         player = GetComponentInParent<PlayerController>();
+        pick_up = false;
 
         OnNodeActive();
     }
@@ -30,7 +25,7 @@ public class BasePlayerNode : MonoBehaviour
     {
         if (player.gameObject.activeInHierarchy)
         {
-            pick_up.enabled = true;
+            pick_up = true;
             player = null;
 
             transform.parent = null;

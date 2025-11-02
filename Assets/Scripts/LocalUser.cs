@@ -20,9 +20,10 @@ public class LocalUser : MonoBehaviour
     [Header("Gameplay Input Variables")]
     // Placeholder input variables, these will change once we have a more finalised control scheme
     public Vector2 GameplayInput_Movement;
-    public bool GameplayInput_Attack;
-    public bool GameplayInput_Interact;
-    public bool GameplayInput_Jump;
+    public bool[] GameplayInput_FaceButtons;
+    public bool GameplayInput_leftBody;
+    public bool GameplayInput_rightBody;
+    public bool GameplayInput_movementDown;
     
     public PlayerInput input;
 
@@ -86,18 +87,38 @@ public class LocalUser : MonoBehaviour
         GameplayInput_Movement = truncatedInput;
     }
 
-    public void OnAttack(InputValue value)
+    public void OnJoyButtonSouth(InputValue value)
     {
-        GameplayInput_Attack = value.isPressed;
+        GameplayInput_FaceButtons[0] = value.isPressed;
     }
 
-    public void OnInteract(InputValue value)
+    public void OnJoyButtonEast(InputValue value)
     {
-        GameplayInput_Interact = value.isPressed;
+        GameplayInput_FaceButtons[1] = value.isPressed;
     }
 
-    public void OnJump(InputValue value)
+    public void OnJoyButtonWest(InputValue value)
     {
-        GameplayInput_Jump = value.isPressed;
+        GameplayInput_FaceButtons[2] = value.isPressed;
+    }
+
+    public void OnJoyButtonNorth(InputValue value)
+    {
+        GameplayInput_FaceButtons[3] = value.isPressed;
+    }
+
+    public void OnAttachBodyRight(InputValue value) 
+    {
+        GameplayInput_rightBody = value.isPressed;
+    }
+
+    public void OnAttachBodyLeft(InputValue value) 
+    {
+        GameplayInput_leftBody = value.isPressed;
+    }
+
+    public void OnAttachMovement(InputValue value) 
+    {
+        GameplayInput_movementDown = value.isPressed;
     }
 }

@@ -5,23 +5,22 @@ public class PlayerNodePickup : MonoBehaviour
     public float PickUpDelayTime;
     
     private BasePlayerNode node;
-    private Collider col;
+    [SerializeField] private Collider triggerCol;
 
     private void Awake()
     {
         node = GetComponent<BasePlayerNode>();
-        col = GetComponent<Collider>();
     }
 
     private void OnEnable()
     {
-        col.enabled = false;
+        triggerCol.enabled = false;
         Invoke("EnableCollider", PickUpDelayTime);
     }
 
     private void EnableCollider()
     {
-        col.enabled = true;
+        triggerCol.enabled = true;
     }
 
     private void OnTriggerEnter(Collider other)

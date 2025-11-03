@@ -10,6 +10,8 @@ public class UIControllerAttachPopup : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (boundObject == null)
+            return;
         transform.position = boundObject.position + positionOffset;
         if (Camera.main != null)
         {

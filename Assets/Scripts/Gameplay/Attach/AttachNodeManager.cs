@@ -42,7 +42,7 @@ public class AttachNodeManager : MonoBehaviour
     private UIControllerAttachPopup bodyUI;
     private UIControllerAttachPopup movementUI;
     private UIControllerAttachPopup weaponUI;
-    private GameObject descriptionUI;
+    private UINodeDescriptionPopup descriptionUI;
 
     //Counters for each attachment
     private float[] faceButtonAttachValues = new float[4];
@@ -66,7 +66,7 @@ public class AttachNodeManager : MonoBehaviour
         movementUI = Instantiate(movementPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
         weaponUI = Instantiate(weaponPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
 
-        //descriptionUI = Instantiate(descriptionUIPrefab);
+        descriptionUI = Instantiate(descriptionUIPrefab, parent.transform).GetComponent<UINodeDescriptionPopup>();
 
         DisableAllUI();
 
@@ -186,12 +186,29 @@ public class AttachNodeManager : MonoBehaviour
         bodyUI.gameObject.SetActive(false);
         movementUI.gameObject.SetActive(false);
         weaponUI.gameObject.SetActive(false);
-        //descriptionUI.gameObject.SetActive(false);
+        descriptionUI.gameObject.SetActive(false);
     }
 
     private void DisplayDescriptionUI(BasePlayerNode node) 
     {
-        Debug.Log($"Closest Node is: {node.gameObject.ToString()}");
+        //Debug.Log($"Closest Node is: {node.gameObject.ToString()}");
+        DescriptionData nodeData = node.nodeData;
+
+        if (nodeData == null) 
+        {
+            //panic! use fake data
+            nodeData = new DescriptionData
+            {
+               node_name = "ERROR",
+               node_description = "THIS IS A BUG. PLEASE REPORT",
+               node_stat = 99,
+               node_type = DescriptionData.NodeType.Weapon
+            };
+        }
+        descriptionUI.gameObject.SetActive(true);
+        descriptionUI.boundObject = node.transform;
+
+        descriptionUI.PopulateUI(nodeData);
     }
 
     private void DisplayControllerUI(BasePlayerNode node, float distance) 

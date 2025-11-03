@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 281767618654604649}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.1, y: -0.17, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -55,6 +55,59 @@ CapsuleCollider:
   m_Height: 4.45
   m_Direction: 2
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &4880118083317986691
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4969355331720336596}
+  - component: {fileID: 7176861058166958086}
+  m_Layer: 0
+  m_Name: BlockWalls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4969355331720336596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4880118083317986691}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.220484}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1931116663847867248}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &7176861058166958086
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4880118083317986691}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.2, y: 1.7735181, z: 4.735281}
+  m_Center: {x: -0.04010144, y: -0.0012951791, z: -2.2351131}
 --- !u!1 &5585100854554467481
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,6 +188,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba4744de0cb721848949216222e61bd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  nodeData: {fileID: 0}
   MoveForce: 6000
   MaxMoveSpeed: 75
   TurnSpeed: 0
@@ -213,11 +267,12 @@ Transform:
   m_GameObject: {fileID: 7252478869999515729}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.05, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4407434121068671429}
+  - {fileID: 4969355331720336596}
   m_Father: {fileID: 4381542069975614362}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &714737235299047006
@@ -299,10 +354,39 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4422434869438196961, guid: 2e345492b68ef3349bd44ba498a1006c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9090825043480665025}
   m_SourcePrefab: {fileID: 100100000, guid: 2e345492b68ef3349bd44ba498a1006c, type: 3}
 --- !u!4 &1036382926998335925 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2e345492b68ef3349bd44ba498a1006c, type: 3}
   m_PrefabInstance: {fileID: 714737235299047006}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3797911828778236607 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4422434869438196961, guid: 2e345492b68ef3349bd44ba498a1006c, type: 3}
+  m_PrefabInstance: {fileID: 714737235299047006}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &9090825043480665025
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3797911828778236607}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.2, y: 1.7735181, z: 4.735281}
+  m_Center: {x: -0.04010144, y: -0.0012951791, z: -2.2351131}

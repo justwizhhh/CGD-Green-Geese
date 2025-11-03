@@ -38,6 +38,11 @@ public class AttachNodeManager : MonoBehaviour
     [SerializeField] private GameObject bodyUIPrefab;
     [SerializeField] private GameObject descriptionUIPrefab;
 
+    //Currently selected nodes
+    private BasePlayerAttackNode currentAttackNode;
+    private BasePlayerBrainNode currentBodyNode;
+    private BasePlayerMovementNode currentMovementNode;
+
     //Individual UIs for each implementation
     private UIControllerAttachPopup bodyUI;
     private UIControllerAttachPopup movementUI;
@@ -115,6 +120,13 @@ public class AttachNodeManager : MonoBehaviour
 
         movementAttachValue = Mathf.Clamp01(movementAttachValue);
         movementUI.PopulateSliderValue(0, movementAttachValue);
+
+        if (movementAttachValue >= 1)
+        {
+            movementAttachValue = 0;
+            if (currentMovementNode != null)
+                playerController.SwitchMovementNode(currentMovementNode);
+        }
     }
 
     private void CheckInputBodyButtons() 
@@ -131,6 +143,13 @@ public class AttachNodeManager : MonoBehaviour
 
         bodyAttachValue = Mathf.Clamp01(bodyAttachValue);
         bodyUI.PopulateSliderValue(0, bodyAttachValue);
+
+        if (bodyAttachValue >= 1) 
+        {
+            bodyAttachValue = 0;
+            if (currentBodyNode != null)
+                playerController.SwitchBrainNode(currentBodyNode);
+        }
 
     }
     private void CheckInputFaceButtons() 
@@ -156,8 +175,12 @@ public class AttachNodeManager : MonoBehaviour
             
             if (faceButtonAttachValues[i] >= 1) 
             {
-                //Bind Object need reference to closest object attempts
-                Debug.Log($"Attach Object");
+                for (int x = 0; x < faceButtonAttachValues.Length; x++)
+                {
+                    faceButtonAttachValues[x] = 0;
+                }
+                if (currentAttackNode != null)
+                    playerController.SwitchAttackNode(currentAttackNode, i);
             }
         }
     }
@@ -217,17 +240,20 @@ public class AttachNodeManager : MonoBehaviour
         {
             weaponUI.gameObject.SetActive(true);
             weaponUI.boundObject = node.transform;
+            currentAttackNode = (BasePlayerAttackNode)node;
             
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
             movementUI.gameObject.SetActive(true);
             movementUI.boundObject = node.transform;
+            currentMovementNode = (BasePlayerMovementNode)node;
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerBrainNode)))
         {
             bodyUI.gameObject.SetActive(true);
             bodyUI.boundObject = node.transform;
+            currentBodyNode = (BasePlayerBrainNode)node;
         }
         else
             Debug.Log($"Couldn't find node type: {node.gameObject.ToString()}");

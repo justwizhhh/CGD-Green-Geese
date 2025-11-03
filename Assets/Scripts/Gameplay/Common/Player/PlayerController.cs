@@ -85,11 +85,13 @@ public class PlayerController : MonoBehaviour
         new_node.transform.parent = transform;
         new_node.enabled = true;
 
+        new_node.transform.localPosition = Vector3.zero;
+
         movement_node = new_node;
     }
 
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
-    public void SwitchAttackNode(BasePlayerAttackNode new_node)
+    public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
     {
         if (attack_node != null)
         {
@@ -98,6 +100,8 @@ public class PlayerController : MonoBehaviour
 
         new_node.transform.parent = transform;
         new_node.enabled = true;
+
+        new_node.transform.localPosition = Vector3.zero;
 
         attack_node = new_node;
     }
@@ -111,6 +115,8 @@ public class PlayerController : MonoBehaviour
 
         new_node.transform.parent = transform;
         new_node.enabled = true;
+
+        new_node.transform.localPosition = Vector3.zero;
 
         brain_node = new_node;
     }

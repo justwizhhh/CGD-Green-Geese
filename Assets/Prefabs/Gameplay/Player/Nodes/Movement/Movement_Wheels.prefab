@@ -137,7 +137,7 @@ TrailRenderer:
   m_MinVertexDistance: 0.1
   m_MaskInteraction: 0
   m_Autodestruct: 0
-  m_Emitting: 1
+  m_Emitting: 0
   m_ApplyActiveColorSpace: 1
 --- !u!1 &4269785191159259141
 GameObject:
@@ -250,6 +250,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1331698097615000814}
+  - component: {fileID: 8392408992718418867}
   m_Layer: 0
   m_Name: VFX
   m_TagString: Untagged
@@ -274,6 +275,21 @@ Transform:
   - {fileID: 2887086926601984674}
   m_Father: {fileID: 5033891486644902189}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8392408992718418867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4710910098572581522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ded3538c0cd7368418e76d5cad80f30b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trackMarks:
+  - {fileID: 2521713720292028006}
+  - {fileID: 3160938903201117122}
 --- !u!1 &5443670808778271689
 GameObject:
   m_ObjectHideFlags: 0
@@ -411,7 +427,7 @@ TrailRenderer:
   m_MinVertexDistance: 0.1
   m_MaskInteraction: 0
   m_Autodestruct: 0
-  m_Emitting: 1
+  m_Emitting: 0
   m_ApplyActiveColorSpace: 1
 --- !u!1 &7904819344596847380
 GameObject:

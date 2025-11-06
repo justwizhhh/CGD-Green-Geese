@@ -1,0 +1,55 @@
+using UnityEngine;
+
+public class DamagePhysics : MonoBehaviour
+{
+
+    [Header("Team Params Work Out later")]
+
+    public Owner team_owner;
+
+    [Space]
+
+    [Header("Damage Params")]
+    [SerializeField] private float impact_velocity_threshold;
+
+    [Range(0,1)]
+    [SerializeField] private float damage_velocity = 3;
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.relativeVelocity.sqrMagnitude > impact_velocity_threshold) 
+        {
+            CheckCollision(collision);
+        }
+    }
+
+    private void CheckCollision(Collision collision)
+    {
+        //Find all IAttackRecievers above the collider (in the heirarchy)
+        IAttackReciever[] recievers = collision.collider.GetComponentsInParent<IAttackReciever>();
+
+        if (recievers.Length == 0)
+            return; // no point calculating damage if there is nothing to damage
+
+
+        ContactPoint contactPoint = collision.GetContact(0);
+        Vector3 contactPosition = contactPoint.point;
+        Vector3 normal = contactPoint.normal;
+
+        // Unneeded complicated calculations woops got carried away!
+        float velocityAtFace = Vector3.Scale(normal, collision.relativeVelocity).sqrMagnitude;
+        float damage = velocityAtFace * damage_velocity;
+
+        Attack attack = new Attack
+        {
+            damage = damage,
+            direction = normal,
+            owner = team_owner,
+            position = contactPosition
+        };
+
+        foreach (IAttackReciever reciever in recievers) 
+        {
+            reciever.TakeDamage(attack);
+        }
+    }
+}

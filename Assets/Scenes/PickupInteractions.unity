@@ -1857,6 +1857,7 @@ GameObject:
   - component: {fileID: 1076005388}
   - component: {fileID: 1076005387}
   - component: {fileID: 1076005386}
+  - component: {fileID: 1076005390}
   m_Layer: 0
   m_Name: AutoAttackingHammer
   m_TagString: Untagged
@@ -1957,7 +1958,7 @@ ConfigurableJoint:
     serializedVersion: 4
     positionSpring: 40000
     positionDamper: 4000
-    maximumForce: 10000
+    maximumForce: 5000
     useAcceleration: 0
   m_AngularYZDrive:
     serializedVersion: 4
@@ -2062,6 +2063,21 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1076005384}
   m_Mesh: {fileID: 2534964839176971238, guid: 857f9c2f8f5298b46aaf28b9439d758d, type: 3}
+--- !u!114 &1076005390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076005384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team_owner: 0
+  impact_velocity_threshold: 24.8
+  damage_velocity: 0.003
 --- !u!1001 &1081517019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3664,6 +3680,7 @@ GameObject:
   - component: {fileID: 263014646802939934}
   - component: {fileID: 2612823513575912661}
   - component: {fileID: 2612823513575912662}
+  - component: {fileID: 2612823513575912663}
   m_Layer: 0
   m_Name: AutoAttackingHammer
   m_TagString: Untagged
@@ -3827,6 +3844,21 @@ ConfigurableJoint:
   m_EnablePreprocessing: 1
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!114 &2612823513575912663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1776272157425639883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  team_owner: 0
+  impact_velocity_threshold: 15.2
+  damage_velocity: 0.003
 --- !u!4 &2854402705353924628
 Transform:
   m_ObjectHideFlags: 0

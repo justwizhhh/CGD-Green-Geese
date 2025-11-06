@@ -43,8 +43,9 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         current_health = max_health;
     }
 
-    public void TakeDamage(IAttackReciever.Attack attack)
+    public void TakeDamage(Attack attack)
     {
+        Debug.Log(attack.damage);
         current_health -= attack.damage;
 
         HealthThresholds();

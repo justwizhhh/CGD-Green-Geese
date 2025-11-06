@@ -11,8 +11,11 @@ public class BasePlayerMovementNode : BasePlayerNode
     [Header("Physics Toggles")]
     public float MoveForce;
     public float MaxMoveSpeed;
+    public float DecelerationTime = 1;
     public float TurnSpeed;
     public float MaxTurnSpeed;
+    public float TurningStopTime = 1;
+
 
     [Space(10)]
     public float GravityScale;

@@ -36,7 +36,7 @@ public class AttachNodeManager : MonoBehaviour
     [SerializeField] private GameObject weaponPickupUIPrefab;
     [SerializeField] private GameObject movementPickupUIPrefab;
     [SerializeField] private GameObject bodyUIPrefab;
-    [SerializeField] private GameObject descriptionUIPrefab;
+    //[SerializeField] private GameObject descriptionUIPrefab;
 
     //Currently selected nodes
     private BasePlayerAttackNode currentAttackNode;
@@ -71,7 +71,7 @@ public class AttachNodeManager : MonoBehaviour
         movementUI = Instantiate(movementPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
         weaponUI = Instantiate(weaponPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
 
-        descriptionUI = Instantiate(descriptionUIPrefab, parent.transform).GetComponent<UINodeDescriptionPopup>();
+        //descriptionUI = Instantiate(descriptionUIPrefab, parent.transform).GetComponent<UINodeDescriptionPopup>();
 
         DisableAllUI();
 
@@ -197,10 +197,11 @@ public class AttachNodeManager : MonoBehaviour
             DisplayControllerUI(item.Item1, item.Item2);
         }
 
+        /*
         if (nodes.Length > 0)
         {
             DisplayDescriptionUI(nodes[0].Item1);
-        }
+        }*/
 
     }
 
@@ -209,7 +210,7 @@ public class AttachNodeManager : MonoBehaviour
         bodyUI.gameObject.SetActive(false);
         movementUI.gameObject.SetActive(false);
         weaponUI.gameObject.SetActive(false);
-        descriptionUI.gameObject.SetActive(false);
+        //descriptionUI.gameObject.SetActive(false);
     }
 
     private void DisplayDescriptionUI(BasePlayerNode node) 

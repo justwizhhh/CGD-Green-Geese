@@ -29,7 +29,9 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
             Vector3 vel = player.rb.linearVelocity;
             if (new Vector3(vel.x, 0, vel.z).sqrMagnitude > 0)
             {
-                player.rb.linearVelocity = new Vector3(0, vel.y, 0);
+                Vector3 oppositeForce = (vel * -1) * Time.fixedDeltaTime;
+
+                player.rb.linearVelocity = new Vector3(vel.x + oppositeForce.x, vel.y, vel.z + oppositeForce.z);
             }
         }
 

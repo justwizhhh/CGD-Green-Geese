@@ -55,7 +55,7 @@ public class SceneTransitionMagnet : MonoBehaviour
     }
 
     [ContextMenu("Enable Pull")]
-    private void EnablePull()
+    public void EnablePull()
     {
         target_player.IsActive = false;
         target_player.rb.constraints = RigidbodyConstraints.None;
@@ -67,7 +67,7 @@ public class SceneTransitionMagnet : MonoBehaviour
         StartCoroutine(PullSequenceTimer());
     }
 
-    private void DisablePull(bool let_go)
+    public void DisablePull(bool let_go)
     {
         target_player.rb.constraints = player_constraints_cache;
 

@@ -43,6 +43,7 @@ GameObject:
   - component: {fileID: 1872329927810324360}
   - component: {fileID: 4210763904875341924}
   - component: {fileID: 3606504943608936788}
+  - component: {fileID: 9078774191408824612}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -135,6 +136,33 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &9078774191408824612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402451435888802419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 276e166e91746b643a3579da3db00c58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  max_health: 100
+  damage_event:
+    _PersistentCalls: []
+  signs_of_damage_threshold: 70
+  signs_of_damage_event:
+    _PersistentCalls: []
+  minor_damage_threshold: 50
+  minor_damage_event:
+    _PersistentCalls: []
+  major_damage_threshold: 20
+  major_damage_event:
+    _PersistentCalls: []
+  death_event:
+    _PersistentCalls: []
+  destroy_on_death: 1
 --- !u!1 &984080524617735354
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,80 +1,280 @@
 using System.Collections.Generic;
 using System.Linq;
-using Unity.Cinemachine;
+using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-public class Gameplaycontroller : MonoBehaviour
+public class GameplayController : MonoBehaviour
 {
-    [Header("Level Settings")]
-    public Transform PlayerSpawnPoint;
+    // -----------------------------
+    //
+    // A general game manager object that keeps track of the current game phase
+    // and loads different scenes based on player progress
+    //
+    // -----------------------------
 
-    [Space(10)]
+    public enum GameplayStates
+    {
+        Search,
+        Destroy,
+        Inactive // This state is enabled during UI transitions, or when the game is over
+    }
+
+    [Header("Level Settings")]
+    public GameplayStates CurrentGameplayState;
+    public string SearchPhaseScene;
+    public string DestroyPhaseScene;
+
+    [Space(5)]
     [Header("Prefab Settings")]
     public GameObject PlayerPrefab;
+    public SceneTransitionMagnet Search_OutroMagnetPrefab;
 
-    [Header("Demo Camera Settings")]
-    public CinemachineCamera TopDownCamera;
-    public CinemachineCamera CombatCamera;
-    public CinemachineTargetGroup CameraTargets;
+    [Space(20)]
+    [Header("Search Phase Settings")]
+    public float Search_MaxTime;
 
-    public bool DEMO_IsInCombatMode;
-    
+    [Space(5)]
+    [Header("Destroy Phase Settings")]
+    public float Destroy_MaxTime;
+
+    // Events
+    [HideInInspector] public UnityEvent players_loaded = new UnityEvent();
+    private UnityAction transition_complete;
+
+    // Private variables
+    private bool is_initialised = false;
+    private float current_game_time;
+    private bool is_phase_transitioning;
+
+    private SearchLevelInfo search_level_info;
+    private DestroyLevelInfo destroy_level_info;
+
+    // Object/component references
+    private List<SceneTransitionMagnet> outro_magnets = new List<SceneTransitionMagnet>();
+
     private List<LocalUser> users = new List<LocalUser>();
     private List<PlayerController> players = new List<PlayerController>();
 
+    private Animator anim;
+
     private void Awake()
     {
-        users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+        if (users.Count == 0)
+        {
+            users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+        }
+        anim = GetComponentInChildren<Animator>();
+        
+        DontDestroyOnLoad(gameObject);
     }
 
     private void Start()
     {
-        // Assign every user a player character to take control of
-        foreach (LocalUser user in users)
+        if (!is_initialised)
         {
-            SceneManager.MoveGameObjectToScene(user.gameObject, SceneManager.GetActiveScene());
-
-            user.SwitchActionMap("Gameplay");
-            
-            PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
-            new_player.transform.position = PlayerSpawnPoint.position;
-            players.Add(new_player);
-
-            // DEMO - make sure the main cameras follow both players on-screen
-            CameraTargets.AddMember(new_player.transform, 1, 1);
+            Search_IntroTransition();
+            CreatePlayers();
+            is_initialised = true;
         }
     }
 
     private void Update()
     {
-        // DEMO - demonstrate both topdown and combat cameras
-        if (players.Count > 1)
+        UpdateGameState();
+    }
+
+    // Assign every 'LocalUser' in the scene with a player character to take control of
+    private void CreatePlayers()
+    {
+        for (int i = 0; i < users.Count; i++)
         {
-            if (DEMO_IsInCombatMode)
+            var user = users[i];
+            user.SwitchActionMap("Gameplay");
+
+            PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
+            players.Add(new_player);
+
+            players_loaded.Invoke();
+        }
+    }
+
+    // Pool all of the magnet objects that will pick up the players at the end of Search
+    private void CreateOutroMagnets()
+    {
+        outro_magnets.Clear();
+        foreach (PlayerController player in players)
+        {
+            var magnet = Instantiate(Search_OutroMagnetPrefab);
+            outro_magnets.Add(magnet);
+            magnet.AssignPlayer(player);
+            magnet.gameObject.SetActive(false);
+        }
+    }
+
+    private void UpdateGameState()
+    {
+        if (!is_phase_transitioning)
+        {
+            switch (CurrentGameplayState)
             {
-                CombatCamera.gameObject.SetActive(true);
-                TopDownCamera.gameObject.SetActive(false);
+                case GameplayStates.Search:
+                    if (search_level_info != null)
+                    {
+                        current_game_time -= Time.deltaTime;
+                        if (current_game_time <= 0)
+                        {
+                            Search_OutroTransition();
+                        }
+                    }
 
-                foreach (PlayerController player in players)
-                {
-                    player.IsInCombat = true;
-                }
+                    break;
 
-                players[0].CombatCameraTarget = players[1].gameObject;
+                case GameplayStates.Destroy:
+                    if (destroy_level_info != null)
+                    {
+                        current_game_time -= Time.deltaTime;
+                        if (current_game_time <= 0)
+                        {
+                            Destroy_OutroTransition();
+                        }
+                    }
+
+                    break;
+
+                case GameplayStates.Inactive:
+                    // Nothing - this state will be used to navigate UI at the end of a round
+                    break;
             }
-            else
-            {
-                CombatCamera.gameObject.SetActive(false);
-                TopDownCamera.gameObject.SetActive(true);
+        }
+    }
 
-                foreach (PlayerController player in players)
-                {
-                    player.IsInCombat = false;
-                }
+    // ---------------------------
+    //
+    // Phase transitions
+    //
+    // ---------------------------
 
-                players[1].CombatCameraTarget = players[0].gameObject;
-            }
+    public void TriggerTransitionDelegate()
+    {
+        if (transition_complete != null)
+        {
+            transition_complete.DynamicInvoke();
+            transition_complete = null;
+        }
+    }
+
+    // Start of the Search phase
+    private void Search_IntroTransition()
+    {
+        Debug.Log("Search phase STARTED");
+
+        SceneManager.LoadScene(SearchPhaseScene);
+        SceneManager.sceneLoaded += Search_OnSceneLoad;
+    }
+
+    // Setting up the scene at the start of the Search phase
+    private void Search_OnSceneLoad(Scene scene, LoadSceneMode mode)
+    {
+        search_level_info = FindFirstObjectByType<SearchLevelInfo>();
+
+        current_game_time = Search_MaxTime;
+        is_phase_transitioning = false;
+        search_level_info.GameplayCamera.gameObject.SetActive(true);
+        search_level_info.OutroCamera.gameObject.SetActive(false);
+
+        EnableAllPlayers();
+        search_level_info.InitialiseIntro(players);
+        CreateOutroMagnets();
+
+        anim.SetTrigger("FadeIn");
+
+        CurrentGameplayState = GameplayStates.Search;
+        SceneManager.sceneLoaded -= Search_OnSceneLoad;
+    }
+
+    // End of the Search phase
+    private void Search_OutroTransition()
+    {
+        Debug.Log("Search phase ENDED");
+
+        is_phase_transitioning = true;
+        DisableAllPlayers();
+        search_level_info.InitialiseOutro();
+        
+        foreach (SceneTransitionMagnet magnet in outro_magnets)
+        {
+            magnet.gameObject.SetActive(true);
+            magnet.PlayIntroAnim();
+        }
+
+        transition_complete = Destroy_IntroTransition;
+        anim.SetTrigger("SearchOutro");
+    }
+
+    // Start of the Destroy phase
+    private void Destroy_IntroTransition()
+    {
+        Debug.Log("Destroy phase STARTED");
+
+        foreach (SceneTransitionMagnet magnet in outro_magnets)
+        {
+            magnet.DisablePull();
+        }
+
+        SceneManager.LoadScene(DestroyPhaseScene);
+        SceneManager.sceneLoaded += Destroy_OnSceneLoad;
+    }
+
+    // Setting up the scene for the start of the Destroy phase
+    private void Destroy_OnSceneLoad(Scene scene, LoadSceneMode mode)
+    {
+        destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
+
+        current_game_time = Destroy_MaxTime;
+        is_phase_transitioning = false;
+        EnableAllPlayers();
+        destroy_level_info.InitialiseIntro(players);
+
+        anim.SetTrigger("FadeIn");
+
+        CurrentGameplayState = GameplayStates.Destroy;
+        SceneManager.sceneLoaded -= Destroy_OnSceneLoad;
+    }
+
+    // End of the Destroy phase
+    private void Destroy_OutroTransition()
+    {
+        is_phase_transitioning = true;
+        DisableAllPlayers();
+        destroy_level_info.InitialiseOutro();
+        
+        Debug.Log("Destroy phase ENDED");
+        transition_complete = Search_IntroTransition;
+        anim.SetTrigger("DestroyOutro");
+    }
+
+    // ---------------------------
+    //
+    // Public game event functions
+    //
+    // ---------------------------
+
+    public void EnableAllPlayers()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.IsActive = true;
+            player.rb.constraints = RigidbodyConstraints.FreezeRotation;
+        }
+    }
+
+    public void DisableAllPlayers()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.IsActive = false;
         }
     }
 }

@@ -85,9 +85,9 @@ public class GameplayController : MonoBehaviour
         UpdateGameState();
     }
 
+    // Assign every 'LocalUser' in the scene with a player character to take control of
     private void CreatePlayers()
     {
-        // Assign every user a player character to take control of
         for (int i = 0; i < users.Count; i++)
         {
             var user = users[i];
@@ -100,6 +100,7 @@ public class GameplayController : MonoBehaviour
         }
     }
 
+    // Pool all of the magnet objects that will pick up the players at the end of Search
     private void CreateOutroMagnets()
     {
         outro_magnets.Clear();
@@ -143,7 +144,7 @@ public class GameplayController : MonoBehaviour
                     break;
 
                 case GameplayStates.Inactive:
-                    // Nothing
+                    // Nothing - this state will be used to navigate UI at the end of a round
                     break;
             }
         }
@@ -164,6 +165,7 @@ public class GameplayController : MonoBehaviour
         }
     }
 
+    // Start of the Search phase
     private void Search_IntroTransition()
     {
         Debug.Log("Search phase STARTED");
@@ -172,6 +174,7 @@ public class GameplayController : MonoBehaviour
         SceneManager.sceneLoaded += Search_OnSceneLoad;
     }
 
+    // Setting up the scene at the start of the Search phase
     private void Search_OnSceneLoad(Scene scene, LoadSceneMode mode)
     {
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
@@ -182,51 +185,49 @@ public class GameplayController : MonoBehaviour
         search_level_info.OutroCamera.gameObject.SetActive(false);
 
         EnableAllPlayers();
-        for (int i = 0; i < players.Count; i++)
-        {
-            var player = players[i];
-            player.transform.position = search_level_info.PlayerSpawnPoints[i].position;
-            player.transform.rotation = search_level_info.PlayerSpawnPoints[i].rotation;
-            search_level_info.GameplayCameraTargets.AddMember(player.transform, 1, 1);
-        }
+        search_level_info.InitialiseIntro(players);
         CreateOutroMagnets();
+
+        anim.SetTrigger("FadeIn");
 
         CurrentGameplayState = GameplayStates.Search;
         SceneManager.sceneLoaded -= Search_OnSceneLoad;
     }
 
+    // End of the Search phase
     private void Search_OutroTransition()
     {
         Debug.Log("Search phase ENDED");
 
         is_phase_transitioning = true;
         DisableAllPlayers();
-
-        search_level_info.GameplayCamera.gameObject.SetActive(false);
-        search_level_info.OutroCamera.gameObject.SetActive(true);
+        search_level_info.InitialiseOutro();
+        
         foreach (SceneTransitionMagnet magnet in outro_magnets)
         {
             magnet.gameObject.SetActive(true);
-            magnet.StartIntroAnim();
+            magnet.PlayIntroAnim();
         }
 
         transition_complete = Destroy_IntroTransition;
         anim.SetTrigger("SearchOutro");
     }
 
+    // Start of the Destroy phase
     private void Destroy_IntroTransition()
     {
         Debug.Log("Destroy phase STARTED");
 
         foreach (SceneTransitionMagnet magnet in outro_magnets)
         {
-            magnet.DisablePull(true);
+            magnet.DisablePull();
         }
 
         SceneManager.LoadScene(DestroyPhaseScene);
         SceneManager.sceneLoaded += Destroy_OnSceneLoad;
     }
 
+    // Setting up the scene for the start of the Destroy phase
     private void Destroy_OnSceneLoad(Scene scene, LoadSceneMode mode)
     {
         destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
@@ -234,24 +235,24 @@ public class GameplayController : MonoBehaviour
         current_game_time = Destroy_MaxTime;
         is_phase_transitioning = false;
         EnableAllPlayers();
-        for (int i = 0; i < players.Count; i++)
-        {
-            var player = players[i];
-            player.transform.position = destroy_level_info.PlayerSpawnPoints[i].position;
-            player.transform.rotation = destroy_level_info.PlayerSpawnPoints[i].rotation;
-            search_level_info.GameplayCameraTargets.AddMember(player.transform, 1, 1);
-        }
+        destroy_level_info.InitialiseIntro(players);
 
-        PlayFadeIn();
+        anim.SetTrigger("FadeIn");
 
         CurrentGameplayState = GameplayStates.Destroy;
         SceneManager.sceneLoaded -= Destroy_OnSceneLoad;
     }
 
+    // End of the Destroy phase
     private void Destroy_OutroTransition()
     {
+        is_phase_transitioning = true;
+        DisableAllPlayers();
+        destroy_level_info.InitialiseOutro();
+        
         Debug.Log("Destroy phase ENDED");
-        Search_IntroTransition();
+        transition_complete = Search_IntroTransition;
+        anim.SetTrigger("DestroyOutro");
     }
 
     // ---------------------------
@@ -275,15 +276,5 @@ public class GameplayController : MonoBehaviour
         {
             player.IsActive = false;
         }
-    }
-
-    public void PlayFadeIn()
-    {
-        anim.SetTrigger("FadeIn");
-    }
-
-    public void PlayFadeOut()
-    {
-        anim.SetTrigger("FadeOut");
     }
 }

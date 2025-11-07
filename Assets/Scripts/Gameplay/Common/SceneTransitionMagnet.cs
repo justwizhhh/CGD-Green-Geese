@@ -16,7 +16,6 @@ public class SceneTransitionMagnet : MonoBehaviour
 
     [Space(10)]
     [Header("Physics Settings")]
-    public float MinPullForce;
     public float PullForce;
     public float PullTime;
     public float PullSequenceTime;
@@ -40,12 +39,10 @@ public class SceneTransitionMagnet : MonoBehaviour
     // Object/component references
     private Rigidbody rb;
     private PlayerController target_player;
-    private GameplayController gameplay_controller;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        gameplay_controller = FindFirstObjectByType<GameplayController>();
     }
 
     public void AssignPlayer(PlayerController player)
@@ -54,6 +51,7 @@ public class SceneTransitionMagnet : MonoBehaviour
         player_constraints_cache = target_player.rb.constraints;
     }
 
+    // Enable magnetic pull on the player
     [ContextMenu("Enable Pull")]
     public void EnablePull()
     {
@@ -67,20 +65,16 @@ public class SceneTransitionMagnet : MonoBehaviour
         StartCoroutine(PullSequenceTimer());
     }
 
-    public void DisablePull(bool let_go)
+    // Disable magnetic pull and re-enable input/physics on the player
+    public void DisablePull()
     {
+        target_player.transform.SetParent(target_player.user.transform, true);
+        target_player.transform.eulerAngles = player_rotation_cache;
+        target_player.rb.isKinematic = false;
         target_player.rb.constraints = player_constraints_cache;
-
-        if (let_go)
-        {
-            target_player.transform.SetParent(null, true);
-            target_player.transform.eulerAngles = player_rotation_cache;
-            target_player.rb.isKinematic = false;
-            target_player.IsActive = true;
-        }
+        target_player.IsActive = true;
 
         IsPulling = false;
-        StartCoroutine(PlayOutroAnim());
     }
 
     private void FixedUpdate()
@@ -112,6 +106,7 @@ public class SceneTransitionMagnet : MonoBehaviour
         }
     }
 
+    // Actual physics of pulling the player towards the magnet
     private void PullPlayer()
     {
         var player_rb = target_player.rb;
@@ -132,7 +127,7 @@ public class SceneTransitionMagnet : MonoBehaviour
     //
     // ---------------------------
 
-    public void StartIntroAnim()
+    public void PlayIntroAnim()
     {
         transform.position = new Vector3(
             target_player.transform.position.x,
@@ -153,23 +148,20 @@ public class SceneTransitionMagnet : MonoBehaviour
             target_position.y,
             target_player.transform.position.z);
 
+        target_player.transform.SetParent(PullOrigin, true);
+        target_player.rb.isKinematic = true;
+
         moving_out = true;
         yield return new WaitForSeconds(Anim_OutroTime);
-
-        Debug.Log("Load destroy arena!");
         moving_out = false;
         StopCoroutine(PlayOutroAnim());
     }
 
+    // Give the magnet some time to get the player before moving off-screen
     public IEnumerator PullSequenceTimer()
     {
         yield return new WaitForSeconds(PullSequenceTime);
-
-        // Snap players to the magnet, and stop applying forces to them
-        target_player.transform.SetParent(PullOrigin, true);
-        target_player.rb.isKinematic = true;
-        DisablePull(false);
-
+        StartCoroutine(PlayOutroAnim());
         StopCoroutine(PullSequenceTimer());
     }
 }

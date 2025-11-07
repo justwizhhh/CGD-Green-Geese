@@ -12,6 +12,7 @@ public class DestroyLevelInfo : MonoBehaviour
 
     public List<Transform> PlayerSpawnPoints = new List<Transform>();
 
+    [Space(15)]
     public CinemachineCamera GameplayCamera;
     public CinemachineTargetGroup GameplayCameraTargets;
 

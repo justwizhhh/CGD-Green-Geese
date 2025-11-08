@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Windows;
 
 public class BaseMenuUI : MonoBehaviour
 {
@@ -14,14 +16,22 @@ public class BaseMenuUI : MonoBehaviour
     [Header("Generic Menu Settings")]
     public UIInputController InputPrefab;
     public bool IsUsedByAllUsers;
+    public float InputDelayTime;
+
+    protected bool is_input_allowed = false;
 
     private List<UIInputController> user_inputs = new List<UIInputController>();
     
-    public virtual void Start()
+    public virtual void OnEnable()
     {
+        user_inputs.Clear();
         foreach (var user in LocalUser.Instances)
         {
-            UIInputController input = Instantiate(InputPrefab, user.transform);
+            var input = user.GetComponentInChildren<UIInputController>();
+            if (input == null)
+            {
+                input = Instantiate(InputPrefab, user.transform);
+            }
             user_inputs.Add(input);
         }
 
@@ -30,24 +40,39 @@ public class BaseMenuUI : MonoBehaviour
             user.OnNavigateEvent.AddListener(MenuNavigate);
             user.OnConfirmEvent.AddListener(MenuConfirm);
             user.OnCancelEvent.AddListener(MenuCancel);
+            user.OnAnyEvent.AddListener(MenuAny);
         }
+
+        StartCoroutine(InputDelayTimer());
     }
 
-    private void OnDisable()
+    public virtual void OnDisable()
     {
         foreach (var user in user_inputs)
         {
             user.OnNavigateEvent.RemoveListener(MenuNavigate);
             user.OnConfirmEvent.RemoveListener(MenuConfirm);
             user.OnCancelEvent.RemoveListener(MenuCancel);
+            user.OnAnyEvent.RemoveListener(MenuAny);
         }
+    }
+
+    protected IEnumerator InputDelayTimer()
+    {
+        is_input_allowed = false;
+        yield return new WaitForSeconds(InputDelayTime);
+        is_input_allowed = true;
+        StopCoroutine(InputDelayTimer());
     }
 
     public virtual void MenuNavigate(int user_id, Vector2 direction)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
+            if (is_input_allowed)
+            {
+                Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
+            }
         }
     }
 
@@ -55,7 +80,10 @@ public class BaseMenuUI : MonoBehaviour
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
+            if (is_input_allowed)
+            {
+                Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
+            }
         }
     }
 
@@ -63,7 +91,21 @@ public class BaseMenuUI : MonoBehaviour
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
+            if (is_input_allowed)
+            {
+                Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
+            }
+        }
+    }
+
+    public virtual void MenuAny(int user_id)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Any.");
+            }
         }
     }
 }

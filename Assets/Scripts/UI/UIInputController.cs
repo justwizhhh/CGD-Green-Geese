@@ -12,10 +12,12 @@ public class UIInputController : MonoBehaviour
     public UnityEvent<int, Vector2> OnNavigateEvent = new UnityEvent<int, Vector2>();
     public UnityEvent<int> OnConfirmEvent = new UnityEvent<int>();
     public UnityEvent<int> OnCancelEvent = new UnityEvent<int>();
+    public UnityEvent<int> OnAnyEvent = new UnityEvent<int>();
 
     private int navigate_input_time;
     private int confirm_input_time;
     private int cancel_input_time;
+    private int any_input_time;
 
     private LocalUser user;
 
@@ -69,6 +71,21 @@ public class UIInputController : MonoBehaviour
         else
         {
             cancel_input_time = 0;
+        }
+
+        // Pressing any button
+        if (user.MenuInput_Any)
+        {
+            if (any_input_time == 0)
+            {
+                OnAnyEvent.Invoke(user.input.user.index);
+                user.MenuInput_Any = false;
+            }
+            any_input_time++;
+        }
+        else
+        {
+            any_input_time = 0;
         }
     }
 }

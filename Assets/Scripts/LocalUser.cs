@@ -15,6 +15,7 @@ public class LocalUser : MonoBehaviour
     public Vector2 MenuInput_Movement;
     public bool MenuInput_Submit;
     public bool MenuInput_Cancel;
+    public bool MenuInput_Any;
 
     [Space(10)]
     [Header("Gameplay Input Variables")]
@@ -74,6 +75,11 @@ public class LocalUser : MonoBehaviour
     public void OnCancel(InputValue value)
     {
         MenuInput_Cancel = value.isPressed;
+    }
+
+    public void OnAny(InputValue value)
+    {
+        MenuInput_Any = value.isPressed;
     }
 
     // Gameplay inputs

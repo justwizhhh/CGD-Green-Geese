@@ -45,9 +45,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cd7afdfb90580646858bf9ce486b60e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MenuInput_Confirm: 0
+  MenuInput_Movement: {x: 0, y: 0}
+  MenuInput_Submit: 0
+  MenuInput_Cancel: 0
+  MenuInput_Any: 0
   GameplayInput_Movement: {x: 0, y: 0}
-  GameplayInput_Jump: 0
+  GameplayInput_FaceButtons: 00000000
+  GameplayInput_leftBody: 0
+  GameplayInput_rightBody: 0
+  GameplayInput_movementDown: 0
   input: {fileID: 0}
 --- !u!114 &302241808157409644
 MonoBehaviour:
@@ -74,8 +80,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: 272f6d14-89ba-496f-b7ff-215263d3219f
+  m_NeverAutoSwitchControlSchemes: 1
+  m_DefaultControlScheme: Gamepad
+  m_DefaultActionMap: UI
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}

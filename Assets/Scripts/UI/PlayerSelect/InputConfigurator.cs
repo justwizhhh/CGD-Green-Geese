@@ -68,8 +68,15 @@ public class InputConfigurator : MonoBehaviour
         LocalUser user = new_input.GetComponent<LocalUser>();
         if (!user_inputs.Contains(user))
         {
+            // Get rid of the UI input controller from the menu screen if they have one
+            if (user.transform.childCount > 0)
+            {
+                Destroy(user.transform.GetChild(0).gameObject);
+            }
+
             user_inputs.Add(user);
             ToggleContinueText();
+
             for (int i = 0; i < UserSlotsUI.Count; i++)
             {
                 if (UserSlotsUI[i].AssignedUser == null)

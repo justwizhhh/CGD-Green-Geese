@@ -148,6 +148,7 @@ public class SceneTransitionMagnet : MonoBehaviour
             target_position.y,
             target_player.transform.position.z);
 
+        target_player.rb.position = PullOrigin.position;
         target_player.transform.SetParent(PullOrigin, true);
         target_player.rb.isKinematic = true;
 

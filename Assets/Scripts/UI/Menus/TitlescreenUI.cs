@@ -27,7 +27,7 @@ public class TitlescreenUI : BaseMenuUI
             return;
 #endif
 
-        if (MenuCamera.activeSelf)
+        if (MenuCamera != null)
         {
             MenuCamera.SetActive(false);
         }

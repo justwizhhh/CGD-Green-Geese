@@ -33,10 +33,12 @@ public class GameplayController : MonoBehaviour
     [Space(20)]
     [Header("Search Phase Settings")]
     public float Search_MaxTime;
+    public GameObject Search_UI;
 
     [Space(5)]
     [Header("Destroy Phase Settings")]
     public float Destroy_MaxTime;
+    public GameObject Destroy_UI;
 
     // Events
     [HideInInspector] public UnityEvent players_loaded = new UnityEvent();
@@ -187,6 +189,8 @@ public class GameplayController : MonoBehaviour
         search_level_info.InitialiseIntro(players);
         CreateOutroMagnets();
 
+        Destroy_UI.gameObject.SetActive(false);
+        Search_UI.gameObject.SetActive(true);
         anim.SetTrigger("FadeIn");
 
         CurrentGameplayState = GameplayStates.Search;
@@ -236,6 +240,8 @@ public class GameplayController : MonoBehaviour
         EnableAllPlayers();
         destroy_level_info.InitialiseIntro(players);
 
+        Search_UI.gameObject.SetActive(false);
+        Destroy_UI.gameObject.SetActive(true);
         anim.SetTrigger("FadeIn");
 
         CurrentGameplayState = GameplayStates.Destroy;

@@ -38,7 +38,7 @@ public class MainMenuUI : BaseMenuUI
             return;
 #endif
 
-        if (MenuCamera.activeSelf)
+        if (MenuCamera != null)
         {
             MenuCamera.SetActive(false);
         }

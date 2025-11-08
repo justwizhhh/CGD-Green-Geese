@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Windows;
 
 public class BaseMenuUI : MonoBehaviour
 {
@@ -24,6 +23,7 @@ public class BaseMenuUI : MonoBehaviour
     
     public virtual void OnEnable()
     {
+        // Assign users to control the current menu
         user_inputs.Clear();
         foreach (var user in LocalUser.Instances)
         {
@@ -43,6 +43,7 @@ public class BaseMenuUI : MonoBehaviour
             user.OnAnyEvent.AddListener(MenuAny);
         }
 
+        // Wait a short bit of time before allowing the player to interact with the menu
         StartCoroutine(InputDelayTimer());
     }
 

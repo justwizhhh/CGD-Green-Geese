@@ -7,7 +7,7 @@ public class MainMenuUI : BaseMenuUI
 {
     // -----------------------------
     //
-    // The game's main titlescreen menu (WIP)
+    // The game's main titlescreen menu
     //
     // -----------------------------
 

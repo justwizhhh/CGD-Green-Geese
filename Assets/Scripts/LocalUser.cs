@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -25,7 +26,9 @@ public class LocalUser : MonoBehaviour
     public bool GameplayInput_leftBody;
     public bool GameplayInput_rightBody;
     public bool GameplayInput_movementDown;
-    
+
+    public Action<int, bool> OnFaceButtonPressed;
+
     public PlayerInput input;
 
     public static List<LocalUser> Instances = new List<LocalUser>();
@@ -96,21 +99,25 @@ public class LocalUser : MonoBehaviour
     public void OnJoyButtonSouth(InputValue value)
     {
         GameplayInput_FaceButtons[0] = value.isPressed;
+        OnFaceButtonPressed?.Invoke(0, value.isPressed);
     }
 
     public void OnJoyButtonEast(InputValue value)
     {
         GameplayInput_FaceButtons[1] = value.isPressed;
+        OnFaceButtonPressed?.Invoke(1, value.isPressed);
     }
 
     public void OnJoyButtonWest(InputValue value)
     {
         GameplayInput_FaceButtons[2] = value.isPressed;
+        OnFaceButtonPressed?.Invoke(2, value.isPressed);
     }
 
     public void OnJoyButtonNorth(InputValue value)
     {
         GameplayInput_FaceButtons[3] = value.isPressed;
+        OnFaceButtonPressed?.Invoke(3, value.isPressed);
     }
 
     public void OnAttachBodyRight(InputValue value) 

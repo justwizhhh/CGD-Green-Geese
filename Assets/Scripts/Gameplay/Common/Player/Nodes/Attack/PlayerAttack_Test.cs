@@ -16,5 +16,9 @@ public class PlayerAttack_Test : BasePlayerAttackNode
         {
             Debug.Log("Player is ATTACKING!");
         }
+        else 
+        {
+            Debug.Log("Player stopped attacking");
+        }
     }
 }

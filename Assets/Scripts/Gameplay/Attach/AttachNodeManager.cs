@@ -21,6 +21,7 @@ public class AttachNodeManager : MonoBehaviour
     [Header("Attach Points")]
     [SerializeField] private Transform movementAttachPoint;
     [SerializeField] private Transform[] attackAttachPoints;
+    [SerializeField] private Transform nodeParent;
 
     [Space]
 
@@ -38,6 +39,8 @@ public class AttachNodeManager : MonoBehaviour
     [SerializeField] private GameObject bodyUIPrefab;
     //[SerializeField] private GameObject descriptionUIPrefab;
 
+    /// ============ UI VARIABLES ==============
+
     //Currently selected nodes
     private BasePlayerAttackNode currentAttackNode;
     private BasePlayerBrainNode currentBodyNode;
@@ -49,10 +52,13 @@ public class AttachNodeManager : MonoBehaviour
     private UIControllerAttachPopup weaponUI;
     private UINodeDescriptionPopup descriptionUI;
 
-    //Counters for each attachment
+    //Counters for attaching each attachment
     private float[] faceButtonAttachValues = new float[4];
     private float bodyAttachValue = 0;
     private float movementAttachValue = 0;
+
+    /// =============== ATTACHMENT VARIABLES ================
+    private BasePlayerAttackNode[] attackNodes = new BasePlayerAttackNode[4];
 
 
     // Internal
@@ -89,6 +95,50 @@ public class AttachNodeManager : MonoBehaviour
         {
             _attachedNodes.Add(point, node);
         }
+    }
+
+    // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
+    public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
+    {
+
+        //DETACH EXISTING!
+        if (attackNodes[number] != null)
+        {
+            attackNodes[number].transform.parent = null;
+            attackNodes[number].OnNodeDetatch();
+        }
+
+        // Attach new node
+
+        attackNodes[number] = new_node;
+        new_node.OnNodeActive();
+        new_node.transform.parent = nodeParent;
+        new_node.transform.position = attackAttachPoints[number].transform.position;
+        new_node.transform.rotation = attackAttachPoints[number].transform.rotation;
+        
+    }
+
+    public void OnInputWeapon(int button, bool value) 
+    {
+        if (attackNodes[button] != null) 
+        {
+            attackNodes[button].OnAttack(value);
+        }
+    }
+    public void HandleInputWeapons(LocalUser user) 
+    {
+        for(int i = 0; i < attackNodes.Length; i++) 
+        {
+            if (attackNodes[i] != null)
+            {
+                InputAttackNode(user.GameplayInput_FaceButtons[i], attackNodes[i]);
+            }
+        }    
+    }
+
+    private void InputAttackNode(bool input, BasePlayerAttackNode node) 
+    {
+        node.UpdateInput(input);
     }
 
     private void FixedUpdate()

@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 144293332339845122}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.82, y: 0, z: 0}
+  m_LocalPosition: {x: 0.82, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67,6 +67,7 @@ Transform:
   - {fileID: 8949573702708922774}
   - {fileID: 5023006831202607617}
   - {fileID: 1259861866679351502}
+  - {fileID: 1783686268259925442}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1872329927810324360
@@ -85,6 +86,7 @@ MonoBehaviour:
   IsInCombat: 0
   CombatCameraTarget: {fileID: 0}
   CombatRotateSpeed: 25
+  _nodeManager: {fileID: 6485382955152939188}
   user: {fileID: 0}
   col: {fileID: 0}
   rb: {fileID: 0}
@@ -456,7 +458,7 @@ Transform:
   m_GameObject: {fileID: 2391994799686149710}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.82, y: 0, z: 0}
+  m_LocalPosition: {x: -0.82, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -556,6 +558,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1047694720384496207}
+  - {fileID: 4298358370397636952}
   - {fileID: 5485792568456346945}
   - {fileID: 7168111436779610612}
   - {fileID: 445655023095553950}
@@ -575,9 +578,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   movementAttachPoint: {fileID: 1047694720384496207}
   attackAttachPoints:
+  - {fileID: 4298358370397636952}
   - {fileID: 5485792568456346945}
   - {fileID: 7168111436779610612}
   - {fileID: 445655023095553950}
+  nodeParent: {fileID: 1783686268259925442}
   pickupRadius: 3
   pickupMask:
     serializedVersion: 2
@@ -587,7 +592,68 @@ MonoBehaviour:
   weaponPickupUIPrefab: {fileID: 927926267456832590, guid: b69d99e802e1c4f4581b252c28b0acc5, type: 3}
   movementPickupUIPrefab: {fileID: 4845697874553165678, guid: 9d09875de59facd42bce06a6710fcbcb, type: 3}
   bodyUIPrefab: {fileID: 3857412282959248872, guid: 1f580c291674be742a7a7cb07ce1c0f1, type: 3}
-  descriptionUIPrefab: {fileID: 1444796103915603210, guid: 5d9d34654d0e3964ab5c18bc5d166938, type: 3}
+--- !u!1 &6067732086455209847
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1783686268259925442}
+  m_Layer: 0
+  m_Name: NodeParent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1783686268259925442
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6067732086455209847}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7601428662572697932}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8367753744267329340
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4298358370397636952}
+  m_Layer: 0
+  m_Name: UnusedWeaponAttach (0)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4298358370397636952
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8367753744267329340}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5023006831202607617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &463803306866512368
 PrefabInstance:
   m_ObjectHideFlags: 0

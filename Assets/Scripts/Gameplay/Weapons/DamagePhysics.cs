@@ -1,19 +1,17 @@
 using UnityEngine;
 
-public class DamagePhysics : MonoBehaviour
+public class DamagePhysics : MonoBehaviour, ITeamReciever
 {
-
-    [Header("Team Params Work Out later")]
-
-    public Owner team_owner;
-
-    [Space]
+    private Owner team_owner;
 
     [Header("Damage Params")]
     [SerializeField] private float impact_velocity_threshold;
 
     [Range(0,1)]
     [SerializeField] private float damage_velocity = 3;
+
+    public Owner _Owner { get => team_owner; set => team_owner = value; }
+
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.relativeVelocity.sqrMagnitude > impact_velocity_threshold) 

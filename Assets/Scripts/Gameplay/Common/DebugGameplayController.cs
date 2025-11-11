@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
+using Unity.Properties;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class DebugGameplayController : MonoBehaviour
 {
     [Header("Level Settings")]
-    public Transform PlayerSpawnPoint;
+    public Transform[] PlayerSpawnPoints;
 
     [Space(10)]
     [Header("Prefab Settings")]
@@ -31,14 +32,25 @@ public class DebugGameplayController : MonoBehaviour
     private void Start()
     {
         // Assign every user a player character to take control of
-        foreach (LocalUser user in users)
+        for (int i =0; i < users.Count; i++) 
         {
-            SceneManager.MoveGameObjectToScene(user.gameObject, SceneManager.GetActiveScene());
+            SceneManager.MoveGameObjectToScene(users[i].gameObject, SceneManager.GetActiveScene());
 
-            user.SwitchActionMap("Gameplay");
+            users[i].SwitchActionMap("Gameplay");
             
-            PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
-            new_player.transform.position = PlayerSpawnPoint.position;
+            PlayerController new_player = Instantiate(PlayerPrefab, users[i].transform).GetComponent<PlayerController>();
+            if (i <= 2)
+            {
+                new_player._owner = (Owner)(i + 1);
+            }
+
+            if (PlayerSpawnPoints.Length <= i) 
+            {
+                //panic and use 000
+                new_player.transform.position = PlayerSpawnPoints[0].position + new Vector3(0,10,0);
+            }
+            else
+                new_player.transform.position = PlayerSpawnPoints[i].position;
             players.Add(new_player);
 
             // DEMO - make sure the main cameras follow both players on-screen

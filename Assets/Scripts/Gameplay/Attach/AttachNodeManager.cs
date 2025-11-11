@@ -4,6 +4,8 @@ using System.Linq;
 using UnityEngine.Rendering;
 using System.Collections;
 using Unity.VisualScripting;
+using UnityEditorInternal;
+using UnityEngine.UI;
 
 public class AttachNodeManager : MonoBehaviour
 {
@@ -16,12 +18,35 @@ public class AttachNodeManager : MonoBehaviour
         Weapon3 = 3
     }
 
+    public BasePlayerMovementNode _movement_node 
+    { 
+        get 
+        {
+            BasePlayerNode node; 
+            if (_attachedNodes.TryGetValue(AttachPoint.Movement, out node)) 
+            {
+                return (BasePlayerMovementNode)node;
+            }
+            return null;
+        } 
+    }
+
     public Dictionary<AttachPoint, BasePlayerNode> _attachedNodes = new Dictionary<AttachPoint, BasePlayerNode>();
+
+    public BasePlayerAttackNode GetWeaponNodes(int number) 
+    {
+        BasePlayerNode node;
+        if (_attachedNodes.TryGetValue((AttachPoint)number, out node)) 
+        {
+            return (BasePlayerAttackNode)node;
+        }
+        return null;
+    }
 
     [Header("Attach Points")]
     [SerializeField] private Transform movementAttachPoint;
     [SerializeField] private Transform[] attackAttachPoints;
-    [SerializeField] private Transform nodeParent;
+    [SerializeField] private Transform discardPoint;
 
     [Space]
 
@@ -56,10 +81,6 @@ public class AttachNodeManager : MonoBehaviour
     private float[] faceButtonAttachValues = new float[4];
     private float bodyAttachValue = 0;
     private float movementAttachValue = 0;
-
-    /// =============== ATTACHMENT VARIABLES ================
-    private BasePlayerAttackNode[] attackNodes = new BasePlayerAttackNode[4];
-
 
     // Internal
     private PlayerController playerController;
@@ -97,41 +118,66 @@ public class AttachNodeManager : MonoBehaviour
         }
     }
 
+    public void SwitchMovementNode(BasePlayerMovementNode new_node) 
+    {
+        BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
+        oldNode.enabled = false;
+        oldNode.transform.position = discardPoint.position;
+        oldNode.OnNodeDetatch();
+        _attachedNodes.Remove(AttachPoint.Movement);
+
+        new_node.transform.parent = movementAttachPoint;
+
+        new_node.transform.position = movementAttachPoint.position;
+        new_node.transform.rotation = movementAttachPoint.rotation;
+
+        new_node.enabled = true;
+
+        _attachedNodes.Add(AttachPoint.Movement, new_node);
+        new_node.OnNodeActive();
+    }
+
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
     public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
     {
 
         //DETACH EXISTING!
-        if (attackNodes[number] != null)
+        BasePlayerAttackNode oldNode = GetWeaponNodes(number);
+        if (oldNode != null)
         {
-            attackNodes[number].transform.parent = null;
-            attackNodes[number].OnNodeDetatch();
+            oldNode.transform.parent = null;
+            oldNode.transform.position = discardPoint.position;
+            oldNode.AssignOwner(Owner.None);
+            oldNode.OnNodeDetatch();
+            _attachedNodes.Remove((AttachPoint)number);
         }
 
         // Attach new node
 
-        attackNodes[number] = new_node;
+        new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive();
-        new_node.transform.parent = nodeParent;
+        new_node.transform.parent = attackAttachPoints[number].transform;
         new_node.transform.position = attackAttachPoints[number].transform.position;
         new_node.transform.rotation = attackAttachPoints[number].transform.rotation;
+
+        _attachedNodes.Add((AttachPoint)number, new_node);
         
     }
 
     public void OnInputWeapon(int button, bool value) 
     {
-        if (attackNodes[button] != null) 
+        if (GetWeaponNodes(button) != null) 
         {
-            attackNodes[button].OnAttack(value);
+            GetWeaponNodes(button).OnAttack(value);
         }
     }
     public void HandleInputWeapons(LocalUser user) 
     {
-        for(int i = 0; i < attackNodes.Length; i++) 
+        for(int i = 0; i < 4; i++) 
         {
-            if (attackNodes[i] != null)
+            if (GetWeaponNodes(i) != null)
             {
-                InputAttackNode(user.GameplayInput_FaceButtons[i], attackNodes[i]);
+                InputAttackNode(user.GameplayInput_FaceButtons[i], GetWeaponNodes(i));
             }
         }    
     }

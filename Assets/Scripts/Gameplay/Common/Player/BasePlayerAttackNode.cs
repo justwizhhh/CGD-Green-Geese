@@ -15,4 +15,13 @@ public class BasePlayerAttackNode : BasePlayerNode
     public virtual void OnAttack(bool input) { }
 
     public virtual void UpdateInput(bool input) { }
+
+    public void AssignOwner(Owner owner) 
+    {
+        ITeamReciever[] teams = GetComponentsInChildren<ITeamReciever>();
+        foreach(ITeamReciever team in teams) 
+        {
+            team.OwnerChange(owner);
+        }
+    }
 }

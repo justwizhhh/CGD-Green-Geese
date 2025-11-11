@@ -95,6 +95,13 @@ public class GameplayController : MonoBehaviour
             user.SwitchActionMap("Gameplay");
 
             PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
+            
+            // Assign player number
+            if (i <= 2)
+            {
+                new_player._owner = (Owner)(i + 1); // 0 is None 1 Player1 2 Player2 3 CPU
+            }
+
             players.Add(new_player);
 
             players_loaded.Invoke();

@@ -2,6 +2,7 @@ using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
@@ -26,9 +27,6 @@ public class PlayerController : MonoBehaviour
     public AttachNodeManager _nodeManager;
     public Owner _owner;
 
-    // Node object references
-    private BasePlayerMovementNode movement_node;
-
     // Component references
     [HideInInspector] public LocalUser user;
     [HideInInspector] public BoxCollider col;
@@ -37,8 +35,6 @@ public class PlayerController : MonoBehaviour
 
     private void Awake()
     {
-        movement_node = GetComponentInChildren<BasePlayerMovementNode>();
-        
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
 
@@ -50,10 +46,10 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         // Movement actions
-        if (movement_node != null)
+        if (_nodeManager._movement_node != null)
         {
-            movement_node.UpdateMoveDirections();
-            movement_node.UpdateGroundCheck();
+            _nodeManager._movement_node.UpdateMoveDirections();
+            _nodeManager._movement_node.UpdateGroundCheck();
         }
     }
 
@@ -62,12 +58,12 @@ public class PlayerController : MonoBehaviour
         if (IsActive)
         {
             // Movement actions
-            if (movement_node != null)
+            if (_nodeManager._movement_node != null)
             {
-                movement_node.UpdateGravity();
+                _nodeManager._movement_node.UpdateGravity();
 
                 // Input
-                movement_node.OnMove(user.GameplayInput_Movement);
+                _nodeManager._movement_node.OnMove(user.GameplayInput_Movement);
             }
 
             _nodeManager.HandleInputWeapons(user);
@@ -76,14 +72,8 @@ public class PlayerController : MonoBehaviour
 
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
-        movement_node.enabled = false;
-
-        new_node.transform.parent = transform;
-        new_node.enabled = true;
-
-        new_node.transform.localPosition = Vector3.zero;
-
-        movement_node = new_node;
+        
+        _nodeManager.SwitchMovementNode(new_node);
     }
 
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?

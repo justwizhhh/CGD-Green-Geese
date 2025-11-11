@@ -105,12 +105,14 @@ public class AttachNodeManager : MonoBehaviour
         if (attackNodes[number] != null)
         {
             attackNodes[number].transform.parent = null;
+            attackNodes[number].AssignOwner(Owner.None);
             attackNodes[number].OnNodeDetatch();
         }
 
         // Attach new node
 
         attackNodes[number] = new_node;
+        new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive();
         new_node.transform.parent = nodeParent;
         new_node.transform.position = attackAttachPoints[number].transform.position;

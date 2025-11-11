@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour
     [Space()]
     [Header("REQUIRED")]
     public AttachNodeManager _nodeManager;
+    public Owner _owner;
 
     // Node object references
     private BasePlayerMovementNode movement_node;

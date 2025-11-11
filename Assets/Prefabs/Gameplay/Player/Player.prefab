@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &51088036741498208
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7016835319954671812}
+  m_Layer: 0
+  m_Name: Discard Location
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7016835319954671812
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 51088036741498208}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.14159}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5023006831202607617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &144293332339845122
 GameObject:
   m_ObjectHideFlags: 0
@@ -563,6 +594,7 @@ Transform:
   - {fileID: 5485792568456346945}
   - {fileID: 7168111436779610612}
   - {fileID: 445655023095553950}
+  - {fileID: 7016835319954671812}
   m_Father: {fileID: 7601428662572697932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6485382955152939188
@@ -583,6 +615,7 @@ MonoBehaviour:
   - {fileID: 5485792568456346945}
   - {fileID: 7168111436779610612}
   - {fileID: 445655023095553950}
+  discardPoint: {fileID: 7016835319954671812}
   pickupRadius: 3
   pickupMask:
     serializedVersion: 2

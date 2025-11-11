@@ -46,6 +46,7 @@ public class AttachNodeManager : MonoBehaviour
     [Header("Attach Points")]
     [SerializeField] private Transform movementAttachPoint;
     [SerializeField] private Transform[] attackAttachPoints;
+    [SerializeField] private Transform discardPoint;
 
     [Space]
 
@@ -121,6 +122,7 @@ public class AttachNodeManager : MonoBehaviour
     {
         BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
         oldNode.enabled = false;
+        oldNode.transform.position = discardPoint.position;
         oldNode.OnNodeDetatch();
         _attachedNodes.Remove(AttachPoint.Movement);
 
@@ -144,6 +146,7 @@ public class AttachNodeManager : MonoBehaviour
         if (oldNode != null)
         {
             oldNode.transform.parent = null;
+            oldNode.transform.position = discardPoint.position;
             oldNode.AssignOwner(Owner.None);
             oldNode.OnNodeDetatch();
             _attachedNodes.Remove((AttachPoint)number);

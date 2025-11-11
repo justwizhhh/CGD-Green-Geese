@@ -23,12 +23,12 @@ public class BasePlayerNode : MonoBehaviour
 
     private void OnDisable()
     {
-        if (player.gameObject.activeInHierarchy)
+        if (player && player.gameObject.activeInHierarchy)
         {
             player = null;
 
             transform.parent = null;
-            transform.localScale = Vector3.one;
+            //transform.localScale = Vector3.one;
             OnNodeDetatch();
         }
     }

@@ -190,8 +190,10 @@ MonoBehaviour:
   nodeData: {fileID: 11400000, guid: c044705745a6e9d4dab14816c54d2f94, type: 2}
   MoveForce: 2000
   MaxMoveSpeed: 150
+  DecelerationTime: 1
   TurnSpeed: 3.5
   MaxTurnSpeed: 250
+  TurningStopTime: 1
   GravityScale: 1
 --- !u!135 &-3564616378093401584
 SphereCollider:
@@ -453,14 +455,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7904819344596847380}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0.50000006, y: 0.49999997, z: 0.49999997, w: 0.5000001}
+  m_LocalPosition: {x: 0.85, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6270427170489796248}
   m_Father: {fileID: 5033891486644902189}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 90}
 --- !u!1001 &5805053296259228019
 PrefabInstance:
   m_ObjectHideFlags: 0

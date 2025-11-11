@@ -1,3 +1,4 @@
+using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,11 +20,13 @@ public class PlayerController : MonoBehaviour
     public bool IsInCombat;
     public GameObject CombatCameraTarget;
     public float CombatRotateSpeed;
-    
+
+    [Space()]
+    [Header("REQUIRED")]
+    public AttachNodeManager _nodeManager;
+
     // Node object references
     private BasePlayerMovementNode movement_node;
-    private BasePlayerAttackNode attack_node;
-    private BasePlayerBrainNode brain_node;
 
     // Component references
     [HideInInspector] public LocalUser user;
@@ -36,6 +39,8 @@ public class PlayerController : MonoBehaviour
         movement_node = GetComponentInChildren<BasePlayerMovementNode>();
         
         user = GetComponentInParent<LocalUser>();
+        user.OnFaceButtonPressed += OnFaceButtonPress;
+
         col = GetComponent<BoxCollider>();
         rb = GetComponent<Rigidbody>();
         anim = GetComponentInChildren<Animator>();
@@ -64,17 +69,7 @@ public class PlayerController : MonoBehaviour
                 movement_node.OnMove(user.GameplayInput_Movement);
             }
 
-            // Attack actions
-            if (attack_node != null)
-            {
-
-            }
-
-            // Brain actions
-            if (brain_node != null)
-            {
-
-            }
+            _nodeManager.HandleInputWeapons(user);
         }
     }
 
@@ -93,31 +88,17 @@ public class PlayerController : MonoBehaviour
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
     public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
     {
-        if (attack_node != null)
-        {
-            attack_node.enabled = false;
-        }
-
-        new_node.transform.parent = transform;
-        new_node.enabled = true;
-
-        new_node.transform.localPosition = Vector3.zero;
-
-        attack_node = new_node;
+        _nodeManager.SwitchAttackNode(new_node, number);
     }
 
     public void SwitchBrainNode(BasePlayerBrainNode new_node)
     {
-        if (brain_node != null)
-        {
-            brain_node.enabled = false;
-        }
+        //Not implemented
+        Debug.LogError("Swap brain node - Not Implemented");
+    }
 
-        new_node.transform.parent = transform;
-        new_node.enabled = true;
-
-        new_node.transform.localPosition = Vector3.zero;
-
-        brain_node = new_node;
+    private void OnFaceButtonPress(int button, bool pressed) 
+    {
+        _nodeManager.OnInputWeapon(button, pressed);
     }
 }

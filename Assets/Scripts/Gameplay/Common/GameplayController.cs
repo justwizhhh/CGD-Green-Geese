@@ -40,9 +40,12 @@ public class GameplayController : MonoBehaviour
     public float Destroy_MaxTime;
     public GameObject Destroy_UI;
 
+
     // Events
     [HideInInspector] public UnityEvent players_loaded = new UnityEvent();
     private UnityAction transition_complete;
+
+    [HideInInspector] public UnityEvent<float> UpdateTimeUI;
 
     // Private variables
     private bool is_initialised = false;
@@ -135,6 +138,8 @@ public class GameplayController : MonoBehaviour
                         {
                             Search_OutroTransition();
                         }
+
+                        UpdateTimeUI.Invoke(current_game_time);
                     }
 
                     break;
@@ -147,6 +152,8 @@ public class GameplayController : MonoBehaviour
                         {
                             Destroy_OutroTransition();
                         }
+
+                        UpdateTimeUI.Invoke(current_game_time);
                     }
 
                     break;

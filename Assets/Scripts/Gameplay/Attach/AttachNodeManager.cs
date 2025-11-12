@@ -1,10 +1,6 @@
-using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine.Rendering;
-using System.Collections;
-using Unity.VisualScripting;
-using UnityEngine.UI;
+using UnityEngine;
 
 public class AttachNodeManager : MonoBehaviour
 {
@@ -17,25 +13,25 @@ public class AttachNodeManager : MonoBehaviour
         Weapon3 = 3
     }
 
-    public BasePlayerMovementNode _movement_node 
-    { 
-        get 
+    public BasePlayerMovementNode _movement_node
+    {
+        get
         {
-            BasePlayerNode node; 
-            if (_attachedNodes.TryGetValue(AttachPoint.Movement, out node)) 
+            BasePlayerNode node;
+            if (_attachedNodes.TryGetValue(AttachPoint.Movement, out node))
             {
                 return (BasePlayerMovementNode)node;
             }
             return null;
-        } 
+        }
     }
 
     public Dictionary<AttachPoint, BasePlayerNode> _attachedNodes = new Dictionary<AttachPoint, BasePlayerNode>();
 
-    public BasePlayerAttackNode GetWeaponNodes(int number) 
+    public BasePlayerAttackNode GetWeaponNodes(int number)
     {
         BasePlayerNode node;
-        if (_attachedNodes.TryGetValue((AttachPoint)number, out node)) 
+        if (_attachedNodes.TryGetValue((AttachPoint)number, out node))
         {
             return (BasePlayerAttackNode)node;
         }
@@ -117,7 +113,7 @@ public class AttachNodeManager : MonoBehaviour
         }
     }
 
-    public void SwitchMovementNode(BasePlayerMovementNode new_node) 
+    public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
         BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
         oldNode.enabled = false;
@@ -134,6 +130,38 @@ public class AttachNodeManager : MonoBehaviour
 
         _attachedNodes.Add(AttachPoint.Movement, new_node);
         new_node.OnNodeActive();
+    }
+
+    public void DetachNode(BasePlayerNode node)
+    {
+        foreach (var (key, value) in _attachedNodes)
+        {
+            if (value == node)
+            {
+                DetachNode(key);
+                break;
+            }
+        }
+    }
+
+    public void DetachNode(AttachPoint point)
+    {
+        BasePlayerNode oldNode = _attachedNodes[point];
+        if (point == AttachPoint.Movement)
+        {
+            oldNode.enabled = false;
+            oldNode.transform.position = discardPoint.position;
+            oldNode.OnNodeDetatch();
+            _attachedNodes.Remove(AttachPoint.Movement);
+        }
+        else // Is weapon
+        {
+            oldNode.transform.parent = null;
+            oldNode.transform.position = discardPoint.position;
+            ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
+            oldNode.OnNodeDetatch();
+            _attachedNodes.Remove(point);
+        }
     }
 
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
@@ -160,28 +188,28 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.rotation = attackAttachPoints[number].transform.rotation;
 
         _attachedNodes.Add((AttachPoint)number, new_node);
-        
+
     }
 
-    public void OnInputWeapon(int button, bool value) 
+    public void OnInputWeapon(int button, bool value)
     {
-        if (GetWeaponNodes(button) != null) 
+        if (GetWeaponNodes(button) != null)
         {
             GetWeaponNodes(button).OnAttack(value);
         }
     }
-    public void HandleInputWeapons(LocalUser user) 
+    public void HandleInputWeapons(LocalUser user)
     {
-        for(int i = 0; i < 4; i++) 
+        for (int i = 0; i < 4; i++)
         {
             if (GetWeaponNodes(i) != null)
             {
                 InputAttackNode(user.GameplayInput_FaceButtons[i], GetWeaponNodes(i));
             }
-        }    
+        }
     }
 
-    private void InputAttackNode(bool input, BasePlayerAttackNode node) 
+    private void InputAttackNode(bool input, BasePlayerAttackNode node)
     {
         node.UpdateInput(input);
     }
@@ -202,7 +230,7 @@ public class AttachNodeManager : MonoBehaviour
         CheckInputMovementButtons();
     }
 
-    private void CheckInputMovementButtons() 
+    private void CheckInputMovementButtons()
     {
         if (playerController.user.GameplayInput_movementDown)
         {
@@ -224,14 +252,14 @@ public class AttachNodeManager : MonoBehaviour
         }
     }
 
-    private void CheckInputBodyButtons() 
+    private void CheckInputBodyButtons()
     {
         if (playerController.user.GameplayInput_rightBody &&
-            playerController.user.GameplayInput_leftBody) 
+            playerController.user.GameplayInput_leftBody)
         {
             bodyAttachValue += Time.fixedDeltaTime * (1 / attachTime);
         }
-        else 
+        else
         {
             bodyAttachValue -= Time.fixedDeltaTime * (1 / fadeTime);
         }
@@ -239,7 +267,7 @@ public class AttachNodeManager : MonoBehaviour
         bodyAttachValue = Mathf.Clamp01(bodyAttachValue);
         bodyUI.PopulateSliderValue(0, bodyAttachValue);
 
-        if (bodyAttachValue >= 1) 
+        if (bodyAttachValue >= 1)
         {
             bodyAttachValue = 0;
             if (currentBodyNode != null)
@@ -247,7 +275,7 @@ public class AttachNodeManager : MonoBehaviour
         }
 
     }
-    private void CheckInputFaceButtons() 
+    private void CheckInputFaceButtons()
     {
         if (!weaponUI.gameObject.activeInHierarchy)
             return;
@@ -258,17 +286,17 @@ public class AttachNodeManager : MonoBehaviour
         {
             if (faceButtons[i])
             {
-                faceButtonAttachValues[i] += Time.fixedDeltaTime * (1 /attachTime);
+                faceButtonAttachValues[i] += Time.fixedDeltaTime * (1 / attachTime);
             }
-            else 
+            else
             {
                 faceButtonAttachValues[i] -= Time.fixedDeltaTime * (1 / fadeTime);
             }
 
             faceButtonAttachValues[i] = Mathf.Clamp01(faceButtonAttachValues[i]);
             weaponUI.PopulateSliderValue(i, faceButtonAttachValues[i]);
-            
-            if (faceButtonAttachValues[i] >= 1) 
+
+            if (faceButtonAttachValues[i] >= 1)
             {
                 for (int x = 0; x < faceButtonAttachValues.Length; x++)
                 {
@@ -281,7 +309,7 @@ public class AttachNodeManager : MonoBehaviour
     }
 
 
-    private void DisplayUI() 
+    private void DisplayUI()
     {
         DisableAllUI();
 
@@ -300,7 +328,7 @@ public class AttachNodeManager : MonoBehaviour
 
     }
 
-    private void DisableAllUI() 
+    private void DisableAllUI()
     {
         bodyUI.gameObject.SetActive(false);
         movementUI.gameObject.SetActive(false);
@@ -308,20 +336,20 @@ public class AttachNodeManager : MonoBehaviour
         //descriptionUI.gameObject.SetActive(false);
     }
 
-    private void DisplayDescriptionUI(BasePlayerNode node) 
+    private void DisplayDescriptionUI(BasePlayerNode node)
     {
         //Debug.Log($"Closest Node is: {node.gameObject.ToString()}");
         DescriptionData nodeData = node.nodeData;
 
-        if (nodeData == null) 
+        if (nodeData == null)
         {
             //panic! use fake data
             nodeData = new DescriptionData
             {
-               node_name = "ERROR",
-               node_description = "THIS IS A BUG. PLEASE REPORT",
-               node_stat = 99,
-               node_type = DescriptionData.NodeType.Weapon
+                node_name = "ERROR",
+                node_description = "THIS IS A BUG. PLEASE REPORT",
+                node_stat = 99,
+                node_type = DescriptionData.NodeType.Weapon
             };
         }
         descriptionUI.gameObject.SetActive(true);
@@ -330,14 +358,14 @@ public class AttachNodeManager : MonoBehaviour
         descriptionUI.PopulateUI(nodeData);
     }
 
-    private void DisplayControllerUI(BasePlayerNode node, float distance) 
+    private void DisplayControllerUI(BasePlayerNode node, float distance)
     {
         if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
         {
             weaponUI.gameObject.SetActive(true);
             weaponUI.boundObject = node.transform;
             currentAttackNode = (BasePlayerAttackNode)node;
-            
+
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
@@ -359,7 +387,7 @@ public class AttachNodeManager : MonoBehaviour
     /// Search for all nearby nodes in a radius
     /// </summary>
     /// <returns> SORTED array of nodes & distances in Ascending order</returns>
-    private System.Tuple<BasePlayerNode, float>[] CastForClosestNodes() 
+    private System.Tuple<BasePlayerNode, float>[] CastForClosestNodes()
     {
         Ray ray = new Ray(transform.position, transform.forward);
         RaycastHit[] hitObjects = Physics.SphereCastAll(ray, pickupRadius, pickupRadius, pickupMask);

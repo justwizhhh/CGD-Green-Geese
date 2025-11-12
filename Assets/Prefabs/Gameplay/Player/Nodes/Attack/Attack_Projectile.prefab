@@ -11,11 +11,12 @@ GameObject:
   - component: {fileID: 1249378465392073889}
   - component: {fileID: 6738310058555494622}
   - component: {fileID: 3940108704715887389}
-  - component: {fileID: 8712323577139223321}
   - component: {fileID: 5232315662693540794}
   - component: {fileID: -5845517411098912800}
+  - component: {fileID: 8763716342322620653}
+  - component: {fileID: 5319009829009737887}
   m_Layer: 7
-  m_Name: Attack_Test
+  m_Name: Attack_Projectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -68,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: d76d5dba59c8a824a8170635648a356c, type: 2}
+  - {fileID: 2100000, guid: 2ab8149ec4775284bada96c1b85b4a09, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -90,19 +91,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8712323577139223321
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1338017057013938776}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00558ded27d3fe04ea98f16315c55d70, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeData: {fileID: 0}
 --- !u!135 &5232315662693540794
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -151,6 +139,34 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8763716342322620653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338017057013938776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbc1f394d3fdeb047bc657e6bfe37948, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nodeData: {fileID: 0}
+  throwForce: 50
+--- !u!114 &5319009829009737887
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338017057013938776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  impact_velocity_threshold: 13
+  damage_velocity: 0.095
 --- !u!1 &5373975019256412720
 GameObject:
   m_ObjectHideFlags: 0

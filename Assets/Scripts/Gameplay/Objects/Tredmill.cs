@@ -70,7 +70,6 @@ public class Tredmill : MonoBehaviour
         if (whatOnTreadmill != null && whatOnTreadmill.Contains(rb))
         {
             //remove from list
-            Debug.Log("Exiting");
             whatOnTreadmill.Remove(rb);
         }
     }

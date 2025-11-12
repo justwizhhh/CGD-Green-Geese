@@ -1,22 +1,17 @@
 using UnityEngine;
 
-public class SawNode :  BasePlayerAttackNode
+public class SawNode : BasePlayerAttackNode
 {
     [SerializeField]
     Animator AttackAnim;
 
     bool Attacking = false;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private Collider[] colliders;
 
-    // Update is called once per frame
-    void Update()
+    private void Awake()
     {
-        
+        colliders = GetComponentsInChildren<Collider>();
     }
 
     private void OnTriggerEnter(Collider other)
@@ -31,7 +26,7 @@ public class SawNode :  BasePlayerAttackNode
                 position = other.transform.position,
                 direction = other.transform.forward
             };
-            other.GetComponentInParent<IAttackReciever>().TakeDamage(attack );
+            other.GetComponentInParent<IAttackReciever>().TakeDamage(attack);
         }
     }
 
@@ -41,5 +36,29 @@ public class SawNode :  BasePlayerAttackNode
         AttackAnim.SetBool("Attack", input);
         Attacking = input;
 
+    }
+
+    private void ColliderToggle(bool active)
+    {
+        foreach (Collider collider in colliders)
+        {
+            if (collider.isTrigger == false)
+            {
+                collider.enabled = active;
+            }
+        }
+    }
+
+    public override void OnNodeActive()
+    {
+        base.OnNodeActive();
+        AttackAnim.enabled = true;
+        ColliderToggle(false);
+    }
+    public override void OnNodeDetatch()
+    {
+        base.OnNodeDetatch();
+        AttackAnim.enabled = false;
+        ColliderToggle(true);
     }
 }

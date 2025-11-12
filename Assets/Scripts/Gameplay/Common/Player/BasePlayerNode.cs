@@ -1,4 +1,3 @@
-using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class BasePlayerNode : MonoBehaviour
@@ -17,8 +16,10 @@ public class BasePlayerNode : MonoBehaviour
     {
         player = GetComponentInParent<PlayerController>();
 
-
-        OnNodeActive();
+        if (player != null)
+            OnNodeActive();
+        else
+            this.enabled = false;
     }
 
     private void OnDisable()
@@ -33,23 +34,23 @@ public class BasePlayerNode : MonoBehaviour
         }
     }
 
-    public virtual void OnNodeActive() 
+    public virtual void OnNodeActive()
     {
         Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null) 
+        if (rb != null)
         {
             Destroy(rb);
         }
     }
 
-    public virtual void OnNodeDetatch() 
+    public virtual void OnNodeDetatch()
     {
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {
             rb.isKinematic = false;
         }
-        else 
+        else
         {
             gameObject.AddComponent<Rigidbody>();
         }

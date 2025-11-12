@@ -10,6 +10,7 @@ public class SearchPhaseUI : MonoBehaviour
     // -----------------------------
 
     public TMP_Text TimerUI;
+    public TMP_Text RoundUI;
 
     private GameplayController gameplay;
 
@@ -21,11 +22,13 @@ public class SearchPhaseUI : MonoBehaviour
     private void OnEnable()
     {
         gameplay.UpdateTimeUI.AddListener(UpdateTimeUI);
+        gameplay.UpdateRoundUI.AddListener(UpdateRoundUI);
     }
 
     private void OnDisable()
     {
         gameplay.UpdateTimeUI.RemoveListener(UpdateTimeUI);
+        gameplay.UpdateRoundUI.RemoveListener(UpdateRoundUI);
     }
 
     // ---------------------------
@@ -59,5 +62,10 @@ public class SearchPhaseUI : MonoBehaviour
         {
             TimerUI.text = GenerateTimeString(new_time);
         }
+    }
+
+    private void UpdateRoundUI(int new_round)
+    {
+        RoundUI.text = new_round.ToString();
     }
 }

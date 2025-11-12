@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -22,8 +23,10 @@ public class GameplayController : MonoBehaviour
 
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;
+    public int TotalRounds;
     public string SearchPhaseScene;
     public string DestroyPhaseScene;
+    public string MenuScene;
 
     [Space(5)]
     [Header("Prefab Settings")]
@@ -46,9 +49,11 @@ public class GameplayController : MonoBehaviour
     private UnityAction transition_complete;
 
     [HideInInspector] public UnityEvent<float> UpdateTimeUI;
+    [HideInInspector] public UnityEvent<int> UpdateRoundUI;
 
     // Private variables
     private bool is_initialised = false;
+    private int current_game_round;
     private float current_game_time;
     private bool is_phase_transitioning;
 
@@ -80,6 +85,7 @@ public class GameplayController : MonoBehaviour
         {
             Search_IntroTransition();
             CreatePlayers();
+            current_game_round = 0;
             is_initialised = true;
         }
     }
@@ -195,6 +201,7 @@ public class GameplayController : MonoBehaviour
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
         current_game_time = Search_MaxTime;
+        current_game_round++;
         is_phase_transitioning = false;
         search_level_info.GameplayCamera.gameObject.SetActive(true);
         search_level_info.OutroCamera.gameObject.SetActive(false);
@@ -205,6 +212,7 @@ public class GameplayController : MonoBehaviour
 
         Destroy_UI.gameObject.SetActive(false);
         Search_UI.gameObject.SetActive(true);
+        UpdateRoundUI.Invoke(current_game_round);
         anim.SetTrigger("FadeIn");
 
         CurrentGameplayState = GameplayStates.Search;
@@ -256,6 +264,7 @@ public class GameplayController : MonoBehaviour
 
         Search_UI.gameObject.SetActive(false);
         Destroy_UI.gameObject.SetActive(true);
+        UpdateRoundUI.Invoke(current_game_round);
         anim.SetTrigger("FadeIn");
 
         CurrentGameplayState = GameplayStates.Destroy;
@@ -270,8 +279,30 @@ public class GameplayController : MonoBehaviour
         destroy_level_info.InitialiseOutro();
         
         Debug.Log("Destroy phase ENDED");
-        transition_complete = Search_IntroTransition;
-        anim.SetTrigger("DestroyOutro");
+
+        // Boot player back to titlescreen if all rounds have been completed
+        if (current_game_round >= TotalRounds)
+        {
+            transition_complete = EndGameTransition;
+            anim.SetTrigger("GameOver");
+        }
+        else
+        {
+            transition_complete = Search_IntroTransition;
+            anim.SetTrigger("DestroyOutro");
+        }
+    }
+
+    private void EndGameTransition()
+    {
+        Debug.Log("End of game reached!");
+
+        foreach (var player in players)
+        {
+            Destroy(player.gameObject);
+        }
+        SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+        SceneManager.LoadScene(MenuScene);
     }
 
     // ---------------------------

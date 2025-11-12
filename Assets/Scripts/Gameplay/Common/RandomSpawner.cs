@@ -1,7 +1,6 @@
-using NUnit.Framework;
-using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class RandomSpawner : MonoBehaviour
 {
@@ -38,11 +37,14 @@ public class RandomSpawner : MonoBehaviour
 
     private IEnumerator SpawningTimer()
     {
-        SpawnObject(new Vector3(
-            Random.Range(bound1Pos.x, bound2Pos.x), 
-            Random.Range(bound1Pos.y, bound2Pos.y), 
-            Random.Range(bound1Pos.z, bound2Pos.z)));
-        yield return new WaitForSeconds(Random.Range(MinSpawnTime, MaxSpawnTime));
+        while (this.enabled)
+        {
+            SpawnObject(new Vector3(
+                Random.Range(bound1Pos.x, bound2Pos.x),
+                Random.Range(bound1Pos.y, bound2Pos.y),
+                Random.Range(bound1Pos.z, bound2Pos.z)));
+            yield return new WaitForSeconds(Random.Range(MinSpawnTime, MaxSpawnTime));
+        }
     }
 
     public void SpawnObject(Vector3 randomPos)

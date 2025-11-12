@@ -23,8 +23,6 @@ public class LevelMagnet : MonoBehaviour
     public float PullDelayTime;
 
     private float pull_timer;
-    private Vector3 player_rotation_cache;
-    private RigidbodyConstraints player_constraints_cache;
 
     // Object/component references
     private Rigidbody rb;
@@ -38,7 +36,6 @@ public class LevelMagnet : MonoBehaviour
     private void Start()
     {
         target_players = FindObjectsByType<PlayerController>(FindObjectsSortMode.None).ToList();
-        player_constraints_cache = target_players[0].rb.constraints;
         StartCoroutine(MagnetTurnOnDelay());
     }
 
@@ -52,7 +49,6 @@ public class LevelMagnet : MonoBehaviour
             {
                 player.IsActive = false;
                 player.rb.constraints = RigidbodyConstraints.None;
-                player_rotation_cache = player.transform.eulerAngles;
             }
 
             pull_timer = PullTime;
@@ -70,8 +66,6 @@ public class LevelMagnet : MonoBehaviour
             foreach (var player in target_players)
             {
                 player.transform.SetParent(player.user.transform, true);
-                player.transform.eulerAngles = player_rotation_cache;
-                player.rb.constraints = player_constraints_cache;
                 player.IsActive = true;
             }
 

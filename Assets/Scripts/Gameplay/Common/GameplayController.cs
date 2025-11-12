@@ -316,7 +316,6 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.IsActive = true;
-            player.rb.constraints = RigidbodyConstraints.FreezeRotation;
         }
     }
 

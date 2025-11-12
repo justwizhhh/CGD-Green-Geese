@@ -33,8 +33,6 @@ public class SceneTransitionMagnet : MonoBehaviour
     private Vector3 target_position;
 
     private float pull_timer;
-    private Vector3 player_rotation_cache;
-    private RigidbodyConstraints player_constraints_cache;
 
     // Object/component references
     private Rigidbody rb;
@@ -48,7 +46,6 @@ public class SceneTransitionMagnet : MonoBehaviour
     public void AssignPlayer(PlayerController player)
     {
         target_player = player;
-        player_constraints_cache = target_player.rb.constraints;
     }
 
     // Enable magnetic pull on the player
@@ -57,7 +54,6 @@ public class SceneTransitionMagnet : MonoBehaviour
     {
         target_player.IsActive = false;
         target_player.rb.constraints = RigidbodyConstraints.None;
-        player_rotation_cache = target_player.transform.eulerAngles;
 
         pull_timer = PullTime;
         IsPulling = true;
@@ -69,9 +65,7 @@ public class SceneTransitionMagnet : MonoBehaviour
     public void DisablePull()
     {
         target_player.transform.SetParent(target_player.user.transform, true);
-        target_player.transform.eulerAngles = player_rotation_cache;
         target_player.rb.isKinematic = false;
-        target_player.rb.constraints = player_constraints_cache;
         target_player.IsActive = true;
 
         IsPulling = false;

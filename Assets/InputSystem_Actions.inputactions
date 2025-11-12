@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "InputSystem_Actions",
     "maps": [
         {
@@ -796,6 +797,17 @@
                 },
                 {
                     "name": "",
+                    "id": "c0ab14cf-c3b8-4bf6-ad15-65b75d84705f",
+                    "path": "<HID::szmy-power Ltd.  Bluetooth Wireless Controller   >/button12",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Joystick",
+                    "action": "Submit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "2c5a1fe0-d8b7-4dd7-b2ec-f1987d3c6b20",
                     "path": "*/{Submit}",
                     "interactions": "",
@@ -1005,11 +1017,33 @@
                 },
                 {
                     "name": "",
+                    "id": "bff2b889-40ed-4e14-b294-611a1ca4e071",
+                    "path": "<HID::szmy-power Ltd.  Bluetooth Wireless Controller   >/button12",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Joystick",
+                    "action": "Any",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "82627dcc-3b13-4ba9-841d-e4b746d6553e",
                     "path": "*/{Cancel}",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse;Gamepad;Touch;Joystick;XR",
+                    "action": "Cancel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "60841546-82af-4152-8e6e-1dc2da356a72",
+                    "path": "<HID::szmy-power Ltd.  Bluetooth Wireless Controller   >/trigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Joystick",
                     "action": "Cancel",
                     "isComposite": false,
                     "isPartOfComposite": false

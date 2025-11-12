@@ -1,4 +1,3 @@
-using System.Data.Common;
 using UnityEngine;
 
 public class DamageTrigger : MonoBehaviour, ITeamReciever
@@ -8,17 +7,18 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     [SerializeField] private float damage;
 
     private Owner currentTeam;
-    
+
     private void OnTriggerEnter(Collider other)
     {
         IAttackReciever attackReciever = other.GetComponentInParent<IAttackReciever>();
 
         if (attackReciever != null)
         {
-            Attack attack = new Attack 
+            Vector3 direction = (other.transform.position - transform.position).normalized;
+            Attack attack = new Attack
             {
-                damage = damage, 
-                direction = transform.transform.forward,
+                damage = damage,
+                direction = direction,
                 position = other.transform.position,
                 reaction = ReactionType.Knockback,
                 owner = _Owner

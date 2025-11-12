@@ -2,9 +2,14 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour, IAttackReciever
 {
-    [Range(0,200)]
+    [Header("Health Parameters")]
+    [Range(0, 200)]
     [SerializeField] private float max_health = 100;
 
+    [Space]
+
+    [Header("Reaction Parameters")]
+    [SerializeField] private float knockback_per_velocity = 2;
 
     [Space]
 
@@ -35,12 +40,14 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private UltEvents.UltEvent<Vector3> death_event;
     [SerializeField] private bool destroy_on_death = true;
 
+    private Rigidbody rb;
     private float current_health;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         current_health = max_health;
+        rb = GetComponentInParent<Rigidbody>();
     }
 
     public void TakeDamage(Attack attack)
@@ -50,10 +57,21 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         HealthThresholds();
 
+        if (attack.reaction == ReactionType.Knockback)
+        {
+            KnockbackPlayer(attack);
+        }
+
         damage_event.Invoke(attack.position, attack.direction);
     }
 
-    private void HealthThresholds() 
+    private void KnockbackPlayer(Attack attack)
+    {
+        Vector3 force = attack.direction * attack.damage * knockback_per_velocity;
+        rb.AddForce(force, ForceMode.Impulse);
+    }
+
+    private void HealthThresholds()
     {
         if (current_health < 0)
         {
@@ -86,7 +104,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         }
     }
 
-    private void Die() 
+    private void Die()
     {
         death_event.Invoke(transform.position);
 
@@ -95,7 +113,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         this.enabled = false;
     }
 
-    public void ResetHealth() 
+    public void ResetHealth()
     {
         current_health = max_health;
     }

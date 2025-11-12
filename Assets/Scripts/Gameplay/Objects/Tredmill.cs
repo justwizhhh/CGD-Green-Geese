@@ -16,7 +16,7 @@ public class Tredmill : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.GetComponentInParent<IAttackReciever>() != null)
         {
             other.gameObject.GetComponent<Rigidbody>().AddForce(gameObject.transform.forward * 100, ForceMode.Force);
         }

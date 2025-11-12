@@ -4,6 +4,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 {
     [Header("Health Parameters")]
     [Range(0, 200)]
+    public bool CanReceiveDamage;
+    public bool CanReceiveKnockback;
     [SerializeField] private float max_health = 100;
 
     [Space]
@@ -52,14 +54,20 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void TakeDamage(Attack attack)
     {
-        Debug.Log(attack.damage);
-        current_health -= attack.damage;
-
-        HealthThresholds();
-
-        if (attack.reaction == ReactionType.Knockback)
+        if (CanReceiveDamage)
         {
-            KnockbackPlayer(attack);
+            Debug.Log(attack.damage);
+            current_health -= attack.damage;
+
+            HealthThresholds();
+        }
+
+        if (CanReceiveKnockback)
+        {
+            if (attack.reaction == ReactionType.Knockback)
+            {
+                KnockbackPlayer(attack);
+            }
         }
 
         damage_event.Invoke(attack.position, attack.direction);

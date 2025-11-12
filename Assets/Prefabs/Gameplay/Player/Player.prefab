@@ -120,6 +120,7 @@ MonoBehaviour:
   _nodeManager: {fileID: 6485382955152939188}
   _owner: 1
   user: {fileID: 0}
+  health: {fileID: 0}
   col: {fileID: 0}
   rb: {fileID: 0}
   anim: {fileID: 0}
@@ -183,6 +184,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 276e166e91746b643a3579da3db00c58, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CanReceiveDamage: 0
+  CanReceiveKnockback: 0
   max_health: 100
   knockback_per_velocity: 5
   damage_event:
@@ -243,7 +246,7 @@ MonoBehaviour:
     - _Target: {fileID: 337214107626374430}
       _MemberName: Play
       _PersistentArguments: []
-  destroy_on_death: 1
+  destroy_on_death: 0
 --- !u!1 &984080524617735354
 GameObject:
   m_ObjectHideFlags: 0

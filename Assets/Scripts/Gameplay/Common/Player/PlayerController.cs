@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
 
     // Component references
     [HideInInspector] public LocalUser user;
+    [HideInInspector] public PlayerHealth health;
     [HideInInspector] public BoxCollider col;
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public Animator anim;
@@ -33,6 +34,7 @@ public class PlayerController : MonoBehaviour
     {
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
+        health = GetComponentInParent<PlayerHealth>();
 
         col = GetComponent<BoxCollider>();
         rb = GetComponent<Rigidbody>();

@@ -65,6 +65,7 @@ public class GameplayController : MonoBehaviour
 
     private List<LocalUser> users = new List<LocalUser>();
     private List<PlayerController> players = new List<PlayerController>();
+    private GameplaySettings settings;
 
     private Animator anim;
 
@@ -75,6 +76,7 @@ public class GameplayController : MonoBehaviour
             users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
         }
         anim = GetComponentInChildren<Animator>();
+        settings = FindFirstObjectByType<GameplaySettings>();
         
         DontDestroyOnLoad(gameObject);
     }
@@ -87,6 +89,16 @@ public class GameplayController : MonoBehaviour
             CreatePlayers();
             current_game_round = 0;
             is_initialised = true;
+
+            // DEMO - toggle player knockback on or off based on the menu settings
+            if (settings.CanPlayerTakeKnockback)
+            {
+                PlayerKnockbackOn();
+            }
+            else
+            {
+                PlayerKnockbackOff();
+            }
         }
     }
 
@@ -140,6 +152,7 @@ public class GameplayController : MonoBehaviour
                     if (search_level_info != null)
                     {
                         current_game_time -= Time.deltaTime;
+                        Debug.Log(players[0].rb.linearVelocity);
                         if (current_game_time <= 0)
                         {
                             Search_OutroTransition();
@@ -157,6 +170,15 @@ public class GameplayController : MonoBehaviour
                         if (current_game_time <= 0)
                         {
                             Destroy_OutroTransition();
+                        }
+
+                        foreach (var player in players)
+                        {
+                            if (player.health.enabled == false)
+                            {
+                                Destroy_OutroTransition();
+                                break;
+                            }
                         }
 
                         UpdateTimeUI.Invoke(current_game_time);
@@ -207,6 +229,7 @@ public class GameplayController : MonoBehaviour
         search_level_info.OutroCamera.gameObject.SetActive(false);
 
         EnableAllPlayers();
+        PlayerInvincibilityOn();
         search_level_info.InitialiseIntro(players);
         CreateOutroMagnets();
 
@@ -260,6 +283,7 @@ public class GameplayController : MonoBehaviour
         current_game_time = Destroy_MaxTime;
         is_phase_transitioning = false;
         EnableAllPlayers();
+        PlayerInvincibilityOff();
         destroy_level_info.InitialiseIntro(players);
 
         Search_UI.gameObject.SetActive(false);
@@ -316,6 +340,8 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.IsActive = true;
+            player.health.enabled = true;
+            player.health.ResetHealth();
         }
     }
 
@@ -324,6 +350,38 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.IsActive = false;
+        }
+    }
+
+    public void PlayerInvincibilityOn()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.health.CanReceiveDamage = false;
+        }
+    }
+
+    public void PlayerInvincibilityOff()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.health.CanReceiveDamage = true;
+        }
+    }
+
+    public void PlayerKnockbackOn()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.health.CanReceiveKnockback = true;
+        }
+    }
+
+    public void PlayerKnockbackOff()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.health.CanReceiveKnockback = false;
         }
     }
 }

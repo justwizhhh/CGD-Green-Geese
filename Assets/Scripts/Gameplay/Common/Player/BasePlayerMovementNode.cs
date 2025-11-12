@@ -69,7 +69,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     {
         if (!is_grounded)
         {
-            player.rb.AddForce(Vector3.up * global_gravity * GravityScale, ForceMode.Acceleration);
+            //player.rb.AddForce(Vector3.up * global_gravity * GravityScale, ForceMode.Acceleration);
         }
     }
     public virtual void OnMove(Vector2 input) { }

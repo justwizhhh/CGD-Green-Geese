@@ -21,7 +21,7 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
             input.x = -1;
         else if (input.x > +zeroband)
             input.x = +1;
-        else 
+        else
             input.x = 0;
 
         if (input.y < -zeroband)
@@ -71,14 +71,14 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
             //Quaternion new_rotation = Quaternion.Euler(0f, MaxTurnSpeed * input.x * Time.fixedDeltaTime, 0f);
             //player.rb.MoveRotation(player.rb.rotation * new_rotation);
         }
-        else 
+        else
         {
             float torque = player.rb.angularVelocity.y;
             if (torque > 0)
             {
                 float oppositeTorque = (torque * -1) * TurningStopTime * Time.fixedDeltaTime;
 
-                player.rb.AddTorque(new Vector3(0, oppositeTorque, 0), ForceMode.Acceleration);
+                //player.rb.AddTorque(new Vector3(0, oppositeTorque, 0), ForceMode.Force);
             }
         }
     }

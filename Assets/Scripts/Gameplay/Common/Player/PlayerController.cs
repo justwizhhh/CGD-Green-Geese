@@ -1,8 +1,4 @@
-using TMPro;
-using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
 {
@@ -72,7 +68,7 @@ public class PlayerController : MonoBehaviour
 
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
-        
+
         _nodeManager.SwitchMovementNode(new_node);
     }
 
@@ -88,7 +84,7 @@ public class PlayerController : MonoBehaviour
         Debug.LogError("Swap brain node - Not Implemented");
     }
 
-    private void OnFaceButtonPress(int button, bool pressed) 
+    private void OnFaceButtonPress(int button, bool pressed)
     {
         _nodeManager.OnInputWeapon(button, pressed);
     }

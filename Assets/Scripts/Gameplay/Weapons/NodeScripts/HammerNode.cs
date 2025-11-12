@@ -1,9 +1,19 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Windows;
 
 public class HammerNode : BasePlayerAttackNode
 {
     [SerializeField]
     Animator AttackAnim;
+
+    [SerializeField]
+    private DamageTrigger ouchyTrigger;
+
+    [SerializeField]
+    private float attackDuration;
+    [SerializeField]
+    private float coolDownDuration;
 
     bool Attacking = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -35,7 +45,19 @@ public class HammerNode : BasePlayerAttackNode
     }
     public override void OnAttack(bool input)
     {
-        AttackAnim.SetBool("Attack", input);
-        Attacking = input;
+        if (input && !Attacking)
+            StartCoroutine("AttackWait");
+    }
+
+    IEnumerator AttackWait()
+    {
+        Attacking = true;
+        ouchyTrigger.canAttack = true;
+        AttackAnim.SetBool("Attack", true);
+        yield return new WaitForSeconds(attackDuration);
+        ouchyTrigger.canAttack = false;
+        AttackAnim.SetBool("Attack", false);
+        yield return new WaitForSeconds(coolDownDuration);
+        Attacking = false;
     }
 }

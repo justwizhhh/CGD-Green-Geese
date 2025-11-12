@@ -4,7 +4,6 @@ using System.Linq;
 using UnityEngine.Rendering;
 using System.Collections;
 using Unity.VisualScripting;
-using UnityEditorInternal;
 using UnityEngine.UI;
 
 public class AttachNodeManager : MonoBehaviour

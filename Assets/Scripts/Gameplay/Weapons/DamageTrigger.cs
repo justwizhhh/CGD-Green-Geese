@@ -1,7 +1,9 @@
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class DamageTrigger : MonoBehaviour, ITeamReciever
 {
+    public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
 
     [SerializeField] private float damage;
@@ -12,7 +14,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     {
         IAttackReciever attackReciever = other.GetComponentInParent<IAttackReciever>();
 
-        if (attackReciever != null)
+        if (attackReciever != null && canAttack)
         {
             Vector3 direction = (other.transform.position - transform.position).normalized;
             Attack attack = new Attack

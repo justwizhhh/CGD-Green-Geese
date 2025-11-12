@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class SawNode : BasePlayerAttackNode
@@ -7,7 +8,15 @@ public class SawNode : BasePlayerAttackNode
 
     bool Attacking = false;
 
+    [SerializeField]
+    private DamageTrigger ouchyTrigger;
+
     private Collider[] colliders;
+    
+    [SerializeField]
+    private float attackDuration;
+    [SerializeField]
+    private float coolDownDuration;
 
     private void Awake()
     {
@@ -33,9 +42,20 @@ public class SawNode : BasePlayerAttackNode
     public override void OnAttack(bool input)
     {
         //Add functionality for Weapon here
-        AttackAnim.SetBool("Attack", input);
-        Attacking = input;
+        if (input && !Attacking)
+            StartCoroutine("AttackAction");        
+    }
 
+    IEnumerator AttackAction()
+    {
+        AttackAnim.SetBool("Attack", true);
+        Attacking = true;
+        ouchyTrigger.canAttack = true;
+        yield return new WaitForSeconds(attackDuration);
+        AttackAnim.SetBool("Attack", false);
+        ouchyTrigger.canAttack = false;
+        yield return new WaitForSeconds(coolDownDuration);
+        Attacking = false;
     }
 
     private void ColliderToggle(bool active)

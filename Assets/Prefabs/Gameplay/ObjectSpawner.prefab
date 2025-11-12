@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 2417636949114713704}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 30.95, y: 0, z: 52.93}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 3332649613202762110}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -24.6, y: 0, z: -11.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -108,7 +108,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 559c200e7af2652459122957fb1423b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Spawnables: []
-  single: {fileID: 0}
+  Spawnables:
+  - {fileID: 1338017057013938776, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
+  - {fileID: 4061171035827515439, guid: 8e07c46208f24f145aa2d877a32011f0, type: 3}
+  - {fileID: 4269785191159259141, guid: 987f1afb8902ee74caee2f85104b0c46, type: 3}
+  - {fileID: 4077331033224364381, guid: b9cf083a691baa942a4d1a666881c4f6, type: 3}
+  - {fileID: 803453649233156515, guid: f941329fb8cb12a40bbc7881f161434d, type: 3}
+  MinSpawnTime: 1
+  MaxSpawnTime: 3
+  SpawnPoolAmount: 2
   bound1: {fileID: 3332649613202762110}
   bound2: {fileID: 2417636949114713704}

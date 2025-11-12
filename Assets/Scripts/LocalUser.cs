@@ -31,27 +31,15 @@ public class LocalUser : MonoBehaviour
 
     public PlayerInput input;
 
-    public static List<LocalUser> Instances = new List<LocalUser>();
-
     private void Awake()
     {
         input = GetComponent<PlayerInput>();
-
-        DontDestroyOnLoad(gameObject);
-        Instances.Add(this);
-    }
-
-    private void Start()
-    {
         if (!input.actions.enabled)
         {
             input.actions.Enable();
         }
-    }
 
-    private void OnDestroy()
-    {
-        Instances.Remove(this);
+        DontDestroyOnLoad(gameObject);
     }
 
     public void SwitchActionMap(string action_map_name)

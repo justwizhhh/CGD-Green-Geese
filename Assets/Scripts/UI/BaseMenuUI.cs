@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BaseMenuUI : MonoBehaviour
@@ -25,7 +26,8 @@ public class BaseMenuUI : MonoBehaviour
     {
         // Assign users to control the current menu
         user_inputs.Clear();
-        foreach (var user in LocalUser.Instances)
+        List<LocalUser> users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+        foreach (var user in users)
         {
             var input = user.GetComponentInChildren<UIInputController>();
             if (input == null)

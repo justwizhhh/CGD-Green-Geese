@@ -40,7 +40,7 @@ public class BasePlayerMovementNode : BasePlayerNode
         is_grounded = false;
         foreach (RaycastHit hit in ground_check)
         {
-            if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground"))
+            if (hit.rigidbody != player.rb)
             {
                 if (hit.distance <= player.col.size.y)
                 {

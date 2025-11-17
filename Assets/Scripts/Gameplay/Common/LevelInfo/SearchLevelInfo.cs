@@ -16,6 +16,9 @@ public class SearchLevelInfo : MonoBehaviour
     [Space(15)]
     public CinemachineCamera GameplayCamera;
     public CinemachineTargetGroup GameplayCameraTargets;
+    public List<CinemachineBrain> GameplayCameraBrains = new List<CinemachineBrain>();
+
+    [Space(10)]
     public CinemachineCamera OutroCamera;
 
     public void InitialiseIntro(List<PlayerController> players)

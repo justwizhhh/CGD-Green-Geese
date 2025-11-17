@@ -15,6 +15,7 @@ public class DestroyLevelInfo : MonoBehaviour
     [Space(15)]
     public CinemachineCamera GameplayCamera;
     public CinemachineTargetGroup GameplayCameraTargets;
+    public List<CinemachineBrain> GameplayCameraBrains = new List<CinemachineBrain>();
 
     public void InitialiseIntro(List<PlayerController> players)
     {

@@ -151,6 +151,7 @@ public class GameplayController : MonoBehaviour
         }
     }
 
+    // Update every player's score, and keep track of the one that just got killed in the round
     private void UpdatePlayerTallies(int player_id)
     {
         defeated_player_id = player_id;
@@ -249,17 +250,20 @@ public class GameplayController : MonoBehaviour
     {
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
+        // Data/variable updates
         current_game_time = Search_MaxTime;
         current_game_round++;
         is_phase_transitioning = false;
         search_level_info.GameplayCamera.gameObject.SetActive(true);
         search_level_info.OutroCamera.gameObject.SetActive(false);
 
+        // Object updates
         EnableAllPlayers();
         PlayerInvincibilityOn();
         search_level_info.InitialiseIntro(players);
         CreateOutroMagnets();
 
+        // UI updates
         Destroy_UI.gameObject.SetActive(false);
         Search_UI.gameObject.SetActive(true);
         Search_UI.EnablePlayerIcons();
@@ -311,12 +315,14 @@ public class GameplayController : MonoBehaviour
     {
         destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
 
+        // Data/variable updates
         current_game_time = Destroy_MaxTime;
         is_phase_transitioning = false;
         EnableAllPlayers();
         PlayerInvincibilityOff();
         destroy_level_info.InitialiseIntro(players);
 
+        // Object updates
         Search_UI.gameObject.SetActive(false);
         Destroy_UI.gameObject.SetActive(true);
         Destroy_UI.EnablePlayerIcons();
@@ -324,6 +330,7 @@ public class GameplayController : MonoBehaviour
         UpdateRoundUI.Invoke(current_game_round);
         anim.SetTrigger("FadeIn");
 
+        // UI updates
         CurrentGameplayState = GameplayStates.Destroy;
         SceneManager.sceneLoaded -= Destroy_OnSceneLoad;
     }
@@ -350,7 +357,7 @@ public class GameplayController : MonoBehaviour
         }
         else
         {
-            RoundCompleted.Invoke(defeated_player_id);
+            RoundCompleted.Invoke(defeated_player_id + 1);
 
             TransitionComplete = Search_IntroTransition;
             anim.SetTrigger("DestroyOutro");

@@ -1563,6 +1563,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canAttack: 0
   damage: 5
+--- !u!1001 &884014824
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 9.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410924767593909349, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6739908309660162856, guid: 35c395102be985943bf964011fe3ae23, type: 3}
+      propertyPath: m_Name
+      value: Movement_TankRushTreads
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 35c395102be985943bf964011fe3ae23, type: 3}
 --- !u!1 &939895275
 GameObject:
   m_ObjectHideFlags: 0
@@ -3636,6 +3693,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DebugGameSetup
       objectReference: {fileID: 0}
+    - target: {fileID: 1448417652457836314, guid: 773614eb00859a14fba97e06517df76d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5729053349779009565, guid: 773614eb00859a14fba97e06517df76d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4044,3 +4105,4 @@ SceneRoots:
   - {fileID: 397850552}
   - {fileID: 380408747}
   - {fileID: 6122640070957570046}
+  - {fileID: 884014824}

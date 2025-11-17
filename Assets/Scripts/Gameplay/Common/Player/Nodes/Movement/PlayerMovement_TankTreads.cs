@@ -2,18 +2,87 @@ using UnityEngine;
 
 public class PlayerMovement_TankTreads : BasePlayerMovementNode
 {
-    // -----------------------------
-    //
-    // Movement controls for the player object
-    //
-    // WHEELS - Fast but slippery cart-style controls
-    //
-    // -----------------------------
 
+    [Range(0,1)]
+    [SerializeField] private float speedModifierWhileTurning = 0.8f;
+
+    private Quaternion TankRotationFromInput(Vector2 input)
+    {
+        Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
+        return Quaternion.LookRotation(dir, Vector3.up);
+    }
+
+
+    public override void OnMove(Vector2 input)
+    {
+        if (input.magnitude > 0.3f)
+        {
+            Quaternion targetTankRotation = TankRotationFromInput(input);
+
+            float targetAngleDifference = Quaternion.Angle(player.rb.rotation, targetTankRotation);
+
+            if (targetAngleDifference > 3f)
+            {
+                //Calculate rotation direction god I hate quaternions so much
+               Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetTankRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
+
+                // Increase damping when approaching target angle
+                float targetSlowDown = 1;
+                if (targetAngleDifference < 10f)
+                {
+                    targetSlowDown = Mathf.Lerp(0, 1, targetAngleDifference / 20);
+                }
+
+                //Add turn speed
+                player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * TurnSpeed * targetSlowDown);
+
+
+                //Add damping to avoid overshooting end target
+                player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
+            }
+
+            // TO DO ADD BACKWARDS CABALITIES WHEN INPUT PERFECTLY BACKWARD
+
+            Vector3 forward = player.transform.forward * input.magnitude;
+
+            if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)
+            {
+                float turningSpeedMod = Mathf.Lerp(1, speedModifierWhileTurning, Mathf.Clamp01((targetAngleDifference - 3) / 10));
+
+                player.rb.AddForce(
+                    forward * MoveForce * turningSpeedMod,
+                    ForceMode.Acceleration);
+            }
+        }
+        else
+        {
+            //Rotation
+            Vector3 angularVelocity = player.rb.angularVelocity;
+            if (angularVelocity.sqrMagnitude > 0.5f)
+            {
+                Vector3 oppositeForce = (angularVelocity * -1) * TurningStopTime * Time.fixedDeltaTime;
+
+                player.rb.AddTorque(oppositeForce, ForceMode.Acceleration);
+
+                //Add damping
+                player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
+            }
+
+            //Position
+            Vector3 velocity = player.rb.linearVelocity;
+            if (new Vector3(velocity.x, 0, velocity.z).sqrMagnitude > 0.5f)
+            {
+                Vector3 oppositeForce = (velocity * -1) * DecelerationTime * Time.fixedDeltaTime;
+
+                player.rb.AddForce(new Vector3(oppositeForce.x, 0, oppositeForce.z), ForceMode.Acceleration);
+            }
+        }
+
+    }
+
+    /*
     [SerializeField] private bool disallowMultiMovement = false;
     [SerializeField] private float zeroband = 0.8f;
-
-    private float turn_direction;
 
     private Vector2 DpaderiseInput(Vector2 input)
     {
@@ -34,7 +103,8 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
         return input;
     }
 
-    public override void OnMove(Vector2 input)
+
+    private void OldMovement(Vector2 input) 
     {
         input = DpaderiseInput(input);
 
@@ -81,5 +151,5 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
                 //player.rb.AddTorque(new Vector3(0, oppositeTorque, 0), ForceMode.Force);
             }
         }
-    }
+    }*/
 }

@@ -6,6 +6,10 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
     [Range(0, 1)]
     [SerializeField] private float speedModifierWhileTurning = 0.8f;
 
+    [Tooltip("Any value above 180 will always fail effectively disabling it")]
+    [Range(90, 190)]
+    [SerializeField] private float reverseRotationAngle = 190;
+
     private Quaternion TankRotationFromInput(Vector2 input)
     {
         Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
@@ -22,7 +26,7 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
 
             float targetAngleDifference = Quaternion.Angle(player.rb.rotation, targetTankRotation);
 
-            if (targetAngleDifference > 3f && targetAngleDifference < 160) // Allow for reverse / forward
+            if (targetAngleDifference > 3f && targetAngleDifference < reverseRotationAngle) // Allow for reverse / forward
             {
                 //Calculate rotation direction god I hate quaternions so much
                 Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetTankRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
@@ -47,7 +51,7 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
 
             Vector3 forward = player.transform.forward * input.magnitude;
 
-            if (targetAngleDifference > 160)
+            if (targetAngleDifference > reverseRotationAngle)
                 forward *= -1;
 
             if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)

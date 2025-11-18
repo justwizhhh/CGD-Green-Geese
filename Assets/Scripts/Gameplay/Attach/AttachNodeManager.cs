@@ -98,9 +98,10 @@ public class AttachNodeManager : MonoBehaviour
         DisableAllUI();
 
         CheckForStartingParts(movementAttachPoint, AttachPoint.Movement);
-        CheckForStartingParts(attackAttachPoints[0], AttachPoint.Weapon1);
-        CheckForStartingParts(attackAttachPoints[1], AttachPoint.Weapon2);
-        CheckForStartingParts(attackAttachPoints[2], AttachPoint.Weapon3);
+        CheckForStartingParts(attackAttachPoints[0], AttachPoint.Weapon0);
+        CheckForStartingParts(attackAttachPoints[1], AttachPoint.Weapon1);
+        CheckForStartingParts(attackAttachPoints[2], AttachPoint.Weapon2);
+        CheckForStartingParts(attackAttachPoints[3], AttachPoint.Weapon3);
 
     }
 
@@ -156,6 +157,7 @@ public class AttachNodeManager : MonoBehaviour
         }
         else // Is weapon
         {
+            oldNode.enabled = false;
             oldNode.transform.parent = null;
             oldNode.transform.position = discardPoint.position;
             ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
@@ -232,6 +234,12 @@ public class AttachNodeManager : MonoBehaviour
 
     private void CheckInputMovementButtons()
     {
+        if (!movementUI.gameObject.activeInHierarchy)
+        {
+            movementAttachValue = 0;
+            return;
+        }
+
         if (playerController.user.GameplayInput_movementDown)
         {
             movementAttachValue += Time.fixedDeltaTime * (1 / attachTime);
@@ -254,6 +262,12 @@ public class AttachNodeManager : MonoBehaviour
 
     private void CheckInputBodyButtons()
     {
+        if (!bodyUI.gameObject.activeInHierarchy)
+        {
+            bodyAttachValue = 0;
+            return;
+        }
+
         if (playerController.user.GameplayInput_rightBody &&
             playerController.user.GameplayInput_leftBody)
         {
@@ -278,12 +292,21 @@ public class AttachNodeManager : MonoBehaviour
     private void CheckInputFaceButtons()
     {
         if (!weaponUI.gameObject.activeInHierarchy)
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                faceButtonAttachValues[i] -= Time.fixedDeltaTime * (1 / fadeTime);
+            }
             return;
+        }
 
         bool[] faceButtons = playerController.user.GameplayInput_FaceButtons;
 
         for (int i = 0; i < faceButtons.Length; i++)
         {
+            if (!attackAttachPoints[i].gameObject.activeInHierarchy)
+                continue;
+
             if (faceButtons[i])
             {
                 faceButtonAttachValues[i] += Time.fixedDeltaTime * (1 / attachTime);

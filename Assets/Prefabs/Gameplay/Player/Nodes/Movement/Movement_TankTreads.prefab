@@ -170,7 +170,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1767043009776038537}
@@ -190,15 +190,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nodeData: {fileID: 0}
-  MoveForce: 6000
-  MaxMoveSpeed: 75
+  MoveForce: 60
+  MaxMoveSpeed: 112.5
   DecelerationTime: 1
-  TurnSpeed: 6000
-  MaxTurnSpeed: 12
-  TurningStopTime: 29
+  TurnSpeed: 60
+  MaxTurnSpeed: 7.5
+  TurningStopTime: 13
   GravityScale: 1
-  disallowMultiMovement: 1
-  zeroband: 0.72
+  speedModifierWhileTurning: 0.527
 --- !u!135 &7898492193699243612
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -229,7 +228,7 @@ Rigidbody:
   m_GameObject: {fileID: 6660941621208847575}
   serializedVersion: 5
   m_Mass: 5
-  m_LinearDamping: 9.36
+  m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}

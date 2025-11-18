@@ -320,10 +320,10 @@ public class GameplayController : MonoBehaviour
         CreatePlayerIconsUI();
         CreateOutroMagnets();
 
-
         // UI updates
         Destroy_UI.gameObject.SetActive(false);
         Search_UI.gameObject.SetActive(true);
+        UpdateTimeUI.Invoke(current_game_time);
         Search_UI.EnablePlayerIcons();
         Search_UI.GetNewCameras(search_level_info.brains);
         UpdateRoundUI.Invoke(current_game_round);
@@ -369,7 +369,7 @@ public class GameplayController : MonoBehaviour
         AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
         loadOP.completed += Destroy_OnSceneLoad;
 
-        if (SceneManager.GetSceneByName(SearchPhaseScene) != null)
+        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
         {
             AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
         }
@@ -394,6 +394,7 @@ public class GameplayController : MonoBehaviour
         // Object updates
         Search_UI.gameObject.SetActive(false);
         Destroy_UI.gameObject.SetActive(true);
+        UpdateTimeUI.Invoke(current_game_time);
         Destroy_UI.EnablePlayerIcons();
         Destroy_UI.GetNewCameras(destroy_level_info.GameplayCameraBrains);
         UpdateRoundUI.Invoke(current_game_round);
@@ -476,6 +477,7 @@ public class GameplayController : MonoBehaviour
 
     public void DisableAllPlayers()
     {
+        is_phase_transitioning = true;
         foreach (PlayerController player in players)
         {
             player.IsActive = false;

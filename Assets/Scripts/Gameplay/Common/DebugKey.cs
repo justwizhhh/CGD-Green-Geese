@@ -28,7 +28,7 @@ public class DebugKey : MonoBehaviour
         else if (Input.GetKeyDown(startFight))
         {
             if (GameplayController.instance != null)
-                GameplayController.instance?.Destroy_IntroTransition();
+                GameplayController.instance.Destroy_IntroTransition();
         }
         else if (Input.GetKeyDown(startSearch))
         {

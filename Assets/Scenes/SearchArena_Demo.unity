@@ -646,9 +646,9 @@ GameObject:
   m_Component:
   - component: {fileID: 146579165}
   - component: {fileID: 146579164}
-  - component: {fileID: 146579163}
   - component: {fileID: 146579162}
   - component: {fileID: 146579161}
+  - component: {fileID: 146579166}
   m_Layer: 0
   m_Name: OutroCameraBrain
   m_TagString: MainCamera
@@ -732,14 +732,6 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
---- !u!81 &146579163
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 146579160}
-  m_Enabled: 1
 --- !u!20 &146579164
 Camera:
   m_ObjectHideFlags: 0
@@ -806,6 +798,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &146579166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146579160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &151887958
 GameObject:
   m_ObjectHideFlags: 0

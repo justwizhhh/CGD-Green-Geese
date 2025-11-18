@@ -17,8 +17,12 @@ public class DestroyLevelInfo : MonoBehaviour
     public CinemachineTargetGroup GameplayCameraTargets;
     public List<CinemachineBrain> GameplayCameraBrains = new List<CinemachineBrain>();
 
+    [Space(10)]
+    public List<GameObject> ArenaLayouts = new List<GameObject>();
+
     public void InitialiseIntro(List<PlayerController> players)
     {
+        // Ready players into position
         for (int i = 0; i < players.Count; i++)
         {
             var player = players[i];
@@ -26,6 +30,9 @@ public class DestroyLevelInfo : MonoBehaviour
             player.transform.rotation = PlayerSpawnPoints[i].rotation;
             GameplayCameraTargets.AddMember(player.transform, 1, 1);
         }
+
+        // Load a randomised arena layout
+        ArenaLayouts[Random.Range(0, ArenaLayouts.Count - 1)].SetActive(true);
     }
 
     public void InitialiseOutro()

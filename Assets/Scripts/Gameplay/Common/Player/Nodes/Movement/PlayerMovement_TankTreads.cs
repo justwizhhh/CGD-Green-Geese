@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerMovement_TankTreads : BasePlayerMovementNode
 {
 
-    [Range(0,1)]
+    [Range(0, 1)]
     [SerializeField] private float speedModifierWhileTurning = 0.8f;
 
     private Quaternion TankRotationFromInput(Vector2 input)
@@ -17,6 +17,7 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
     {
         if (input.magnitude > 0.3f)
         {
+
             Quaternion targetTankRotation = TankRotationFromInput(input);
 
             float targetAngleDifference = Quaternion.Angle(player.rb.rotation, targetTankRotation);
@@ -24,7 +25,7 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
             if (targetAngleDifference > 3f)
             {
                 //Calculate rotation direction god I hate quaternions so much
-               Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetTankRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
+                Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetTankRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
 
                 // Increase damping when approaching target angle
                 float targetSlowDown = 1;
@@ -39,6 +40,7 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
 
                 //Add damping to avoid overshooting end target
                 player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
+
             }
 
             // TO DO ADD BACKWARDS CABALITIES WHEN INPUT PERFECTLY BACKWARD
@@ -60,10 +62,6 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
             Vector3 angularVelocity = player.rb.angularVelocity;
             if (angularVelocity.sqrMagnitude > 0.5f)
             {
-                Vector3 oppositeForce = (angularVelocity * -1) * TurningStopTime * Time.fixedDeltaTime;
-
-                player.rb.AddTorque(oppositeForce, ForceMode.Acceleration);
-
                 //Add damping
                 player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
             }

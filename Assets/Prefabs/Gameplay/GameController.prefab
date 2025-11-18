@@ -227,9 +227,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CurrentGameplayState: 0
   TotalRounds: 3
-  SearchPhaseScene: SplitScreenTest
-  DestroyPhaseScene: DestroyArena_Demo
+  TotalPlayers: 2
+  SearchPhaseScene: SearchArena_Demo
+  DestroyPhaseScenes:
+  - DestroyArena_Demo
+  - DestroyArena_Demo2
+  - DestroyArena_Demo3
+  - DestroyArena_Demo4
   MenuScene: PlayerSelect
+  UserPrefab: {fileID: 1939062160538540586, guid: 3e38781a9f87fdc48a9c5bb3d8c44230, type: 3}
   PlayerPrefab: {fileID: 402451435888802419, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
   Search_OutroMagnetPrefab: {fileID: 3883973079015145485, guid: 150c86d69148a7a4eb3f9b185542f071, type: 3}
   Search_MaxTime: 5
@@ -281,6 +287,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5474641606798227045}
     m_Modifications:
+    - target: {fileID: 283603280328289609, guid: cfb4686073bdaf94f9049d31b8a4182f, type: 3}
+      propertyPath: m_fontSize
+      value: 136
+      objectReference: {fileID: 0}
+    - target: {fileID: 283603280328289609, guid: cfb4686073bdaf94f9049d31b8a4182f, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 136
+      objectReference: {fileID: 0}
     - target: {fileID: 6468979188068463383, guid: cfb4686073bdaf94f9049d31b8a4182f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -364,6 +378,10 @@ PrefabInstance:
     - target: {fileID: 8000776438751359131, guid: cfb4686073bdaf94f9049d31b8a4182f, type: 3}
       propertyPath: m_Name
       value: DestroyPhaseUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000776438751359131, guid: cfb4686073bdaf94f9049d31b8a4182f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -473,6 +491,14 @@ PrefabInstance:
     - target: {fileID: 1068237871870609951, guid: afa39b9006431cd47b623b89bda0fede, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4026329116714585292, guid: afa39b9006431cd47b623b89bda0fede, type: 3}
+      propertyPath: m_fontSize
+      value: 134
+      objectReference: {fileID: 0}
+    - target: {fileID: 4026329116714585292, guid: afa39b9006431cd47b623b89bda0fede, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 134
       objectReference: {fileID: 0}
     - target: {fileID: 8071843633538749391, guid: afa39b9006431cd47b623b89bda0fede, type: 3}
       propertyPath: m_Name

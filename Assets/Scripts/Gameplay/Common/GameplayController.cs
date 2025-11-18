@@ -47,12 +47,14 @@ public class GameplayController : MonoBehaviour
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;
     public int TotalRounds;
+    public int TotalPlayers;
     public string SearchPhaseScene;
     public string DestroyPhaseScene;
     public string MenuScene;
 
     [Space(5)]
     [Header("Prefab Settings")]
+    public GameObject UserPrefab;
     public GameObject PlayerPrefab;
     public SceneTransitionMagnet Search_OutroMagnetPrefab;
 
@@ -113,6 +115,15 @@ public class GameplayController : MonoBehaviour
         if (users.Count == 0)
         {
             users = FindObjectsByType<LocalUser>(FindObjectsSortMode.InstanceID).ToList();
+
+            // Debug - if no users can be found, create new ones
+            if (users.Count == 0)
+            {
+                for (int i = 0; i < TotalPlayers; i++)
+                {
+                    users.Add(Instantiate(UserPrefab).GetComponent<LocalUser>());
+                }
+            }
         }
         anim = GetComponentInChildren<Animator>();
         settings = FindFirstObjectByType<GameplaySettings>();

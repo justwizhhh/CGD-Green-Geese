@@ -329,7 +329,14 @@ public class GameplayController : MonoBehaviour
         UpdateRoundUI.Invoke(current_game_round);
         if (current_game_round > 1)
         {
-            Search_UI.UpdatePlayerIconText(current_player_score.IndexOf(current_player_score.Max()));
+            if (current_player_score.Distinct().Count() < 2)
+            {
+                Search_UI.UpdatePlayerIconText(current_player_score.IndexOf(current_player_score.Max()));
+            }
+            else
+            {
+                Search_UI.UpdatePlayerIconText(current_player_score.IndexOf(current_player_score.Max()));
+            }
         }
         anim.SetTrigger("SearchIntro");
 

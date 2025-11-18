@@ -70,7 +70,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             }
         }
 
-        damage_event.Invoke(attack.position, attack.direction);
+        damage_event.InvokeSafe(attack.position, attack.direction);
     }
 
     private void KnockbackPlayer(Attack attack)
@@ -114,7 +114,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private void Die()
     {
-        death_event.Invoke(transform.position);
+        death_event.InvokeSafe(transform.position);
 
         if (destroy_on_death)
             Destroy(gameObject);

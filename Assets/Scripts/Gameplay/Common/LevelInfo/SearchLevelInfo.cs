@@ -14,13 +14,21 @@ public class SearchLevelInfo : MonoBehaviour
     public List<Transform> PlayerSpawnPoints = new List<Transform>();
 
     [Space(15)]
-    public CinemachineCamera GameplayCamera;
-    public CinemachineTargetGroup GameplayCameraTargets;
+    [Header("Camera Settings")]
+    public CinemachineCamera GameplayCameraPrefab;
+    public CinemachineBrain GameplayCameraBrainPrefab;
+    public LayerMask Player1CameraMasks;
+    public LayerMask Player2CameraMasks;
+
+    [Space(10)]
     public CinemachineCamera OutroCamera;
+    public CinemachineBrain OutroCameraBrain;
+
+    [HideInInspector] public List<CinemachineCamera> cameras = new List<CinemachineCamera>();
+    [HideInInspector] public List<CinemachineBrain> brains = new List<CinemachineBrain>();
 
     public void InitialiseIntro(List<PlayerController> players)
     {
-        GameplayCamera.gameObject.SetActive(true);
         OutroCamera.gameObject.SetActive(false);
 
         for (int i = 0; i < players.Count; i++)
@@ -28,13 +36,52 @@ public class SearchLevelInfo : MonoBehaviour
             var player = players[i];
             player.transform.position = PlayerSpawnPoints[i].position;
             player.transform.rotation = PlayerSpawnPoints[i].rotation;
-            GameplayCameraTargets.AddMember(player.transform, 1, 1);
+
+            var new_cam = Instantiate(GameplayCameraPrefab);
+            new_cam.Target.TrackingTarget = player.transform;
+            new_cam.Target.LookAtTarget = player.transform;
+
+            var new_brain = Instantiate(GameplayCameraBrainPrefab);
+            if (i == 0)
+            {
+                // Player 1 camera
+                new_brain.ChannelMask = OutputChannels.Channel01;
+                new_cam.OutputChannel = OutputChannels.Channel01;
+                new_brain.OutputCamera.rect = new Rect(-0.5f, 0, 1, 1);
+            }
+            else
+            {
+                // Player 2 camera
+                new_brain.ChannelMask = OutputChannels.Channel02;
+                new_cam.OutputChannel = OutputChannels.Channel02;
+                new_brain.OutputCamera.rect = new Rect(0.5f, 0, 1, 1);
+                new_brain.GetComponent<AudioListener>().enabled = false;
+            }
+
+            cameras.Add(new_cam);
+            brains.Add(new_brain);
         }
+    }
+
+    public void EnableCameras()
+    {
+        foreach (CinemachineCamera cam in cameras)
+        {
+            cam.gameObject.SetActive(true);
+        }
+
+        OutroCamera.gameObject.SetActive(false);
+        OutroCameraBrain.gameObject.SetActive(false);
     }
 
     public void InitialiseOutro()
     {
-        GameplayCamera.gameObject.SetActive(false);
+        foreach (CinemachineBrain cam in brains)
+        {
+            cam.gameObject.SetActive(false);
+        }
+
         OutroCamera.gameObject.SetActive(true);
+        OutroCameraBrain.gameObject.SetActive(true);
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -15,12 +16,14 @@ public class InputConfigurator : MonoBehaviour
     [Space(10)]
     [Header("Menu Settings")]
     public List<PlayerSelectSlotUI> UserSlotsUI = new List<PlayerSelectSlotUI>();
+    public float UserInputDelay;
     public GameObject PlayerConfirmText;
     public string NextSceneName;
 
     [Space(10)]
     private List<LocalUser> user_inputs = new List<LocalUser>();
 
+    private bool is_input_allowed;
     private PlayerInputManager input_manager;
 
     private void Awake()
@@ -39,6 +42,8 @@ public class InputConfigurator : MonoBehaviour
         input_manager.onPlayerLeft += GetDisconnectedPlayer;
 
         InputSystem.onDeviceChange += CheckPlayerDevices;
+
+        StartCoroutine(DelayUserInput());
     }
 
     private void OnDisable()
@@ -108,15 +113,25 @@ public class InputConfigurator : MonoBehaviour
         }
     }
 
+    private IEnumerator DelayUserInput()
+    {
+        is_input_allowed = false;
+        yield return new WaitForSeconds(UserInputDelay);
+        is_input_allowed = true;
+    }
+
     private void Update()
     {
         // If all players are ready, player 1 can confirm to load the next scene
-        if (user_inputs.Count > 1)
+        if (is_input_allowed)
         {
-            if (user_inputs[0].MenuInput_Submit)
+            if (user_inputs.Count > 1)
             {
-                Debug.Log("Start game!");
-                SceneManager.LoadScene(NextSceneName);
+                if (user_inputs[0].MenuInput_Submit)
+                {
+                    Debug.Log("Start game!");
+                    SceneManager.LoadScene(NextSceneName);
+                }
             }
         }
     }

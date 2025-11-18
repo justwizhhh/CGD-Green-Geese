@@ -1,5 +1,7 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class DestroyPhaseUI : MonoBehaviour
@@ -13,6 +15,12 @@ public class DestroyPhaseUI : MonoBehaviour
     public TMP_Text TimerUI;
     public TMP_Text RoundUI;
 
+    [Space(10)]
+    public TMP_Text EndOfRoundPlayerUI;
+    public TMP_Text EndOfGamePlayerUI;
+
+    private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
+    private CinemachineCamera cam;
     private GameplayController gameplay;
 
     private void Awake()
@@ -24,12 +32,16 @@ public class DestroyPhaseUI : MonoBehaviour
     {
         gameplay.UpdateTimeUI.AddListener(UpdateTimeUI);
         gameplay.UpdateRoundUI.AddListener(UpdateRoundUI);
+        gameplay.RoundCompleted.AddListener(UpdateRoundCompletedUI);
+        gameplay.GameCompleted.AddListener(UpdateGameCompletedUI);
     }
 
     private void OnDisable()
     {
         gameplay.UpdateTimeUI.RemoveListener(UpdateTimeUI);
         gameplay.UpdateRoundUI.RemoveListener(UpdateRoundUI);
+        gameplay.RoundCompleted.RemoveListener(UpdateRoundCompletedUI);
+        gameplay.GameCompleted.RemoveListener(UpdateGameCompletedUI);
     }
 
     // ---------------------------
@@ -40,11 +52,17 @@ public class DestroyPhaseUI : MonoBehaviour
 
     private string GenerateTimeString(float time)
     {
-        float minutes = Mathf.FloorToInt(time / 60f);
-        float seconds = Mathf.FloorToInt(time % 60f);
-        float milliseconds = Mathf.FloorToInt((time * 100f) % 100f);
+        float seconds = Mathf.FloorToInt(time);
 
-        return string.Format("{0:00}:{1:00}:{2:00}", minutes, seconds, milliseconds);
+        return seconds.ToString().PadLeft(2, '0');
+    }
+
+    public void GetNewCameras(List<CinemachineBrain> cameras)
+    {
+        for (int i = 0; i < cameras.Count; i++)
+        {
+            player_icons[i].AssignCamera(cameras[i]);
+        }
     }
 
     // ---------------------------
@@ -57,7 +75,7 @@ public class DestroyPhaseUI : MonoBehaviour
     {
         if (new_time <= 0)
         {
-            TimerUI.text = "00:00:00";
+            TimerUI.text = "00";
         }
         else
         {
@@ -68,5 +86,46 @@ public class DestroyPhaseUI : MonoBehaviour
     private void UpdateRoundUI(int new_round)
     {
         RoundUI.text = new_round.ToString();
+    }
+
+    public void EnablePlayerIcons()
+    {
+        player_icons = transform.parent.GetComponentsInChildren<PlayerIconUI>(true).ToList();
+        foreach (PlayerIconUI icon in player_icons)
+        {
+            icon.gameObject.SetActive(true);
+        }
+    }
+
+    public void DisablePlayerIcons()
+    {
+        foreach (PlayerIconUI icon in player_icons)
+        {
+            icon.gameObject.SetActive(false);
+        }
+    }
+
+    private void UpdateRoundCompletedUI(int winning_player)
+    {
+        if (winning_player == -1)
+        {
+            EndOfRoundPlayerUI.text = "No contest...";
+        }
+        else
+        {
+            EndOfRoundPlayerUI.text = "Player " + winning_player.ToString() + " is defeated!";
+        }
+    }
+
+    private void UpdateGameCompletedUI(int winning_player)
+    {
+        if (winning_player == -1)
+        {
+            EndOfGamePlayerUI.text = "It's... a draw!?";
+        }
+        else
+        {
+            EndOfGamePlayerUI.text = "Player " + winning_player.ToString() + " wins!!!";
+        }
     }
 }

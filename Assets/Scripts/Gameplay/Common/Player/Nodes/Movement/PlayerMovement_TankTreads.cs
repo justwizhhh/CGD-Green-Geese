@@ -22,7 +22,7 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
 
             float targetAngleDifference = Quaternion.Angle(player.rb.rotation, targetTankRotation);
 
-            if (targetAngleDifference > 3f)
+            if (targetAngleDifference > 3f && targetAngleDifference < 160) // Allow for reverse / forward
             {
                 //Calculate rotation direction god I hate quaternions so much
                 Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetTankRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
@@ -46,6 +46,9 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
             // TO DO ADD BACKWARDS CABALITIES WHEN INPUT PERFECTLY BACKWARD
 
             Vector3 forward = player.transform.forward * input.magnitude;
+
+            if (targetAngleDifference > 160)
+                forward *= -1;
 
             if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)
             {

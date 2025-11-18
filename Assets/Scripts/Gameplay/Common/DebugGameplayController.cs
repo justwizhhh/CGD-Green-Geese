@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
-using Unity.Properties;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -20,7 +19,7 @@ public class DebugGameplayController : MonoBehaviour
     public CinemachineTargetGroup CameraTargets;
 
     public bool DEMO_IsInCombatMode;
-    
+
     private List<LocalUser> users = new List<LocalUser>();
     private List<PlayerController> players = new List<PlayerController>();
 
@@ -32,22 +31,26 @@ public class DebugGameplayController : MonoBehaviour
     private void Start()
     {
         // Assign every user a player character to take control of
-        for (int i =0; i < users.Count; i++) 
+        for (int i = 0; i < users.Count; i++)
         {
             SceneManager.MoveGameObjectToScene(users[i].gameObject, SceneManager.GetActiveScene());
 
             users[i].SwitchActionMap("Gameplay");
-            
+
             PlayerController new_player = Instantiate(PlayerPrefab, users[i].transform).GetComponent<PlayerController>();
+
+            new_player.GetComponent<PlayerHealth>().CanReceiveDamage = true;
+            new_player.GetComponent<PlayerHealth>().CanReceiveKnockback = true;
+
             if (i <= 2)
             {
                 new_player._owner = (Owner)(i + 1);
             }
 
-            if (PlayerSpawnPoints.Length <= i) 
+            if (PlayerSpawnPoints.Length <= i)
             {
                 //panic and use 000
-                new_player.transform.position = PlayerSpawnPoints[0].position + new Vector3(0,10,0);
+                new_player.transform.position = PlayerSpawnPoints[0].position + new Vector3(0, 10, 0);
             }
             else
                 new_player.transform.position = PlayerSpawnPoints[i].position;

@@ -231,7 +231,35 @@ MonoBehaviour:
     _PersistentCalls: []
   major_damage_threshold: 20
   major_damage_event:
-    _PersistentCalls: []
+    _PersistentCalls:
+    - _Target: {fileID: 1245187826413917324}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 6936023857742775488}
+      _MemberName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 9181512949597827578}
+      _MemberName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 1
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 4573782563872734517}
+      _MemberName: Play
+      _PersistentArguments: []
   death_event:
     _PersistentCalls:
     - _Target: {fileID: 459575719426113604}
@@ -1274,8 +1302,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0736a5a2eb9024e4b986cf8506362cd7, type: 3}
+--- !u!198 &4573782563872734517 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5008942321474575018, guid: 0736a5a2eb9024e4b986cf8506362cd7, type: 3}
+  m_PrefabInstance: {fileID: 8861396878897178527}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8539796597408021910 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 898875222238943753, guid: 0736a5a2eb9024e4b986cf8506362cd7, type: 3}
+  m_PrefabInstance: {fileID: 8861396878897178527}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9181512949597827578 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 401181982564193893, guid: 0736a5a2eb9024e4b986cf8506362cd7, type: 3}
   m_PrefabInstance: {fileID: 8861396878897178527}
   m_PrefabAsset: {fileID: 0}

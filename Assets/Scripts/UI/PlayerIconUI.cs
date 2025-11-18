@@ -13,6 +13,8 @@ public class PlayerIconUI : MonoBehaviour
 
     public float VerticalOffset;
 
+    private string player_text_cache;
+
     private PlayerController assigned_player;
     private CinemachineBrain assigned_camera;
     private TMP_Text text;
@@ -28,13 +30,27 @@ public class PlayerIconUI : MonoBehaviour
         assigned_player = FindObjectsByType<PlayerController>(FindObjectsSortMode.None).ToList().
             Find(x => x.user.input.user.index == player_id - 1);
 
-        text.text = "P" + player_id.ToString();
+        text.text = "Player " + player_id.ToString();
+        player_text_cache = text.text;
     }
 
     // Change which camera will the UI icon be displayed on
     public void AssignCamera(CinemachineBrain camera)
     {
         assigned_camera = camera;
+    }
+
+    public void UpdateWinningPlayer(bool is_winning)
+    {
+        if (is_winning)
+        {
+            // TO-DO: replace with something fancier, maybe crown UI image gets enabled/disabled?
+            text.text = player_text_cache + " is winning!";
+        }
+        else
+        {
+            text.text = player_text_cache;
+        }
     }
 
     public void Update()

@@ -112,4 +112,19 @@ public class SearchPhaseUI : MonoBehaviour
             icon.gameObject.SetActive(false);
         }
     }
+
+    public void UpdatePlayerIconText(int winning_player_id)
+    {
+        for (int i = 0; i < player_icons.Count; i++)
+        {
+            if (winning_player_id == i)
+            {
+                player_icons[i].UpdateWinningPlayer(true);
+            }
+            else
+            {
+                player_icons[i].UpdateWinningPlayer(false);
+            }
+        }
+    }
 }

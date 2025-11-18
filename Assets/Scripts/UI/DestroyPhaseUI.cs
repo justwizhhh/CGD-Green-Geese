@@ -107,7 +107,6 @@ public class DestroyPhaseUI : MonoBehaviour
 
     private void UpdateRoundCompletedUI(int winning_player)
     {
-        Debug.Log("Blahhh");
         if (winning_player == -1)
         {
             EndOfRoundPlayerUI.text = "No contest...";

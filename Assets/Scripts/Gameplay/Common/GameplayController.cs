@@ -273,6 +273,10 @@ public class GameplayController : MonoBehaviour
         Search_UI.EnablePlayerIcons();
         Search_UI.GetNewCameras(search_level_info.brains);
         UpdateRoundUI.Invoke(current_game_round);
+        if (current_game_round > 1)
+        {
+            Search_UI.UpdatePlayerIconText(current_player_score.IndexOf(current_player_score.Max()));
+        }
         anim.SetTrigger("SearchIntro");
 
         CurrentGameplayState = GameplayStates.Search;

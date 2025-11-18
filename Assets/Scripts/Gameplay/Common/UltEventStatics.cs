@@ -7,4 +7,9 @@ public class UltEventStatics
     {
         SceneManager.MoveGameObjectToScene(go, SceneManager.GetActiveScene());
     }
+
+    public static void DebugLog(string msg)
+    {
+        Debug.Log(msg);
+    }
 }

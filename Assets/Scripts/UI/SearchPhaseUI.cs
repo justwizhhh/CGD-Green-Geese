@@ -56,7 +56,7 @@ public class SearchPhaseUI : MonoBehaviour
 
     public void GetNewCameras(List<CinemachineBrain> cameras)
     {
-        for (int i = 0; i < cameras.Count; i++)
+        for (int i = 0; i < player_icons.Count; i++)
         {
             player_icons[i].AssignCamera(cameras[i]);
         }
@@ -90,7 +90,7 @@ public class SearchPhaseUI : MonoBehaviour
         for (int i = 0; i < players_count; i++)
         {
             var new_icon = Instantiate(PlayerIconUIPrefab, transform.parent);
-            new_icon.AssignPlayer(i + 1, player_cameras[i]);
+            new_icon.AssignPlayer(i + 1, player_cameras[players_count - i - 1]);
 
             player_icons.Add(new_icon);
         }

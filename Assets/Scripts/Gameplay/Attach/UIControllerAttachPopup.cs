@@ -7,15 +7,21 @@ public class UIControllerAttachPopup : MonoBehaviour
     [SerializeField] private Slider[] sliders;
     [SerializeField] private Vector3 positionOffset = new Vector3(0,1,0);
 
+    private Transform target_camera;
+
+    private void OnEnable()
+    {
+        target_camera = GetComponentInParent<PlayerController>().cam;
+    }
 
     private void LateUpdate()
     {
         if (boundObject == null)
             return;
         transform.position = boundObject.position + positionOffset;
-        if (Camera.main != null)
+        if (target_camera != null)
         {
-            transform.LookAt(Camera.main.transform.position);
+            transform.LookAt(target_camera.position);
         }
     }
 

@@ -38,6 +38,7 @@ public class SearchLevelInfo : MonoBehaviour
             player.transform.rotation = PlayerSpawnPoints[i].rotation;
 
             var new_cam = Instantiate(GameplayCameraPrefab);
+            player.AssignCamera(new_cam.transform);
             new_cam.Target.TrackingTarget = player.transform;
             new_cam.Target.LookAtTarget = player.transform;
 

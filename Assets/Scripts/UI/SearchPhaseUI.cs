@@ -1,5 +1,9 @@
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SearchPhaseUI : MonoBehaviour
 {
@@ -12,6 +16,10 @@ public class SearchPhaseUI : MonoBehaviour
     public TMP_Text TimerUI;
     public TMP_Text RoundUI;
 
+    [Space(10)]
+    public PlayerIconUI PlayerIconUIPrefab;
+
+    private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
     private GameplayController gameplay;
 
     private void Awake()
@@ -23,12 +31,14 @@ public class SearchPhaseUI : MonoBehaviour
     {
         gameplay.UpdateTimeUI.AddListener(UpdateTimeUI);
         gameplay.UpdateRoundUI.AddListener(UpdateRoundUI);
+        gameplay.PlayersLoaded.AddListener(CreatePlayerIconUI);
     }
 
     private void OnDisable()
     {
         gameplay.UpdateTimeUI.RemoveListener(UpdateTimeUI);
         gameplay.UpdateRoundUI.RemoveListener(UpdateRoundUI);
+        gameplay.PlayersLoaded.RemoveListener(CreatePlayerIconUI);
     }
 
     // ---------------------------
@@ -39,11 +49,17 @@ public class SearchPhaseUI : MonoBehaviour
 
     private string GenerateTimeString(float time)
     {
-        float minutes = Mathf.FloorToInt(time / 60f);
-        float seconds = Mathf.FloorToInt(time % 60f);
-        float milliseconds = Mathf.FloorToInt((time * 100f) % 100f);
+        float seconds = Mathf.FloorToInt(time);
 
-        return string.Format("{0:00}:{1:00}:{2:00}", minutes, seconds, milliseconds);
+        return seconds.ToString().PadLeft(2, '0');
+    }
+
+    public void GetNewCameras(List<CinemachineBrain> cameras)
+    {
+        for (int i = 0; i < cameras.Count; i++)
+        {
+            player_icons[i].AssignCamera(cameras[i]);
+        }
     }
 
     // ---------------------------
@@ -56,7 +72,7 @@ public class SearchPhaseUI : MonoBehaviour
     {
         if (new_time <= 0)
         {
-            TimerUI.text = "00:00:00";
+            TimerUI.text = "00";
         }
         else
         {
@@ -67,5 +83,48 @@ public class SearchPhaseUI : MonoBehaviour
     private void UpdateRoundUI(int new_round)
     {
         RoundUI.text = new_round.ToString();
+    }
+
+    private void CreatePlayerIconUI(int players_count, List<CinemachineCamera> player_cameras)
+    {
+        for (int i = 0; i < players_count; i++)
+        {
+            var new_icon = Instantiate(PlayerIconUIPrefab, transform.parent);
+            new_icon.AssignPlayer(i + 1, player_cameras[i]);
+
+            player_icons.Add(new_icon);
+        }
+    }
+
+    public void EnablePlayerIcons()
+    {
+        player_icons = transform.parent.GetComponentsInChildren<PlayerIconUI>(true).ToList();
+        foreach (PlayerIconUI icon in player_icons)
+        {
+            icon.gameObject.SetActive(true);
+        }
+    }
+
+    public void DisablePlayerIcons()
+    {
+        foreach (PlayerIconUI icon in player_icons)
+        {
+            icon.gameObject.SetActive(false);
+        }
+    }
+
+    public void UpdatePlayerIconText(int winning_player_id)
+    {
+        for (int i = 0; i < player_icons.Count; i++)
+        {
+            if (winning_player_id == i)
+            {
+                player_icons[i].UpdateWinningPlayer(true);
+            }
+            else
+            {
+                player_icons[i].UpdateWinningPlayer(false);
+            }
+        }
     }
 }

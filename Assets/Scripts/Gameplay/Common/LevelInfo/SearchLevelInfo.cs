@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -56,7 +55,7 @@ public class SearchLevelInfo : MonoBehaviour
                 new_brain.ChannelMask = OutputChannels.Channel02;
                 new_cam.OutputChannel = OutputChannels.Channel02;
                 new_brain.OutputCamera.rect = new Rect(0.5f, 0, 1, 1);
-                new_brain.GetComponent<AudioListener>().enabled = false;
+                //new_brain.GetComponent<AudioListener>().enabled = false;
             }
 
             cameras.Add(new_cam);

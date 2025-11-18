@@ -1,4 +1,3 @@
-using JetBrains.Annotations;
 using UnityEngine;
 
 public class DamageTrigger : MonoBehaviour, ITeamReciever
@@ -6,6 +5,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
 
+    [SerializeField] private FMODUnity.EventReference impactEvent;
     [SerializeField] private float damage;
 
     private Owner currentTeam;
@@ -26,6 +26,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 owner = _Owner
             };
             attackReciever.TakeDamage(attack);
+            FMODUnity.RuntimeManager.PlayOneShot(impactEvent, Camera.main.transform.position);
         }
     }
 }

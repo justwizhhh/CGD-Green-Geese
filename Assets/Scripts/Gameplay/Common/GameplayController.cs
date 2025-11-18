@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
@@ -44,7 +45,7 @@ public class GameplayController : MonoBehaviour
     public DestroyPhaseUI Destroy_UI;
 
     // Events
-    [HideInInspector] public UnityEvent<int> PlayersLoaded = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int, List<CinemachineCamera>> PlayersLoaded = new UnityEvent<int, List<CinemachineCamera>>();
     [HideInInspector] public UnityEvent<int> RoundCompleted = new UnityEvent<int>();
     [HideInInspector] public UnityEvent<int> GameCompleted = new UnityEvent<int>();
     private UnityAction TransitionComplete;
@@ -78,7 +79,7 @@ public class GameplayController : MonoBehaviour
     {
         if (users.Count == 0)
         {
-            users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+            users = FindObjectsByType<LocalUser>(FindObjectsSortMode.InstanceID).ToList();
         }
         anim = GetComponentInChildren<Animator>();
         settings = FindFirstObjectByType<GameplaySettings>();
@@ -134,8 +135,11 @@ public class GameplayController : MonoBehaviour
             players.Add(new_player);
             current_player_score.Add(0);
         }
+    }
 
-        PlayersLoaded.Invoke(players.Count);
+    private void CreatePlayerIconsUI()
+    {
+        PlayersLoaded.Invoke(players.Count, search_level_info.cameras);
     }
 
     // Pool all of the magnet objects that will pick up the players at the end of Search
@@ -254,22 +258,22 @@ public class GameplayController : MonoBehaviour
         current_game_time = Search_MaxTime;
         current_game_round++;
         is_phase_transitioning = false;
-        search_level_info.GameplayCamera.gameObject.SetActive(true);
-        search_level_info.OutroCamera.gameObject.SetActive(false);
+        search_level_info.EnableCameras();
 
         // Object updates
         EnableAllPlayers();
         PlayerInvincibilityOn();
         search_level_info.InitialiseIntro(players);
+        CreatePlayerIconsUI();
         CreateOutroMagnets();
 
         // UI updates
         Destroy_UI.gameObject.SetActive(false);
         Search_UI.gameObject.SetActive(true);
         Search_UI.EnablePlayerIcons();
-        Search_UI.GetNewCameras(search_level_info.GameplayCameraBrains);
+        Search_UI.GetNewCameras(search_level_info.brains);
         UpdateRoundUI.Invoke(current_game_round);
-        anim.SetTrigger("FadeIn");
+        anim.SetTrigger("SearchIntro");
 
         CurrentGameplayState = GameplayStates.Search;
         SceneManager.sceneLoaded -= Search_OnSceneLoad;
@@ -317,8 +321,7 @@ public class GameplayController : MonoBehaviour
 
         // Data/variable updates
         current_game_time = Destroy_MaxTime;
-        is_phase_transitioning = false;
-        EnableAllPlayers();
+        DisableAllPlayers();
         PlayerInvincibilityOff();
         destroy_level_info.InitialiseIntro(players);
 
@@ -328,7 +331,8 @@ public class GameplayController : MonoBehaviour
         Destroy_UI.EnablePlayerIcons();
         Destroy_UI.GetNewCameras(destroy_level_info.GameplayCameraBrains);
         UpdateRoundUI.Invoke(current_game_round);
-        anim.SetTrigger("FadeIn");
+        TransitionComplete = EnableAllPlayers;
+        anim.SetTrigger("DestroyIntro");
 
         // UI updates
         CurrentGameplayState = GameplayStates.Destroy;
@@ -349,15 +353,29 @@ public class GameplayController : MonoBehaviour
         // Boot player back to titlescreen if all rounds have been completed
         if (current_game_round >= TotalRounds)
         {
-            int winning_player = current_player_score.IndexOf(current_player_score.Max()) + 1;
-            GameCompleted.Invoke(winning_player);
+            if (current_player_score.Distinct().Count() < 2)
+            {
+                GameCompleted.Invoke(-1);
+            }
+            else
+            {
+                int winning_player = current_player_score.IndexOf(current_player_score.Max()) + 1;
+                GameCompleted.Invoke(winning_player);
+            }
 
             TransitionComplete = EndGameTransition;
             anim.SetTrigger("GameOver");
         }
         else
         {
-            RoundCompleted.Invoke(defeated_player_id + 1);
+            if (defeated_player_id == -1)
+            {
+                RoundCompleted.Invoke(defeated_player_id);
+            }
+            else
+            {
+                RoundCompleted.Invoke(defeated_player_id + 1);
+            }
 
             TransitionComplete = Search_IntroTransition;
             anim.SetTrigger("DestroyOutro");
@@ -384,6 +402,7 @@ public class GameplayController : MonoBehaviour
 
     public void EnableAllPlayers()
     {
+        is_phase_transitioning = false;
         foreach (PlayerController player in players)
         {
             player.IsActive = true;

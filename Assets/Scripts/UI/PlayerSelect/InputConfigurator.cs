@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -25,10 +24,13 @@ public class InputConfigurator : MonoBehaviour
 
     private bool is_input_allowed;
     private PlayerInputManager input_manager;
+    private Scene local_scene;
+    private IEnumerator currentLoad;
 
     private void Awake()
     {
         input_manager = GetComponent<PlayerInputManager>();
+        local_scene = SceneManager.GetActiveScene();
     }
 
     private void Start()
@@ -129,10 +131,32 @@ public class InputConfigurator : MonoBehaviour
             {
                 if (user_inputs[0].MenuInput_Submit)
                 {
-                    Debug.Log("Start game!");
-                    SceneManager.LoadScene(NextSceneName);
+                    if (currentLoad == null)
+                    {
+                        Debug.Log("Start game!");
+                        currentLoad = StartGame();
+                        StartCoroutine(currentLoad);
+                    }
                 }
             }
         }
+    }
+
+    public IEnumerator StartGame()
+    {
+        LoadSceneParameters loadParams = new LoadSceneParameters
+        {
+            loadSceneMode = LoadSceneMode.Additive
+        };
+        yield return SceneManager.LoadSceneAsync(NextSceneName, loadParams);
+
+        Scene new_scene = SceneManager.GetSceneByName(NextSceneName);
+
+        foreach (LocalUser user in user_inputs)
+        {
+            SceneManager.MoveGameObjectToScene(user.gameObject, new_scene);
+        }
+
+        yield return SceneManager.UnloadSceneAsync(local_scene);
     }
 }

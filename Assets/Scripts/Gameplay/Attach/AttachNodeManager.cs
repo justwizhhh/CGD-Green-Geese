@@ -98,9 +98,10 @@ public class AttachNodeManager : MonoBehaviour
         DisableAllUI();
 
         CheckForStartingParts(movementAttachPoint, AttachPoint.Movement);
-        CheckForStartingParts(attackAttachPoints[0], AttachPoint.Weapon1);
-        CheckForStartingParts(attackAttachPoints[1], AttachPoint.Weapon2);
-        CheckForStartingParts(attackAttachPoints[2], AttachPoint.Weapon3);
+        CheckForStartingParts(attackAttachPoints[0], AttachPoint.Weapon0);
+        CheckForStartingParts(attackAttachPoints[1], AttachPoint.Weapon1);
+        CheckForStartingParts(attackAttachPoints[2], AttachPoint.Weapon2);
+        CheckForStartingParts(attackAttachPoints[3], AttachPoint.Weapon3);
 
     }
 
@@ -156,6 +157,7 @@ public class AttachNodeManager : MonoBehaviour
         }
         else // Is weapon
         {
+            oldNode.enabled = false;
             oldNode.transform.parent = null;
             oldNode.transform.position = discardPoint.position;
             ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);

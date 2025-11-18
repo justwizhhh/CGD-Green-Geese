@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BasePlayerNode : MonoBehaviour
 {
@@ -45,6 +46,12 @@ public class BasePlayerNode : MonoBehaviour
 
     public virtual void OnNodeDetatch()
     {
+        //Check if in don't destroy scene
+        if (gameObject.scene.name == "DontDestroyOnLoad")
+        {
+            SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+        }
+
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {

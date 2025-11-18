@@ -86,7 +86,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             //die
             Die();
         }
-        else if (current_health < major_damage_threshold)
+        else if (current_health <= major_damage_threshold)
         {
             if (!major_damage_event_triggered)
             {
@@ -94,7 +94,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 major_damage_event_triggered = true;
             }
         }
-        else if (current_health < minor_damage_threshold)
+        else if (current_health <= minor_damage_threshold)
         {
             if (!minor_damage_event_triggered)
             {
@@ -102,7 +102,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 minor_damage_event_triggered = true;
             }
         }
-        else if (current_health < signs_of_damage_threshold)
+        else if (current_health <= signs_of_damage_threshold)
         {
             if (!signs_of_damage_event_triggered)
             {

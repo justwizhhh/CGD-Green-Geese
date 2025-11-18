@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -77,7 +76,7 @@ public class GameplayController : MonoBehaviour
         }
         anim = GetComponentInChildren<Animator>();
         settings = FindFirstObjectByType<GameplaySettings>();
-        
+
         DontDestroyOnLoad(gameObject);
     }
 
@@ -116,7 +115,7 @@ public class GameplayController : MonoBehaviour
             user.SwitchActionMap("Gameplay");
 
             PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
-            
+
             // Assign player number
             if (i <= 2)
             {
@@ -152,7 +151,6 @@ public class GameplayController : MonoBehaviour
                     if (search_level_info != null)
                     {
                         current_game_time -= Time.deltaTime;
-                        Debug.Log(players[0].rb.linearVelocity);
                         if (current_game_time <= 0)
                         {
                             Search_OutroTransition();
@@ -250,7 +248,7 @@ public class GameplayController : MonoBehaviour
         is_phase_transitioning = true;
         DisableAllPlayers();
         search_level_info.InitialiseOutro();
-        
+
         foreach (SceneTransitionMagnet magnet in outro_magnets)
         {
             magnet.gameObject.SetActive(true);
@@ -301,7 +299,7 @@ public class GameplayController : MonoBehaviour
         is_phase_transitioning = true;
         DisableAllPlayers();
         destroy_level_info.InitialiseOutro();
-        
+
         Debug.Log("Destroy phase ENDED");
 
         // Boot player back to titlescreen if all rounds have been completed

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2564341119359932417}
   - component: {fileID: 4655213722590984829}
   - component: {fileID: 8213795869665902013}
+  - component: {fileID: 5023236120303517353}
   m_Layer: 7
   m_Name: Donker
   m_TagString: Untagged
@@ -129,7 +130,28 @@ MonoBehaviour:
       Data3: -857238357
       Data4: 937052607
     Path: event:/Placeholder
-  damage: 100
+  damage: 5
+--- !u!65 &5023236120303517353
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373676935876576898}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 1
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.1, y: 2.1, z: 2.1}
+  m_Center: {x: 0, y: -0.0000009536743, z: 0}
 --- !u!1 &3146931842654007262
 GameObject:
   m_ObjectHideFlags: 0
@@ -143,7 +165,6 @@ GameObject:
   - component: {fileID: 2090275619639025778}
   - component: {fileID: 1660752797187340105}
   - component: {fileID: 3759582359604519739}
-  - component: {fileID: 5007216415384144125}
   m_Layer: 7
   m_Name: HammerCompleteV2
   m_TagString: Untagged
@@ -204,7 +225,7 @@ MonoBehaviour:
   AttackAnim: {fileID: 1660752797187340105}
   ouchyTrigger: {fileID: 8213795869665902013}
   attackDuration: 0.3
-  coolDownDuration: 2
+  coolDownDuration: 1
 --- !u!95 &1660752797187340105
 Animator:
   serializedVersion: 7
@@ -254,23 +275,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &5007216415384144125
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3146931842654007262}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b0cb1bcc67a8c144cb69a9b8308dfc12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nodeData: {fileID: 0}
-  AttackAnim: {fileID: 0}
-  ouchyTrigger: {fileID: 0}
-  attackDuration: 0
-  coolDownDuration: 0
 --- !u!1 &6311100662608335170
 GameObject:
   m_ObjectHideFlags: 0

@@ -26,7 +26,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 owner = _Owner
             };
             attackReciever.TakeDamage(attack);
-            FMODUnity.RuntimeManager.PlayOneShot(impactEvent, Camera.main.transform.position);
+            FMODUnity.RuntimeManager.PlayOneShot(impactEvent, attack.position);
         }
     }
 }

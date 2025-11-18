@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -38,8 +37,6 @@ public class LocalUser : MonoBehaviour
         {
             input.actions.Enable();
         }
-
-        DontDestroyOnLoad(gameObject);
     }
 
     public void SwitchActionMap(string action_map_name)
@@ -108,17 +105,17 @@ public class LocalUser : MonoBehaviour
         OnFaceButtonPressed?.Invoke(3, value.isPressed);
     }
 
-    public void OnAttachBodyRight(InputValue value) 
+    public void OnAttachBodyRight(InputValue value)
     {
         GameplayInput_rightBody = value.isPressed;
     }
 
-    public void OnAttachBodyLeft(InputValue value) 
+    public void OnAttachBodyLeft(InputValue value)
     {
         GameplayInput_leftBody = value.isPressed;
     }
 
-    public void OnAttachMovement(InputValue value) 
+    public void OnAttachMovement(InputValue value)
     {
         GameplayInput_movementDown = value.isPressed;
     }

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -21,6 +20,29 @@ public class GameplayController : MonoBehaviour
         Destroy,
         Inactive // This state is enabled during UI transitions, or when the game is over
     }
+
+    public static GameplayController instance;
+
+    public static Scene GetCurrentScene()
+    {
+        return instance.GetActiveScene;
+    }
+
+    public Scene GetActiveScene
+    {
+        get
+        {
+            switch (CurrentGameplayState)
+            {
+                case GameplayStates.Search:
+                    return SceneManager.GetSceneByName(SearchPhaseScene);
+                case GameplayStates.Destroy:
+                    return SceneManager.GetSceneByName(DestroyPhaseScene);
+            }
+            return SceneManager.GetSceneByName(MenuScene); // This is probably bad!
+        }
+    }
+
 
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;
@@ -77,14 +99,23 @@ public class GameplayController : MonoBehaviour
 
     private void Awake()
     {
+        if (instance != null)
+        {
+            //PANIC THERE SHOULDNT BE 2!!!
+            Debug.LogError("OH NO THERE IS 2 GAMEPLAY CONTROLLERS PANIC!!!");
+            Destroy(gameObject);
+        }
+        else
+        {
+            instance = this;
+        }
+
         if (users.Count == 0)
         {
             users = FindObjectsByType<LocalUser>(FindObjectsSortMode.InstanceID).ToList();
         }
         anim = GetComponentInChildren<Animator>();
         settings = FindFirstObjectByType<GameplaySettings>();
-        
-        DontDestroyOnLoad(gameObject);
     }
 
     private void Start()
@@ -125,7 +156,7 @@ public class GameplayController : MonoBehaviour
             user.SwitchActionMap("Gameplay");
 
             PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
-            
+
             // Assign player number
             if (i <= 2)
             {
@@ -241,17 +272,28 @@ public class GameplayController : MonoBehaviour
     }
 
     // Start of the Search phase
-    private void Search_IntroTransition()
+    public void Search_IntroTransition()
     {
         Debug.Log("Search phase STARTED");
 
-        SceneManager.LoadScene(SearchPhaseScene);
-        SceneManager.sceneLoaded += Search_OnSceneLoad;
+        AsyncOperation loadOp = SceneManager.LoadSceneAsync(SearchPhaseScene, LoadSceneMode.Additive);
+        loadOp.completed += Search_OnSceneLoad;
+
+
+        if (SceneManager.GetSceneByName(DestroyPhaseScene).isLoaded)
+        {
+            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+        }
     }
 
     // Setting up the scene at the start of the Search phase
-    private void Search_OnSceneLoad(Scene scene, LoadSceneMode mode)
+    private void Search_OnSceneLoad(AsyncOperation operation)
     {
+
+        CurrentGameplayState = GameplayStates.Search;
+
+        SceneManager.SetActiveScene(GetActiveScene);
+
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
         // Data/variable updates
@@ -267,6 +309,7 @@ public class GameplayController : MonoBehaviour
         CreatePlayerIconsUI();
         CreateOutroMagnets();
 
+
         // UI updates
         Destroy_UI.gameObject.SetActive(false);
         Search_UI.gameObject.SetActive(true);
@@ -279,8 +322,6 @@ public class GameplayController : MonoBehaviour
         }
         anim.SetTrigger("SearchIntro");
 
-        CurrentGameplayState = GameplayStates.Search;
-        SceneManager.sceneLoaded -= Search_OnSceneLoad;
     }
 
     // End of the Search phase
@@ -291,7 +332,7 @@ public class GameplayController : MonoBehaviour
         is_phase_transitioning = true;
         DisableAllPlayers();
         search_level_info.InitialiseOutro();
-        
+
         foreach (SceneTransitionMagnet magnet in outro_magnets)
         {
             magnet.gameObject.SetActive(true);
@@ -305,7 +346,7 @@ public class GameplayController : MonoBehaviour
     }
 
     // Start of the Destroy phase
-    private void Destroy_IntroTransition()
+    public void Destroy_IntroTransition()
     {
         Debug.Log("Destroy phase STARTED");
 
@@ -314,13 +355,23 @@ public class GameplayController : MonoBehaviour
             magnet.DisablePull();
         }
 
-        SceneManager.LoadScene(DestroyPhaseScene);
-        SceneManager.sceneLoaded += Destroy_OnSceneLoad;
+        AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
+        loadOP.completed += Destroy_OnSceneLoad;
+
+        if (SceneManager.GetSceneByName(SearchPhaseScene) != null)
+        {
+            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+        }
     }
 
     // Setting up the scene for the start of the Destroy phase
-    private void Destroy_OnSceneLoad(Scene scene, LoadSceneMode mode)
+    private void Destroy_OnSceneLoad(AsyncOperation operation)
     {
+        // UI updates
+        CurrentGameplayState = GameplayStates.Destroy;
+
+        SceneManager.SetActiveScene(GetActiveScene);
+
         destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
 
         // Data/variable updates
@@ -338,9 +389,6 @@ public class GameplayController : MonoBehaviour
         TransitionComplete = EnableAllPlayers;
         anim.SetTrigger("DestroyIntro");
 
-        // UI updates
-        CurrentGameplayState = GameplayStates.Destroy;
-        SceneManager.sceneLoaded -= Destroy_OnSceneLoad;
     }
 
     // End of the Destroy phase

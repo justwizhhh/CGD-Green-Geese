@@ -46,10 +46,10 @@ public class BasePlayerNode : MonoBehaviour
 
     public virtual void OnNodeDetatch()
     {
-        //Check if in don't destroy scene
-        if (gameObject.scene.name == "DontDestroyOnLoad")
+        //Check if in any gameplay scene and move to active scene
+        if (gameObject.scene.buildIndex != -1)
         {
-            SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+            SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
         }
 
         Rigidbody rb = GetComponent<Rigidbody>();

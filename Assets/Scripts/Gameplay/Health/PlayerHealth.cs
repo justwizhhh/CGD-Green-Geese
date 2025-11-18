@@ -88,7 +88,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         }
         else if (current_health < major_damage_threshold)
         {
-            if (major_damage_event_triggered)
+            if (!major_damage_event_triggered)
             {
                 major_damage_event?.Invoke();
                 major_damage_event_triggered = true;
@@ -96,7 +96,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         }
         else if (current_health < minor_damage_threshold)
         {
-            if (minor_damage_event_triggered)
+            if (!minor_damage_event_triggered)
             {
                 minor_damage_event?.Invoke();
                 minor_damage_event_triggered = true;
@@ -104,7 +104,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         }
         else if (current_health < signs_of_damage_threshold)
         {
-            if (signs_of_damage_event_triggered)
+            if (!signs_of_damage_event_triggered)
             {
                 signs_of_damage_event?.Invoke();
                 signs_of_damage_event_triggered = true;

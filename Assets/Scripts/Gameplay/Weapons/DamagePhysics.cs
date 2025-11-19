@@ -53,7 +53,8 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
             direction = normal,
             owner = team_owner,
             position = contactPosition,
-        }
+            soundPath = BallSound.Guid
+        };
 
         foreach (IAttackReciever reciever in recievers) 
         {

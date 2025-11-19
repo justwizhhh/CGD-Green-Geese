@@ -13,6 +13,10 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     [Range(0,1)]
     [SerializeField] private float damage_velocity = 3;
 
+    [Space]
+    [Header("Audio")]
+    [SerializeField] FMODUnity.EventReference BallSound;
+
     public Owner _Owner { get => team_owner; set => team_owner = value; }
 
     private void OnCollisionEnter(Collision collision)
@@ -48,8 +52,8 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
             damage = damage,
             direction = normal,
             owner = team_owner,
-            position = contactPosition
-        };
+            position = contactPosition,
+        }
 
         foreach (IAttackReciever reciever in recievers) 
         {

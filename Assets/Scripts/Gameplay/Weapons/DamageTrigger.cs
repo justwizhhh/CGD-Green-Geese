@@ -1,3 +1,6 @@
+using JetBrains.Annotations;
+using System.Xml.Serialization;
+
 using UnityEngine;
 
 public class DamageTrigger : MonoBehaviour, ITeamReciever
@@ -7,6 +10,11 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     [SerializeField] private FMODUnity.EventReference impactEvent;
     [SerializeField] private float damage;
+
+    [Space]
+    [Header("Audio")]
+    [SerializeField] private FMODUnity.EventReference impactEvent;
+
 
     private Owner currentTeam;
 

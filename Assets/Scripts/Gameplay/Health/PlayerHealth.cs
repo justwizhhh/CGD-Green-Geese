@@ -48,6 +48,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private UltEvents.UltEvent<Vector3> death_event;
     [SerializeField] private bool destroy_on_death = true;
 
+    [Space]
+
+    [Header("Audio")]
+    [SerializeField] private FMODUnity.EventReference DeathSound;
+
     private Rigidbody rb;
     private float current_health;
     private float last_hit = 0;
@@ -133,7 +138,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private void Die()
     {
         death_event.InvokeSafe(transform.position);
-        FMODUnity.RuntimeManager.PlayOneShot("event:/Explode");
+        FMODUnity.RuntimeManager.PlayOneShot(DeathSound);
 
         if (destroy_on_death)
             Destroy(gameObject);

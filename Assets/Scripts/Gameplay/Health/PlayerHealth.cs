@@ -143,13 +143,23 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         if (destroy_on_death)
             Destroy(gameObject);
         this.enabled = false;
-        gameObject.SetActive(false);
+
+        var meshes = GetComponentsInChildren<MeshRenderer>();
+        foreach (var mesh in meshes)
+        {
+            mesh.enabled = false;
+        }
     }
 
     public void ResetHealth()
     {
         current_health = max_health;
         reset_VFX_event.InvokeSafe();
-        gameObject.SetActive(true);
+
+        var meshes = GetComponentsInChildren<MeshRenderer>(true);
+        foreach (var mesh in meshes)
+        {
+            mesh.enabled = true;
+        }
     }
 }

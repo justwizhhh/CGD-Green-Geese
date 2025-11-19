@@ -270,8 +270,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.0012828732, z: 0, w: 0.99999917}
   m_LocalPosition: {x: 5.3686657, y: -4.640967, z: -19.917168}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8827545530697841717}
   - {fileID: 6541423943143671788}
@@ -347,7 +347,7 @@ MonoBehaviour:
   AttackAnim: {fileID: 8413814589194491528}
   ouchyTrigger: {fileID: 8853130746411588664}
   attackDuration: 1
-  coolDownDuration: 2.5
+  coolDownDuration: 0.25
 --- !u!135 &4409597694887869830
 SphereCollider:
   m_ObjectHideFlags: 0

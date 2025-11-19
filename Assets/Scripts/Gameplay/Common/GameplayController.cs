@@ -331,7 +331,7 @@ public class GameplayController : MonoBehaviour
         {
             if (current_player_score.Distinct().Count() < 2)
             {
-                Search_UI.UpdatePlayerIconText(current_player_score.IndexOf(current_player_score.Max()));
+                Search_UI.UpdatePlayerIconText(-1);
             }
             else
             {

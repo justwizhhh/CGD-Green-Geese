@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 using JetBrains.Annotations;
+=======
+using System.Xml.Serialization;
+>>>>>>> Stashed changes
 using UnityEngine;
 
 public class DamageTrigger : MonoBehaviour, ITeamReciever
@@ -7,6 +11,11 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
 
     [SerializeField] private float damage;
+
+    [Space]
+    [Header("Audio")]
+    [SerializeField] private FMODUnity.EventReference impactEvent;
+
 
     private Owner currentTeam;
 

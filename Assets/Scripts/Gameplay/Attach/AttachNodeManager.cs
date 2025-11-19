@@ -220,7 +220,8 @@ public class AttachNodeManager : MonoBehaviour
     {
         DisplayUI();
 
-        CheckInputs();
+        if (playerController.IsActive)
+            CheckInputs();
     }
 
     private void CheckInputs()

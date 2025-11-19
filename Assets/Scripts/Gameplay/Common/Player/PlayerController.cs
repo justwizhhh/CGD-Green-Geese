@@ -94,6 +94,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnFaceButtonPress(int button, bool pressed)
     {
-        _nodeManager.OnInputWeapon(button, pressed);
+        if (IsActive)
+            _nodeManager.OnInputWeapon(button, pressed);
     }
 }

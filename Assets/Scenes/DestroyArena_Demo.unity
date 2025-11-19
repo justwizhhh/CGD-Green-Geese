@@ -2181,8 +2181,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  allow_damage_while_stationary: 1
   impact_velocity_threshold: 24.8
-  damage_velocity: 0.003
+  damage_velocity: 0.02
 --- !u!153 &389400891
 ConfigurableJoint:
   m_ObjectHideFlags: 0
@@ -3973,7 +3974,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &929478128
 Transform:
   m_ObjectHideFlags: 0

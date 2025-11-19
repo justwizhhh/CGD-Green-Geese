@@ -26,4 +26,5 @@ public struct Attack
     public ReactionType reaction;
     public UnityEngine.Vector3 direction;
     public UnityEngine.Vector3 position;
+    public string soundPath;
 }

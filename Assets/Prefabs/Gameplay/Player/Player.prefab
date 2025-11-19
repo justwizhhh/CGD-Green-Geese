@@ -189,6 +189,7 @@ MonoBehaviour:
   CanReceiveKnockback: 0
   max_health: 100
   knockback_per_velocity: 5
+  invincibility_time: 0.2
   damage_event:
     _PersistentCalls:
     - _Target: {fileID: 1213352037996619343}
@@ -206,6 +207,50 @@ MonoBehaviour:
         _Int: 1
         _String: 
         _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+  reset_VFX_event:
+    _PersistentCalls:
+    - _Target: {fileID: 1245187826413917324}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 6936023857742775488}
+      _MemberName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 2754639270468199541}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 5448215798806327170}
+      _MemberName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+    - _Target: {fileID: 4573782563872734517}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 9181512949597827578}
+      _MemberName: SetActive
+      _PersistentArguments:
+      - _Type: 1
+        _Int: 0
+        _String: 
+        _X: 0
         _Y: 0
         _Z: 0
         _W: 0
@@ -1491,15 +1536,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.333
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.333
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.333
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
       propertyPath: m_LocalPosition.x

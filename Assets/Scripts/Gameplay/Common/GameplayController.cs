@@ -56,6 +56,7 @@ public class GameplayController : MonoBehaviour
     [Header("Prefab Settings")]
     public GameObject UserPrefab;
     public GameObject PlayerPrefab;
+    public List<Material> PlayerMaterials = new List<Material>();
     public SceneTransitionMagnet Search_OutroMagnetPrefab;
 
     [Space(20)]
@@ -169,6 +170,7 @@ public class GameplayController : MonoBehaviour
             user.SwitchActionMap("Gameplay");
 
             PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
+            new_player.AssignMaterial(PlayerMaterials[i]);
 
             // Assign player number
             if (i <= 2)
@@ -419,7 +421,7 @@ public class GameplayController : MonoBehaviour
         DisableAllPlayers();
         destroy_level_info.InitialiseOutro();
 
-        Destroy_UI.DisablePlayerIcons();
+        //Destroy_UI.DisablePlayerIcons();
 
         Debug.Log("Destroy phase ENDED");
 

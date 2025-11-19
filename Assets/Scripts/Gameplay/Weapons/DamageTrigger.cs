@@ -23,10 +23,10 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 direction = direction,
                 position = other.transform.position,
                 reaction = ReactionType.Knockback,
-                owner = _Owner
+                owner = _Owner,
+                soundPath = impactEvent.Path
             };
             attackReciever.TakeDamage(attack);
-            FMODUnity.RuntimeManager.PlayOneShot(impactEvent, attack.position);
         }
     }
 }

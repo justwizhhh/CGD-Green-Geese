@@ -32,7 +32,11 @@ public class DestroyLevelInfo : MonoBehaviour
         }
 
         // Load a randomised arena layout
-        ArenaLayouts[Random.Range(0, ArenaLayouts.Count - 1)].SetActive(true);
+        foreach (GameObject arena in ArenaLayouts)
+        {
+            arena.SetActive(false);
+        }
+        ArenaLayouts[Random.Range(0, ArenaLayouts.Count)].SetActive(true);
     }
 
     public void InitialiseOutro()

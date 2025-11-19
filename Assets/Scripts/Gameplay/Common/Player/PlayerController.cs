@@ -74,6 +74,11 @@ public class PlayerController : MonoBehaviour
         cam = new_camera;
     }
 
+    public void AssignMaterial(Material new_material)
+    {
+        transform.GetChild(0).GetComponent<MeshRenderer>().sharedMaterial = new_material;
+    }
+
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
 

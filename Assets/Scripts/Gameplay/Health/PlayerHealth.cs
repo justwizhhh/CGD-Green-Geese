@@ -1,3 +1,5 @@
+using FMODUnity;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour, IAttackReciever
@@ -12,6 +14,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     [Header("Reaction Parameters")]
     [SerializeField] private float knockback_per_velocity = 2;
+    [SerializeField] private float invincibility_time = 0.2f;
 
     [Space]
 
@@ -21,6 +24,9 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [Space]
 
     [Header("VFX Events Current Health")]
+    [Space]
+    [SerializeField] private UltEvents.UltEvent reset_VFX_event;
+
     [Space]
     [SerializeField] private float signs_of_damage_threshold;
     [SerializeField] private UltEvents.UltEvent signs_of_damage_event;
@@ -44,6 +50,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private Rigidbody rb;
     private float current_health;
+    private float last_hit = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -54,6 +61,17 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void TakeDamage(Attack attack)
     {
+        if (last_hit + invincibility_time > Time.time) 
+            return;
+
+        last_hit = Time.time;
+
+        //Check for SFX
+        if (attack.soundPath != null && attack.soundPath != "")
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(attack.soundPath, attack.position);
+        }
+
         if (CanReceiveDamage)
         {
             Debug.Log(attack.damage);
@@ -115,14 +133,18 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private void Die()
     {
         death_event.InvokeSafe(transform.position);
+        FMODUnity.RuntimeManager.PlayOneShot("event:/Explode");
 
         if (destroy_on_death)
             Destroy(gameObject);
         this.enabled = false;
+        gameObject.SetActive(false);
     }
 
     public void ResetHealth()
     {
         current_health = max_health;
+        reset_VFX_event.InvokeSafe();
+        gameObject.SetActive(true);
     }
 }

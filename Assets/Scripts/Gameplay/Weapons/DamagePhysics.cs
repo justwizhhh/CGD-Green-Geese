@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody))]
 public class DamagePhysics : MonoBehaviour, ITeamReciever
 {
     private Owner team_owner;

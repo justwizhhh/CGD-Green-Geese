@@ -24,7 +24,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 position = other.transform.position,
                 reaction = ReactionType.Knockback,
                 owner = _Owner,
-                soundPath = impactEvent.Path
+                soundPath = impactEvent.Guid
             };
             attackReciever.TakeDamage(attack);
         }

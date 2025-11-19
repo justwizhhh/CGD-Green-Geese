@@ -67,7 +67,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         last_hit = Time.time;
 
         //Check for SFX
-        if (attack.soundPath != null && attack.soundPath != "")
+        if (attack.soundPath != null && attack.soundPath != null)
         {
             FMODUnity.RuntimeManager.PlayOneShot(attack.soundPath, attack.position);
         }

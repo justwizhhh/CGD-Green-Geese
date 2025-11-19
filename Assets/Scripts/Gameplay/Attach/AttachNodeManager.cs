@@ -185,7 +185,7 @@ public class AttachNodeManager : MonoBehaviour
 
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive();
-        new_node.transform.parent = attackAttachPoints[number].transform;
+        new_node.transform.SetParent(attackAttachPoints[number].transform, true);
         new_node.transform.position = attackAttachPoints[number].transform.position;
         new_node.transform.rotation = attackAttachPoints[number].transform.rotation;
 

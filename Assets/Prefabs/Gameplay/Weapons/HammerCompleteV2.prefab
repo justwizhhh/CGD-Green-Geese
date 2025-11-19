@@ -182,8 +182,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 26.594704, y: -6.23, z: 9.470478}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 289055419099599199}
   m_Father: {fileID: 0}
@@ -225,7 +225,7 @@ MonoBehaviour:
   AttackAnim: {fileID: 1660752797187340105}
   ouchyTrigger: {fileID: 8213795869665902013}
   attackDuration: 0.3
-  coolDownDuration: 1
+  coolDownDuration: 0.25
 --- !u!95 &1660752797187340105
 Animator:
   serializedVersion: 7
@@ -303,7 +303,7 @@ Transform:
   m_GameObject: {fileID: 6311100662608335170}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.32, y: -1.03, z: 0.28}
+  m_LocalPosition: {x: 0, y: -1.03, z: 0.28}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

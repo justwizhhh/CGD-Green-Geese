@@ -1,10 +1,14 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class DamagePhysics : MonoBehaviour, ITeamReciever
 {
     private Owner team_owner;
 
     [Header("Damage Params")]
+
+    [SerializeField] private bool allow_damage_while_stationary = true;
+
     [SerializeField] private float impact_velocity_threshold;
 
     [Range(0,1)]
@@ -27,6 +31,9 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
 
         if (recievers.Length == 0)
             return; // no point calculating damage if there is nothing to damage
+
+        if (!allow_damage_while_stationary && GetComponent<Rigidbody>().linearVelocity.sqrMagnitude < 8)
+            return;
 
 
         ContactPoint contactPoint = collision.GetContact(0);

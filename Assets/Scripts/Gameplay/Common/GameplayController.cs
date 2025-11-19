@@ -69,7 +69,8 @@ public class GameplayController : MonoBehaviour
     public DestroyPhaseUI Destroy_UI;
 
     // Events
-    [HideInInspector] public UnityEvent<int, List<CinemachineCamera>> PlayersLoaded = new UnityEvent<int, List<CinemachineCamera>>();
+    [HideInInspector] public UnityEvent<List<PlayerController>, List<CinemachineCamera>> PlayersLoaded 
+        = new UnityEvent<List<PlayerController>, List<CinemachineCamera>>();
     [HideInInspector] public UnityEvent<int> RoundCompleted = new UnityEvent<int>();
     [HideInInspector] public UnityEvent<int> GameCompleted = new UnityEvent<int>();
     private UnityAction TransitionComplete;
@@ -115,6 +116,7 @@ public class GameplayController : MonoBehaviour
         if (users.Count == 0)
         {
             users = FindObjectsByType<LocalUser>(FindObjectsSortMode.InstanceID).ToList();
+            users.Reverse();
 
             // Debug - if no users can be found, create new ones
             if (users.Count == 0)
@@ -181,7 +183,7 @@ public class GameplayController : MonoBehaviour
 
     private void CreatePlayerIconsUI()
     {
-        PlayersLoaded.Invoke(players.Count, search_level_info.cameras);
+        PlayersLoaded.Invoke(players, search_level_info.cameras);
     }
 
     // Pool all of the magnet objects that will pick up the players at the end of Search

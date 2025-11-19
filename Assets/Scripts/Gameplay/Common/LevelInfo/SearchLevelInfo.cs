@@ -42,7 +42,7 @@ public class SearchLevelInfo : MonoBehaviour
             new_cam.Target.LookAtTarget = player.transform;
 
             var new_brain = Instantiate(GameplayCameraBrainPrefab);
-            if (i == 0)
+            if (players[i]._owner == Owner.Player1)
             {
                 // Player 1 camera
                 new_brain.ChannelMask = OutputChannels.Channel01;

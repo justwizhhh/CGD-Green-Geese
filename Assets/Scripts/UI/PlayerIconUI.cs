@@ -25,12 +25,30 @@ public class PlayerIconUI : MonoBehaviour
     }
 
     // Give the UI icon a PlayerController object position to follow
-    public void AssignPlayer(int player_id, CinemachineCamera new_cam)
+    public void AssignPlayer(Owner player_id, CinemachineCamera new_cam)
     {
         assigned_player = FindObjectsByType<PlayerController>(FindObjectsSortMode.None).ToList().
-            Find(x => x.user.input.user.index == player_id - 1);
+            Find(x => x._owner == player_id);
 
-        text.text = "Player " + player_id.ToString();
+        switch (player_id)
+        {
+            case Owner.Player1:
+                text.text = "Player 1";
+                break;
+
+            case Owner.Player2:
+                text.text = "Player 2";
+                break;
+
+            case Owner.CPU:
+                text.text = "CPU Player";
+                break;
+
+            case Owner.None:
+                text.text = "Error";
+                break;
+        }
+        
         player_text_cache = text.text;
     }
 

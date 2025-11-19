@@ -85,12 +85,12 @@ public class SearchPhaseUI : MonoBehaviour
         RoundUI.text = new_round.ToString();
     }
 
-    private void CreatePlayerIconUI(int players_count, List<CinemachineCamera> player_cameras)
+    private void CreatePlayerIconUI(List<PlayerController> players, List<CinemachineCamera> player_cameras)
     {
-        for (int i = 0; i < players_count; i++)
+        for (int i = 0; i < players.Count; i++)
         {
             var new_icon = Instantiate(PlayerIconUIPrefab, transform.parent);
-            new_icon.AssignPlayer(i + 1, player_cameras[players_count - i - 1]);
+            new_icon.AssignPlayer(players[i]._owner, player_cameras[i]);
 
             player_icons.Add(new_icon);
         }

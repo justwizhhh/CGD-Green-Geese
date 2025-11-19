@@ -23,6 +23,10 @@ public class PlayerController : MonoBehaviour
     public AttachNodeManager _nodeManager;
     public Owner _owner;
 
+    [Space]
+    [Header("Audio")]
+    [SerializeField] private FMODUnity.EventReference weldEvent;
+
     // Component references
     [HideInInspector] public LocalUser user;
     [HideInInspector] public Transform cam;
@@ -81,14 +85,15 @@ public class PlayerController : MonoBehaviour
 
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
-
         _nodeManager.SwitchMovementNode(new_node);
+        FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
     public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
     {
         _nodeManager.SwitchAttackNode(new_node, number);
+        FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
     public void SwitchBrainNode(BasePlayerBrainNode new_node)

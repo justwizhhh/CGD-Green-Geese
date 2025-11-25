@@ -75,29 +75,32 @@ public class AxeNode : BasePlayerAttackNode
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        AttackAnim.enabled = true;
+        // Start with an attack straight away upon being attached
         switch (pointAttachedTo)
         {
             case AttachNodeManager.AttachPoint.Weapon1:
-                Side = 1;
+                Side = -1;
                 break;
             case AttachNodeManager.AttachPoint.Weapon2:
-                Side = -1;
+                Side = 1;
                 break;
             default:
                 Side = Random.Range(-1, 1);
                 break;
         }
         StartCoroutine("AttackAction");
+        ColliderToggle(false);
 
         base.OnNodeActive(pointAttachedTo);
-        AttackAnim.enabled = true;
-        ColliderToggle(false);
     }
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        AttackAnim.SetTrigger("Reset");
-        base.OnNodeDetatch(pointAttachedTo);
+        StopAllCoroutines();
+        //AttackAnim.SetTrigger("Reset");
         AttackAnim.enabled = false;
         ColliderToggle(true);
+
+        base.OnNodeDetatch(pointAttachedTo);
     }
 }

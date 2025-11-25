@@ -19,10 +19,8 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
 
     public override void OnMove(Vector2 input)
     {
-
         if (input.magnitude > 0.3f)
         {
-
             Quaternion targetTankRotation = TankRotationFromInput(input);
 
             float targetAngleDifference = Quaternion.Angle(player.rb.rotation, targetTankRotation);

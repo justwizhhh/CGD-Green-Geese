@@ -1,3 +1,6 @@
+using NUnit.Framework;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BasePlayerMovementNode : BasePlayerNode
@@ -25,6 +28,48 @@ public class BasePlayerMovementNode : BasePlayerNode
     // Private variables
     protected Vector3 prev_move_input;
     private bool is_grounded;
+    private Collider current_ground;
+
+    private List<Collider> solid_colliders = new List<Collider>();
+
+    private void Awake()
+    {
+        Collider[] all_colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider collider in all_colliders)
+        {
+            if (!collider.isTrigger)
+            {
+                solid_colliders.Add(collider);
+            }
+        }
+    }
+
+    // If switching nodes results in the player clipping into the ground, push them out of the floor
+    private void RemoveFromGround()
+    {
+        Bounds bounds = solid_colliders[0].bounds;
+        bounds.center = transform.position;
+        foreach (var col in solid_colliders)
+        {
+            bounds.Encapsulate(col.bounds);
+        }
+
+        // Maths might not be fully correct here but it works for now (will re-evaluate this later)
+        RaycastHit[] intersect_check = Physics.RaycastAll(bounds.center + new Vector3(0, bounds.size.y / 2, 0), -Vector3.up);
+        foreach (var hit in intersect_check)
+        {
+            if (hit.collider == current_ground)
+            {
+                player.rb.position += new Vector3(0, hit.distance / 4, 0);
+            }
+        }
+    }
+
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        RemoveFromGround();
+    }
 
     // ------------------------------------
     // General use functions
@@ -38,12 +83,14 @@ public class BasePlayerMovementNode : BasePlayerNode
         RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.col.size.x);
 
         is_grounded = false;
+        current_ground = null;
         foreach (RaycastHit hit in ground_check)
         {
             if (hit.rigidbody != player.rb)
             {
                 if (hit.distance <= player.col.size.y)
                 {
+                    current_ground = hit.collider;
                     is_grounded = true;
                     break;
                 }

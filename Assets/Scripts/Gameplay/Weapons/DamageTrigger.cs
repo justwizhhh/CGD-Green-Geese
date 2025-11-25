@@ -22,6 +22,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
         if (attackReciever != null && canAttack)
         {
+            Debug.Log("PLAYER GETTING OUCHIED");
             Vector3 direction = (other.transform.position - transform.position).normalized;
             Attack attack = new Attack
             {

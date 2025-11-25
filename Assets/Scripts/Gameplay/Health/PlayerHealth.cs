@@ -85,21 +85,36 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             HealthThresholds();
         }
 
+        damage_event.InvokeSafe(attack.position, attack.direction);
+    }
+
+    public void TakeKnockback(Attack attack, bool is_damage_dependent = true)
+    {
+        // This could maybe be replaced with a separate sound event?
+        if (attack.soundPath != null && attack.soundPath != null)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(attack.soundPath, attack.position);
+        }
+
         if (CanReceiveKnockback)
         {
             if (attack.reaction == ReactionType.Knockback)
             {
-                KnockbackPlayer(attack);
+                Vector3 force = Vector3.zero;
+                if (is_damage_dependent)
+                {
+                    force = attack.direction * attack.damage * knockback_per_velocity;
+                }
+                else
+                {
+                    force = attack.direction * attack.knockback;
+                }
+                rb.AddForce(force, ForceMode.Impulse);
             }
         }
 
+        // Separate VFX event could also be triggered here maybe?
         damage_event.InvokeSafe(attack.position, attack.direction);
-    }
-
-    private void KnockbackPlayer(Attack attack)
-    {
-        Vector3 force = attack.direction * attack.damage * knockback_per_velocity;
-        rb.AddForce(force, ForceMode.Impulse);
     }
 
     private void HealthThresholds()

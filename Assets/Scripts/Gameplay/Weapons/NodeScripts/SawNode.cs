@@ -36,6 +36,7 @@ public class SawNode : BasePlayerAttackNode
                 direction = other.transform.forward
             };
             other.GetComponentInParent<IAttackReciever>().TakeDamage(attack);
+            other.GetComponentInParent<IAttackReciever>().TakeKnockback(attack);
         }
     }
 

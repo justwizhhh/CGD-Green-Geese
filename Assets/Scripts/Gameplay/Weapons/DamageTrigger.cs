@@ -33,6 +33,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 soundPath = impactEvent.Guid
             };
             attackReciever.TakeDamage(attack);
+            attackReciever.TakeKnockback(attack);
         }
     }
 }

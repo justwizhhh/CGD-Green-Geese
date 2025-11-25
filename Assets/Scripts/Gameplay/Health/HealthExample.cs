@@ -8,4 +8,9 @@ public class HealthExample : MonoBehaviour, IAttackReciever
     {
         currentHealth = currentHealth - attack.damage;
     }
+
+    public void TakeKnockback(Attack attack, bool is_damage_dependent = false)
+    {
+        Debug.Log("Knockback registered!");
+    }
 }

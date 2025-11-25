@@ -8,9 +8,9 @@ public class AttachNodeManager : MonoBehaviour
     {
         Movement = 4,
         Weapon0 = 0,
-        Weapon1 = 1,
-        Weapon2 = 2,
-        Weapon3 = 3
+        Weapon1 = 1, // Left
+        Weapon2 = 2, // Right
+        Weapon3 = 3  // Top
     }
 
     public BasePlayerMovementNode _movement_node
@@ -119,7 +119,7 @@ public class AttachNodeManager : MonoBehaviour
         BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
         oldNode.enabled = false;
         oldNode.transform.position = discardPoint.position;
-        oldNode.OnNodeDetatch();
+        oldNode.OnNodeDetatch(AttachPoint.Movement);
         _attachedNodes.Remove(AttachPoint.Movement);
 
         new_node.transform.parent = movementAttachPoint;
@@ -130,7 +130,7 @@ public class AttachNodeManager : MonoBehaviour
         new_node.enabled = true;
 
         _attachedNodes.Add(AttachPoint.Movement, new_node);
-        new_node.OnNodeActive();
+        new_node.OnNodeActive(AttachPoint.Movement);
     }
 
     public void DetachNode(BasePlayerNode node)
@@ -152,7 +152,7 @@ public class AttachNodeManager : MonoBehaviour
         {
             oldNode.enabled = false;
             oldNode.transform.position = discardPoint.position;
-            oldNode.OnNodeDetatch();
+            oldNode.OnNodeDetatch(point);
             _attachedNodes.Remove(AttachPoint.Movement);
         }
         else // Is weapon
@@ -161,7 +161,7 @@ public class AttachNodeManager : MonoBehaviour
             oldNode.transform.parent = null;
             oldNode.transform.position = discardPoint.position;
             ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
-            oldNode.OnNodeDetatch();
+            oldNode.OnNodeDetatch(point);
             _attachedNodes.Remove(point);
         }
     }
@@ -177,14 +177,14 @@ public class AttachNodeManager : MonoBehaviour
             oldNode.transform.parent = null;
             oldNode.transform.position = discardPoint.position;
             oldNode.AssignOwner(Owner.None);
-            oldNode.OnNodeDetatch();
+            oldNode.OnNodeDetatch((AttachPoint)number);
             _attachedNodes.Remove((AttachPoint)number);
         }
 
         // Attach new node
 
         new_node.AssignOwner(playerController._owner);
-        new_node.OnNodeActive();
+        new_node.OnNodeActive((AttachPoint)number);
         new_node.transform.SetParent(attackAttachPoints[number].transform, true);
         new_node.transform.position = attackAttachPoints[number].transform.position;
         new_node.transform.rotation = attackAttachPoints[number].transform.rotation;

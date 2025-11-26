@@ -5,6 +5,8 @@ public class ShieldNode : BasePlayerAttackNode
 {
     [SerializeField]
     Animator Inflate;
+    [SerializeField]
+    Animator Burst;
 
    // [SerializeField]
    // private DamageTrigger ouchyTrigger;
@@ -13,12 +15,44 @@ public class ShieldNode : BasePlayerAttackNode
     private float attackDuration;
     [SerializeField]
     private float coolDownDuration;
+    [SerializeField]
+    private GameObject knockbackArea;
+    [SerializeField]
+    private float burstDuration;
+    [SerializeField]
+    private float poppedDuration;
 
+    bool Popped = false;
     bool Attacking = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
 
+    }
+
+    private void OnCollisionEnter(Collision other)
+    {
+        if (Attacking && other.collider.GetComponentInChildren<DamageTrigger>() != null)
+        {
+            Attacking = false;
+            Popped = true;
+            StartCoroutine("BurstWait");
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.GetComponentInChildren<IAttackReciever>() != null) 
+        {
+            Attack attack = new Attack
+            {
+                knockback = 10,
+                owner = Owner.Player1,
+                position = other.transform.position,
+                direction = other.transform.forward
+            };
+            other.GetComponentInChildren<IAttackReciever>().TakeKnockback(attack);
+        }
     }
 
     // Update is called once per frame
@@ -28,7 +62,7 @@ public class ShieldNode : BasePlayerAttackNode
     }
     public override void OnAttack(bool input)
     {
-        if (input && !Attacking)
+        if (input && !Attacking && !Popped)
             StartCoroutine("AttackWait");
     }
 
@@ -42,5 +76,15 @@ public class ShieldNode : BasePlayerAttackNode
         Inflate.SetBool("Attack", false);
         yield return new WaitForSeconds(coolDownDuration);
         Attacking = false;
+    }
+
+    IEnumerator BurstWait()
+    {
+        knockbackArea.SetActive(true);
+        Burst.SetBool("Pop", true);
+        yield return new WaitForSeconds(burstDuration);
+        knockbackArea.SetActive(false);
+        Burst.SetBool("Pop", false);
+        yield return new WaitForSeconds(poppedDuration);
     }
 }

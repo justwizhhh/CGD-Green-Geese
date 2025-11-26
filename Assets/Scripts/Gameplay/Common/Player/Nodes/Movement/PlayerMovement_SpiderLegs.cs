@@ -2,12 +2,17 @@ using UnityEngine;
 
 public class PlayerMovement_SpiderLegs : BasePlayerMovementNode
 {
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        player.rb.linearDamping = 1;
+    }
+
     private Quaternion GetRotationFromInput(Vector2 input)
     {
         Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
         return Quaternion.LookRotation(dir, Vector3.up);
     }
-
 
     public override void OnMove(Vector2 input)
     {

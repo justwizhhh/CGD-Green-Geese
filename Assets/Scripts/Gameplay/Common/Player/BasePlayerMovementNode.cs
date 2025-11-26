@@ -72,6 +72,11 @@ public class BasePlayerMovementNode : BasePlayerNode
         RemoveFromGround();
     }
 
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        base.OnNodeDetatch(pointDetachedFrom);
+    }
+
     // ------------------------------------
     // General use functions
     //

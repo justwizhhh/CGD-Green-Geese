@@ -10,6 +10,12 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
     [Range(90, 190)]
     [SerializeField] private float reverseRotationAngle = 190;
 
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        player.rb.linearDamping = 1;
+    }
+
     private Quaternion TankRotationFromInput(Vector2 input)
     {
         Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;

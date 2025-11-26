@@ -30,7 +30,7 @@ public class SawNode : BasePlayerAttackNode
             //Code for dealing damage
             Attack attack = new Attack
             {
-                damage = 5,
+                damage = 4,
                 owner = Owner.Player1,
                 position = other.transform.position,
                 direction = other.transform.forward

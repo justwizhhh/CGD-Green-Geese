@@ -31,7 +31,7 @@ public class AxeNode : BasePlayerAttackNode
             //Code for dealing damage
             Attack attack = new Attack
             {
-                damage = 5,
+                damage = 12,
                 owner = Owner.Player1,
                 position = other.transform.position,
                 direction = other.transform.forward

@@ -1,6 +1,4 @@
-using NUnit.Framework;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class BasePlayerMovementNode : BasePlayerNode
@@ -15,10 +13,13 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float MoveForce;
     public float MaxMoveSpeed;
     public float DecelerationTime = 1;
+    public float MidairMoveForce;
+
+    [Space(10)]
     public float TurnSpeed;
     public float MaxTurnSpeed;
     public float TurningStopTime = 1;
-
+    public float MidairTurnSpeed;
 
     [Space(10)]
     public float GravityScale;
@@ -27,10 +28,10 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     // Private variables
     protected Vector3 prev_move_input;
-    private bool is_grounded;
-    private Collider current_ground;
+    protected bool is_grounded;
+    protected Collider current_ground;
 
-    private List<Collider> solid_colliders = new List<Collider>();
+    protected List<Collider> solid_colliders = new List<Collider>();
 
     private void Awake()
     {

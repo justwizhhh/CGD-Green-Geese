@@ -30,6 +30,8 @@ public class ShieldNode : BasePlayerAttackNode
 
     }
 
+
+    //If airbag is hit by an attack, "pop" the bag and begin knockback
     private void OnCollisionEnter(Collision other)
     {
         if (Attacking && other.collider.GetComponentInChildren<DamageTrigger>() != null)
@@ -40,6 +42,7 @@ public class ShieldNode : BasePlayerAttackNode
         }
     }
 
+    //Knockback all opponents in the windbox range
     private void OnTriggerEnter(Collider other)
     {
         if (other.GetComponentInChildren<IAttackReciever>() != null) 
@@ -60,12 +63,15 @@ public class ShieldNode : BasePlayerAttackNode
     {
 
     }
+
+    //Begin inflation of airbag
     public override void OnAttack(bool input)
     {
         if (input && !Attacking && !Popped)
             StartCoroutine("AttackWait");
     }
 
+    //Airbag inflation animation
     IEnumerator AttackWait()
     {
         Attacking = true;
@@ -78,6 +84,7 @@ public class ShieldNode : BasePlayerAttackNode
         Attacking = false;
     }
 
+    //Burst animation and enabling of windbox
     IEnumerator BurstWait()
     {
         knockbackArea.SetActive(true);

@@ -8,9 +8,6 @@ public class ShieldNode : BasePlayerAttackNode
     [SerializeField]
     Animator Burst;
 
-   // [SerializeField]
-   // private DamageTrigger ouchyTrigger;
-
     [SerializeField]
     private float attackDuration;
     [SerializeField]
@@ -36,6 +33,7 @@ public class ShieldNode : BasePlayerAttackNode
     {
         if (Attacking && other.collider.GetComponentInChildren<DamageTrigger>() != null)
         {
+            //Pop Sound
             Attacking = false;
             Popped = true;
             StartCoroutine("BurstWait");
@@ -75,10 +73,10 @@ public class ShieldNode : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         Attacking = true;
-        //ouchyTrigger.canAttack = true;
+        //Inflate Sound
         Inflate.SetBool("Attack", true);
         yield return new WaitForSeconds(attackDuration);
-        //ouchyTrigger.canAttack = false;
+        //Deflate Sound
         Inflate.SetBool("Attack", false);
         yield return new WaitForSeconds(coolDownDuration);
         Attacking = false;

@@ -134,12 +134,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   nodeData: {fileID: 0}
-  MoveForce: 150
+  MoveForce: 120
   MaxMoveSpeed: 35
   DecelerationTime: 1500
-  TurnSpeed: 0
-  MaxTurnSpeed: 0.7
+  MidairMoveForce: 15
+  TurnSpeed: 0.7
+  MaxTurnSpeed: 0
   TurningStopTime: 1
+  MidairTurnSpeed: 0.3
   GravityScale: 0
 --- !u!135 &1015753361666202238
 SphereCollider:

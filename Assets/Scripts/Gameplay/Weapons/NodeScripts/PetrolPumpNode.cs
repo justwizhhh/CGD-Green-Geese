@@ -31,7 +31,6 @@ public class PetrolPumpNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
-        //Add functionality for Weapon here
         if (input && !is_attacking)
         {
             StartCoroutine("AttackAction");

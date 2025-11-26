@@ -28,11 +28,11 @@ public class BasePlayerNode : MonoBehaviour
     {
         if (player && player.gameObject.activeInHierarchy)
         {
-            player = null;
-
             transform.parent = null;
             //transform.localScale = Vector3.one;
             OnNodeDetatch(nodeAttachPoint);
+
+            player = null;
         }
     }
 

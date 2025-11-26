@@ -57,12 +57,17 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private float current_health;
     private float last_hit = 0;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         current_health = max_health;
         rb = GetComponentInParent<Rigidbody>();
     }
+
+    // ------------------------------------
+    // General use functions
+    //
+    // These will either be called by the player or other objects
+    // ------------------------------------
 
     public void TakeDamage(Attack attack)
     {
@@ -71,8 +76,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         last_hit = Time.time;
 
-        //Check for SFX
-        if (attack.soundPath != null && attack.soundPath != null)
+        // Check for SFX
+        FMOD.Studio.EventDescription event_description;
+        FMODUnity.RuntimeManager.StudioSystem.getEvent(attack.soundPath.ToString(), out event_description);
+        if (attack.soundPath != null && event_description.isValid())
         {
             FMODUnity.RuntimeManager.PlayOneShot(attack.soundPath, attack.position);
         }
@@ -85,22 +92,55 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             HealthThresholds();
         }
 
+        damage_event.InvokeSafe(attack.position, attack.direction);
+    }
+
+    public void TakeKnockback(Attack attack, bool is_damage_dependent = true)
+    {
+        // This could maybe be replaced with a separate sound event?
+        if (attack.soundPath != null && attack.soundPath != null)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(attack.soundPath, attack.position);
+        }
+
         if (CanReceiveKnockback)
         {
             if (attack.reaction == ReactionType.Knockback)
             {
-                KnockbackPlayer(attack);
+                // Knockback can be set to either scale based on dealt damage,
+                // or be managed by a separate 'knockback' value inside the 'Attack' struct
+                Vector3 force = Vector3.zero;
+                if (is_damage_dependent)
+                {
+                    force = attack.direction * attack.damage * knockback_per_velocity;
+                }
+                else
+                {
+                    force = attack.direction * attack.knockback;
+                }
+                rb.AddForce(force, ForceMode.Impulse);
             }
         }
 
+        // Separate VFX event could also be triggered here maybe?
         damage_event.InvokeSafe(attack.position, attack.direction);
     }
 
-    private void KnockbackPlayer(Attack attack)
+    public void ResetHealth()
     {
-        Vector3 force = attack.direction * attack.damage * knockback_per_velocity;
-        rb.AddForce(force, ForceMode.Impulse);
+        current_health = max_health;
+        reset_VFX_event.InvokeSafe();
+
+        var meshes = GetComponentsInChildren<MeshRenderer>(true);
+        foreach (var mesh in meshes)
+        {
+            mesh.enabled = true;
+        }
     }
+
+    // ------------------------------------
+    // Private player-specific logic
+    // ------------------------------------
 
     private void HealthThresholds()
     {
@@ -148,18 +188,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         foreach (var mesh in meshes)
         {
             mesh.enabled = false;
-        }
-    }
-
-    public void ResetHealth()
-    {
-        current_health = max_health;
-        reset_VFX_event.InvokeSafe();
-
-        var meshes = GetComponentsInChildren<MeshRenderer>(true);
-        foreach (var mesh in meshes)
-        {
-            mesh.enabled = true;
         }
     }
 }

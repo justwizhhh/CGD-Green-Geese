@@ -12,14 +12,12 @@ public class PetrolPumpPuddle : MonoBehaviour
     public float DamageTime;
 
     private bool can_shrink = false;
-    private Vector3 scale_cache;
     private float damage_timer;
 
-    private List<PlayerHealth> players = new List<PlayerHealth>();
+    protected List<PlayerHealth> players = new List<PlayerHealth>();
 
     private void OnEnable()
     {
-        scale_cache = transform.localScale;
         StartCoroutine(ShrinkTimer());
     }
 

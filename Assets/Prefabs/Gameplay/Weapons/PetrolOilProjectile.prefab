@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3429012960139378823
+--- !u!1 &6950208937164659960
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,63 +8,63 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5375879680592439985}
-  - component: {fileID: 2382596120109008785}
-  - component: {fileID: 3162983838714494116}
-  - component: {fileID: 3179638068326621984}
-  - component: {fileID: 785062587358237287}
-  - component: {fileID: 3161204401208741663}
+  - component: {fileID: 8342832029148961672}
+  - component: {fileID: 9100019765137594094}
+  - component: {fileID: 6920503349278340659}
+  - component: {fileID: 596020238934995711}
+  - component: {fileID: 7502702115855438732}
+  - component: {fileID: 7218604804724005538}
   m_Layer: 0
-  m_Name: PetrolProjectile
+  m_Name: PetrolOilProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5375879680592439985
+--- !u!4 &8342832029148961672
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3429012960139378823}
+  m_GameObject: {fileID: 6950208937164659960}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.71, y: -5.862, z: 11.0723}
+  m_LocalPosition: {x: 11.692161, y: -6.68, z: 4.8288927}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2382596120109008785
+--- !u!114 &9100019765137594094
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3429012960139378823}
+  m_GameObject: {fileID: 6950208937164659960}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7a53d4476531eea4fbcdf41be9f0baa2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   ShootForce: 15
-  PetrolPool: {fileID: 1536481084884640471, guid: 06b86af8b6ca54c49949bec2a218bea3, type: 3}
---- !u!33 &3162983838714494116
+  PetrolPool: {fileID: 3662740802418854327, guid: dfccc7da8567acd49800819e00368aee, type: 3}
+--- !u!33 &6920503349278340659
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3429012960139378823}
+  m_GameObject: {fileID: 6950208937164659960}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &3179638068326621984
+--- !u!23 &596020238934995711
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3429012960139378823}
+  m_GameObject: {fileID: 6950208937164659960}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -81,7 +81,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9f74a13152dad544abedc7538eb3182c, type: 2}
+  - {fileID: 2100000, guid: d1a5903867c8f0a4a8a94c3fe36dad11, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -103,13 +103,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &785062587358237287
+--- !u!135 &7502702115855438732
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3429012960139378823}
+  m_GameObject: {fileID: 6950208937164659960}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -124,13 +124,13 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!54 &3161204401208741663
+--- !u!54 &7218604804724005538
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3429012960139378823}
+  m_GameObject: {fileID: 6950208937164659960}
   serializedVersion: 5
   m_Mass: 2.5
   m_LinearDamping: 0
@@ -150,4 +150,4 @@ Rigidbody:
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2

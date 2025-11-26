@@ -1,6 +1,3 @@
-using JetBrains.Annotations;
-using System.Xml.Serialization;
-
 using UnityEngine;
 
 public class DamageTrigger : MonoBehaviour, ITeamReciever

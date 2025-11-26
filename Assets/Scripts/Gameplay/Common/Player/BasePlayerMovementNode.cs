@@ -77,6 +77,9 @@ public class BasePlayerMovementNode : BasePlayerNode
     // These should either be called in Update() or by other objects
     // ------------------------------------
 
+    /// <summary>
+    /// Gathers info on whether or not the player is on the ground (and which floor object they are currently touching)
+    /// </summary>
     public virtual void UpdateGroundCheck()
     {
         Ray ground_ray = new Ray(player.rb.position, -Vector3.up);
@@ -98,6 +101,9 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
     }
 
+    /// <summary>
+    /// Stores a cache of the movement diretion the player was previously moving in a frame before
+    /// </summary>
     public virtual void UpdateMoveDirections()
     {
         if (player.user.GameplayInput_Movement != Vector2.zero)
@@ -112,6 +118,9 @@ public class BasePlayerMovementNode : BasePlayerNode
     // These should be called in FixedUpdate()
     // ------------------------------------
 
+    /// <summary>
+    /// (UNUSED) Applies customisable gravity forces on the player
+    /// </summary>
     public virtual void UpdateGravity()
     {
         if (!is_grounded)
@@ -119,5 +128,10 @@ public class BasePlayerMovementNode : BasePlayerNode
             //player.rb.AddForce(Vector3.up * global_gravity * GravityScale, ForceMode.Acceleration);
         }
     }
+
+    /// <summary>
+    /// Called whenever the player presses the directional buttons associated to that movement node
+    /// </summary>
+    /// <param name="input"> Current movement direction </param>
     public virtual void OnMove(Vector2 input) { }
 }

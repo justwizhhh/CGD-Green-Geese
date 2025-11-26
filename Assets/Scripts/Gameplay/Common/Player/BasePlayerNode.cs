@@ -36,6 +36,10 @@ public class BasePlayerNode : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Called when the node is attached and being used by the player
+    /// </summary>
+    /// <param name="pointAttachedTo"> Which part of the player robot this node has been ATTACHED TO </param>
     public virtual void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         Rigidbody rb = GetComponent<Rigidbody>();
@@ -47,9 +51,13 @@ public class BasePlayerNode : MonoBehaviour
         nodeAttachPoint = pointAttachedTo;
     }
 
+    /// <summary>
+    /// Called when the node has been dropped on the floor, no longer controlled by the player
+    /// </summary>
+    /// <param name="pointDetachedFrom"> Which part of the player robot this node has been REMOVED FROM </param>
     public virtual void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
-        //Check if in any gameplay scene and move to active scene
+        // Find the current gameplay scene and move the node to that active scene (out of GameplaySetup)
         if (gameObject.scene.buildIndex != -1)
         {
             // DEBUG - support for DebugGameplayController

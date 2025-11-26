@@ -57,12 +57,17 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private float current_health;
     private float last_hit = 0;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         current_health = max_health;
         rb = GetComponentInParent<Rigidbody>();
     }
+
+    // ------------------------------------
+    // General use functions
+    //
+    // These will either be called by the player or other objects
+    // ------------------------------------
 
     public void TakeDamage(Attack attack)
     {
@@ -100,6 +105,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         {
             if (attack.reaction == ReactionType.Knockback)
             {
+                // Knockback can be set to either scale based on dealt damage,
+                // or be managed by a separate 'knockback' value inside the 'Attack' struct
                 Vector3 force = Vector3.zero;
                 if (is_damage_dependent)
                 {
@@ -116,6 +123,22 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         // Separate VFX event could also be triggered here maybe?
         damage_event.InvokeSafe(attack.position, attack.direction);
     }
+
+    public void ResetHealth()
+    {
+        current_health = max_health;
+        reset_VFX_event.InvokeSafe();
+
+        var meshes = GetComponentsInChildren<MeshRenderer>(true);
+        foreach (var mesh in meshes)
+        {
+            mesh.enabled = true;
+        }
+    }
+
+    // ------------------------------------
+    // Private player-specific logic
+    // ------------------------------------
 
     private void HealthThresholds()
     {
@@ -163,18 +186,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         foreach (var mesh in meshes)
         {
             mesh.enabled = false;
-        }
-    }
-
-    public void ResetHealth()
-    {
-        current_health = max_health;
-        reset_VFX_event.InvokeSafe();
-
-        var meshes = GetComponentsInChildren<MeshRenderer>(true);
-        foreach (var mesh in meshes)
-        {
-            mesh.enabled = true;
         }
     }
 }

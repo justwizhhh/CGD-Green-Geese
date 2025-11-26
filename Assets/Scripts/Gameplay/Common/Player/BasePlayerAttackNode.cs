@@ -9,9 +9,9 @@ public class BasePlayerAttackNode : BasePlayerNode
     // -----------------------------
 
     /// <summary>
-    /// Called whenever the player presses the input down / up
+    /// Called whenever the player presses the face button associated to that weapon node
     /// </summary>
-    /// <param name="input"> current input bool </param>
+    /// <param name="input"> Current input state </param>
     public virtual void OnAttack(bool input) { }
 
     public virtual void UpdateInput(bool input) { }

@@ -1620,6 +1620,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canAttack: 0
   damage: 5
+  impactEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1001 &884014824
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2073,8 +2080,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  allow_damage_while_stationary: 1
   impact_velocity_threshold: 24.8
   damage_velocity: 0.003
+  BallSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1001 &1081517019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3401,6 +3416,63 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1844926925}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1852722556
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6092911453822581076, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_Name
+      value: Shield 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.50736
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.69469
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6198733929241785139, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 996614c49c4a648458fb37c9e5116b0a, type: 3}
 --- !u!1 &1855211359
 GameObject:
   m_ObjectHideFlags: 0
@@ -4105,8 +4177,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  allow_damage_while_stationary: 1
   impact_velocity_threshold: 15.2
   damage_velocity: 0.003
+  BallSound:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!4 &2854402705353924628
 Transform:
   m_ObjectHideFlags: 0
@@ -4281,3 +4361,4 @@ SceneRoots:
   - {fileID: 1967149775}
   - {fileID: 968906745}
   - {fileID: 422265338}
+  - {fileID: 1852722556}

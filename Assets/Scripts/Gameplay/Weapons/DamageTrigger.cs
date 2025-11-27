@@ -5,6 +5,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
     [SerializeField] private float damage;
+    [SerializeField] private float knockback;
 
     [Space]
     [Header("Audio")]
@@ -24,6 +25,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             Attack attack = new Attack
             {
                 damage = damage,
+                knockback = knockback,
                 direction = direction,
                 position = other.transform.position,
                 reaction = ReactionType.Knockback,
@@ -31,7 +33,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 soundPath = impactEvent.Guid
             };
             attackReciever.TakeDamage(attack);
-            attackReciever.TakeKnockback(attack);
+            attackReciever.TakeKnockback(attack, false);
         }
     }
 }

@@ -32,12 +32,13 @@ public class AxeNode : BasePlayerAttackNode
             Attack attack = new Attack
             {
                 damage = 12,
+                knockback = 12,
                 owner = Owner.Player1,
                 position = other.transform.position,
                 direction = other.transform.forward
             };
             other.GetComponentInParent<IAttackReciever>().TakeDamage(attack);
-            other.GetComponentInParent<IAttackReciever>().TakeKnockback(attack);
+            other.GetComponentInParent<IAttackReciever>().TakeKnockback(attack, false);
         }
     }
 

@@ -23,7 +23,7 @@ public class SawNode : BasePlayerAttackNode
         colliders = GetComponentsInChildren<Collider>();
     }
 
-    private void OnTriggerEnter(Collider other)
+    /*private void OnTriggerEnter(Collider other)
     {
         if (Attacking && other.GetComponentInParent<IAttackReciever>() != null)
         {
@@ -38,7 +38,9 @@ public class SawNode : BasePlayerAttackNode
             other.GetComponentInParent<IAttackReciever>().TakeDamage(attack);
         }
     }
+    */
 
+    //move to base class
     public override void OnAttack(bool input)
     {
         //Add functionality for Weapon here

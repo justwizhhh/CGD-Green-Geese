@@ -82,13 +82,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nodeData: {fileID: 0}
   MoveForce: 45
-  MaxMoveSpeed: 750
+  MaxMoveSpeed: 560
   DecelerationTime: 0.001
+  MidairMoveForce: 0
   TurnSpeed: 35
   MaxTurnSpeed: 5
   TurningStopTime: 1
+  MidairTurnSpeed: 0
   GravityScale: 0.9
   newLinearDamping: 0
+  hoverHeight: 0.5
 --- !u!135 &7898492193699243612
 SphereCollider:
   m_ObjectHideFlags: 0

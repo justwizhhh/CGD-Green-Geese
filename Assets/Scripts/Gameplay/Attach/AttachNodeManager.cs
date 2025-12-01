@@ -39,8 +39,8 @@ public class AttachNodeManager : MonoBehaviour
     }
 
     [Header("Attach Points")]
-    [SerializeField] private Transform movementAttachPoint;
-    [SerializeField] private Transform[] attackAttachPoints;
+    [SerializeField] public Transform movementAttachPoint;
+    [SerializeField] public Transform[] attackAttachPoints;
     [SerializeField] private Transform discardPoint;
 
     [Space]

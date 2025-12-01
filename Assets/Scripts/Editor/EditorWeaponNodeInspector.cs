@@ -14,6 +14,25 @@ public class EditorWeaponNodeInspector : Editor
         node.RefreshTriggers();
         serializedObject.Update();
 
+        EditorGUILayout.Space(6);
+        {
+            GUILayout.BeginHorizontal();
+            GUILayout.Space(40);
+            Color normalBG = GUI.backgroundColor;
+            GUI.backgroundColor = Color.rebeccaPurple;
+
+            if (GUILayout.Button("Preview Snappable Positions", GUILayout.Height(50)))
+            {
+                EditorNodePlacer.ShowWindow(node);
+            }
+
+            GUI.backgroundColor = normalBG;
+            GUILayout.Space(40);
+            GUILayout.EndHorizontal();
+        }
+
+        EditorGUILayout.Space(6);
+
         EditorGUILayout.LabelField("Child Damage Triggers", EditorStyles.boldLabel);
         EditorGUILayout.Space();
 

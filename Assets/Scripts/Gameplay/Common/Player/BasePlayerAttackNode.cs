@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class BasePlayerAttackNode : BasePlayerNode
 {
@@ -11,6 +12,19 @@ public class BasePlayerAttackNode : BasePlayerNode
     
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
+
+    [HideInInspector]
+    public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
+    
+
+    public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
+    {
+        return internalNodeOffsets[(int)point];
+    }
+    public void SetNodeOffsetData(AttachNodeManager.AttachPoint point, NodeOffsetData data)
+    {
+        internalNodeOffsets[(int)point] = data;
+    }
 
     /// <summary>
     /// Called whenever the player presses the face button associated to that weapon node

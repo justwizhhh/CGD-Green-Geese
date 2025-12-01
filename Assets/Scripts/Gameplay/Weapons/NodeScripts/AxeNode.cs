@@ -68,10 +68,9 @@ public class AxeNode : BasePlayerAttackNode
                 Side = 1;
                 break;
             default:
-                Side = Random.Range(-1, 1);
+                Side = -1;
                 break;
         }
-        StartCoroutine("AttackAction");
         ColliderToggle(false);
 
         base.OnNodeActive(pointAttachedTo);
@@ -81,6 +80,7 @@ public class AxeNode : BasePlayerAttackNode
         StopAllCoroutines();
         //AttackAnim.SetTrigger("Reset");
         AttackAnim.enabled = false;
+        Attacking = false;
         ColliderToggle(true);
 
         base.OnNodeDetatch(pointAttachedTo);

@@ -49,7 +49,17 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
     }
 
-    public void RefreshTriggers()
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        foreach (DamageTrigger trigger in damage_triggers)
+        {
+            trigger.canAttack = false;
+        }
+
+        base.OnNodeDetatch(pointDetachedFrom);
+    }
+
+        public void RefreshTriggers()
     {
         damage_triggers = GetComponentsInChildren<DamageTrigger>();
     }

@@ -183,9 +183,15 @@ public class AttachNodeManager : MonoBehaviour
         // Attach new node
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive((AttachPoint)number);
+
         new_node.transform.SetParent(attackAttachPoints[number].transform, true);
-        new_node.transform.position = attackAttachPoints[number].transform.position;
-        new_node.transform.rotation = attackAttachPoints[number].transform.rotation;
+
+
+        Transform targetTransform = attackAttachPoints[number];
+
+        NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
+        new_node.transform.localPosition = offsetData.position_offset;
+        new_node.transform.localRotation = offsetData.rotation_offset;
 
         _attachedNodes.Add((AttachPoint)number, new_node);
     }

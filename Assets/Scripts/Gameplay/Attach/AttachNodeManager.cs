@@ -70,7 +70,7 @@ public class AttachNodeManager : MonoBehaviour
     private UIControllerAttachPopup bodyUI;
     private UIControllerAttachPopup movementUI;
     private UIControllerAttachPopup weaponUI;
-    private UINodeDescriptionPopup descriptionUI;
+    //private UINodeDescriptionPopup descriptionUI;
 
     //Counters for attaching each attachment
     private float[] faceButtonAttachValues = new float[4];
@@ -367,11 +367,11 @@ public class AttachNodeManager : MonoBehaviour
         weaponUI.gameObject.SetActive(false);
         //descriptionUI.gameObject.SetActive(false);
     }
-
+    /*
     private void DisplayDescriptionUI(BasePlayerNode node)
     {
         //Debug.Log($"Closest Node is: {node.gameObject.ToString()}");
-        DescriptionData nodeData = node.nodeData;
+        //DescriptionData nodeData = node.nodeData; // un used
 
         if (nodeData == null)
         {
@@ -388,7 +388,7 @@ public class AttachNodeManager : MonoBehaviour
         descriptionUI.boundObject = node.transform;
 
         descriptionUI.PopulateUI(nodeData);
-    }
+    }*/
 
     private void DisplayControllerUI(BasePlayerNode node, float distance)
     {

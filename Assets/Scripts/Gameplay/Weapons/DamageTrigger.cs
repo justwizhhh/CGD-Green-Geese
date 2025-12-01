@@ -1,16 +1,17 @@
 using UnityEngine;
 
+
 [RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever
 {
     public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
-    
-    [SerializeField] private float damage;
+
+    [SerializeField] public float damage;
 
     [Space]
     [Header("Audio")]
-    [SerializeField] private FMODUnity.EventReference impactEvent;
+    [SerializeField] public FMODUnity.EventReference impactEvent;
 
     private Collider thisCollider; // for Editor stuff
     private Owner currentTeam;
@@ -18,6 +19,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     private void Awake()
     {
         Collider[] cols = GetComponents<Collider>();
+        canAttack = false;
 
         for(int i = 0; i < cols.Length; i++) 
         {

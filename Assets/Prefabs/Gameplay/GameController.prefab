@@ -237,9 +237,16 @@ MonoBehaviour:
   - {fileID: 2100000, guid: d90ac58a3868a28469849c347d84fad8, type: 2}
   - {fileID: 2100000, guid: 36a21ad402c7186469be18a3d5cd7bba, type: 2}
   Search_OutroMagnetPrefab: {fileID: 3883973079015145485, guid: 150c86d69148a7a4eb3f9b185542f071, type: 3}
-  Search_MaxTime: 30
+  Search_MaxTimes:
+  - 30
+  - 20
+  - 10
   Search_UI: {fileID: 762197341497585138}
-  Destroy_MaxTime: 60
+  Destroy_MaxTimes:
+  - 60
+  - 60
+  - 60
+  - 60
   Destroy_UI: {fileID: 2360709510433614280}
   PlayersLoaded:
     m_PersistentCalls:

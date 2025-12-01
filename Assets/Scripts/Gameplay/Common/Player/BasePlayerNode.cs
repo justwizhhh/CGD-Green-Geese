@@ -11,6 +11,7 @@ public class BasePlayerNode : MonoBehaviour
     // -----------------------------
 
     public DescriptionData nodeData;
+    protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
 
     private void OnEnable()
@@ -18,7 +19,7 @@ public class BasePlayerNode : MonoBehaviour
         player = GetComponentInParent<PlayerController>();
 
         if (player != null)
-            OnNodeActive();
+            OnNodeActive(nodeAttachPoint);
         else
             this.enabled = false;
     }
@@ -27,29 +28,47 @@ public class BasePlayerNode : MonoBehaviour
     {
         if (player && player.gameObject.activeInHierarchy)
         {
-            player = null;
-
             transform.parent = null;
             //transform.localScale = Vector3.one;
-            OnNodeDetatch();
+            OnNodeDetatch(nodeAttachPoint);
+
+            player = null;
         }
     }
 
-    public virtual void OnNodeActive()
+    /// <summary>
+    /// Called when the node is attached and being used by the player
+    /// </summary>
+    /// <param name="pointAttachedTo"> Which part of the player robot this node has been ATTACHED TO </param>
+    public virtual void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {
             Destroy(rb);
         }
+
+        nodeAttachPoint = pointAttachedTo;
     }
 
-    public virtual void OnNodeDetatch()
+    /// <summary>
+    /// Called when the node has been dropped on the floor, no longer controlled by the player
+    /// </summary>
+    /// <param name="pointDetachedFrom"> Which part of the player robot this node has been REMOVED FROM </param>
+    public virtual void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
-        //Check if in any gameplay scene and move to active scene
+        // Find the current gameplay scene and move the node to that active scene (out of GameplaySetup)
         if (gameObject.scene.buildIndex != -1)
         {
-            SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
+            // DEBUG - support for DebugGameplayController
+            if (GameplayController.instance == null)
+            {
+                SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+            }
+            else
+            {
+                SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
+            }
         }
 
         Rigidbody rb = GetComponent<Rigidbody>();

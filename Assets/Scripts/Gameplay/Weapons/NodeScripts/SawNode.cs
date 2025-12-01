@@ -30,12 +30,13 @@ public class SawNode : BasePlayerAttackNode
             //Code for dealing damage
             Attack attack = new Attack
             {
-                damage = 5,
+                damage = 4,
                 owner = Owner.Player1,
                 position = other.transform.position,
                 direction = other.transform.forward
             };
             other.GetComponentInParent<IAttackReciever>().TakeDamage(attack);
+            other.GetComponentInParent<IAttackReciever>().TakeKnockback(attack);
         }
     }
     */
@@ -71,15 +72,15 @@ public class SawNode : BasePlayerAttackNode
         }
     }
 
-    public override void OnNodeActive()
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        base.OnNodeActive();
+        base.OnNodeActive(pointAttachedTo);
         AttackAnim.enabled = true;
         ColliderToggle(false);
     }
-    public override void OnNodeDetatch()
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        base.OnNodeDetatch();
+        base.OnNodeDetatch(pointAttachedTo);
         AttackAnim.enabled = false;
         ColliderToggle(true);
     }

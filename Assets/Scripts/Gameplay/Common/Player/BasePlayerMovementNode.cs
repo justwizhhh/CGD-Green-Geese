@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BasePlayerMovementNode : BasePlayerNode
@@ -12,10 +13,13 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float MoveForce;
     public float MaxMoveSpeed;
     public float DecelerationTime = 1;
+    public float MidairMoveForce;
+
+    [Space(10)]
     public float TurnSpeed;
     public float MaxTurnSpeed;
     public float TurningStopTime = 1;
-
+    public float MidairTurnSpeed;
 
     [Space(10)]
     public float GravityScale;
@@ -24,7 +28,54 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     // Private variables
     protected Vector3 prev_move_input;
-    private bool is_grounded;
+    protected bool is_grounded;
+    protected Collider current_ground;
+
+    protected List<Collider> solid_colliders = new List<Collider>();
+
+    private void Awake()
+    {
+        Collider[] all_colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider collider in all_colliders)
+        {
+            if (!collider.isTrigger)
+            {
+                solid_colliders.Add(collider);
+            }
+        }
+    }
+
+    // If switching nodes results in the player clipping into the ground, push them out of the floor
+    private void RemoveFromGround()
+    {
+        Bounds bounds = solid_colliders[0].bounds;
+        bounds.center = transform.position;
+        foreach (var col in solid_colliders)
+        {
+            bounds.Encapsulate(col.bounds);
+        }
+
+        // Maths might not be fully correct here but it works for now (will re-evaluate this later)
+        RaycastHit[] intersect_check = Physics.RaycastAll(bounds.center + new Vector3(0, bounds.size.y / 2, 0), -Vector3.up);
+        foreach (var hit in intersect_check)
+        {
+            if (hit.collider == current_ground)
+            {
+                player.rb.position += new Vector3(0, hit.distance / 4, 0);
+            }
+        }
+    }
+
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        RemoveFromGround();
+    }
+
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        base.OnNodeDetatch(pointDetachedFrom);
+    }
 
     // ------------------------------------
     // General use functions
@@ -32,18 +83,23 @@ public class BasePlayerMovementNode : BasePlayerNode
     // These should either be called in Update() or by other objects
     // ------------------------------------
 
+    /// <summary>
+    /// Gathers info on whether or not the player is on the ground (and which floor object they are currently touching)
+    /// </summary>
     public virtual void UpdateGroundCheck()
     {
         Ray ground_ray = new Ray(player.rb.position, -Vector3.up);
         RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.col.size.x);
 
         is_grounded = false;
+        current_ground = null;
         foreach (RaycastHit hit in ground_check)
         {
             if (hit.rigidbody != player.rb)
             {
                 if (hit.distance <= player.col.size.y)
                 {
+                    current_ground = hit.collider;
                     is_grounded = true;
                     break;
                 }
@@ -51,6 +107,9 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
     }
 
+    /// <summary>
+    /// Stores a cache of the movement diretion the player was previously moving in a frame before
+    /// </summary>
     public virtual void UpdateMoveDirections()
     {
         if (player.user.GameplayInput_Movement != Vector2.zero)
@@ -65,6 +124,9 @@ public class BasePlayerMovementNode : BasePlayerNode
     // These should be called in FixedUpdate()
     // ------------------------------------
 
+    /// <summary>
+    /// (UNUSED) Applies customisable gravity forces on the player
+    /// </summary>
     public virtual void UpdateGravity()
     {
         if (!is_grounded)
@@ -72,5 +134,10 @@ public class BasePlayerMovementNode : BasePlayerNode
             //player.rb.AddForce(Vector3.up * global_gravity * GravityScale, ForceMode.Acceleration);
         }
     }
+
+    /// <summary>
+    /// Called whenever the player presses the directional buttons associated to that movement node
+    /// </summary>
+    /// <param name="input"> Current movement direction </param>
     public virtual void OnMove(Vector2 input) { }
 }

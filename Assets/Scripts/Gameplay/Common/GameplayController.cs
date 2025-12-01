@@ -61,12 +61,12 @@ public class GameplayController : MonoBehaviour
 
     [Space(20)]
     [Header("Search Phase Settings")]
-    public float Search_MaxTime;
+    public List<float> Search_MaxTimes = new List<float>();
     public SearchPhaseUI Search_UI;
 
     [Space(5)]
     [Header("Destroy Phase Settings")]
-    public float Destroy_MaxTime;
+    public List<float> Destroy_MaxTimes = new List<float>();
     public DestroyPhaseUI Destroy_UI;
 
     // Events
@@ -312,7 +312,7 @@ public class GameplayController : MonoBehaviour
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
         // Data/variable updates
-        current_game_time = Search_MaxTime;
+        current_game_time = Search_MaxTimes[current_game_round];
         current_game_round++;
         is_phase_transitioning = false;
         search_level_info.EnableCameras();
@@ -397,7 +397,7 @@ public class GameplayController : MonoBehaviour
         destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
 
         // Data/variable updates
-        current_game_time = Destroy_MaxTime;
+        current_game_time = Destroy_MaxTimes[current_game_round];
         DisableAllPlayers();
         PlayerInvincibilityOff();
         destroy_level_info.InitialiseIntro(players);

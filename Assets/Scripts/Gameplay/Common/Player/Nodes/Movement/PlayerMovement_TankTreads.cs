@@ -10,6 +10,12 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
     [Range(90, 190)]
     [SerializeField] private float reverseRotationAngle = 190;
 
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        player.rb.linearDamping = 1;
+    }
+
     private Quaternion TankRotationFromInput(Vector2 input)
     {
         Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
@@ -19,10 +25,11 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
 
     public override void OnMove(Vector2 input)
     {
+        float force = !is_grounded ? MidairMoveForce : MoveForce;
+        float turn_speed = !is_grounded ? MidairTurnSpeed : TurnSpeed;
 
         if (input.magnitude > 0.3f)
         {
-
             Quaternion targetTankRotation = TankRotationFromInput(input);
 
             float targetAngleDifference = Quaternion.Angle(player.rb.rotation, targetTankRotation);
@@ -40,10 +47,11 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
                 }
 
                 //Add turn speed
-                player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * TurnSpeed * targetSlowDown);
+                player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * turn_speed * targetSlowDown);
 
 
                 //Add damping to avoid overshooting end target
+
                 player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
 
             }
@@ -60,7 +68,7 @@ public class PlayerMovement_TankTreads : BasePlayerMovementNode
                 float turningSpeedMod = Mathf.Lerp(1, speedModifierWhileTurning, Mathf.Clamp01((targetAngleDifference - 3) / 10));
 
                 player.rb.AddForce(
-                    forward * MoveForce * turningSpeedMod,
+                    forward * force * turningSpeedMod,
                     ForceMode.Acceleration);
             }
         }

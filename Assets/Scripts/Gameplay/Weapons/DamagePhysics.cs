@@ -59,6 +59,7 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
         foreach (IAttackReciever reciever in recievers) 
         {
             reciever.TakeDamage(attack);
+            reciever.TakeKnockback(attack);
         }
     }
 }

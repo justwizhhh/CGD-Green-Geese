@@ -24,24 +24,6 @@ public class AxeNode : BasePlayerAttackNode
         colliders = GetComponentsInChildren<Collider>();
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (Attacking && other.GetComponentInParent<IAttackReciever>() != null)
-        {
-            //Code for dealing damage
-            Attack attack = new Attack
-            {
-                damage = 12,
-                knockback = 12,
-                owner = Owner.Player1,
-                position = other.transform.position,
-                direction = other.transform.forward
-            };
-            other.GetComponentInParent<IAttackReciever>().TakeDamage(attack);
-            other.GetComponentInParent<IAttackReciever>().TakeKnockback(attack, false);
-        }
-    }
-
     public override void OnAttack(bool input)
     {
         //Add functionality for Weapon here
@@ -87,10 +69,9 @@ public class AxeNode : BasePlayerAttackNode
                 Side = 1;
                 break;
             default:
-                Side = Random.Range(-1, 1);
+                Side = -1;
                 break;
         }
-        StartCoroutine("AttackAction");
         ColliderToggle(false);
 
         base.OnNodeActive(pointAttachedTo);
@@ -100,6 +81,7 @@ public class AxeNode : BasePlayerAttackNode
         StopAllCoroutines();
         //AttackAnim.SetTrigger("Reset");
         AttackAnim.enabled = false;
+        Attacking = false;
         ColliderToggle(true);
 
         base.OnNodeDetatch(pointAttachedTo);

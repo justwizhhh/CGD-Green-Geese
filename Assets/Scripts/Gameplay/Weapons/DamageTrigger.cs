@@ -1,10 +1,13 @@
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
+
+[RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever
 {
     public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
+
     [SerializeField] private float damage;
     [SerializeField] private float knockback;
 
@@ -18,7 +21,29 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
     public bool OnStay = false;
 
+    private Collider thisCollider; // for Editor stuff
     private Owner currentTeam;
+
+    private void Awake()
+    {
+        Collider[] cols = GetComponents<Collider>();
+        canAttack = false;
+
+        for(int i = 0; i < cols.Length; i++) 
+        {
+            if (cols[i].isTrigger) 
+            {
+                thisCollider = cols[i];
+                break;
+            }
+        }
+    }
+
+    private void Reset()
+    {
+        GetComponent<Collider>().isTrigger = true;
+    }
+
 
     private void OnTriggerEnter(Collider other)
     {
@@ -65,4 +90,19 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             attackReciever.TakeKnockback(attack, false);
         }
     }
+
+#if UNITY_EDITOR
+
+    private void OnDrawGizmos()
+    {
+        if (canAttack == true) 
+        {
+            if (thisCollider == null)
+                thisCollider = GetComponent<Collider>();
+            Gizmos.color = Color.red;
+            ScrapMetalEditor.EditorDrawGizmoStatics.DrawColliderShaded(thisCollider);
+        }
+    }
+
+#endif
 }

@@ -39,8 +39,8 @@ public class AttachNodeManager : MonoBehaviour
     }
 
     [Header("Attach Points")]
-    [SerializeField] private Transform movementAttachPoint;
-    [SerializeField] private Transform[] attackAttachPoints;
+    [SerializeField] public Transform movementAttachPoint;
+    [SerializeField] public Transform[] attackAttachPoints;
     [SerializeField] private Transform discardPoint;
 
     [Space]
@@ -70,7 +70,7 @@ public class AttachNodeManager : MonoBehaviour
     private UIControllerAttachPopup bodyUI;
     private UIControllerAttachPopup movementUI;
     private UIControllerAttachPopup weaponUI;
-    private UINodeDescriptionPopup descriptionUI;
+    //private UINodeDescriptionPopup descriptionUI;
 
     //Counters for attaching each attachment
     private float[] faceButtonAttachValues = new float[4];
@@ -183,9 +183,15 @@ public class AttachNodeManager : MonoBehaviour
         // Attach new node
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive((AttachPoint)number);
+
         new_node.transform.SetParent(attackAttachPoints[number].transform, true);
-        new_node.transform.position = attackAttachPoints[number].transform.position;
-        new_node.transform.rotation = attackAttachPoints[number].transform.rotation;
+
+
+        Transform targetTransform = attackAttachPoints[number];
+
+        NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
+        new_node.transform.localPosition = offsetData.position_offset;
+        new_node.transform.localRotation = offsetData.rotation_offset;
 
         _attachedNodes.Add((AttachPoint)number, new_node);
     }
@@ -367,11 +373,11 @@ public class AttachNodeManager : MonoBehaviour
         weaponUI.gameObject.SetActive(false);
         //descriptionUI.gameObject.SetActive(false);
     }
-
+    /*
     private void DisplayDescriptionUI(BasePlayerNode node)
     {
         //Debug.Log($"Closest Node is: {node.gameObject.ToString()}");
-        DescriptionData nodeData = node.nodeData;
+        //DescriptionData nodeData = node.nodeData; // un used
 
         if (nodeData == null)
         {
@@ -388,7 +394,7 @@ public class AttachNodeManager : MonoBehaviour
         descriptionUI.boundObject = node.transform;
 
         descriptionUI.PopulateUI(nodeData);
-    }
+    }*/
 
     private void DisplayControllerUI(BasePlayerNode node, float distance)
     {

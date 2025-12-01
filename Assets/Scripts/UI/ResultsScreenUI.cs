@@ -1,0 +1,119 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class ResultsScreenUI : MonoBehaviour
+{
+    public float UserInputDelay;
+
+    [Space(5)]
+    [Header("UI Assets")]
+    public TMP_Text WinningPlayerUI;
+    public GameObject PressContinuePrompt;
+    public List<GameObject> UIScreens = new List<GameObject>();
+
+    [Space(5)]
+    [Header("Scene Names")]
+    public string PlayerSelectScene;
+    public string TitlescreenScene;
+
+    private int ui_state;
+    private bool is_input_allowed;
+
+    private List<LocalUser> user_inputs = new List<LocalUser>();
+
+    private void Awake()
+    {
+        user_inputs = FindObjectsByType<LocalUser>(FindObjectsSortMode.InstanceID).ToList();
+    }
+
+    private void Start()
+    {
+        StartCoroutine(DelayUserInput());
+    }
+
+    public void InitialiseUI(int winning_player)
+    {
+        WinningPlayerUI.text = "Player " + winning_player + " wins!";
+    }
+
+    private IEnumerator DelayUserInput()
+    {
+        is_input_allowed = false;
+        yield return new WaitForSeconds(UserInputDelay);
+        is_input_allowed = true;
+    }
+
+    private void UIifyPlayers()
+    {
+        GameplayController.instance.DisableAllPlayers();
+        foreach (var user in user_inputs)
+        {
+            user.SwitchActionMap("UI");
+        }
+    }
+
+    private void Update()
+    {
+        if (is_input_allowed)
+        {
+            foreach (var user in user_inputs)
+            {
+                if (user.GameplayInput_Pause || user.MenuInput_Submit)
+                {
+                    // Load the next UI screen
+                    if (ui_state < UIScreens.Count - 1)
+                    {
+                        ui_state++;
+                        for (int i = 0; i < UIScreens.Count; i++)
+                        {
+                            UIScreens[i].SetActive(i == ui_state);
+                        }
+
+                        if (ui_state > 0)
+                        {
+                            UIifyPlayers();
+                        }
+                        if (ui_state == UIScreens.Count - 1)
+                        {
+                            PressContinuePrompt.SetActive(false);
+                        }
+
+                        user.GameplayInput_Pause = false;
+                        user.MenuInput_Submit = false;
+                    }
+
+                    StartCoroutine(DelayUserInput());
+                    break;
+                }
+            }
+        }
+    }
+
+    private void UnloadCurrentScene()
+    {
+        AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene());
+    }
+
+    // UI button functions
+    public void LoadRematch()
+    {
+        UnloadCurrentScene();
+        GameplayController.instance.Search_IntroTransition();
+    }
+
+    public void LoadPlayerSelect()
+    {
+        UnloadCurrentScene();
+        SceneManager.LoadScene(PlayerSelectScene);
+    }
+
+    public void LoadTitlescreen()
+    {
+        UnloadCurrentScene();
+        SceneManager.LoadScene(TitlescreenScene);
+    }
+}

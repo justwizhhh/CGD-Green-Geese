@@ -1,17 +1,30 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever
 {
     public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
+    
     [SerializeField] private float damage;
 
     [Space]
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference impactEvent;
 
-
+    private Collider thisCollider; // for Editor stuff
     private Owner currentTeam;
+
+    private void Awake()
+    {
+        thisCollider = GetComponent<Collider>();
+    }
+
+    private void Reset()
+    {
+        GetComponent<Collider>().isTrigger = true;
+    }
+
 
     private void OnTriggerEnter(Collider other)
     {
@@ -33,4 +46,17 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             attackReciever.TakeKnockback(attack);
         }
     }
+
+#if UNITY_EDITOR
+
+    private void OnDrawGizmos()
+    {
+        if (canAttack == true) 
+        {
+            Gizmos.color = Color.red;
+            ScrapMetalEditor.EditorDrawGizmoStatics.DrawColliderShaded(thisCollider);
+        }
+    }
+
+#endif
 }

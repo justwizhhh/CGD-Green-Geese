@@ -63,7 +63,8 @@ public class BasePlayerNode : MonoBehaviour
             // DEBUG - support for DebugGameplayController
             if (GameplayController.instance == null)
             {
-                SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+                if (SceneManager.GetActiveScene().isLoaded)
+                    SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
             }
             else
             {

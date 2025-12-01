@@ -45,6 +45,9 @@ public class EditorWeaponNodeInspector : Editor
 
             trigger.damage = EditorGUILayout.FloatField("Damage", trigger.damage);
 
+            trigger.knockback = EditorGUILayout.FloatField("Knockback", trigger.knockback);
+
+
             DrawFMODEvent(trigger, "On Hit SFX");
 
             if (GUILayout.Button("Highlight Hitbox"))

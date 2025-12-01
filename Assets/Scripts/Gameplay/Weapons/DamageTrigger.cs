@@ -8,8 +8,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
 
-    [SerializeField] private float damage;
-    [SerializeField] private float knockback;
+    public float damage;
+    public float knockback;
 
     [Space]
     [Header("Audio")]
@@ -26,12 +26,17 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     private void Awake()
     {
-        Collider[] cols = GetComponents<Collider>();
         canAttack = false;
 
-        for(int i = 0; i < cols.Length; i++) 
+        FindTriggerCollider();
+    }
+
+    private void FindTriggerCollider() 
+    {
+        Collider[] cols = GetComponents<Collider>();
+        for (int i = 0; i < cols.Length; i++)
         {
-            if (cols[i].isTrigger) 
+            if (cols[i].isTrigger)
             {
                 thisCollider = cols[i];
                 break;
@@ -98,7 +103,12 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
         if (canAttack == true) 
         {
             if (thisCollider == null)
-                thisCollider = GetComponent<Collider>();
+                FindTriggerCollider();
+            if (thisCollider == null) // if STILL null
+            {
+                Debug.Log($"{gameObject.name} - Remember to add a collider with IsTrigger set to true!");
+                return;
+            }
             Gizmos.color = Color.red;
             ScrapMetalEditor.EditorDrawGizmoStatics.DrawColliderShaded(thisCollider);
         }

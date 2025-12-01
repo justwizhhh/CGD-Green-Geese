@@ -17,7 +17,16 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     private void Awake()
     {
-        thisCollider = GetComponent<Collider>();
+        Collider[] cols = GetComponents<Collider>();
+
+        for(int i = 0; i < cols.Length; i++) 
+        {
+            if (cols[i].isTrigger) 
+            {
+                thisCollider = cols[i];
+                break;
+            }
+        }
     }
 
     private void Reset()
@@ -53,6 +62,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     {
         if (canAttack == true) 
         {
+            if (thisCollider == null)
+                thisCollider = GetComponent<Collider>();
             Gizmos.color = Color.red;
             ScrapMetalEditor.EditorDrawGizmoStatics.DrawColliderShaded(thisCollider);
         }

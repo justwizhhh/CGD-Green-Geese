@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class DamageTrigger : MonoBehaviour, ITeamReciever
@@ -11,10 +12,38 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference impactEvent;
 
+    //do once bool so the popcorn gun only goes off once if using onStay
+    public bool doOnce = true;
+
+    //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
+    public bool OnStay = false;
 
     private Owner currentTeam;
 
     private void OnTriggerEnter(Collider other)
+    {
+        //if not using OnStay
+        if (!OnStay)
+        {
+            //call attack function like normal
+            AttackFunction(other);
+        }
+    }
+    private void OnTriggerStay(Collider other)
+    {
+        //if using OnStay and doOnce is ready
+        if (OnStay && doOnce && canAttack)
+        {
+            //Call Attack function
+            AttackFunction(other);
+            //disable do once
+            doOnce = false;
+        }
+        //In the weapon after the cool downs doOnce should be reset to True
+        //PLEASE DONT FORGET THIS
+    }
+
+    private void AttackFunction(Collider other)
     {
         IAttackReciever attackReciever = other.GetComponentInParent<IAttackReciever>();
 

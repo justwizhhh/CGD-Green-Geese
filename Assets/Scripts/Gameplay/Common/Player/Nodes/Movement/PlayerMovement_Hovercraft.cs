@@ -67,20 +67,24 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
         foreach (RaycastHit hit in ground_check)
         {
             //find the closest raycast (distance to ground)
-            //added 0 check - i think it logs a hit with itself, and the distance to self is always 0, so without this it always returns 0
-            if (hit.distance < ground_dist && hit.distance != 0)    
+            
+            if (hit.distance < ground_dist && hit.transform.gameObject.layer == LayerMask.NameToLayer("Foreground"))    
             {
                 ground_dist = hit.distance;
+                break;
             }
         }
+        //Debug.Log(ground_dist);
 
-        float grav_mod = global_gravity * GravityScale;
+        float grav_mod = Physics.gravity.y;
 
         //in theory, this applies a force pushing away from the ground that becomes equal to the effects of gravity at the specified hoverHeight
         //TODO - add damping to this so you don't bounce so much
-        Vector3 hoverForce = new Vector3(0, Mathf.Max((grav_mod / Mathf.Pow(hoverHeight, 2)) * Mathf.Pow(ground_dist, 2) - 2 * grav_mod, 0), 0);
-        Debug.Log(hoverForce.y);
-        player.rb.AddForce(hoverForce);
+        Vector3 hoverForce = new Vector3(0, Mathf.Max((0.1f * grav_mod / Mathf.Pow(hoverHeight, 2)) * Mathf.Pow(ground_dist, 2) - 1.1f * grav_mod, 0.1f * grav_mod), 0);
+        Debug.Log(Physics.gravity.y);
+        //Debug.Log("EVIL ASS: " + ((0.11f * grav_mod / Mathf.Pow(hoverHeight, 2)) * Mathf.Pow(ground_dist, 2) - 1.1f * grav_mod).ToString());
+        //Debug.Log(hoverForce.y);
+        player.rb.AddForce(hoverForce, ForceMode.Acceleration);
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -88,6 +92,7 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
         base.OnNodeActive(pointAttachedTo);
         cacheLinearDamping = player.rb.linearDamping;
         player.rb.linearDamping = 0.1f;
+        player.rb.transform.position += new Vector3(0, hoverHeight, 0);
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

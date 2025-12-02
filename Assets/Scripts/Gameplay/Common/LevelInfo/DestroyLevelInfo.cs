@@ -6,7 +6,7 @@ public class DestroyLevelInfo : MonoBehaviour
 {
     // -----------------------------
     //
-    // Thsi object stores references to other destroy-phase-related objects in the scene and passes it onto the GameplayController
+    // This object stores references to other destroy-phase-related objects in the scene and passes it onto the GameplayController
     //
     // -----------------------------
 

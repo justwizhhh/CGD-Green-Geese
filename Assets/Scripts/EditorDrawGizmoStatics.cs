@@ -4,27 +4,34 @@ namespace ScrapMetalEditor
 {
     public class EditorDrawGizmoStatics
     {
-        public static void DrawColliderOutline(BoxCollider box)
+        public static void DrawColliderOutline(BoxCollider box, float repeatForThickness = 1)
         {
-            Gizmos.DrawWireCube(box.center, box.size);
+            for (int i = 0; i < repeatForThickness; i++)
+            {
+                Gizmos.DrawWireCube(box.center, box.size * (1- (0.001f * i)));
+            }
         }
 
-        public static void DrawColliderOutline(SphereCollider sphere)
+        public static void DrawColliderOutline(SphereCollider sphere, float repeatForThickness = 1)
         {
-            Gizmos.DrawWireSphere(sphere.center, sphere.radius);
+            for (int i = 0; i < repeatForThickness; i++)
+            {
+                Gizmos.DrawWireSphere(sphere.center, sphere.radius * (1 - (0.001f * i)));
+            }
+
         }
 
-        public static void DrawColliderOutline(Collider col)
+        public static void DrawColliderOutline(Collider col, float repeatForThickness = 1)
         {
             Gizmos.matrix = col.transform.localToWorldMatrix;
 
             if (col.GetType() == typeof(BoxCollider))
             {
-                DrawColliderOutline((BoxCollider)col);
+                DrawColliderOutline((BoxCollider)col, repeatForThickness);
             }
             else if (col.GetType() == typeof(SphereCollider))
             {
-                DrawColliderOutline((SphereCollider)col);
+                DrawColliderOutline((SphereCollider)col, repeatForThickness);
             }
             else
             {

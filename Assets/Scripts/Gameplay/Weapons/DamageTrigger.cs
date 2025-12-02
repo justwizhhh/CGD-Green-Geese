@@ -75,7 +75,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     private void AttackFunction(Collider other)
     {
-        IAttackReciever attackReciever = other.GetComponentInParent<IAttackReciever>();
+        IAttackReciever attackReciever = other.GetComponent<IAttackReciever>();
 
         if (attackReciever != null && canAttack)
         {

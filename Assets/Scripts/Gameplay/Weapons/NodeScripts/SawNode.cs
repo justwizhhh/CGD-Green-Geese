@@ -23,24 +23,6 @@ public class SawNode : BasePlayerAttackNode
         colliders = GetComponentsInChildren<Collider>();
     }
 
-    /*private void OnTriggerEnter(Collider other)
-    {
-        if (Attacking && other.GetComponentInParent<IAttackReciever>() != null)
-        {
-            //Code for dealing damage
-            Attack attack = new Attack
-            {
-                damage = 4,
-                owner = Owner.Player1,
-                position = other.transform.position,
-                direction = other.transform.forward
-            };
-            other.GetComponentInParent<IAttackReciever>().TakeDamage(attack);
-            other.GetComponentInParent<IAttackReciever>().TakeKnockback(attack);
-        }
-    }
-    */
-
     //move to base class
     public override void OnAttack(bool input)
     {

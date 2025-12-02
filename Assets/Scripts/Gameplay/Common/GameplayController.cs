@@ -39,61 +39,59 @@ public class GameplayController : MonoBehaviour
                 case GameplayStates.Destroy:
                     return SceneManager.GetSceneByName(DestroyPhaseScene);
             }
-            return SceneManager.GetSceneByName(MenuScene); // This is probably bad!
+            return SceneManager.GetSceneByName(ResultsScreenScene); // This is probably bad!
         }
     }
 
 
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;
-    public int TotalRounds;
     public int TotalPlayers;
     public string SearchPhaseScene;
     public string DestroyPhaseScene;
-    public string MenuScene;
+    public string ResultsScreenScene;
 
     [Space(5)]
     [Header("Prefab Settings")]
     public GameObject UserPrefab;
     public GameObject PlayerPrefab;
     public List<Material> PlayerMaterials = new List<Material>();
-    public SceneTransitionMagnet Search_OutroMagnetPrefab;
 
     [Space(20)]
     [Header("Search Phase Settings")]
-    public List<float> Search_MaxTimes = new List<float>();
+    public float Search_MaxTime;
     public SearchPhaseUI Search_UI;
 
     [Space(5)]
     [Header("Destroy Phase Settings")]
-    public List<float> Destroy_MaxTimes = new List<float>();
+    public float Destroy_MaxTime;
     public DestroyPhaseUI Destroy_UI;
 
+    [Space(5)]
+    [Header("Misc.")]
+    public ResultsScreenUI Results_UI;
+
     // Events
-    [HideInInspector] public UnityEvent<List<PlayerController>, List<CinemachineCamera>> PlayersLoaded 
+    [HideInInspector] public UnityEvent<List<PlayerController>, List<CinemachineCamera>> m_SearchPhaseStarted 
         = new UnityEvent<List<PlayerController>, List<CinemachineCamera>>();
-    [HideInInspector] public UnityEvent<int> RoundCompleted = new UnityEvent<int>();
-    [HideInInspector] public UnityEvent<int> GameCompleted = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent m_SearchPhaseEnded
+        = new UnityEvent();
+    [HideInInspector]public UnityEvent m_DestoryPhaseStarted
+        = new UnityEvent();
+    [HideInInspector] public UnityEvent<int> m_DestroyPhaseEnded 
+        = new UnityEvent<int>();
     private UnityAction TransitionComplete;
 
-    [HideInInspector] public UnityEvent<float> UpdateTimeUI;
-    [HideInInspector] public UnityEvent<int> UpdateRoundUI;
+    [HideInInspector] public UnityEvent<float> m_UpdateTimeUI;
 
     // Private variables
     private bool is_initialised = false;
-    private int current_game_round;
     private float current_game_time;
-
-    private List<int> current_player_score = new List<int>();
-    private int defeated_player_id;
-
+    private int winning_player_id;
     private bool is_phase_transitioning;
 
     private SearchLevelInfo search_level_info;
     private DestroyLevelInfo destroy_level_info;
-
-    // Object/component references
-    private List<SceneTransitionMagnet> outro_magnets = new List<SceneTransitionMagnet>();
 
     private List<LocalUser> users = new List<LocalUser>();
     private List<PlayerController> players = new List<PlayerController>();
@@ -136,9 +134,9 @@ public class GameplayController : MonoBehaviour
     {
         if (!is_initialised)
         {
-            Search_IntroTransition();
+            Search_UI.gameObject.SetActive(true);
             CreatePlayers();
-            current_game_round = 0;
+            Search_IntroTransition();
             is_initialised = true;
 
             // DEMO - toggle player knockback on or off based on the menu settings
@@ -179,42 +177,22 @@ public class GameplayController : MonoBehaviour
             }
 
             players.Add(new_player);
-            current_player_score.Add(0);
         }
     }
 
-    private void CreatePlayerIconsUI()
-    {
-        PlayersLoaded.Invoke(players, search_level_info.cameras);
-    }
-
-    // Pool all of the magnet objects that will pick up the players at the end of Search
-    private void CreateOutroMagnets()
-    {
-        outro_magnets.Clear();
-        foreach (PlayerController player in players)
-        {
-            var magnet = Instantiate(Search_OutroMagnetPrefab);
-            outro_magnets.Add(magnet);
-            magnet.AssignPlayer(player);
-            magnet.gameObject.SetActive(false);
-        }
-    }
-
-    // Update every player's score, and keep track of the one that just got killed in the round
+    // Update every player's score, and keep track of the one that just got defeated
     private void UpdatePlayerTallies(int player_id)
     {
-        defeated_player_id = player_id;
+        winning_player_id = player_id;
 
-        if (defeated_player_id != -1)
+        if (winning_player_id != -1)
         {
             for (int i = 0; i < players.Count; i++)
             {
-                if (i == defeated_player_id)
+                if (i != winning_player_id)
                 {
                     continue;
                 }
-                current_player_score[i]++;
             }
         }
     }
@@ -234,7 +212,7 @@ public class GameplayController : MonoBehaviour
                             Search_OutroTransition();
                         }
 
-                        UpdateTimeUI.Invoke(current_game_time);
+                        m_UpdateTimeUI.Invoke(current_game_time);
                     }
 
                     break;
@@ -259,7 +237,7 @@ public class GameplayController : MonoBehaviour
                             }
                         }
 
-                        UpdateTimeUI.Invoke(current_game_time);
+                        m_UpdateTimeUI.Invoke(current_game_time);
                     }
 
                     break;
@@ -304,7 +282,6 @@ public class GameplayController : MonoBehaviour
     // Setting up the scene at the start of the Search phase
     private void Search_OnSceneLoad(AsyncOperation operation)
     {
-
         CurrentGameplayState = GameplayStates.Search;
 
         SceneManager.SetActiveScene(GetActiveScene);
@@ -312,8 +289,7 @@ public class GameplayController : MonoBehaviour
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
         // Data/variable updates
-        current_game_time = Search_MaxTimes[current_game_round];
-        current_game_round++;
+        current_game_time = Search_MaxTime;
         is_phase_transitioning = false;
         search_level_info.EnableCameras();
 
@@ -321,16 +297,19 @@ public class GameplayController : MonoBehaviour
         EnableAllPlayers();
         PlayerInvincibilityOn();
         search_level_info.InitialiseIntro(players);
-        CreatePlayerIconsUI();
-        CreateOutroMagnets();
+
+        m_SearchPhaseStarted.Invoke(players, search_level_info.cameras);
 
         // UI updates
         Destroy_UI.gameObject.SetActive(false);
         Search_UI.gameObject.SetActive(true);
-        UpdateTimeUI.Invoke(current_game_time);
+        m_UpdateTimeUI.Invoke(current_game_time);
         Search_UI.EnablePlayerIcons();
         Search_UI.GetNewCameras(search_level_info.brains);
-        UpdateRoundUI.Invoke(current_game_round);
+        // TO-DO: make these player icons persistent across games
+        // E.g. if the players choose to play again, that's when the previously winning player could get a crown
+        Search_UI.UpdatePlayerIconText(-1);
+        /*
         if (current_game_round > 1)
         {
             if (current_player_score.Distinct().Count() < 2)
@@ -342,8 +321,8 @@ public class GameplayController : MonoBehaviour
                 Search_UI.UpdatePlayerIconText(current_player_score.IndexOf(current_player_score.Max()));
             }
         }
+        */
         anim.SetTrigger("SearchIntro");
-
     }
 
     // End of the Search phase
@@ -355,11 +334,7 @@ public class GameplayController : MonoBehaviour
         DisableAllPlayers();
         search_level_info.InitialiseOutro();
 
-        foreach (SceneTransitionMagnet magnet in outro_magnets)
-        {
-            magnet.gameObject.SetActive(true);
-            magnet.PlayIntroAnim();
-        }
+        m_SearchPhaseEnded.Invoke();
 
         Search_UI.DisablePlayerIcons();
 
@@ -371,11 +346,6 @@ public class GameplayController : MonoBehaviour
     public void Destroy_IntroTransition()
     {
         Debug.Log("Destroy phase STARTED");
-
-        foreach (SceneTransitionMagnet magnet in outro_magnets)
-        {
-            magnet.DisablePull();
-        }
 
         AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
         loadOP.completed += Destroy_OnSceneLoad;
@@ -397,76 +367,91 @@ public class GameplayController : MonoBehaviour
         destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
 
         // Data/variable updates
-        current_game_time = Destroy_MaxTimes[current_game_round];
+        current_game_time = Destroy_MaxTime;
         DisableAllPlayers();
         PlayerInvincibilityOff();
         destroy_level_info.InitialiseIntro(players);
 
         // Object updates
+        m_DestoryPhaseStarted.Invoke();
+
+        // UI updates
         Search_UI.gameObject.SetActive(false);
         Destroy_UI.gameObject.SetActive(true);
-        UpdateTimeUI.Invoke(current_game_time);
+        m_UpdateTimeUI.Invoke(current_game_time);
         Destroy_UI.EnablePlayerIcons();
         Destroy_UI.GetNewCameras(destroy_level_info.GameplayCameraBrains);
-        UpdateRoundUI.Invoke(current_game_round);
+
         TransitionComplete = EnableAllPlayers;
         anim.SetTrigger("DestroyIntro");
-
     }
 
     // End of the Destroy phase
     private void Destroy_OutroTransition()
     {
+        Debug.Log("Destroy phase ENDED");
+
         is_phase_transitioning = true;
         DisableAllPlayers();
         destroy_level_info.InitialiseOutro();
 
-        //Destroy_UI.DisablePlayerIcons();
-
-        Debug.Log("Destroy phase ENDED");
-
-        // Boot player back to titlescreen if all rounds have been completed
-        if (current_game_round >= TotalRounds)
+        if (winning_player_id == -1)
         {
-            if (current_player_score.Distinct().Count() < 2)
-            {
-                GameCompleted.Invoke(-1);
-            }
-            else
-            {
-                int winning_player = current_player_score.IndexOf(current_player_score.Max()) + 1;
-                GameCompleted.Invoke(winning_player);
-            }
-
-            TransitionComplete = EndGameTransition;
-            anim.SetTrigger("GameOver");
+            // Load results screen on a draw
+            m_DestroyPhaseEnded.Invoke(-1);
         }
         else
         {
-            if (defeated_player_id == -1)
-            {
-                RoundCompleted.Invoke(defeated_player_id);
-            }
-            else
-            {
-                RoundCompleted.Invoke(defeated_player_id + 1);
-            }
+            // Load results screen with a winning player
+            m_DestroyPhaseEnded.Invoke(winning_player_id);
+        }
 
-            TransitionComplete = Search_IntroTransition;
-            anim.SetTrigger("DestroyOutro");
+        TransitionComplete = Results_IntroTransition;
+        anim.SetTrigger("GameOver");
+    }
+
+    // Start of the Results screen
+    public void Results_IntroTransition()
+    {
+        Debug.Log("Results screen has been loaded");
+
+        AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
+        loadOp.completed += Results_OnSceneLoad;
+
+        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
+        {
+            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+        }
+        if (SceneManager.GetSceneByName(DestroyPhaseScene).isLoaded)
+        {
+            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
         }
     }
 
-    private void EndGameTransition()
+    // Setting up the scene at the start of the Search phase
+    private void Results_OnSceneLoad(AsyncOperation operation)
     {
-        Debug.Log("End of game reached!");
+        CurrentGameplayState = GameplayStates.Inactive;
 
-        foreach (var player in players)
-        {
-            Destroy(player.gameObject);
-        }
-        SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
-        SceneManager.LoadScene(MenuScene);
+        SceneManager.SetActiveScene(GetActiveScene);
+
+        // Data/variable updates
+        is_phase_transitioning = false;
+
+        // Object updates
+        EnableAllPlayers();
+        PlayerInvincibilityOn();
+
+        ResultsScreenManager results = FindFirstObjectByType<ResultsScreenManager>();
+        results.Initialise(players);
+
+        // UI updates
+        Destroy_UI.DisablePlayerIcons();
+        Destroy_UI.gameObject.SetActive(false);
+        Results_UI.gameObject.SetActive(true);
+        Results_UI.InitialiseUI(winning_player_id + 1);
+
+        anim.SetTrigger("Results");
     }
 
     // ---------------------------

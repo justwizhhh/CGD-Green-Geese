@@ -19,12 +19,12 @@ public class LocalUser : MonoBehaviour
 
     [Space(10)]
     [Header("Gameplay Input Variables")]
-    // Placeholder input variables, these will change once we have a more finalised control scheme
     public Vector2 GameplayInput_Movement;
     public bool[] GameplayInput_FaceButtons = new bool[4];
     public bool GameplayInput_leftBody;
     public bool GameplayInput_rightBody;
     public bool GameplayInput_movementDown;
+    public bool GameplayInput_Pause;
 
     public Action<int, bool> OnFaceButtonPressed;
 
@@ -118,5 +118,10 @@ public class LocalUser : MonoBehaviour
     public void OnAttachMovement(InputValue value)
     {
         GameplayInput_movementDown = value.isPressed;
+    }
+
+    public void OnPause(InputValue value)
+    {
+        GameplayInput_Pause = value.isPressed;
     }
 }

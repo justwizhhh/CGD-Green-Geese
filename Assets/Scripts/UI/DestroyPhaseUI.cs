@@ -13,11 +13,6 @@ public class DestroyPhaseUI : MonoBehaviour
     // -----------------------------
 
     public TMP_Text TimerUI;
-    public TMP_Text RoundUI;
-
-    [Space(10)]
-    public TMP_Text EndOfRoundPlayerUI;
-    public TMP_Text EndOfGamePlayerUI;
 
     private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
     private CinemachineCamera cam;
@@ -30,18 +25,12 @@ public class DestroyPhaseUI : MonoBehaviour
 
     private void OnEnable()
     {
-        gameplay.UpdateTimeUI.AddListener(UpdateTimeUI);
-        gameplay.UpdateRoundUI.AddListener(UpdateRoundUI);
-        gameplay.RoundCompleted.AddListener(UpdateRoundCompletedUI);
-        gameplay.GameCompleted.AddListener(UpdateGameCompletedUI);
+        gameplay.m_UpdateTimeUI.AddListener(UpdateTimeUI);
     }
 
     private void OnDisable()
     {
-        gameplay.UpdateTimeUI.RemoveListener(UpdateTimeUI);
-        gameplay.UpdateRoundUI.RemoveListener(UpdateRoundUI);
-        gameplay.RoundCompleted.RemoveListener(UpdateRoundCompletedUI);
-        gameplay.GameCompleted.RemoveListener(UpdateGameCompletedUI);
+        gameplay.m_UpdateTimeUI.RemoveListener(UpdateTimeUI);
     }
 
     // ---------------------------
@@ -83,11 +72,6 @@ public class DestroyPhaseUI : MonoBehaviour
         }
     }
 
-    private void UpdateRoundUI(int new_round)
-    {
-        RoundUI.text = new_round.ToString();
-    }
-
     public void EnablePlayerIcons()
     {
         player_icons = transform.parent.GetComponentsInChildren<PlayerIconUI>(true).ToList();
@@ -102,30 +86,6 @@ public class DestroyPhaseUI : MonoBehaviour
         foreach (PlayerIconUI icon in player_icons)
         {
             icon.gameObject.SetActive(false);
-        }
-    }
-
-    private void UpdateRoundCompletedUI(int winning_player)
-    {
-        if (winning_player == -1)
-        {
-            EndOfRoundPlayerUI.text = "No contest...";
-        }
-        else
-        {
-            EndOfRoundPlayerUI.text = "Player " + winning_player.ToString() + " is defeated!";
-        }
-    }
-
-    private void UpdateGameCompletedUI(int winning_player)
-    {
-        if (winning_player == -1)
-        {
-            EndOfGamePlayerUI.text = "It's... a draw!?";
-        }
-        else
-        {
-            EndOfGamePlayerUI.text = "Player " + winning_player.ToString() + " wins!!!";
         }
     }
 }

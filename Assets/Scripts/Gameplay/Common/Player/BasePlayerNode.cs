@@ -10,11 +10,11 @@ public class BasePlayerNode : MonoBehaviour
     //
     // -----------------------------
 
-    public DescriptionData nodeData;
+    //public DescriptionData nodeData;
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         player = GetComponentInParent<PlayerController>();
 
@@ -24,7 +24,7 @@ public class BasePlayerNode : MonoBehaviour
             this.enabled = false;
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         if (player && player.gameObject.activeInHierarchy)
         {
@@ -63,7 +63,8 @@ public class BasePlayerNode : MonoBehaviour
             // DEBUG - support for DebugGameplayController
             if (GameplayController.instance == null)
             {
-                SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
+                if (SceneManager.GetActiveScene().isLoaded)
+                    SceneManager.MoveGameObjectToScene(gameObject, SceneManager.GetActiveScene());
             }
             else
             {

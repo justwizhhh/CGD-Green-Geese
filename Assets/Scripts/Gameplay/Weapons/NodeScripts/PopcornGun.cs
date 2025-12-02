@@ -24,22 +24,6 @@ public class PopcornGun : BasePlayerAttackNode
         
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (Attacking && other.GetComponentInParent<IAttackReciever>() != null)
-        {
-            //Code for dealing damage
-            Attack attack = new Attack
-            {
-                damage = 5,
-                owner = Owner.Player1,
-                position = other.transform.position,
-                direction = other.transform.forward
-            };
-            other.GetComponentInParent<IAttackReciever>().TakeDamage(attack);
-        }
-    }
-
     public override void OnAttack(bool input)
     {
         if (input && !Attacking)
@@ -49,11 +33,13 @@ public class PopcornGun : BasePlayerAttackNode
 
     IEnumerator AttackWait()
     {
+        
         Attacking = true;
         ouchyTrigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
         ouchyTrigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
         Attacking = false;
+        ouchyTrigger.doOnce = true;
     }
 }

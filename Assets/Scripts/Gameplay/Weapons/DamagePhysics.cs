@@ -30,7 +30,7 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     private void CheckCollision(Collision collision)
     {
         //Find all IAttackRecievers above the collider (in the heirarchy)
-        IAttackReciever[] recievers = collision.collider.GetComponentsInParent<IAttackReciever>();
+        IAttackReciever[] recievers = collision.collider.GetComponents<IAttackReciever>();
 
         if (recievers.Length == 0)
             return; // no point calculating damage if there is nothing to damage

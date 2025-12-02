@@ -16,7 +16,7 @@ public class KnockbackTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        IAttackReciever attackReciever = other.GetComponentInParent<IAttackReciever>();
+        IAttackReciever attackReciever = other.GetComponent<IAttackReciever>();
 
         if (attackReciever != null && canKnockback)
         {

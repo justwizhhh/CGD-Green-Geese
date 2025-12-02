@@ -6,6 +6,7 @@ public class DebugKey : MonoBehaviour
     [SerializeField] private KeyCode restartGame;
     [SerializeField] private KeyCode startFight;
     [SerializeField] private KeyCode startSearch;
+    [SerializeField] private KeyCode loadResultsScreen;
     [SerializeField] private KeyCode toggleFullScreen;
 
     private void Awake()
@@ -34,6 +35,11 @@ public class DebugKey : MonoBehaviour
         {
             if (GameplayController.instance != null)
                 GameplayController.instance.Search_IntroTransition();
+        }
+        else if (Input.GetKeyDown(loadResultsScreen))
+        {
+            if (GameplayController.instance != null)
+                GameplayController.instance.Results_IntroTransition();
         }
     }
 }

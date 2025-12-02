@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -29,7 +30,7 @@ public class PlayerController : MonoBehaviour
 
     // Component references
     [HideInInspector] public LocalUser user;
-    [HideInInspector] public Transform cam;
+    [HideInInspector] public CinemachineBrain cam;
     [HideInInspector] public PlayerHealth health;
     [HideInInspector] public BoxCollider col;
     [HideInInspector] public Rigidbody rb;
@@ -73,7 +74,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void AssignCamera(Transform new_camera)
+    public void AssignCamera(CinemachineBrain new_camera)
     {
         cam = new_camera;
     }

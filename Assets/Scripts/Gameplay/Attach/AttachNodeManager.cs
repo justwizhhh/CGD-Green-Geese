@@ -88,7 +88,8 @@ public class AttachNodeManager : MonoBehaviour
     private void Start()
     {
         GameObject parent = new GameObject("UI Overlay");
-        parent.transform.parent = playerController.transform;
+        parent.transform.parent = GameplayController.instance.transform.GetChild(0);
+
         bodyUI = Instantiate(bodyUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
         movementUI = Instantiate(movementPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
         weaponUI = Instantiate(weaponPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
@@ -110,6 +111,7 @@ public class AttachNodeManager : MonoBehaviour
         BasePlayerNode node = part.GetComponentInChildren<BasePlayerNode>();
         if (node != null)
         {
+            node.transform.localPosition = Vector3.zero;
             _attachedNodes.Add(point, node);
         }
     }
@@ -401,19 +403,21 @@ public class AttachNodeManager : MonoBehaviour
         if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
         {
             weaponUI.gameObject.SetActive(true);
+            weaponUI.AssignCamera(playerController.cam);
             weaponUI.boundObject = node.transform;
             currentAttackNode = (BasePlayerAttackNode)node;
-
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
             movementUI.gameObject.SetActive(true);
+            movementUI.AssignCamera(playerController.cam);
             movementUI.boundObject = node.transform;
             currentMovementNode = (BasePlayerMovementNode)node;
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerBrainNode)))
         {
             bodyUI.gameObject.SetActive(true);
+            bodyUI.AssignCamera(playerController.cam);
             bodyUI.boundObject = node.transform;
             currentBodyNode = (BasePlayerBrainNode)node;
         }

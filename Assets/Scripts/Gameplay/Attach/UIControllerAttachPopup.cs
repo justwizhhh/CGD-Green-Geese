@@ -1,28 +1,38 @@
+using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class UIControllerAttachPopup : MonoBehaviour
 {
     [HideInInspector] public Transform boundObject;
-    [SerializeField] private Slider[] sliders;
+    public Slider[] sliders;
+    public TMP_Text[] popupText;
     [SerializeField] private Vector3 positionOffset = new Vector3(0,1,0);
 
-    private Transform target_camera;
+    private CinemachineBrain target_camera;
 
-    private void OnEnable()
+    public void AssignCamera(CinemachineBrain target)
     {
-        target_camera = GetComponentInParent<PlayerController>().cam;
+        target_camera = target;
     }
 
     private void LateUpdate()
     {
-        if (boundObject == null)
-            return;
-        transform.position = boundObject.position + positionOffset;
-        if (target_camera != null)
+        if (boundObject != null && target_camera != null)
         {
-            transform.LookAt(target_camera.position);
+            transform.position = target_camera.OutputCamera.WorldToScreenPoint(boundObject.position + positionOffset);
         }
+    }
+
+    public void SetPopupButtonColor(int index, Color newColor)
+    {
+        sliders[index].GetComponentInChildren<Image>().color = newColor;
+    }
+
+    public void SetPopupText(int index, string newText)
+    {
+        popupText[index].text = "Attached: " + newText;
     }
 
     public void PopulateSliderValue(int sliderNum, float val)

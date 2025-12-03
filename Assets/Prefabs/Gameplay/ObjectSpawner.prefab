@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 2417636949114713704}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 30.95, y: 0, z: 52.93}
+  m_LocalPosition: {x: 31.971, y: 0, z: 54.198}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 3332649613202762110}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -24.6, y: 0, z: -11.82}
+  m_LocalPosition: {x: -25.49, y: 0, z: -13.7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -123,6 +123,8 @@ MonoBehaviour:
   - {fileID: 6660941621208847575, guid: 2d5f4bac6fa1ab440a58d3970bbc680e, type: 3}
   MinSpawnTime: 2
   MaxSpawnTime: 6
-  SpawnPoolAmount: 10
+  SpawnPooledObjectsCount: 10
+  PooledObjectsDuplicates: 2
+  DistanceFromPreviousSpawn: 15
   bound1: {fileID: 3332649613202762110}
   bound2: {fileID: 2417636949114713704}

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 public class AttachNodeManager : MonoBehaviour
@@ -59,6 +60,10 @@ public class AttachNodeManager : MonoBehaviour
     [SerializeField] private GameObject bodyUIPrefab;
     //[SerializeField] private GameObject descriptionUIPrefab;
 
+    [Space]
+    [SerializeField] private Color unequippedNodeColor;
+    [SerializeField] private Color equippedNodeColor;
+
     /// ============ UI VARIABLES ==============
 
     //Currently selected nodes
@@ -88,7 +93,8 @@ public class AttachNodeManager : MonoBehaviour
     private void Start()
     {
         GameObject parent = new GameObject("UI Overlay");
-        parent.transform.parent = playerController.transform;
+        parent.transform.parent = GameplayController.instance.transform.GetChild(0);
+
         bodyUI = Instantiate(bodyUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
         movementUI = Instantiate(movementPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
         weaponUI = Instantiate(weaponPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
@@ -111,6 +117,7 @@ public class AttachNodeManager : MonoBehaviour
         if (node != null)
         {
             _attachedNodes.Add(point, node);
+            node.transform.position = part.position;
         }
     }
 
@@ -227,10 +234,15 @@ public class AttachNodeManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        DisplayUI();
-
         if (playerController.IsActive)
+        {
+            DisplayUI();
             CheckInputs();
+        }
+        else
+        {
+            DisableAllUI();
+        }
     }
 
     private void CheckInputs()
@@ -401,19 +413,48 @@ public class AttachNodeManager : MonoBehaviour
         if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
         {
             weaponUI.gameObject.SetActive(true);
+            weaponUI.AssignCamera(playerController.cam);
             weaponUI.boundObject = node.transform;
             currentAttackNode = (BasePlayerAttackNode)node;
 
+            // Update the names and colors of the player's currently-attached weapons
+            for (int i = 0; i < attackAttachPoints.Length; i++)
+            {
+                var currentNode = GetWeaponNodes(i);
+                if (currentNode != null)
+                {
+                    weaponUI.SetPopupButtonColor(i, equippedNodeColor);
+                    weaponUI.SetPopupText(i, currentNode.name);
+                }
+                else
+                {
+                    weaponUI.SetPopupButtonColor(i, unequippedNodeColor);
+                    weaponUI.SetPopupText(i, "Null");
+                } 
+            }
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
             movementUI.gameObject.SetActive(true);
+            movementUI.AssignCamera(playerController.cam);
             movementUI.boundObject = node.transform;
             currentMovementNode = (BasePlayerMovementNode)node;
+
+            if (_movement_node != null)
+            {
+                movementUI.SetPopupButtonColor(0, equippedNodeColor);
+                movementUI.SetPopupText(0, _movement_node.name);
+            }
+            else
+            {
+                movementUI.SetPopupButtonColor(0, unequippedNodeColor);
+                movementUI.SetPopupText(0, "Null");
+            }
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerBrainNode)))
         {
             bodyUI.gameObject.SetActive(true);
+            bodyUI.AssignCamera(playerController.cam);
             bodyUI.boundObject = node.transform;
             currentBodyNode = (BasePlayerBrainNode)node;
         }

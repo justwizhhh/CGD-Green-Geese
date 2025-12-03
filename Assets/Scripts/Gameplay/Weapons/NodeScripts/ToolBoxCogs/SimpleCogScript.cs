@@ -7,14 +7,30 @@ public class SimpleCogScript : MonoBehaviour
     //time befoer despawning
     public float DespawnTime;
 
-    void OnAwake()
+    private bool doOnce = true;
+
+    [SerializeField]
+    private DamageTrigger ouchyTrigger;
+
+    void Awake()
     {
         StartCoroutine("Despawn");
+        ouchyTrigger.canAttack = false;
     }
 
     IEnumerator Despawn()
     {
-        yield return new WaitForSeconds(DespawnTime);
+        ouchyTrigger.canAttack = false;
         gameObject.SetActive(false);
+        yield return new WaitForSeconds(DespawnTime);
+    }
+
+    public void OnTriggerExit(Collider other)
+    {
+        if (doOnce)
+        {
+            doOnce = false;
+            ouchyTrigger.canAttack = true;
+        }
     }
 }

@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: d070e084eae69bc449583ce20fc4c747, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.242389
+      value: -25.16
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d070e084eae69bc449583ce20fc4c747, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.352548
+      value: -5.35
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d070e084eae69bc449583ce20fc4c747, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -39.40597
+      value: 9.17
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d070e084eae69bc449583ce20fc4c747, type: 3}
       propertyPath: m_LocalRotation.w
@@ -123,7 +123,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 3
+  m_Radius: 2
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &6320125779657566727
 MonoBehaviour:
@@ -138,6 +138,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DespawnTime: 5
+  ouchyTrigger: {fileID: 1715870155518899632}
 --- !u!114 &1715870155518899632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -150,8 +151,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canAttack: 1
-  damage: 200
+  canAttack: 0
+  damage: 8
   knockback: 0
   impactEvent:
     Guid:

@@ -108,7 +108,7 @@ public class BasePlayerMovementNode : BasePlayerNode
 
                 MovementSound.setParameterByName("Player Moving", is_moving);
 
-            Debug.Log("OnGround: " + isground.ToString() + ", Speed: " + speed.ToString() + ", Is Moving:" + is_moving.ToString());
+            //Debug.Log("OnGround: " + isground.ToString() + ", Speed: " + speed.ToString() + ", Is Moving:" + is_moving.ToString());
         }
     }
 
@@ -192,6 +192,7 @@ public class BasePlayerMovementNode : BasePlayerNode
             if (state == FMOD.Studio.PLAYBACK_STATE.STOPPED)
             {
                 MovementSound.start();
+                FMODUnity.RuntimeManager.AttachInstanceToGameObject(MovementSound, gameObject, player.rb);
             }
                 prev_move_input = player.user.GameplayInput_Movement;
         }

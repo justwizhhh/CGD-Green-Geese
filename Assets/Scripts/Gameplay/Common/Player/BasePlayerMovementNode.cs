@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -33,6 +34,14 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     protected List<Collider> solid_colliders = new List<Collider>();
 
+    // Audio 
+
+    protected float speed;
+    protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
+
+    [SerializeField] FMODUnity.EventReference MovementSoundEvent;
+    FMOD.Studio.EventInstance MovementSound;
+
     private void Awake()
     {
         Collider[] all_colliders = GetComponentsInChildren<Collider>();
@@ -42,6 +51,64 @@ public class BasePlayerMovementNode : BasePlayerNode
             {
                 solid_colliders.Add(collider);
             }
+        }
+    }
+
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        
+        if (!MovementSoundEvent.IsNull)
+        {
+            MovementSound = FMODUnity.RuntimeManager.CreateInstance(MovementSoundEvent);
+            FMODUnity.RuntimeManager.AttachInstanceToGameObject(MovementSound, gameObject, player.rb);
+            MovementSound.start();
+        }
+    }
+
+    protected override void OnDisable()
+    {
+        if (MovementSound.isValid())
+        {
+            MovementSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        }
+        base.OnDisable();     
+    }
+
+    public void SetSpeed()
+    {
+        if (player.rb != null)
+        {
+            Vector3 speedvec;
+            speedvec = player.rb.linearVelocity;
+            speedvec.y = speedvec.y * 0; // lol
+            speed = speedvec.magnitude;
+        }
+            UpdateSound();
+    }
+
+    public void UpdateSound()
+    {
+        if (MovementSound.isValid())
+        {
+            float isground = is_grounded ? 1.0f : 0.0f;
+            MovementSound.setParameterByName("Is Grounded", isground);
+            if (speed < 2)
+            {
+                speed = 0;
+            }
+            if (is_moving == 1.0f)
+            {
+                MovementSound.setParameterByName("Player Speed", speed);
+            }
+            else
+            {
+                MovementSound.setParameterByName("Player Speed", 5);
+            }
+
+                MovementSound.setParameterByName("Player Moving", is_moving);
+
+            Debug.Log("OnGround: " + isground.ToString() + ", Speed: " + speed.ToString() + ", Is Moving:" + is_moving.ToString());
         }
     }
 
@@ -114,7 +181,23 @@ public class BasePlayerMovementNode : BasePlayerNode
     {
         if (player.user.GameplayInput_Movement != Vector2.zero)
         {
-            prev_move_input = player.user.GameplayInput_Movement;
+            if (is_moving == 0.0f)
+            {
+                MovementSound.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            }
+            is_moving = 1.0f;
+
+            FMOD.Studio.PLAYBACK_STATE state;
+            MovementSound.getPlaybackState(out state);
+            if (state == FMOD.Studio.PLAYBACK_STATE.STOPPED)
+            {
+                MovementSound.start();
+            }
+                prev_move_input = player.user.GameplayInput_Movement;
+        }
+        else
+        {
+            is_moving = 0.0f;
         }
     }
 

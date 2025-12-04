@@ -64,7 +64,7 @@ public class PlayerController : MonoBehaviour
             if (_nodeManager._movement_node != null)
             {
                 _nodeManager._movement_node.UpdateGravity();
-
+                _nodeManager._movement_node.SetSpeed();
                 // Input
                 _nodeManager._movement_node.OnMove(user.GameplayInput_Movement);
             }

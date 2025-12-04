@@ -80,7 +80,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 694467ee9c35d2a499a0c104239e91f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeData: {fileID: 0}
   MoveForce: 45
   MaxMoveSpeed: 560
   DecelerationTime: 0.001
@@ -91,7 +90,8 @@ MonoBehaviour:
   MidairTurnSpeed: 0
   GravityScale: 0.9
   newLinearDamping: 0
-  hoverHeight: 0.5
+  hoverHeight: 0.15
+  testBool: 1
 --- !u!135 &7898492193699243612
 SphereCollider:
   m_ObjectHideFlags: 0

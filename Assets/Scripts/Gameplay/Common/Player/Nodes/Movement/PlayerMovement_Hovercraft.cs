@@ -3,10 +3,10 @@ using UnityEngine;
 public class PlayerMovement_Hovercraft : BasePlayerMovementNode
 {
     public float newLinearDamping = 0.0f;
-    public float hoverHeight = 5.0f;        //how many units above a surface the hovercraft will attempt to hover
+    public float hoverHeight = 0.15f;        //how many units above a surface the hovercraft will attempt to hover
 
     private float cacheLinearDamping = 1.0f;
-
+    public bool testBool = true;
     private Quaternion RotationFromInput(Vector2 input)
     {
         Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
@@ -79,12 +79,14 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
         float grav_mod = Physics.gravity.y;
 
         //in theory, this applies a force pushing away from the ground that becomes equal to the effects of gravity at the specified hoverHeight
-        //TODO - add damping to this so you don't bounce so much
         Vector3 hoverForce = new Vector3(0, Mathf.Max((0.1f * grav_mod / Mathf.Pow(hoverHeight, 2)) * Mathf.Pow(ground_dist, 2) - 1.1f * grav_mod, 0.1f * grav_mod), 0);
-        Debug.Log(Physics.gravity.y);
-        //Debug.Log("EVIL ASS: " + ((0.11f * grav_mod / Mathf.Pow(hoverHeight, 2)) * Mathf.Pow(ground_dist, 2) - 1.1f * grav_mod).ToString());
-        //Debug.Log(hoverForce.y);
         player.rb.AddForce(hoverForce, ForceMode.Acceleration);
+
+        //when the player is near the ground, dampen vertical velocity a LOT so you don't bounce up and down a bunch
+        if (ground_dist < 3 * hoverHeight)
+        {
+            player.rb.AddForce(new Vector3 (0, player.rb.linearVelocity.y * -0.9f, 0), ForceMode.Acceleration);
+        }
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)

@@ -1,5 +1,4 @@
 using FMODUnity;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour, IAttackReciever
@@ -53,6 +52,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference DeathSound;
 
+    private PlayerController controller;
     private Rigidbody rb;
     private float current_health;
     private float last_hit = 0;
@@ -60,6 +60,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     void Start()
     {
         current_health = max_health;
+        controller = GetComponent<PlayerController>();
         rb = GetComponentInParent<Rigidbody>();
     }
 
@@ -90,6 +91,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             current_health -= attack.damage;
 
             HealthThresholds();
+
+            controller.anim.SetTrigger("Damage");
         }
 
         damage_event.InvokeSafe(attack.position, attack.direction);
@@ -184,6 +187,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             Destroy(gameObject);
         this.enabled = false;
 
+        controller.DisableCollision();
         var meshes = GetComponentsInChildren<MeshRenderer>();
         foreach (var mesh in meshes)
         {

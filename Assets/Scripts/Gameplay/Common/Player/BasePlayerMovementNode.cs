@@ -24,9 +24,8 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float MidairTurnSpeed;
 
     [Space(10)]
-    public float GravityScale;
-
-    public static float global_gravity = -9.81f;
+    public float AdditionalGravityScale;
+    private float global_gravity = -9.81f;
 
     // Private variables
     protected Vector3 prev_move_input;
@@ -39,6 +38,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     protected float speed;
     protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
 
+    [Space(10)]
     [SerializeField] FMODUnity.EventReference MovementSoundEvent;
     FMOD.Studio.EventInstance MovementSound;
 
@@ -165,7 +165,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public virtual void UpdateGroundCheck()
     {
         Ray ground_ray = new Ray(player.rb.position, -Vector3.up);
-        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.col.size.x);
+        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.main_col.size.x);
 
         is_grounded = false;
         current_ground = null;
@@ -173,7 +173,7 @@ public class BasePlayerMovementNode : BasePlayerNode
         {
             if (hit.rigidbody != player.rb)
             {
-                if (hit.distance <= player.col.size.y)
+                if (hit.distance <= player.main_col.size.y + player.rb.linearVelocity.y)
                 {
                     current_ground = hit.collider;
                     is_grounded = true;
@@ -244,13 +244,13 @@ public class BasePlayerMovementNode : BasePlayerNode
     // ------------------------------------
 
     /// <summary>
-    /// (UNUSED) Applies customisable gravity forces on the player
+    /// Applies customisable gravity forces on the player, on top of the player's default gravity
     /// </summary>
     public virtual void UpdateGravity()
     {
-        if (!is_grounded)
+        if (!is_grounded && player.rb.useGravity)
         {
-            //player.rb.AddForce(Vector3.up * global_gravity * GravityScale, ForceMode.Acceleration);
+            player.rb.AddForce(Vector3.up * global_gravity * AdditionalGravityScale, ForceMode.Acceleration);
         }
     }
 

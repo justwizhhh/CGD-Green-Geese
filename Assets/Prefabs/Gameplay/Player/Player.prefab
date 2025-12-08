@@ -115,9 +115,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsActive: 1
-  IsInCombat: 0
-  CombatCameraTarget: {fileID: 0}
-  CombatRotateSpeed: 25
   _nodeManager: {fileID: 6485382955152939188}
   _owner: 1
   weldEvent:
@@ -593,6 +590,7 @@ GameObject:
   - component: {fileID: 8949573702708922774}
   - component: {fileID: 2358582519295491206}
   - component: {fileID: 8247795675993690518}
+  - component: {fileID: 5476399451642384662}
   m_Layer: 0
   m_Name: Renderer
   m_TagString: Untagged
@@ -669,6 +667,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!95 &5476399451642384662
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960004415656274987}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: da73cccb4df206140af6e5e88980b4a8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2391994799686149710
 GameObject:
   m_ObjectHideFlags: 0

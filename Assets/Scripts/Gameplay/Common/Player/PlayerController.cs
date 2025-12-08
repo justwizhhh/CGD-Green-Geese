@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -26,7 +28,8 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public LocalUser user;
     [HideInInspector] public CinemachineBrain cam;
     [HideInInspector] public PlayerHealth health;
-    [HideInInspector] public BoxCollider col;
+    [HideInInspector] public BoxCollider main_col;
+    [HideInInspector] public List<Collider> child_cols = new List<Collider>();
     [HideInInspector] public Rigidbody rb;
     [HideInInspector] public Animator anim;
 
@@ -35,10 +38,24 @@ public class PlayerController : MonoBehaviour
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
         health = GetComponentInParent<PlayerHealth>();
+        main_col = GetComponent<BoxCollider>();
 
-        col = GetComponent<BoxCollider>();
+        foreach (Collider col in GetComponentsInChildren<Collider>())
+        {
+            if (!col.isTrigger)
+            {
+                child_cols.Add(col);
+            }
+        }
+
         rb = GetComponent<Rigidbody>();
         anim = GetComponentInChildren<Animator>();
+    }
+
+    private void OnFaceButtonPress(int button, bool pressed)
+    {
+        if (IsActive)
+            _nodeManager.OnInputWeapon(button, pressed);
     }
 
     private void Update()
@@ -76,6 +93,12 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    // ------------------------------------
+    // 
+    // Reference assignment functions
+    // 
+    // ------------------------------------
+
     public void AssignCamera(CinemachineBrain new_camera)
     {
         cam = new_camera;
@@ -85,6 +108,12 @@ public class PlayerController : MonoBehaviour
     {
         transform.GetChild(0).GetComponent<MeshRenderer>().sharedMaterial = new_material;
     }
+
+    // ------------------------------------
+    // 
+    // Node switching functions
+    // 
+    // ------------------------------------
 
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
@@ -105,9 +134,27 @@ public class PlayerController : MonoBehaviour
         Debug.LogError("Swap brain node - Not Implemented");
     }
 
-    private void OnFaceButtonPress(int button, bool pressed)
+    // ------------------------------------
+    // 
+    // Misc. utility functions
+    // 
+    // ------------------------------------
+    
+    public void EnableCollision()
     {
-        if (IsActive)
-            _nodeManager.OnInputWeapon(button, pressed);
+        foreach (Collider col in child_cols)
+        {
+            col.enabled = true;
+        }
+        rb.useGravity = true;
+    }
+
+    public void DisableCollision()
+    {
+        foreach (Collider col in child_cols)
+        {
+            col.enabled = false;
+        }
+        rb.useGravity = false;
     }
 }

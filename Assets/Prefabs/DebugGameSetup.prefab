@@ -280,7 +280,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2036592206587342804}
-  - {fileID: 8250704646517913482}
+  - {fileID: 3022861217083606298}
   - {fileID: 5729053349779009565}
   - {fileID: 4509379625162860502}
   - {fileID: 542439882626372252}
@@ -1048,7 +1048,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2304440173689921506, guid: 3e38781a9f87fdc48a9c5bb3d8c44230, type: 3}
   m_PrefabInstance: {fileID: 268080669003542582}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &5433268279980763502
+--- !u!1001 &1159079720762547198
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1056,13 +1056,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5793711843696414931}
     m_Modifications:
-    - target: {fileID: 2462483756081479786, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4172229498977902308, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.41934
+      value: -11.02276
       objectReference: {fileID: 0}
     - target: {fileID: 4172229498977902308, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1070,7 +1066,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4172229498977902308, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.66531
+      value: 10.7411
       objectReference: {fileID: 0}
     - target: {fileID: 4172229498977902308, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1107,52 +1103,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4392512109617584940, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1583568987608267201}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
---- !u!4 &8250704646517913482 stripped
+--- !u!4 &3022861217083606298 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4172229498977902308, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
-  m_PrefabInstance: {fileID: 5433268279980763502}
+  m_PrefabInstance: {fileID: 1159079720762547198}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8616387516649255490 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4392512109617584940, guid: 31fa7cbb2f5881345b4c7a4bf50e2d05, type: 3}
-  m_PrefabInstance: {fileID: 5433268279980763502}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1583568987608267201
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8616387516649255490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 003c25630808c7243847bd9149749434, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _AwakeEvent:
-    _PersistentCalls:
-    - _Target: {fileID: 2036592206587342804}
-      _MemberName: SetParent
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 0}
-  _StartEvent:
-    _PersistentCalls: []
-  _EnableEvent:
-    _PersistentCalls: []
-  _DisableEvent:
-    _PersistentCalls: []
-  _DestroyEvent:
-    _PersistentCalls: []

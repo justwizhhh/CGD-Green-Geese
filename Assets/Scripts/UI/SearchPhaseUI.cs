@@ -14,6 +14,11 @@ public class SearchPhaseUI : MonoBehaviour
     // -----------------------------
 
     public TMP_Text TimerUI;
+    public TMP_Text RoundUI;
+
+    [Space(10)]
+    public TMP_Text Player1ScoreUI;
+    public TMP_Text Player2ScoreUI;
 
     [Space(10)]
     public PlayerIconUI PlayerIconUIPrefab;
@@ -29,15 +34,19 @@ public class SearchPhaseUI : MonoBehaviour
     private void OnEnable()
     {
         gameplay.m_UpdateTimeUI.AddListener(UpdateTimeUI);
+        gameplay.m_UpdateRoundUI.AddListener(UpdateRoundUI);
 
         gameplay.m_SearchPhaseStarted.AddListener(CreatePlayerIconUI);
+        gameplay.m_RoundStarted.AddListener(UpdatePlayerScoreUI);
     }
 
     private void OnDisable()
     {
         gameplay.m_UpdateTimeUI.RemoveListener(UpdateTimeUI);
+        gameplay.m_UpdateRoundUI.RemoveListener(UpdateRoundUI);
 
         gameplay.m_SearchPhaseStarted.RemoveListener(CreatePlayerIconUI);
+        gameplay.m_RoundStarted.RemoveListener(UpdatePlayerScoreUI);
     }
 
     // ---------------------------
@@ -77,6 +86,17 @@ public class SearchPhaseUI : MonoBehaviour
         {
             TimerUI.text = GenerateTimeString(new_time);
         }
+    }
+
+    private void UpdateRoundUI(int new_round)
+    {
+        RoundUI.text = new_round.ToString();
+    }
+
+    private void UpdatePlayerScoreUI(List<int> player_scores)
+    {
+        Player1ScoreUI.text = player_scores[0].ToString();
+        Player2ScoreUI.text = player_scores[1].ToString();
     }
 
     private void CreatePlayerIconUI(List<PlayerController> players, List<CinemachineCamera> player_cameras)

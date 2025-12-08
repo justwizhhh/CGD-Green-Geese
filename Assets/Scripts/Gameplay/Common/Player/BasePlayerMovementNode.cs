@@ -58,11 +58,14 @@ public class BasePlayerMovementNode : BasePlayerNode
     {
         base.OnEnable();
         
-        if (!MovementSoundEvent.IsNull)
+        if (player != null)
         {
-            MovementSound = FMODUnity.RuntimeManager.CreateInstance(MovementSoundEvent);
-            FMODUnity.RuntimeManager.AttachInstanceToGameObject(MovementSound, gameObject, player.rb);
-            MovementSound.start();
+            if (!MovementSoundEvent.IsNull)
+            {
+                MovementSound = FMODUnity.RuntimeManager.CreateInstance(MovementSoundEvent);
+                FMODUnity.RuntimeManager.AttachInstanceToGameObject(MovementSound, gameObject, player.rb);
+                MovementSound.start();
+            }
         }
     }
 

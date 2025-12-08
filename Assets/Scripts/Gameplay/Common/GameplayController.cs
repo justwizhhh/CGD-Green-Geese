@@ -172,7 +172,11 @@ public class GameplayController : MonoBehaviour
             var user = users[i];
             user.SwitchActionMap("Gameplay");
 
-            PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
+            // Make sure players don't overlap and push each others' nodes around when first spawned
+            Vector3 spawn_pos = new Vector3(i * 10, 25, 0);
+            PlayerController new_player = 
+                Instantiate(PlayerPrefab, spawn_pos, Quaternion.identity, user.transform)
+                    .GetComponent<PlayerController>();
             new_player.AssignMaterial(PlayerMaterials[i]);
 
             // Assign player number

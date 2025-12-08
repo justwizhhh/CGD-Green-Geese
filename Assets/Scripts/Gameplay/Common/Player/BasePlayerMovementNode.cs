@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +14,8 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float MaxMoveSpeed;
     public float DecelerationTime = 1;
     public float MidairMoveForce;
+    public float KnockbackForce;
+    public float KnockbackAngleTolerance;
 
     [Space(10)]
     public float TurnSpeed;
@@ -35,7 +36,6 @@ public class BasePlayerMovementNode : BasePlayerNode
     protected List<Collider> solid_colliders = new List<Collider>();
 
     // Audio 
-
     protected float speed;
     protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
 
@@ -75,13 +75,19 @@ public class BasePlayerMovementNode : BasePlayerNode
         base.OnDisable();     
     }
 
+    private void Start()
+    {
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+    }
+
     public void SetSpeed()
     {
         if (player.rb != null)
         {
             Vector3 speedvec;
             speedvec = player.rb.linearVelocity;
-            speedvec.y = speedvec.y * 0; // lol
+            speedvec.y *= 0;
             speed = speedvec.magnitude;
         }
             UpdateSound();
@@ -199,6 +205,32 @@ public class BasePlayerMovementNode : BasePlayerNode
         else
         {
             is_moving = 0.0f;
+        }
+    }
+
+    /// <summary>
+    /// Pushes the player away if they collide with any sort of wall
+    /// </summary>
+    public void ForcePlayerAwayFromWall(Collision collision)
+    {
+        int layer = LayerMask.NameToLayer("Foreground");
+        if (collision.gameObject.layer == layer)
+        {
+            RaycastHit[] wall_check = Physics.RaycastAll(
+                player.transform.position,
+                collision.GetContact(0).point - player.transform.position, Mathf.Infinity);
+
+            foreach (RaycastHit hit in wall_check)
+            {
+                Debug.DrawRay(hit.point, hit.normal);
+                if (hit.normal.y <= KnockbackAngleTolerance && hit.normal.y >= -KnockbackAngleTolerance)
+                {
+                    Debug.Log(player._owner.ToString() + " knockback force applied");
+                    Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
+                    player.rb.AddForce(hit.normal.normalized * KnockbackForce, ForceMode.Impulse);
+                    break;
+                }
+            }
         }
     }
 

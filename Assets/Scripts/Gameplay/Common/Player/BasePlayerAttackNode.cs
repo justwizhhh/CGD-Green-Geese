@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public class BasePlayerAttackNode : BasePlayerNode
 {
@@ -8,13 +7,14 @@ public class BasePlayerAttackNode : BasePlayerNode
     // Base class for attack node objects attached to the player
     //
     // -----------------------------
-
     
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
 
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
+
+    private Collider[] colliders;
     
 
     public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
@@ -49,8 +49,25 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
     }
 
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider col in colliders)
+        {
+            col.excludeLayers += LayerMask.GetMask("Foreground");
+        }
+
+        base.OnNodeActive(pointAttachedTo);
+    }
+
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
+        colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider col in colliders)
+        {
+            col.excludeLayers -= LayerMask.GetMask("Foreground");
+        }
+
         foreach (DamageTrigger trigger in damage_triggers)
         {
             trigger.canAttack = false;
@@ -59,7 +76,7 @@ public class BasePlayerAttackNode : BasePlayerNode
         base.OnNodeDetatch(pointDetachedFrom);
     }
 
-        public void RefreshTriggers()
+    public void RefreshTriggers()
     {
         damage_triggers = GetComponentsInChildren<DamageTrigger>();
     }

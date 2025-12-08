@@ -9,15 +9,9 @@ public class PlayerController : MonoBehaviour
     // Triggers functions for movement and attack systems attached to the player
     //
     // -----------------------------
-
+    
     [Header("General Player Toggles")]
     public bool IsActive = true;
-
-    [Space(10)]
-    [Header("DEBUG / DEMO FEATURES (Will be removed soon")]
-    public bool IsInCombat;
-    public GameObject CombatCameraTarget;
-    public float CombatRotateSpeed;
 
     [Space()]
     [Header("REQUIRED")]
@@ -54,6 +48,14 @@ public class PlayerController : MonoBehaviour
         {
             _nodeManager._movement_node.UpdateMoveDirections();
             _nodeManager._movement_node.UpdateGroundCheck();
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (_nodeManager._movement_node != null)
+        {
+            _nodeManager._movement_node.ForcePlayerAwayFromWall(collision);
         }
     }
 

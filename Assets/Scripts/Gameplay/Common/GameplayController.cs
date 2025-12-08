@@ -139,17 +139,22 @@ public class GameplayController : MonoBehaviour
             Search_IntroTransition();
             is_initialised = true;
 
-            // DEMO - toggle player knockback on or off based on the menu settings
-            if (settings != null)
+            CheckGameplaySettings();
+        }
+    }
+
+    private void CheckGameplaySettings()
+    {
+        // DEMO - toggle player knockback on or off based on the menu settings
+        if (settings != null)
+        {
+            if (settings.CanPlayerTakeKnockback)
             {
-                if (settings.CanPlayerTakeKnockback)
-                {
-                    PlayerKnockbackOn();
-                }
-                else
-                {
-                    PlayerKnockbackOff();
-                }
+                PlayerKnockbackOn();
+            }
+            else
+            {
+                PlayerKnockbackOff();
             }
         }
     }

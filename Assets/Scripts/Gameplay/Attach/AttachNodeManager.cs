@@ -93,8 +93,18 @@ public class AttachNodeManager : MonoBehaviour
     private void Start()
     {
         GameObject parent = new GameObject("UI Overlay");
-        //var canvas = GameplayController.instance.transform.GetChild(0);
-        parent.transform.parent = FindFirstObjectByType<Canvas>().transform;
+
+        // Temporary support for DebugGameplayController
+        Canvas canvas = null;
+        if (GameplayController.instance != null)
+        {
+            canvas = GameplayController.instance.transform.GetComponentInChildren<Canvas>();
+        }
+        else
+        {
+            canvas = DebugGameplayController.instance.transform.GetComponentInChildren<Canvas>();
+        }
+        parent.transform.parent = canvas.transform;
 
         bodyUI = Instantiate(bodyUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
         movementUI = Instantiate(movementPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();

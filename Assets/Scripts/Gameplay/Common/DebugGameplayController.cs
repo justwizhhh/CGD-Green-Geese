@@ -13,19 +13,31 @@ public class DebugGameplayController : MonoBehaviour
     [Header("Prefab Settings")]
     public GameObject PlayerPrefab;
 
-    [Header("Demo Camera Settings")]
-    public CinemachineCamera TopDownCamera;
-    public CinemachineCamera CombatCamera;
     public CinemachineTargetGroup CameraTargets;
-
-    public bool DEMO_IsInCombatMode;
 
     private List<LocalUser> users = new List<LocalUser>();
     private List<PlayerController> players = new List<PlayerController>();
+    private CinemachineBrain cam;
+    private GameplaySettings settings;
+
+    public static DebugGameplayController instance;
 
     private void Awake()
     {
-        users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+        if (instance != null)
+        {
+            // There are 2 in the scene but let's not panic
+            Debug.LogError("Oh no. There are 2 DebugGameplayControllers.");
+            Destroy(gameObject);
+        }
+        else
+        {
+            instance = this;
+        }
+
+        users = FindObjectsByType<LocalUser>(FindObjectsSortMode.InstanceID).ToList();
+        cam = GetComponentInChildren<CinemachineBrain>();
+        settings = GetComponentInChildren<GameplaySettings>();
     }
 
     private void Start()
@@ -33,14 +45,15 @@ public class DebugGameplayController : MonoBehaviour
         // Assign every user a player character to take control of
         for (int i = 0; i < users.Count; i++)
         {
-            SceneManager.MoveGameObjectToScene(users[i].gameObject, SceneManager.GetActiveScene());
-
-            users[i].SwitchActionMap("Gameplay");
+            if (users[i].input.enabled)
+            {
+                users[i].transform.SetParent(null);
+                users[i].SwitchActionMap("Gameplay");
+            }
 
             PlayerController new_player = Instantiate(PlayerPrefab, users[i].transform).GetComponent<PlayerController>();
-
             new_player.GetComponent<PlayerHealth>().CanReceiveDamage = true;
-            new_player.GetComponent<PlayerHealth>().CanReceiveKnockback = true;
+            new_player.AssignCamera(cam);
 
             if (i <= 2)
             {
@@ -56,40 +69,36 @@ public class DebugGameplayController : MonoBehaviour
                 new_player.transform.position = PlayerSpawnPoints[i].position;
             players.Add(new_player);
 
-            // DEMO - make sure the main cameras follow both players on-screen
             CameraTargets.AddMember(new_player.transform, 1, 1);
         }
-    }
 
-    private void Update()
-    {
-        // DEMO - demonstrate both topdown and combat cameras
-        if (players.Count > 1)
+        // Update test settings
+        if (settings != null)
         {
-            if (DEMO_IsInCombatMode)
+            if (settings.CanPlayerTakeKnockback)
             {
-                CombatCamera.gameObject.SetActive(true);
-                TopDownCamera.gameObject.SetActive(false);
-
-                foreach (PlayerController player in players)
-                {
-                    player.IsInCombat = true;
-                }
-
-                players[0].CombatCameraTarget = players[1].gameObject;
+                PlayerKnockbackOn();
             }
             else
             {
-                CombatCamera.gameObject.SetActive(false);
-                TopDownCamera.gameObject.SetActive(true);
-
-                foreach (PlayerController player in players)
-                {
-                    player.IsInCombat = false;
-                }
-
-                players[1].CombatCameraTarget = players[0].gameObject;
+                PlayerKnockbackOff();
             }
+        }
+    }
+
+    public void PlayerKnockbackOn()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.health.CanReceiveKnockback = true;
+        }
+    }
+
+    public void PlayerKnockbackOff()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.health.CanReceiveKnockback = false;
         }
     }
 }

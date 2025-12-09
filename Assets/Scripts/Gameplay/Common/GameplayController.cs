@@ -77,7 +77,7 @@ public class GameplayController : MonoBehaviour
         = new UnityEvent<List<PlayerController>, List<CinemachineCamera>>();
     [HideInInspector] public UnityEvent m_SearchPhaseEnded
         = new UnityEvent();
-    [HideInInspector]public UnityEvent m_DestoryPhaseStarted
+    [HideInInspector] public UnityEvent m_DestroyPhaseStarted
         = new UnityEvent();
     [HideInInspector] public UnityEvent<int> m_DestroyPhaseEnded 
         = new UnityEvent<int>();
@@ -311,16 +311,17 @@ public class GameplayController : MonoBehaviour
 
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
+        // Object updates
+        EnableAllPlayers();
+        PlayerInvincibilityOn();
+        search_level_info.InitialiseIntro(players);
+
         // Data/variable updates
         current_game_round++;
         current_game_time = Search_MaxTime;
         is_phase_transitioning = false;
         search_level_info.EnableCameras();
-
-        // Object updates
-        EnableAllPlayers();
-        PlayerInvincibilityOn();
-        search_level_info.InitialiseIntro(players);
+        search_level_info.EnableSpawner();
 
         m_SearchPhaseStarted.Invoke(players, search_level_info.cameras);
 
@@ -360,6 +361,7 @@ public class GameplayController : MonoBehaviour
         is_phase_transitioning = true;
         DisableAllPlayers();
         search_level_info.InitialiseOutro();
+        search_level_info.DisableSpawner();
 
         m_SearchPhaseEnded.Invoke();
 
@@ -408,7 +410,7 @@ public class GameplayController : MonoBehaviour
 
         TransitionComplete = EnableAllPlayers;
 
-        m_DestoryPhaseStarted.Invoke();
+        m_DestroyPhaseStarted.Invoke();
 
         anim.SetTrigger("DestroyIntro");
     }

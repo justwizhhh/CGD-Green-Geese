@@ -106,9 +106,10 @@ public class AttachNodeManager : MonoBehaviour
         }
         parent.transform.parent = canvas.transform;
 
-        bodyUI = Instantiate(bodyUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
-        movementUI = Instantiate(movementPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
-        weaponUI = Instantiate(weaponPickupUIPrefab, parent.transform).GetComponent<UIControllerAttachPopup>();
+        // Position is set early to make sure they don't flash on the first frame of loading the game
+        bodyUI = Instantiate(bodyUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        movementUI = Instantiate(movementPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        weaponUI = Instantiate(weaponPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
 
         //descriptionUI = Instantiate(descriptionUIPrefab, parent.transform).GetComponent<UINodeDescriptionPopup>();
 
@@ -119,7 +120,6 @@ public class AttachNodeManager : MonoBehaviour
         CheckForStartingParts(attackAttachPoints[1], AttachPoint.Weapon1);
         CheckForStartingParts(attackAttachPoints[2], AttachPoint.Weapon2);
         CheckForStartingParts(attackAttachPoints[3], AttachPoint.Weapon3);
-
     }
 
     private void CheckForStartingParts(Transform part, AttachPoint point)

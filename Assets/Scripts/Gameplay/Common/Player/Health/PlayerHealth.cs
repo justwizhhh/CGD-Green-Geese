@@ -188,6 +188,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         this.enabled = false;
 
         controller.DisableCollision();
+        controller.rb.linearVelocity = Vector2.zero;
         var meshes = GetComponentsInChildren<MeshRenderer>();
         foreach (var mesh in meshes)
         {

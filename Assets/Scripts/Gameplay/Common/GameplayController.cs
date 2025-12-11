@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
@@ -148,7 +149,7 @@ public class GameplayController : MonoBehaviour
         {
             Search_UI.gameObject.SetActive(true);
             CreatePlayers();
-            current_game_round = 0;
+            ResetGame();
             Search_IntroTransition();
             is_initialised = true;
 
@@ -284,6 +285,17 @@ public class GameplayController : MonoBehaviour
         {
             TransitionComplete.DynamicInvoke();
             TransitionComplete = null;
+        }
+    }
+
+    public void ResetGame()
+    {
+        // Reset time, score, and round counters if game has been restarted from the results screen
+        current_game_time = 0;
+        current_game_round = 0;
+        for (int i = 0; i < users.Count; i++)
+        {
+            current_player_score[i] = 0;
         }
     }
 
@@ -445,17 +457,23 @@ public class GameplayController : MonoBehaviour
     {
         Debug.Log("Results screen has been loaded");
 
-        AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
-        loadOp.completed += Results_OnSceneLoad;
-
+        AsyncOperation unloadOp;
         if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
         {
-            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+            unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
         }
-        if (SceneManager.GetSceneByName(DestroyPhaseScene).isLoaded)
+        else
         {
-            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+            unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
         }
+
+        unloadOp.completed += Results_OnPrevSceneUnload;
+    }
+
+    private void Results_OnPrevSceneUnload(AsyncOperation opration)
+    {
+        AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
+        loadOp.completed += Results_OnSceneLoad;
     }
 
     // Setting up the scene at the start of the Search phase

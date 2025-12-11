@@ -142,19 +142,25 @@ public class PlayerController : MonoBehaviour
     
     public void EnableCollision()
     {
-        foreach (Collider col in child_cols)
+        if (child_cols.Count > 0)
         {
-            col.enabled = true;
+            foreach (Collider col in child_cols)
+            {
+                col.enabled = true;
+            }
         }
         rb.useGravity = true;
     }
 
     public void DisableCollision()
     {
-        foreach (Collider col in child_cols)
+        if (child_cols.Count > 0)
         {
-            col.enabled = false;
-        }
+            foreach (Collider col in child_cols)
+            {
+                col.enabled = false;
+            }
+        } 
         rb.useGravity = false;
     }
 }

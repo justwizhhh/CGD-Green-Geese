@@ -123,7 +123,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canAttack: 0
-  damage: 7.5
+  damage: 100
+  knockback: 0
   impactEvent:
     Guid:
       Data1: -2139999562
@@ -131,6 +132,8 @@ MonoBehaviour:
       Data3: 1780136102
       Data4: -1459017959
     Path: event:/Player/Impact/Hammer
+  doOnce: 1
+  OnStay: 0
 --- !u!65 &5023236120303517353
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -221,7 +224,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0cb1bcc67a8c144cb69a9b8308dfc12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeData: {fileID: 0}
+  damage_triggers:
+  - {fileID: 8213795869665902013}
+  internalNodeOffsets:
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   AttackAnim: {fileID: 1660752797187340105}
   ouchyTrigger: {fileID: 8213795869665902013}
   attackDuration: 0.3

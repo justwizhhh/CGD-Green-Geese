@@ -30,13 +30,18 @@ public class ResultsScreenUI : MonoBehaviour
         user_inputs = FindObjectsByType<LocalUser>(FindObjectsSortMode.InstanceID).ToList();
     }
 
-    private void Start()
+    private void OnEnable()
     {
         StartCoroutine(DelayUserInput());
     }
 
     public void InitialiseUI(int winning_player)
     {
+        UIScreens[0].gameObject.SetActive(true);
+        WinningPlayerUI.gameObject.SetActive(true);
+        PressContinuePrompt.SetActive(true);
+        ui_state = 0;
+
         if (winning_player == 0)
         {
             WinningPlayerUI.text = "No contest!";
@@ -122,6 +127,7 @@ public class ResultsScreenUI : MonoBehaviour
         }
 
         UnloadCurrentScene();
+        GameplayController.instance.ResetGame();
         GameplayController.instance.Search_IntroTransition();
     }
 

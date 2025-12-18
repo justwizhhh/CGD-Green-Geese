@@ -67,7 +67,6 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             //Call Attack function
             AttackFunction(other);
             //disable do once
-            doOnce = false;
         }
         //In the weapon after the cool downs doOnce should be reset to True
         //PLEASE DONT FORGET THIS
@@ -93,6 +92,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             };
             attackReciever.TakeDamage(attack);
             attackReciever.TakeKnockback(attack, false);
+
+            doOnce = false;
         }
     }
 

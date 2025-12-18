@@ -3,7 +3,6 @@ using System.Linq;
 using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SearchPhaseUI : MonoBehaviour
 {

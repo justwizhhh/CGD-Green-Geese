@@ -220,15 +220,15 @@ public class BasePlayerMovementNode : BasePlayerNode
         if (collision.gameObject.layer == layer)
         {
             RaycastHit[] wall_check = Physics.RaycastAll(
-                player.transform.position,
-                collision.GetContact(0).point - player.transform.position, Mathf.Infinity);
+                player.rb.position,
+                collision.GetContact(0).point - player.rb.position, 
+                Mathf.Infinity);
 
+            // Iterate through and check for all horizontal surfaces that are probably walls
             foreach (RaycastHit hit in wall_check)
             {
-                Debug.DrawRay(hit.point, hit.normal);
                 if (hit.normal.y <= KnockbackAngleTolerance && hit.normal.y >= -KnockbackAngleTolerance)
                 {
-                    Debug.Log(player._owner.ToString() + " knockback force applied");
                     Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
                     player.rb.AddForce(hit.normal.normalized * KnockbackForce, ForceMode.Impulse);
                     break;

@@ -56,7 +56,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
         if (!OnStay)
         {
             //call attack function like normal
-            AttackFunction(other);
+            AttackFunction(other, false);
         }
     }
     private void OnTriggerStay(Collider other)
@@ -65,14 +65,13 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
         if (OnStay && doOnce && canAttack)
         {
             //Call Attack function
-            AttackFunction(other);
-            //disable do once
+            AttackFunction(other, true);
         }
         //In the weapon after the cool downs doOnce should be reset to True
         //PLEASE DONT FORGET THIS
     }
 
-    private void AttackFunction(Collider other)
+    private void AttackFunction(Collider other, bool disableAttack)
     {
         IAttackReciever attackReciever = other.GetComponent<IAttackReciever>();
 
@@ -93,7 +92,10 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             attackReciever.TakeDamage(attack);
             attackReciever.TakeKnockback(attack, false);
 
-            doOnce = false;
+            if (disableAttack)
+            {
+                doOnce = false;
+            }
         }
     }
 

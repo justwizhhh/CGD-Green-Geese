@@ -6,6 +6,12 @@ using UnityEngine;
 
 public class SuddenDeathManager : MonoBehaviour
 {
+    // -----------------------------
+    //
+    // This class is used to enable Sudden Death mode (at the end of a Destroy phase) and manipulate the scene during Sudden Death mode
+    //
+    // -----------------------------
+
     public Transform ArenaCentre;
     public CinemachineCamera ZoomedInCamera;
 
@@ -21,13 +27,9 @@ public class SuddenDeathManager : MonoBehaviour
     public float BombRandomPosOffset;
     
     private List<SuddenDeathBomb> pooled_bomb_list = new List<SuddenDeathBomb>();
-
-    private DestroyLevelInfo destroy_info;
     
     private void Awake()
     {
-        destroy_info = FindFirstObjectByType<DestroyLevelInfo>();
-
         for (int i = 0; i < BombPoolCount; i++)
         {
             SuddenDeathBomb new_bomb = Instantiate(BombPrefab);
@@ -46,6 +48,7 @@ public class SuddenDeathManager : MonoBehaviour
         GameplayController.instance.m_DestroyPhaseSuddenDeath.RemoveListener(Activate);
     }
 
+    // Previews the circle area that bombs will be randomly spawned from
     private void OnDrawGizmosSelected()
     {
         Handles.color = Color.yellow;
@@ -65,6 +68,8 @@ public class SuddenDeathManager : MonoBehaviour
         {
             foreach (SuddenDeathBomb bomb in pooled_bomb_list)
             {
+                // Find a pooled bomb object that isn't being used, position it along a random point on a circle
+                // around the arena, and throw it into the arena
                 if (!bomb.gameObject.activeSelf)
                 {
                     Vector2 random_pos = Random.insideUnitCircle.normalized * BombSpawnRadius;

@@ -8231,6 +8231,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1518783956}
+  - component: {fileID: 1518783957}
   m_Layer: 0
   m_Name: ArenaCentre
   m_TagString: Untagged
@@ -8253,6 +8254,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1518783957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1518783955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb79bea8ef95cae4eb02e8f1b4634f9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!43 &1580519567
 Mesh:
   m_ObjectHideFlags: 0
@@ -8512,13 +8525,13 @@ MonoBehaviour:
   ArenaCentre: {fileID: 1518783956}
   ZoomedInCamera: {fileID: 117317007}
   BombPrefab: {fileID: -314618859342104500, guid: 90495cfb65225f641bd21d137288768b, type: 3}
-  BombPoolCount: 5
+  BombPoolCount: 7
   BombSpawnRadius: 25
-  BombMinSpawnTime: 1
-  BombMaxSpawnTime: 2
-  BombForce: 22
+  BombMinSpawnTime: 0.5
+  BombMaxSpawnTime: 1.5
+  BombForce: 55
   BombVerticalDistance: 30
-  BombRandomPosOffset: 6
+  BombRandomPosOffset: 20
 --- !u!4 &1606179743
 Transform:
   m_ObjectHideFlags: 0

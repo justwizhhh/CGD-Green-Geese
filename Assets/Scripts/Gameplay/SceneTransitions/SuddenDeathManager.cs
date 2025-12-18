@@ -16,7 +16,7 @@ public class SuddenDeathManager : MonoBehaviour
     public CinemachineCamera ZoomedInCamera;
 
     [Space(10)]
-    [Header("Bomb Settings")]
+    [Header("Bomb Spawner Settings")]
     public SuddenDeathBomb BombPrefab;
     public int BombPoolCount;
     public float BombSpawnRadius;

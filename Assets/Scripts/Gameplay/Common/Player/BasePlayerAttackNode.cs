@@ -7,15 +7,22 @@ public class BasePlayerAttackNode : BasePlayerNode
     // Base class for attack node objects attached to the player
     //
     // -----------------------------
-    
+
+    public bool IsAttacking = false;
+
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
 
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
 
-    private Collider[] colliders;
-    
+    protected Collider[] colliders;
+    protected Animator anim;
+
+    private void Awake()
+    {
+        anim = GetComponent<Animator>();
+    }
 
     public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
     {

@@ -3,31 +3,20 @@ using UnityEngine;
 
 public class AxeNode : BasePlayerAttackNode
 {
-    [SerializeField]
-    Animator AttackAnim;
-
-    bool Attacking = false;
     int Side = 1;
 
     [SerializeField]
     private DamageTrigger damageTrigger;
-
-    private Collider[] colliders;
 
     [SerializeField]
     private float attackDuration;
     [SerializeField]
     private float coolDownDuration;
 
-    private void Awake()
-    {
-        colliders = GetComponentsInChildren<Collider>();
-    }
-
     public override void OnAttack(bool input)
     {
         //Add functionality for Weapon here
-        if (input && !Attacking)
+        if (input && !IsAttacking)
             StartCoroutine("AttackAction");
     }
 
@@ -35,14 +24,14 @@ public class AxeNode : BasePlayerAttackNode
     {
         // Swing either left or right
         Side = Side == 1 ? -1 : 1;
-        AttackAnim.SetInteger("Side", Side);
-        AttackAnim.SetTrigger("Attack");
-        Attacking = true;
+        anim.SetInteger("Side", Side);
+        anim.SetTrigger("Attack");
+        IsAttacking = true;
         damageTrigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
         damageTrigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
-        Attacking = false;
+        IsAttacking = false;
     }
 
     private void ColliderToggle(bool active)
@@ -58,7 +47,7 @@ public class AxeNode : BasePlayerAttackNode
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        AttackAnim.enabled = true;
+        anim.enabled = true;
         // Start with an attack straight away upon being attached
         switch (pointAttachedTo)
         {
@@ -80,8 +69,8 @@ public class AxeNode : BasePlayerAttackNode
     {
         StopAllCoroutines();
         //AttackAnim.SetTrigger("Reset");
-        AttackAnim.enabled = false;
-        Attacking = false;
+        anim.enabled = false;
+        IsAttacking = false;
         ColliderToggle(true);
 
         base.OnNodeDetatch(pointAttachedTo);

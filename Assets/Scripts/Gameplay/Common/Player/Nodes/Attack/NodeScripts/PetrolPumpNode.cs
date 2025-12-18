@@ -9,14 +9,9 @@ public class PetrolPumpNode : BasePlayerAttackNode
     public Transform ProjectileSpawnPosition;
     public int ProjectilePoolSize;
 
-    [Space(10)]
-    [SerializeField]
-    Animator Anim;
-
     [SerializeField]
     private float AttackDuration;
 
-    private bool is_attacking;
     private List<GameObject> pooled_projectiles = new List<GameObject>();
 
     private void Awake()
@@ -31,7 +26,7 @@ public class PetrolPumpNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
-        if (input && !is_attacking)
+        if (input && !IsAttacking)
         {
             StartCoroutine("AttackAction");
         }  
@@ -39,10 +34,10 @@ public class PetrolPumpNode : BasePlayerAttackNode
 
     IEnumerator AttackAction()
     {
-        Anim.SetTrigger("Attack");
-        is_attacking = true;
+        anim.SetTrigger("Attack");
+        IsAttacking = true;
         yield return new WaitForSeconds(AttackDuration);
-        is_attacking = false;
+        IsAttacking = false;
     }
 
     // This function is called by the petrol pump animation, when it is ready to fling a projectile out

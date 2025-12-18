@@ -10,36 +10,21 @@ public class PopcornGun : BasePlayerAttackNode
     private float attackDuration;
     [SerializeField]
     private float coolDownDuration;
-    bool Attacking = false;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public override void OnAttack(bool input)
     {
-        if (input && !Attacking)
+        if (input && !IsAttacking)
             StartCoroutine("AttackWait");
     }
 
-
     IEnumerator AttackWait()
     {
-        
-        Attacking = true;
+        IsAttacking = true;
         ouchyTrigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
         ouchyTrigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
-        Attacking = false;
+        IsAttacking = false;
         ouchyTrigger.doOnce = true;
     }
 }

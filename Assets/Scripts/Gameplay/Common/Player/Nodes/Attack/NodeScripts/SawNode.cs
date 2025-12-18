@@ -4,43 +4,31 @@ using UnityEngine;
 public class SawNode : BasePlayerAttackNode
 {
     [SerializeField]
-    Animator AttackAnim;
-
-    bool Attacking = false;
-
-    [SerializeField]
     private DamageTrigger ouchyTrigger;
-
-    private Collider[] colliders;
     
     [SerializeField]
     private float attackDuration;
     [SerializeField]
     private float coolDownDuration;
 
-    private void Awake()
-    {
-        colliders = GetComponentsInChildren<Collider>();
-    }
-
     //move to base class
     public override void OnAttack(bool input)
     {
         //Add functionality for Weapon here
-        if (input && !Attacking)
+        if (input && !IsAttacking)
             StartCoroutine("AttackAction");        
     }
 
     IEnumerator AttackAction()
     {
-        AttackAnim.SetBool("Attack", true);
-        Attacking = true;
+        anim.SetBool("Attack", true);
+        IsAttacking = true;
         ouchyTrigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
-        AttackAnim.SetBool("Attack", false);
+        anim.SetBool("Attack", false);
         ouchyTrigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
-        Attacking = false;
+        IsAttacking = false;
     }
 
     private void ColliderToggle(bool active)
@@ -57,13 +45,13 @@ public class SawNode : BasePlayerAttackNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
-        AttackAnim.enabled = true;
+        anim.enabled = true;
         ColliderToggle(false);
     }
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeDetatch(pointAttachedTo);
-        AttackAnim.enabled = false;
+        anim.enabled = false;
         ColliderToggle(true);
     }
 }

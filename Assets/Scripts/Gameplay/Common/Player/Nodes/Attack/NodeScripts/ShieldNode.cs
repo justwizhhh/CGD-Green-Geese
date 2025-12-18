@@ -4,53 +4,55 @@ using System.Collections;
 public class ShieldNode : BasePlayerAttackNode
 {
     [SerializeField]
-    Animator Inflate;
-    [SerializeField]
-    Animator Burst;
-
-    [SerializeField]
     private float attackDuration;
     [SerializeField]
     private float coolDownDuration;
     [SerializeField]
-    private GameObject knockbackArea;
+    private DamageTrigger knockbackArea;
     [SerializeField]
     private float burstDuration;
     [SerializeField]
     private float poppedDuration;
 
-    public bool Popped = false;
-    public bool Attacking = false;
-
+    public bool IsPopped = false;
 
     //Begin inflation of airbag
     public override void OnAttack(bool input)
     {
-        if (input && !Attacking && !Popped)
+        if (input && !IsAttacking && !IsPopped)
             StartCoroutine("AttackWait");
     }
 
     //Airbag inflation animation
     IEnumerator AttackWait()
     {
-        Attacking = true;
+        IsAttacking = true;
         //Inflate Sound
-        Inflate.SetBool("Attack", true);
+        anim.SetBool("Attack", true);
         yield return new WaitForSeconds(attackDuration);
         //Deflate Sound
-        Inflate.SetBool("Attack", false);
+        anim.SetBool("Attack", false);
         yield return new WaitForSeconds(coolDownDuration);
-        Attacking = false;
+        IsAttacking = false;
+    }
+
+    public void Burst()
+    {
+        knockbackArea.canAttack = true;
+        knockbackArea.doOnce = true;
+        knockbackArea.gameObject.SetActive(true);
+        StartCoroutine(BurstWait());
     }
 
     //Burst animation and enabling of windbox
     IEnumerator BurstWait()
     {
-        knockbackArea.SetActive(true);
-        Burst.SetBool("Pop", true);
+        anim.SetBool("Pop", true);
         yield return new WaitForSeconds(burstDuration);
-        knockbackArea.SetActive(false);
-        Burst.SetBool("Pop", false);
+        knockbackArea.canAttack = false;
+        knockbackArea.gameObject.SetActive(false);
+        anim.SetBool("Pop", false);
         yield return new WaitForSeconds(poppedDuration);
+        IsPopped = false;
     }
 }

@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,9 +7,6 @@ public class ToolBoxNode : BasePlayerAttackNode
     [SerializeField]
     private float coolDownDuration;
     
-    [SerializeField]
-    public bool Attacking = false;
-
     [SerializeField]
     public int DroppablePoolSize;
     public GameObject Droppable;
@@ -32,18 +28,18 @@ public class ToolBoxNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
-        if (input && !Attacking)
+        if (input && !IsAttacking)
             StartCoroutine("AttackWait");
     }
 
     IEnumerator AttackWait()
     {
-        Attacking = true;
+        IsAttacking = true;
 
         //spawn new cog
         SpawnDroppable();
         yield return new WaitForSeconds(coolDownDuration);
-        Attacking = false;
+        IsAttacking = false;
     }
 
     //Called when spawning droppable

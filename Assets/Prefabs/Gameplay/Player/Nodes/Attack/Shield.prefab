@@ -213,16 +213,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32d15f5cc81b36f4b9309c2c1c3fd9af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeData: {fileID: 0}
-  Inflate: {fileID: 3693932500440836460}
-  Burst: {fileID: 3693932500440836460}
+  IsAttacking: 0
+  damage_triggers: []
+  internalNodeOffsets:
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 1}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 1}
+  - position_offset: {x: 0, y: 0, z: 0.41}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 1}
   attackDuration: 1
   coolDownDuration: 2.5
-  knockbackArea: {fileID: 6903817749112607614}
+  knockbackArea: {fileID: 7445635732030033145}
   burstDuration: 0.5
-  poppedDuration: 10
-  Popped: 0
-  Attacking: 0
+  poppedDuration: 2
+  IsPopped: 0
 --- !u!54 &1845438792860867099
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -260,6 +267,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6212159653169942884}
   - component: {fileID: 3295578594104482688}
+  - component: {fileID: 7445635732030033145}
   m_Layer: 0
   m_Name: Knockback Area
   m_TagString: Untagged
@@ -303,6 +311,30 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6, y: 4, z: 6}
   m_Center: {x: 0, y: 0, z: 3}
+--- !u!114 &7445635732030033145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6903817749112607614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canAttack: 1
+  damage: 0
+  knockback: 65
+  impactEvent:
+    Guid:
+      Data1: -1567531854
+      Data2: 1225276961
+      Data3: -760508023
+      Data4: -1967863240
+    Path: event:/Player/Impact/Ball Squeak
+  doOnce: 1
+  OnStay: 0
 --- !u!1 &8175203609076113541
 GameObject:
   m_ObjectHideFlags: 0
@@ -315,6 +347,7 @@ GameObject:
   - component: {fileID: 4963833916417534388}
   - component: {fileID: 2966483484451845237}
   - component: {fileID: 5677575363879656210}
+  - component: {fileID: 2176616298811453732}
   m_Layer: 7
   m_Name: Airbag
   m_TagString: Untagged
@@ -405,9 +438,21 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 1, y: 1.54, z: 2.4}
+  m_Center: {x: 0, y: 0, z: -0.78}
+--- !u!114 &2176616298811453732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8175203609076113541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 547348d65ae77ab448b726fef7bc1fda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

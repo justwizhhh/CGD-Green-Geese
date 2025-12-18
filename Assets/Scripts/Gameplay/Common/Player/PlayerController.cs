@@ -76,17 +76,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    private void OnCollisionStay(Collision collision)
-    {
-        if (user.GameplayInput_Movement != Vector2.zero)
-        {
-            if (_nodeManager._movement_node != null)
-            {
-                _nodeManager._movement_node.ForcePlayerAwayFromWall(collision);
-            }
-        }
-    }
-
     private void FixedUpdate()
     {
         if (IsActive)

@@ -219,8 +219,9 @@ public class BasePlayerMovementNode : BasePlayerNode
         int layer = LayerMask.NameToLayer("Foreground");
         if (collision.gameObject.layer == layer)
         {
-            RaycastHit[] wall_check = Physics.RaycastAll(
+            RaycastHit[] wall_check = Physics.SphereCastAll(
                 player.rb.position,
+                solid_colliders[0].bounds.size.x / 2,
                 collision.GetContact(0).point - player.rb.position, 
                 Mathf.Infinity);
 

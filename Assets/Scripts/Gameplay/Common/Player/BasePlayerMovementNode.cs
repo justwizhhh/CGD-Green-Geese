@@ -9,6 +9,8 @@ public class BasePlayerMovementNode : BasePlayerNode
     //
     // -----------------------------
 
+    public LayerMask ForegroundLayer;
+
     [Header("Physics Toggles")]
     public float MoveForce;
     public float MaxMoveSpeed;
@@ -22,6 +24,10 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float MaxTurnSpeed;
     public float TurningStopTime = 1;
     public float MidairTurnSpeed;
+
+    [Space(10)]
+    public float SlopeChangeSpeed;
+    public float SlopeCheckOffset;
 
     [Space(10)]
     public float AdditionalGravityScale;
@@ -121,8 +127,7 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
     }
 
-    // If switching nodes results in the player clipping into the ground, push them out of the floor
-    private void RemoveFromGround()
+    private Bounds GetPlayerBounds()
     {
         Bounds bounds = solid_colliders[0].bounds;
         bounds.center = transform.position;
@@ -130,6 +135,13 @@ public class BasePlayerMovementNode : BasePlayerNode
         {
             bounds.Encapsulate(col.bounds);
         }
+        return bounds;
+    }
+
+    // If switching nodes results in the player clipping into the ground, push them out of the floor
+    private void RemoveFromGround()
+    {
+        Bounds bounds = GetPlayerBounds();
 
         // Maths might not be fully correct here but it works for now (will re-evaluate this later)
         RaycastHit[] intersect_check = Physics.RaycastAll(bounds.center + new Vector3(0, bounds.size.y / 2, 0), -Vector3.up);
@@ -171,9 +183,9 @@ public class BasePlayerMovementNode : BasePlayerNode
         current_ground = null;
         foreach (RaycastHit hit in ground_check)
         {
-            if (hit.rigidbody != player.rb)
+            if (hit.rigidbody != player.rb && hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground"))
             {
-                if (hit.distance <= player.main_col.size.y + player.rb.linearVelocity.y)
+                if (hit.distance <= player.main_col.size.y)
                 {
                     current_ground = hit.collider;
                     is_grounded = true;
@@ -181,6 +193,79 @@ public class BasePlayerMovementNode : BasePlayerNode
                 }
             }
         }
+    }
+
+    /// <summary>
+    /// Gathers info on the angle of the slope the player is currently on, and rotates the player to that angle accordingly
+    /// </summary>
+    public virtual void UpdateSlopeMovement()
+    {
+        Vector3 new_up = Vector3.up;
+        if (is_grounded)
+        {
+            // Here, 'SlopeCheckOffset' is used to check for slopes slightly ahead of the player's
+            // box collider(s) for better accuracy
+            Bounds bounds = GetPlayerBounds();
+            float forward_extent = Mathf.Abs(Vector3.Dot(
+                bounds.extents, 
+                transform.forward.normalized)) + SlopeCheckOffset;
+
+            // Check IN FRONT of the player for sloped surfaces
+            RaycastHit front_slope_check;
+            Physics.Raycast(
+                player.rb.position + (transform.forward * forward_extent),
+                Vector3.down,
+                out front_slope_check,
+                Mathf.Infinity,
+                ForegroundLayer);
+
+            Vector3 front_slope_point = front_slope_check.point;
+            Vector3 front_slope_normal = front_slope_check.normal;
+
+            // Check the player's CURRENT centre position for sloped surfaces
+            RaycastHit centre_slope_check;
+            Physics.Raycast(
+                player.rb.position,
+                Vector3.down,
+                out centre_slope_check,
+                Mathf.Infinity,
+                ForegroundLayer);
+
+            Vector3 centre_slope_point = centre_slope_check.point;
+            Vector3 centre_slope_normal = centre_slope_check.normal;
+
+            // Check BEHIND the player for sloped surfaces
+            RaycastHit back_slope_check;
+            Physics.Raycast(
+                player.rb.position - (transform.forward * forward_extent), 
+                Vector3.down,
+                out back_slope_check,
+                Mathf.Infinity,
+                ForegroundLayer);
+
+            Vector3 back_slope_point = back_slope_check.point;
+            Vector3 back_slope_normal = back_slope_check.normal;
+
+            Debug.DrawRay(front_slope_point, front_slope_normal, Color.red);
+            Debug.DrawRay(back_slope_point, back_slope_normal, Color.red);
+
+            // Get the inbetween value of all three vectors
+            float total_x = front_slope_normal.x + centre_slope_normal.x + back_slope_normal.x;
+            float total_y = front_slope_normal.y + centre_slope_normal.y + back_slope_normal.y;
+            float total_z = front_slope_normal.z + centre_slope_normal.z + back_slope_normal.z;
+
+            new_up = new Vector3(
+                total_x / 3,
+                total_y / 3,
+                total_z / 3);
+        }
+
+        // Rotate the player towards the new "up direction"
+        player.transform.rotation =
+            Quaternion.RotateTowards(
+                transform.rotation,
+                Quaternion.FromToRotation(transform.up, new_up) * transform.rotation,
+                SlopeChangeSpeed * Time.deltaTime);
     }
 
     /// <summary>

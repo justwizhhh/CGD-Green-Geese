@@ -65,6 +65,7 @@ public class PlayerController : MonoBehaviour
         {
             _nodeManager._movement_node.UpdateMoveDirections();
             _nodeManager._movement_node.UpdateGroundCheck();
+            _nodeManager._movement_node.UpdateSlopeMovement();
         }
     }
 

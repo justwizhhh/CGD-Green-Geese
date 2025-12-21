@@ -187,14 +187,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50572291f066b1846840a79eeb0af2f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeData: {fileID: 11400000, guid: c044705745a6e9d4dab14816c54d2f94, type: 2}
+  ForegroundLayer:
+    serializedVersion: 2
+    m_Bits: 64
   MoveForce: 2000
   MaxMoveSpeed: 150
   DecelerationTime: 1
+  MidairMoveForce: 0
+  KnockbackForce: 0
+  KnockbackAngleTolerance: 0
   TurnSpeed: 3.5
   MaxTurnSpeed: 250
   TurningStopTime: 1
-  GravityScale: 1
+  MidairTurnSpeed: 0
+  SlopeChangeSpeed: 0
+  SlopeCheckOffset: 0
+  AdditionalGravityScale: 0
+  MovementSoundEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!135 &-3564616378093401584
 SphereCollider:
   m_ObjectHideFlags: 0

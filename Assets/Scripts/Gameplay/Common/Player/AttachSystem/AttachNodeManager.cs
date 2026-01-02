@@ -1,6 +1,6 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using TMPro;
 using UnityEngine;
 
 public class AttachNodeManager : MonoBehaviour
@@ -51,6 +51,7 @@ public class AttachNodeManager : MonoBehaviour
     [SerializeField] private LayerMask pickupMask;
     [SerializeField] private float attachTime = 3;
     [SerializeField] private float fadeTime = 3;
+    [SerializeField] private float attachDelayTime;
 
     [Space]
 
@@ -83,6 +84,7 @@ public class AttachNodeManager : MonoBehaviour
     private float movementAttachValue = 0;
 
     // Internal
+    private int delayedButton = -1;
     private PlayerController playerController;
 
     private void Awake()
@@ -199,10 +201,10 @@ public class AttachNodeManager : MonoBehaviour
         }
 
         // Attach new node
+        new_node.transform.SetParent(attackAttachPoints[number].transform, true);
+
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive((AttachPoint)number);
-
-        new_node.transform.SetParent(attackAttachPoints[number].transform, true);
 
 
         Transform targetTransform = attackAttachPoints[number];
@@ -212,6 +214,15 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.localRotation = offsetData.rotation_offset;
 
         _attachedNodes.Add((AttachPoint)number, new_node);
+
+        StartCoroutine(DelayAttackNodeInput(number));
+    }
+
+    private IEnumerator DelayAttackNodeInput(int button)
+    {
+        delayedButton = button;
+        yield return new WaitForSeconds(attachDelayTime);
+        delayedButton = -1;
     }
 
     // ------------------------------------
@@ -232,7 +243,10 @@ public class AttachNodeManager : MonoBehaviour
     {
         if (GetWeaponNodes(button) != null)
         {
-            GetWeaponNodes(button).OnAttack(value);
+            if (button != delayedButton)
+            {
+                GetWeaponNodes(button).OnAttack(value);
+            }
         }
     }
 

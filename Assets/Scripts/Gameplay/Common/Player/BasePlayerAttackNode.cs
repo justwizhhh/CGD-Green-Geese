@@ -16,6 +16,7 @@ public class BasePlayerAttackNode : BasePlayerNode
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
 
+    protected AttachNodeManager.AttachPoint attachPoint;
     protected Collider[] colliders;
     protected Animator anim;
 
@@ -56,7 +57,9 @@ public class BasePlayerAttackNode : BasePlayerNode
             col.excludeLayers += LayerMask.GetMask("Foreground");
         }
 
+        attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);
+        OnAttackNodeActive();
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
@@ -72,6 +75,7 @@ public class BasePlayerAttackNode : BasePlayerNode
             trigger.canAttack = false;
         }
 
+        attachPoint = 0;
         base.OnNodeDetatch(pointDetachedFrom);
     }
 
@@ -85,6 +89,12 @@ public class BasePlayerAttackNode : BasePlayerNode
     //
     // These should be called in FixedUpdate()
     // ------------------------------------
+
+    /// <summary>
+    /// Called when the weapon node has been attached to the player
+    /// </summary>
+    /// <param name="input"> Current input state </param>
+    public virtual void OnAttackNodeActive() { }
 
     /// <summary>
     /// Called whenever the player presses the face button associated to that weapon node

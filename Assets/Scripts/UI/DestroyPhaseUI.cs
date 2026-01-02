@@ -22,12 +22,13 @@ public class DestroyPhaseUI : MonoBehaviour
     public TMP_Text Player2ScoreUI;
 
     private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
-    private CinemachineCamera cam;
     private GameplayController gameplay;
+    private Animator gameplay_anim;
 
     private void Awake()
     {
         gameplay = transform.parent.GetComponentInParent<GameplayController>();
+        gameplay_anim = gameplay.GetComponent<Animator>();
     }
 
     private void OnEnable()
@@ -35,6 +36,7 @@ public class DestroyPhaseUI : MonoBehaviour
         gameplay.m_UpdateTimeUI.AddListener(UpdateTimeUI);
         gameplay.m_UpdateRoundUI.AddListener(UpdateRoundUI);
 
+        gameplay.m_DestroyPhaseSuddenDeath.AddListener(ShowSuddenDeath);
         gameplay.m_RoundCompleted.AddListener(UpdateRoundCompletedUI);
     }
 
@@ -43,6 +45,7 @@ public class DestroyPhaseUI : MonoBehaviour
         gameplay.m_UpdateTimeUI.RemoveListener(UpdateTimeUI);
         gameplay.m_UpdateRoundUI.RemoveListener(UpdateRoundUI);
 
+        gameplay.m_DestroyPhaseSuddenDeath.RemoveListener(ShowSuddenDeath);
         gameplay.m_RoundCompleted.RemoveListener(UpdateRoundCompletedUI);
     }
 
@@ -102,6 +105,11 @@ public class DestroyPhaseUI : MonoBehaviour
             Player1ScoreUI.text = player_scores[0].ToString();
             Player2ScoreUI.text = player_scores[1].ToString();
         }
+    }
+
+    private void ShowSuddenDeath()
+    {
+        gameplay_anim.SetTrigger("SuddenDeathStart");
     }
 
     public void EnablePlayerIcons()

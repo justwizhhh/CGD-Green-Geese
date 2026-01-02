@@ -80,6 +80,8 @@ public class GameplayController : MonoBehaviour
         = new UnityEvent();
     [HideInInspector] public UnityEvent m_DestroyPhaseStarted
         = new UnityEvent();
+    [HideInInspector] public UnityEvent m_DestroyPhaseSuddenDeath
+        = new UnityEvent();
     [HideInInspector] public UnityEvent<int> m_DestroyPhaseEnded 
         = new UnityEvent<int>();
 
@@ -102,6 +104,7 @@ public class GameplayController : MonoBehaviour
     private int winning_player_id;
 
     private bool is_phase_transitioning;
+    private bool sudden_death_called;
 
     private SearchLevelInfo search_level_info;
     private DestroyLevelInfo destroy_level_info;
@@ -170,6 +173,10 @@ public class GameplayController : MonoBehaviour
             {
                 PlayerKnockbackOff();
             }
+        }
+        else
+        {
+            PlayerKnockbackOn();
         }
     }
 
@@ -247,8 +254,11 @@ public class GameplayController : MonoBehaviour
                         current_game_time -= Time.deltaTime;
                         if (current_game_time <= 0)
                         {
-                            UpdatePlayerTallies(-1);
-                            Destroy_OutroTransition();
+                            if (!sudden_death_called)
+                            {
+                                sudden_death_called = true;
+                                m_DestroyPhaseSuddenDeath.Invoke();
+                            }
                         }
 
                         for (int i = 0; i < players.Count; i++)
@@ -411,6 +421,7 @@ public class GameplayController : MonoBehaviour
         DisableAllPlayers();
         PlayerInvincibilityOff();
         destroy_level_info.InitialiseIntro(players);
+        sudden_death_called = false;
 
         // UI updates
         Search_UI.gameObject.SetActive(false);

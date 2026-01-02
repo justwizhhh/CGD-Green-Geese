@@ -260,4 +260,10 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// </summary>
     /// <param name="input"> Current movement direction </param>
     public virtual void OnMove(Vector2 input) { }
+
+    /// <summary>
+    /// Called whenever the player presses A to perform the ult-move associated with their current movement node
+    /// </summary>
+    /// <param name="input"> Current input state </param>
+    public virtual void OnAction(bool input) { }
 }

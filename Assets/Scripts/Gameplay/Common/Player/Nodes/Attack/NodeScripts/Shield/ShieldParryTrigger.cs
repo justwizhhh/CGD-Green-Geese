@@ -11,23 +11,19 @@ public class ShieldParryTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (shield.IsAttacking)
+        // Check if the collision is with a weapon that belongs to another player
+        if (other.GetComponentInParent<PlayerController>() != GetComponentInParent<PlayerController>())
         {
-            // Check if the collision is with a weapon that belongs to another player
-            if (other.GetComponentInParent<PlayerController>() != GetComponentInParent<PlayerController>())
+            // Check if the current weapon is actually in attacking state
+            BasePlayerAttackNode weapon = null;
+            other.TryGetComponent<BasePlayerAttackNode>(out weapon);
+            if (weapon != null)
             {
-                // Check if the current weapon is actually in attacking state
-                BasePlayerAttackNode weapon = null;
-                other.TryGetComponent<BasePlayerAttackNode>(out weapon);
-                if (weapon != null)
+                if (weapon.IsAttacking)
                 {
-                    if (weapon.IsAttacking)
-                    {
-                        // Enable knockback area
-                        Debug.Log(other.name);
-                        shield.IsPopped = true;
-                        shield.Burst();
-                    }
+                    // Enable knockback area
+                    shield.IsPopped = true;
+                    shield.Burst();
                 }
             }
         }

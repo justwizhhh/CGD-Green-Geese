@@ -220,6 +220,14 @@ public class AttachNodeManager : MonoBehaviour
     //
     // ------------------------------------
 
+    public void OnInputMovementAction(bool value)
+    {
+        if (currentMovementNode != null)
+        {
+            currentMovementNode.OnAction(value);
+        }
+    }
+
     public void OnInputWeapon(int button, bool value)
     {
         if (GetWeaponNodes(button) != null)
@@ -227,6 +235,7 @@ public class AttachNodeManager : MonoBehaviour
             GetWeaponNodes(button).OnAttack(value);
         }
     }
+
     public void HandleInputWeapons(LocalUser user)
     {
         for (int i = 0; i < 4; i++)

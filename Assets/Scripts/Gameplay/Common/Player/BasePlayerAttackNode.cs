@@ -33,20 +33,12 @@ public class BasePlayerAttackNode : BasePlayerNode
         internalNodeOffsets[(int)point] = data;
     }
 
-    /// <summary>
-    /// Called whenever the player presses the face button associated to that weapon node
-    /// </summary>
-    /// <param name="input"> Current input state </param>
-
     protected override void OnEnable()
     {
         base.OnEnable();
         RefreshTriggers();
     }
-    public virtual void OnAttack(bool input) { }
-
-    public virtual void UpdateInput(bool input) { }
-
+    
     public void AssignOwner(Owner owner) 
     {
         ITeamReciever[] teams = GetComponentsInChildren<ITeamReciever>();
@@ -87,4 +79,18 @@ public class BasePlayerAttackNode : BasePlayerNode
     {
         damage_triggers = GetComponentsInChildren<DamageTrigger>();
     }
+
+    // ------------------------------------
+    // Movement trigger functions
+    //
+    // These should be called in FixedUpdate()
+    // ------------------------------------
+
+    /// <summary>
+    /// Called whenever the player presses the face button associated to that weapon node
+    /// </summary>
+    /// <param name="input"> Current input state </param>
+    public virtual void OnAttack(bool input) { }
+
+    public virtual void UpdateInput(bool input) { }
 }

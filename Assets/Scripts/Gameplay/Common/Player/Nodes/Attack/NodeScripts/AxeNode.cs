@@ -18,6 +18,23 @@ public class AxeNode : BasePlayerAttackNode
     private float current_charge_timer;
     private bool swing_start_activated;
 
+    private Rect ui_arrow_size;
+
+    private Canvas ui;
+    private RectTransform ui_sprite;
+    private RectTransform ui_mask;
+
+    public override void Awake()
+    {
+        base.Awake();
+        
+        ui = GetComponentInChildren<Canvas>();
+        ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
+        ui_sprite = ui_mask.GetChild(0).GetComponent<RectTransform>();
+
+        ui_arrow_size = ui_sprite.rect;
+    }
+
     private void ColliderToggle(bool active)
     {
         foreach (Collider collider in colliders)
@@ -49,13 +66,14 @@ public class AxeNode : BasePlayerAttackNode
     {
         if (!charge_activated)
         {
-            if (current_charge_timer > 0)
-                current_charge_timer -= Time.deltaTime;
-
             if (current_charge_timer >= chargeTime)
             {
                 StartCoroutine("AttackAction");
                 charge_activated = false;
+                current_charge_timer = 0;
+            }
+            else
+            {
                 current_charge_timer = 0;
             }
 
@@ -72,6 +90,20 @@ public class AxeNode : BasePlayerAttackNode
                 swing_start_activated = true;
             }
         }
+
+        // Position the UI arrow in the axe's charging direction
+        if (current_charge_timer > 0)
+        {
+            ui_mask.sizeDelta = new Vector2(ui_arrow_size.width,
+                Mathf.Lerp(
+                0,
+                ui_arrow_size.height,
+                current_charge_timer / chargeTime));
+        }
+        else
+        {
+            ui_mask.sizeDelta = Vector2.zero;
+        } 
     }
 
     IEnumerator AttackAction()
@@ -93,6 +125,8 @@ public class AxeNode : BasePlayerAttackNode
 
         charge_activated = false;
         current_charge_timer = 0;
+        ui_mask.sizeDelta = new Vector2(0, 0);
+
         anim.SetTrigger("Reset");
         anim.enabled = false;
         IsAttacking = false;

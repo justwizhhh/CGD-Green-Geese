@@ -20,9 +20,11 @@ public class BasePlayerAttackNode : BasePlayerNode
     protected Collider[] colliders;
     protected Animator anim;
 
-    private void Awake()
+    public virtual void Awake()
     {
         anim = GetComponentInChildren<Animator>();
+        if (anim == null)
+            anim = GetComponent<Animator>();
     }
 
     public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 

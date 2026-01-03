@@ -224,6 +224,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0cb1bcc67a8c144cb69a9b8308dfc12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsAttacking: 0
   damage_triggers:
   - {fileID: 8213795869665902013}
   internalNodeOffsets:
@@ -235,10 +236,9 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
-  AttackAnim: {fileID: 1660752797187340105}
   ouchyTrigger: {fileID: 8213795869665902013}
   attackDuration: 0.3
-  coolDownDuration: 0.25
+  coolDownDuration: 0.35
 --- !u!95 &1660752797187340105
 Animator:
   serializedVersion: 7

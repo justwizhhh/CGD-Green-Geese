@@ -22,7 +22,7 @@ public class BasePlayerAttackNode : BasePlayerNode
 
     private void Awake()
     {
-        anim = GetComponent<Animator>();
+        anim = GetComponentInChildren<Animator>();
     }
 
     public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
@@ -59,7 +59,6 @@ public class BasePlayerAttackNode : BasePlayerNode
 
         attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);
-        OnAttackNodeActive();
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
@@ -89,12 +88,6 @@ public class BasePlayerAttackNode : BasePlayerNode
     //
     // These should be called in FixedUpdate()
     // ------------------------------------
-
-    /// <summary>
-    /// Called when the weapon node has been attached to the player
-    /// </summary>
-    /// <param name="input"> Current input state </param>
-    public virtual void OnAttackNodeActive() { }
 
     /// <summary>
     /// Called whenever the player presses the face button associated to that weapon node

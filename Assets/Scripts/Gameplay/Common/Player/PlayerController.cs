@@ -1,6 +1,7 @@
-using NUnit.Framework;
+using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -24,14 +25,19 @@ public class PlayerController : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference weldEvent;
 
-    // Component references
+    // Component/child references
     [HideInInspector] public LocalUser user;
+
     [HideInInspector] public CinemachineBrain cam;
     [HideInInspector] public PlayerHealth health;
+
     [HideInInspector] public BoxCollider main_col;
     [HideInInspector] public List<Collider> child_cols = new List<Collider>();
     [HideInInspector] public Rigidbody rb;
+
     [HideInInspector] public Animator anim;
+
+    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>(); 
 
     private void Awake()
     {
@@ -171,5 +177,60 @@ public class PlayerController : MonoBehaviour
             }
         } 
         rb.useGravity = false;
+    }
+
+    /// <summary>
+    /// Assign a player with a special status effect "state"
+    /// </summary>
+    /// <param name="state_type"> The state object you want to attach to the player. </param>
+    /// <param name="duration"> How long the state affects the player for. Set to 0 to make state remain on the player permanently. </param>
+    public void AssignPlayerState(BasePlayerState state_type, float duration)
+    {
+        if (!states.Contains(state_type))
+        {
+            var new_state = Instantiate(state_type, transform);
+            states.Add(new_state);
+            new_state.Activate();
+
+            if (duration != 0)
+            {
+                StartCoroutine(PlayerStateTimer(state_type, duration));
+            }
+        }
+        else
+        {
+            Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
+        }
+    }
+
+    private IEnumerator PlayerStateTimer(BasePlayerState tracked_state, float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        RemovePlayerState(tracked_state);
+    }
+
+    /// <summary>
+    /// Manually remove a specific status effect "state" from the player
+    /// </summary>
+    public void RemovePlayerState(BasePlayerState state_type)
+    {
+        BasePlayerState state = states.Find(x => x.GetType() == state_type.GetType());
+        if (state != null)
+        {
+            state.Deactivate();
+            states.Remove(state);
+            Destroy(state.gameObject);
+        }
+    }
+
+    /// <summary>
+    /// Clears the player of all currently-active states
+    /// </summary>
+    public void RemoveAllPlayerStates()
+    {
+        foreach (var state in states)
+        {
+            RemovePlayerState(state);
+        }
     }
 }

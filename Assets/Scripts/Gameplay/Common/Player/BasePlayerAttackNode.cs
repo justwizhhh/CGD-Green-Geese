@@ -21,7 +21,7 @@ public class BasePlayerAttackNode : BasePlayerNode
 
     private void Awake()
     {
-        anim = GetComponent<Animator>();
+        anim = GetComponentInChildren<Animator>();
     }
 
     public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 

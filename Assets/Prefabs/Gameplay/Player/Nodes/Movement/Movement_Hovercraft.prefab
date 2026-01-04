@@ -80,14 +80,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 694467ee9c35d2a499a0c104239e91f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeData: {fileID: 0}
+  NodeName: Hoverboard
   MoveForce: 45
   MaxMoveSpeed: 750
   DecelerationTime: 0.001
+  MidairMoveForce: 0
+  KnockbackForce: 0
+  KnockbackAngleTolerance: 0
   TurnSpeed: 35
   MaxTurnSpeed: 5
   TurningStopTime: 1
-  GravityScale: 0.9
+  MidairTurnSpeed: 0
+  AdditionalGravityScale: 0
+  MovementSoundEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   newLinearDamping: 0
 --- !u!135 &7898492193699243612
 SphereCollider:

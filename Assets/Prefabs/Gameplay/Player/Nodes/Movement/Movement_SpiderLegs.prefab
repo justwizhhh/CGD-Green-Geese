@@ -133,16 +133,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd6f464501635a8479806b884c9b3436, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  NodeName: Spider Legs
   MoveForce: 120
   MaxMoveSpeed: 35
   DecelerationTime: 1500
   MidairMoveForce: 15
   KnockbackForce: 2.5
+  KnockbackAngleTolerance: 0
   TurnSpeed: 0.7
   MaxTurnSpeed: 0
   TurningStopTime: 1
   MidairTurnSpeed: 0.3
-  GravityScale: 0
+  AdditionalGravityScale: 0
   MovementSoundEvent:
     Guid:
       Data1: 0

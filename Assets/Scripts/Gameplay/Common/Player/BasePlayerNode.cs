@@ -10,6 +10,9 @@ public class BasePlayerNode : MonoBehaviour
     //
     // -----------------------------
 
+    public string NodeName;
+    [Space(10)]
+
     //public DescriptionData nodeData;
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
@@ -34,6 +37,14 @@ public class BasePlayerNode : MonoBehaviour
 
             player = null;
         }
+    }
+
+    /// <summary>
+    /// Returns the formal name of the current node, for UI display purposes for example
+    /// </summary>
+    public string GetNodeName()
+    {
+        return NodeName == null ? "ERROR" : NodeName;
     }
 
     /// <summary>

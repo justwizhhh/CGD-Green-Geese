@@ -101,6 +101,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24bdb0937290ff442ae1d13c0f0562ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  NodeName: Axe
+  IsAttacking: 0
   damage_triggers:
   - {fileID: 6836036686668577943}
   internalNodeOffsets:
@@ -112,7 +114,6 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0, w: 1}
   - position_offset: {x: 0, y: 0.28, z: -0.55}
     rotation_offset: {x: 1, y: -0.00000004371139, z: -0.00000004371139, w: 1.9106855e-15}
-  AttackAnim: {fileID: 7253674114898154807}
   damageTrigger: {fileID: 6836036686668577943}
   attackDuration: 1
   coolDownDuration: 0.5
@@ -459,3 +460,5 @@ MonoBehaviour:
       Data3: 545561218
       Data4: 1134503838
     Path: event:/Player/Impact/Saw Impact
+  doOnce: 1
+  OnStay: 0

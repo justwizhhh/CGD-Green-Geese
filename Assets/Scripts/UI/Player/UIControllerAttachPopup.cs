@@ -8,6 +8,7 @@ public class UIControllerAttachPopup : MonoBehaviour
     [HideInInspector] public Transform boundObject;
     public Slider[] sliders;
     public TMP_Text[] popupText;
+    public TMP_Text newNodeName;
     [SerializeField] private Vector3 positionOffset = new Vector3(0,1,0);
 
     private CinemachineBrain target_camera;
@@ -32,7 +33,20 @@ public class UIControllerAttachPopup : MonoBehaviour
 
     public void SetPopupText(int index, string newText)
     {
-        popupText[index].text = "Attached: " + newText;
+        if (newText == "")
+        {
+            // Do not display any text for this node attach point
+            popupText[index].SetText("Nothing\nattached!");
+        }
+        else
+        {
+            popupText[index].SetText("Attached: \n" + newText);
+        }
+    }
+
+    public void SetNewNodeText(string newText)
+    {
+        newNodeName.SetText(newText);
     }
 
     public void PopulateSliderValue(int sliderNum, float val)

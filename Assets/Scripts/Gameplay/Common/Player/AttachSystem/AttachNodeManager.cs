@@ -444,14 +444,17 @@ public class AttachNodeManager : MonoBehaviour
                 if (currentNode != null)
                 {
                     weaponUI.SetPopupButtonColor(i, equippedNodeColor);
-                    weaponUI.SetPopupText(i, currentNode.name);
+                    weaponUI.SetPopupText(i, currentNode.GetNodeName());
                 }
                 else
                 {
                     weaponUI.SetPopupButtonColor(i, unequippedNodeColor);
-                    weaponUI.SetPopupText(i, "Null");
+                    weaponUI.SetPopupText(i, "");
                 } 
             }
+
+            // Show the name of the node that is about to be attached
+            weaponUI.SetNewNodeText(currentAttackNode.GetNodeName());
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
@@ -463,13 +466,15 @@ public class AttachNodeManager : MonoBehaviour
             if (_movement_node != null)
             {
                 movementUI.SetPopupButtonColor(0, equippedNodeColor);
-                movementUI.SetPopupText(0, _movement_node.name);
+                movementUI.SetPopupText(0, _movement_node.GetNodeName());
             }
             else
             {
                 movementUI.SetPopupButtonColor(0, unequippedNodeColor);
-                movementUI.SetPopupText(0, "Null");
+                movementUI.SetPopupText(0, "");
             }
+
+            movementUI.SetNewNodeText(currentMovementNode.GetNodeName());
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerBrainNode)))
         {

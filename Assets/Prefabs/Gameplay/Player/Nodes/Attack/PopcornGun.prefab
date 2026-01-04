@@ -68,7 +68,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69e37b1fc83435f40a4365cfd4438f36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeData: {fileID: 0}
+  NodeName: Popcorn Cannon
+  IsAttacking: 0
+  damage_triggers:
+  - {fileID: 38001586059958778}
+  internalNodeOffsets:
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   ouchyTrigger: {fileID: 38001586059958778}
   attackDuration: 1
   coolDownDuration: 5

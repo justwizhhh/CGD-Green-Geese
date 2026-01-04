@@ -288,6 +288,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86ebc2b3260b2b8428b99124b3cb2b52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  NodeName: Buzzsaw
+  IsAttacking: 0
   damage_triggers:
   - {fileID: 8853130746411588664}
   internalNodeOffsets:
@@ -299,7 +301,6 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
-  AttackAnim: {fileID: 853517094868577149}
   ouchyTrigger: {fileID: 8853130746411588664}
   attackDuration: 1
   coolDownDuration: 0.25

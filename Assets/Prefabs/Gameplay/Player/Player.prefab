@@ -348,9 +348,35 @@ MonoBehaviour:
       _PersistentArguments: []
   death_event:
     _PersistentCalls:
-    - _Target: {fileID: 459575719426113604}
-      _MemberName: set_parent
+    - _Target: {fileID: 0}
+      _MemberName: VFXUtility, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.CloneVFXInWorldSpace
       _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.ParticleSystem, UnityEngine.ParticleSystemModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 337214107626374430}
+      - _Type: 14
+        _Int: 0
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 9
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
       - _Type: 13
         _Int: 0
         _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
@@ -360,22 +386,6 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MemberName: UltEventStatics, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.MoveGameObjectToActiveScene
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 462107221983561742}
-    - _Target: {fileID: 462107221983561742}
-      _MemberName: SetActive
-      _PersistentArguments:
       - _Type: 1
         _Int: 1
         _String: 
@@ -384,8 +394,17 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 337214107626374430}
-      _MemberName: Play
+    - _Target: {fileID: 4573782563872734517}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 1245187826413917324}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 6204141526061300544}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 2754639270468199541}
+      _MemberName: Stop
       _PersistentArguments: []
   destroy_on_death: 0
   DeathSound:
@@ -559,10 +578,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8864346722775699914}
-  - {fileID: 459575719426113604}
   - {fileID: 8539796597408021910}
   - {fileID: 3093418214785394587}
   - {fileID: 1130306201621237184}
+  - {fileID: 459575719426113604}
   m_Father: {fileID: 7601428662572697932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1213352037996619343
@@ -925,7 +944,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
       propertyPath: m_Name
-      value: SmallExplosion
+      value: DeathExplosion
       objectReference: {fileID: 0}
     - target: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
       propertyPath: m_IsActive
@@ -1019,11 +1038,6 @@ ParticleSystem:
 --- !u!4 &459575719426113604 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4361801158873524, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
-  m_PrefabInstance: {fileID: 463803306866512368}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &462107221983561742 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
   m_PrefabInstance: {fileID: 463803306866512368}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1941206773305868632

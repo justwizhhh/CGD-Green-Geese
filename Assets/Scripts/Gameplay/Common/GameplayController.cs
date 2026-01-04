@@ -525,7 +525,7 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.IsActive = true;
-            player.EnableCollision();
+            player.EnableCollision(true);
             player.health.enabled = true;
             player.health.ResetHealth();
         }

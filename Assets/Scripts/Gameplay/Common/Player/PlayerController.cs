@@ -149,8 +149,21 @@ public class PlayerController : MonoBehaviour
     // 
     // ------------------------------------
     
-    public void EnableCollision()
+    public void EnableCollision(bool reload_colliders)
     {
+        // If nodes on player have changed since Awake, relocate all of the player's colliders again
+        if (reload_colliders)
+        {
+            child_cols.Clear();
+            foreach (Collider col in GetComponentsInChildren<Collider>())
+            {
+                if (!col.isTrigger)
+                {
+                    child_cols.Add(col);
+                }
+            }
+        }
+        
         if (child_cols.Count > 0)
         {
             foreach (Collider col in child_cols)

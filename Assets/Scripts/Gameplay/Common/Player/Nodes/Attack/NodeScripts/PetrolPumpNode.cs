@@ -11,11 +11,15 @@ public class PetrolPumpNode : BasePlayerAttackNode
 
     [SerializeField]
     private float AttackDuration;
+    [SerializeField]
+    private float CoolDownDuration;
 
+    private bool is_in_cooldown;
     private List<GameObject> pooled_projectiles = new List<GameObject>();
 
-    private void Awake()
+    public override void Awake()
     {
+        base.Awake();
         for (int i = 0; i < ProjectilePoolSize; i++)
         {
             GameObject new_projectile = Instantiate(PetrolProjectile, transform);
@@ -28,7 +32,10 @@ public class PetrolPumpNode : BasePlayerAttackNode
     {
         if (input && !IsAttacking)
         {
-            StartCoroutine("AttackAction");
+            if (!IsAttacking && !is_in_cooldown)
+            {
+                StartCoroutine("AttackAction");
+            }
         }  
     }
 
@@ -38,6 +45,9 @@ public class PetrolPumpNode : BasePlayerAttackNode
         IsAttacking = true;
         yield return new WaitForSeconds(AttackDuration);
         IsAttacking = false;
+        is_in_cooldown = true;
+        yield return new WaitForSeconds(CoolDownDuration);
+        is_in_cooldown = false;
     }
 
     // This function is called by the petrol pump animation, when it is ready to fling a projectile out

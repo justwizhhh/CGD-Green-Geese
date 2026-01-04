@@ -49,12 +49,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7085c477fe868d24a873b696ea5180d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeData: {fileID: 0}
+  IsAttacking: 0
+  damage_triggers: []
+  internalNodeOffsets:
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   PetrolProjectile: {fileID: 3429012960139378823, guid: 62b18321992ec2e47acbc1943b630be5, type: 3}
   ProjectileSpawnPosition: {fileID: 4710425323770858910}
   ProjectilePoolSize: 3
-  Anim: {fileID: 7871378204712823780}
   AttackDuration: 0.5
+  CoolDownDuration: 5
 --- !u!95 &7871378204712823780
 Animator:
   serializedVersion: 7

@@ -23,12 +23,12 @@ public class ShieldNode : BasePlayerAttackNode
     private Material material_cache;
     private MeshRenderer mesh;
 
-    private void Awake()
+    public override void Awake()
     {
+        base.Awake();
+        
         mesh = GetComponentInChildren<MeshRenderer>();
         material_cache = mesh.material;
-
-        anim = GetComponent<Animator>();
     }
 
     //Begin inflation of airbag

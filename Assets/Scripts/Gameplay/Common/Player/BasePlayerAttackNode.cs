@@ -16,10 +16,11 @@ public class BasePlayerAttackNode : BasePlayerNode
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
 
+    protected AttachNodeManager.AttachPoint attachPoint;
     protected Collider[] colliders;
     protected Animator anim;
 
-    private void Awake()
+    public virtual void Awake()
     {
         anim = GetComponentInChildren<Animator>();
         if (anim == null)
@@ -58,6 +59,7 @@ public class BasePlayerAttackNode : BasePlayerNode
             col.excludeLayers += LayerMask.GetMask("Foreground");
         }
 
+        attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);
     }
 
@@ -74,6 +76,7 @@ public class BasePlayerAttackNode : BasePlayerNode
             trigger.canAttack = false;
         }
 
+        attachPoint = 0;
         base.OnNodeDetatch(pointDetachedFrom);
     }
 

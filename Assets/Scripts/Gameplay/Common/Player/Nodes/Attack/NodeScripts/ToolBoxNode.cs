@@ -14,8 +14,10 @@ public class ToolBoxNode : BasePlayerAttackNode
 
     private List<GameObject> PooledDroppables = new List<GameObject>();
 
-    private void Awake()
+    public override void Awake()
     {
+        base.Awake();
+        
         //for loop using droppablepoolsize make new droppable and add to array
         for (int i = 0; i < DroppablePoolSize; i++)
         {

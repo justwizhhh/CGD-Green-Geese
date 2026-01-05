@@ -107,7 +107,7 @@ SphereCollider:
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.1
+  m_Radius: 1.5
   m_Center: {x: 0.0000000037252903, y: 0.000000017229468, z: -3.3087225e-23}
 --- !u!114 &8853130746411588664
 MonoBehaviour:
@@ -288,7 +288,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86ebc2b3260b2b8428b99124b3cb2b52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  NodeName: Buzzsaw
   IsAttacking: 0
   damage_triggers:
   - {fileID: 8853130746411588664}
@@ -302,8 +301,8 @@ MonoBehaviour:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
   ouchyTrigger: {fileID: 8853130746411588664}
-  attackDuration: 1
-  coolDownDuration: 0.25
+  attackDuration: 0.1
+  coolDownDuration: 0.05
 --- !u!135 &4409597694887869830
 SphereCollider:
   m_ObjectHideFlags: 0

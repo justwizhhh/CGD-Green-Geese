@@ -8,13 +8,11 @@ public class SlipperyPuddle : PetrolPumpPuddle
     private void FixedUpdate()
     {
         // Make the player spin around if they are moving too quickly
-        if (players.Count != 0)
+        if (containing_players.Count != 0)
         {
-            foreach (var player in players)
+            foreach (var player in containing_players)
             {
-                Rigidbody rb = player.GetComponent<Rigidbody>();
-
-                rb.AddTorque(Vector3.up * (rb.linearVelocity.sqrMagnitude * SlipSpinSpeed), ForceMode.Force);
+                player.rb.AddTorque(Vector3.up * (player.rb.linearVelocity.sqrMagnitude * SlipSpinSpeed), ForceMode.Force);
             }
         }
     }

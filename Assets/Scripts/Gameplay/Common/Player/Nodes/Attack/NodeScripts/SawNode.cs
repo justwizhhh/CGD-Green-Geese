@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class SawNode : BasePlayerAttackNode
 {
+    int Side = 1;
+
     [SerializeField]
     private DamageTrigger ouchyTrigger;
     
@@ -21,11 +23,13 @@ public class SawNode : BasePlayerAttackNode
 
     IEnumerator AttackAction()
     {
-        anim.SetBool("Attack", true);
+        // Swing either left or right
+        Side = Side == 1 ? -1 : 1;
+        anim.SetInteger("AttackSide", Side);
+        anim.SetTrigger("Attack");
         IsAttacking = true;
         ouchyTrigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
-        anim.SetBool("Attack", false);
         ouchyTrigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
@@ -45,7 +49,23 @@ public class SawNode : BasePlayerAttackNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
+
         anim.enabled = true;
+        // Start with an attack straight away upon being attached
+        switch (pointAttachedTo)
+        {
+            case AttachNodeManager.AttachPoint.Weapon1:
+                Side = -1;
+                break;
+            case AttachNodeManager.AttachPoint.Weapon2:
+                Side = 1;
+                break;
+            default:
+                Side = -1;
+                break;
+        }
+        anim.SetInteger("AttackSide", Side);
+
         ColliderToggle(false);
     }
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)

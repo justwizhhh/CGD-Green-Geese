@@ -1,9 +1,10 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class AxeNode : BasePlayerAttackNode
 {
-    int Side = 1;
+    [SerializeField] private float chargeTime;
 
     [SerializeField]
     private DamageTrigger damageTrigger;
@@ -13,25 +14,25 @@ public class AxeNode : BasePlayerAttackNode
     [SerializeField]
     private float coolDownDuration;
 
-    public override void OnAttack(bool input)
-    {
-        //Add functionality for Weapon here
-        if (input && !IsAttacking)
-            StartCoroutine("AttackAction");
-    }
+    private bool charge_activated;
+    private float current_charge_timer;
+    private bool swing_start_activated;
 
-    IEnumerator AttackAction()
+    private Rect ui_arrow_size;
+
+    private Canvas ui;
+    private RectTransform ui_sprite;
+    private RectTransform ui_mask;
+
+    public override void Awake()
     {
-        // Swing either left or right
-        Side = Side == 1 ? -1 : 1;
-        anim.SetInteger("Side", Side);
-        anim.SetTrigger("Attack");
-        IsAttacking = true;
-        damageTrigger.canAttack = true;
-        yield return new WaitForSeconds(attackDuration);
-        damageTrigger.canAttack = false;
-        yield return new WaitForSeconds(coolDownDuration);
-        IsAttacking = false;
+        base.Awake();
+        
+        ui = GetComponentInChildren<Canvas>();
+        ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
+        ui_sprite = ui_mask.GetChild(0).GetComponent<RectTransform>();
+
+        ui_arrow_size = ui_sprite.rect;
     }
 
     private void ColliderToggle(bool active)
@@ -47,32 +48,90 @@ public class AxeNode : BasePlayerAttackNode
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        anim.enabled = true;
-        // Start with an attack straight away upon being attached
-        switch (pointAttachedTo)
-        {
-            case AttachNodeManager.AttachPoint.Weapon1:
-                Side = -1;
-                break;
-            case AttachNodeManager.AttachPoint.Weapon2:
-                Side = 1;
-                break;
-            default:
-                Side = -1;
-                break;
-        }
-        ColliderToggle(false);
-
         base.OnNodeActive(pointAttachedTo);
+        anim.enabled = true;
+        ColliderToggle(false);
     }
+
+    public override void OnAttack(bool input)
+    {
+        base.OnAttack(input);
+        charge_activated = input;
+
+        if (input)
+            enabled = true;
+    }
+
+    private void Update()
+    {
+        if (!charge_activated)
+        {
+            if (current_charge_timer >= chargeTime)
+            {
+                StartCoroutine("AttackAction");
+                charge_activated = false;
+                current_charge_timer = 0;
+            }
+            else
+            {
+                current_charge_timer = 0;
+            }
+
+            anim.SetBool("IsSwinging", false);
+            swing_start_activated = false;
+        }
+        else
+        {
+            current_charge_timer += Time.deltaTime;
+
+            if (!swing_start_activated)
+            {
+                anim.SetBool("IsSwinging", true);
+                swing_start_activated = true;
+            }
+        }
+
+        // Position the UI arrow in the axe's charging direction
+        if (current_charge_timer > 0)
+        {
+            ui_mask.sizeDelta = new Vector2(ui_arrow_size.width,
+                Mathf.Lerp(
+                0,
+                ui_arrow_size.height,
+                current_charge_timer / chargeTime));
+        }
+        else
+        {
+            ui_mask.sizeDelta = Vector2.zero;
+        } 
+    }
+
+    IEnumerator AttackAction()
+    {
+        // Swing either left or right
+        anim.SetTrigger("EndSwing");
+        IsAttacking = true;
+        damageTrigger.canAttack = true;
+        yield return new WaitForSeconds(attackDuration);
+        damageTrigger.canAttack = false;
+        yield return new WaitForSeconds(coolDownDuration);
+        IsAttacking = false;
+    }
+
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        enabled = false;
         StopAllCoroutines();
-        //AttackAnim.SetTrigger("Reset");
+
+        charge_activated = false;
+        current_charge_timer = 0;
+        ui_mask.sizeDelta = new Vector2(0, 0);
+
+        anim.SetTrigger("Reset");
         anim.enabled = false;
         IsAttacking = false;
-        ColliderToggle(true);
 
+        ColliderToggle(true);
         base.OnNodeDetatch(pointAttachedTo);
     }
 }

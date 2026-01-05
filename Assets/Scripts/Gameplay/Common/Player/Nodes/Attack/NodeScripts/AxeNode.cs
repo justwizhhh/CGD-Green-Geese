@@ -50,6 +50,9 @@ public class AxeNode : BasePlayerAttackNode
     {
         base.OnNodeActive(pointAttachedTo);
         anim.enabled = true;
+        anim.SetBool("IsSwinging", false);
+        anim.SetTrigger("Reset");
+        swing_start_activated = false;
         ColliderToggle(false);
     }
 

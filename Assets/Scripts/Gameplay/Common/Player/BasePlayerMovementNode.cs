@@ -40,6 +40,8 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     protected List<Collider> solid_colliders = new List<Collider>();
 
+    protected Quaternion slope_rotation;
+
     // Audio 
     protected float speed;
     protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
@@ -261,11 +263,12 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
 
         // Rotate the player towards the new "up direction"
-        player.transform.rotation =
+        slope_rotation =
             Quaternion.RotateTowards(
                 transform.rotation,
                 Quaternion.FromToRotation(transform.up, new_up) * transform.rotation,
                 SlopeChangeSpeed * Time.deltaTime);
+        player.transform.rotation = slope_rotation;
     }
 
     /// <summary>

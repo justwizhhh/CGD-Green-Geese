@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class PlayerMovement_Standard : BasePlayerMovementNode
 {
+    [Space(10)]
+    [Header("Standard Movement Settings")]
 
     [Range(0, 1)]
     [SerializeField] private float speedModifierWhileTurning = 0.8f;

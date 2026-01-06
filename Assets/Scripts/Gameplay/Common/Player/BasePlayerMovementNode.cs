@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class BasePlayerMovementNode : BasePlayerNode
 {
@@ -42,13 +43,19 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     protected Quaternion slope_rotation;
 
-    // Audio 
-    protected float speed;
-    protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
+    [Space(10)]
+    [Header("Action Settings")]
+    public UnityEvent ActionEvent = new UnityEvent();
 
     [Space(10)]
+    [Header("Audio Toggles")]
     [SerializeField] FMODUnity.EventReference MovementSoundEvent;
+
     FMOD.Studio.EventInstance MovementSound;
+
+    // Private variables
+    protected float speed;
+    protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
 
     private void Awake()
     {
@@ -353,5 +360,8 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// Called whenever the player presses A to perform the ult-move associated with their current movement node
     /// </summary>
     /// <param name="input"> Current input state </param>
-    public virtual void OnAction(bool input) { }
+    public virtual void OnAction(bool input)
+    {
+        ActionEvent.Invoke();
+    }
 }

@@ -137,12 +137,13 @@ MonoBehaviour:
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
-  MoveForce: 150
+  MoveForce: 120
   MaxMoveSpeed: 30
   DecelerationTime: 600
   MidairMoveForce: 30
   KnockbackForce: 8.5
   KnockbackAngleTolerance: 0.25
+  AttachUpwardsForce: 5
   TurnSpeed: 400
   MaxTurnSpeed: 15
   TurningStopTime: 1
@@ -150,6 +151,9 @@ MonoBehaviour:
   SlopeChangeSpeed: 100
   SlopeCheckOffset: 0.25
   AdditionalGravityScale: 1
+  ActionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   MovementSoundEvent:
     Guid:
       Data1: -1839748830
@@ -188,7 +192,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5922585173369378021}
   serializedVersion: 5
-  m_Mass: 5
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}

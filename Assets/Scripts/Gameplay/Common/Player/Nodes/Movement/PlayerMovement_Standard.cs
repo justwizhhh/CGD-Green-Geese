@@ -36,14 +36,19 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
 
         if (input.magnitude > 0.3f)
         {
-            Quaternion targetTankRotation = TankRotationFromInput(input);
+            Quaternion targetRotation = TankRotationFromInput(input);
 
-            float targetAngleDifference = Quaternion.Angle(player.rb.rotation, targetTankRotation);
+            // Get target angle, relative to the player's forward facing direction, ignoring pitch and roll (slope compatibility)
+            float targetAngleDifference = Vector3.Angle(
+                Vector3.ProjectOnPlane(
+                    player.rb.rotation * Vector3.forward, Vector3.up).normalized,
+                Vector3.ProjectOnPlane(
+                    targetRotation * Vector3.forward, Vector3.up).normalized);
 
             if (targetAngleDifference > 3f && targetAngleDifference < reverseRotationAngle) // Allow for reverse / forward
             {
                 // Calculate rotation direction
-                Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetTankRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
+                Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
 
                 // Increase damping when approaching target angle
                 float targetSlowDown = 1;
@@ -70,7 +75,7 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
             if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)
             {
                 float turningSpeedMod = Mathf.Lerp(1, speedModifierWhileTurning, Mathf.Clamp01((targetAngleDifference - 3) / 10));
-
+                Debug.Log(forward * force * turningSpeedMod);
                 player.rb.AddForce(
                     forward * force * turningSpeedMod,
                     ForceMode.Acceleration);

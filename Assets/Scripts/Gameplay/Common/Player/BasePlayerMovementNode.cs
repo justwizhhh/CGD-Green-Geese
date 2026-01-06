@@ -19,6 +19,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float MidairMoveForce;
     public float KnockbackForce;
     public float KnockbackAngleTolerance;
+    public float AttachUpwardsForce;
 
     [Space(10)]
     public float TurnSpeed;
@@ -41,7 +42,8 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     protected List<Collider> solid_colliders = new List<Collider>();
 
-    protected Quaternion slope_rotation;
+    protected Quaternion current_slope_rotation;
+    protected float current_slope_angle;
 
     [Space(10)]
     [Header("Action Settings")]
@@ -150,6 +152,8 @@ public class BasePlayerMovementNode : BasePlayerNode
     // If switching nodes results in the player clipping into the ground, push them out of the floor
     private void RemoveFromGround()
     {
+        UpdateGroundCheck();
+
         Bounds bounds = GetPlayerBounds();
 
         // Maths might not be fully correct here but it works for now (will re-evaluate this later)
@@ -159,14 +163,16 @@ public class BasePlayerMovementNode : BasePlayerNode
             if (hit.collider == current_ground)
             {
                 player.rb.position += new Vector3(0, hit.distance / 4, 0);
+                player.rb.AddForce(Vector3.up * AttachUpwardsForce, ForceMode.Impulse);
+                break;
             }
         }
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        base.OnNodeActive(pointAttachedTo);
         RemoveFromGround();
+        base.OnNodeActive(pointAttachedTo);
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
@@ -270,16 +276,17 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
 
         // Rotate the player towards the new "up direction"
-        slope_rotation =
+        current_slope_rotation =
             Quaternion.RotateTowards(
                 transform.rotation,
                 Quaternion.FromToRotation(transform.up, new_up) * transform.rotation,
                 SlopeChangeSpeed * Time.deltaTime);
-        player.transform.rotation = slope_rotation;
+        current_slope_angle = Vector3.Angle(Vector3.up, new_up) * Mathf.Rad2Deg;
+        player.transform.rotation = current_slope_rotation;
     }
 
     /// <summary>
-    /// Stores a cache of the movement diretion the player was previously moving in a frame before
+    /// Stores a cache of the movement direction the player was previously moving in a frame before
     /// </summary>
     public virtual void UpdateMoveDirections()
     {

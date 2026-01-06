@@ -81,17 +81,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Hoverboard
+  ForegroundLayer:
+    serializedVersion: 2
+    m_Bits: 0
   MoveForce: 45
   MaxMoveSpeed: 750
   DecelerationTime: 0.001
   MidairMoveForce: 0
   KnockbackForce: 0
   KnockbackAngleTolerance: 0
+  AttachUpwardsForce: 5
   TurnSpeed: 35
   MaxTurnSpeed: 5
   TurningStopTime: 1
   MidairTurnSpeed: 0
+  SlopeChangeSpeed: 0
+  SlopeCheckOffset: 0
   AdditionalGravityScale: 0
+  ActionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   MovementSoundEvent:
     Guid:
       Data1: 0
@@ -129,7 +138,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6660941621208847575}
   serializedVersion: 5
-  m_Mass: 5
+  m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}

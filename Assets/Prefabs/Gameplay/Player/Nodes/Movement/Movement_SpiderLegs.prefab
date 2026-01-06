@@ -94,7 +94,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3632956528290782074}
-  - component: {fileID: 153403885564950232}
+  - component: {fileID: 6105152999354109411}
   - component: {fileID: 1015753361666202238}
   - component: {fileID: 8624055614041657720}
   m_Layer: 7
@@ -121,7 +121,7 @@ Transform:
   - {fileID: 251354129126509628}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &153403885564950232
+--- !u!114 &6105152999354109411
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -130,28 +130,34 @@ MonoBehaviour:
   m_GameObject: {fileID: 5922585173369378021}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd6f464501635a8479806b884c9b3436, type: 3}
+  m_Script: {fileID: 11500000, guid: ba4744de0cb721848949216222e61bd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  NodeName: Spider Legs
-  MoveForce: 120
-  MaxMoveSpeed: 35
-  DecelerationTime: 1500
-  MidairMoveForce: 15
-  KnockbackForce: 2.5
-  KnockbackAngleTolerance: 0
-  TurnSpeed: 0.7
-  MaxTurnSpeed: 0
+  ForegroundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  MoveForce: 150
+  MaxMoveSpeed: 30
+  DecelerationTime: 600
+  MidairMoveForce: 30
+  KnockbackForce: 8.5
+  KnockbackAngleTolerance: 0.25
+  TurnSpeed: 400
+  MaxTurnSpeed: 15
   TurningStopTime: 1
-  MidairTurnSpeed: 0.3
-  AdditionalGravityScale: 0
+  MidairTurnSpeed: 30
+  SlopeChangeSpeed: 100
+  SlopeCheckOffset: 0.25
+  AdditionalGravityScale: 1
   MovementSoundEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1839748830
+      Data2: 1230725276
+      Data3: -1190078050
+      Data4: -1738925573
+    Path: event:/Player/Movement/Tank Treads Driving
+  speedModifierWhileTurning: 0.5
+  reverseRotationAngle: 190
 --- !u!135 &1015753361666202238
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -208,6 +214,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2289621004939804157}
     m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.25
+      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.12865518

@@ -47,7 +47,8 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     [Space(10)]
     [Header("Action Settings")]
-    public UnityEvent ActionEvent = new UnityEvent();
+    public UnityEvent ActionEventStart = new UnityEvent();
+    public UnityEvent ActionEventEnd = new UnityEvent();
 
     [Space(10)]
     [Header("Audio Toggles")]
@@ -369,6 +370,13 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// <param name="input"> Current input state </param>
     public virtual void OnAction(bool input)
     {
-        ActionEvent.Invoke();
+        if (input)
+        {
+            ActionEventStart.Invoke();
+        }
+        else
+        {
+            ActionEventEnd.Invoke();
+        }
     }
 }

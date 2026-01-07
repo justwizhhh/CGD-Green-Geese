@@ -1,0 +1,89 @@
+using System.Collections;
+using UnityEngine;
+
+public class MovementAction_ChargeDash : BaseMovementAction
+{
+    // ------------------------------------
+    //
+    // Player Movement Action - charges up a dash boost move and applies an extended force on the player
+    //
+    // ------------------------------------
+
+    public float ChargeMinTime;
+    public float ChargeMaxTime;
+
+    [Space(10)]
+    public float CappedMaxSpeed;
+    public float ChargeImpulseForce;
+    public float ChargeMinForce;
+    public float ChargeMaxForce;
+    public float ChargeMinDuration;
+    public float ChargeMaxDuration;
+
+    private bool is_charging;
+    private float max_speed_cache;
+
+    private float final_charge_force;
+    private float final_charge_duration;
+
+    public void StartCharge()
+    {
+        GetPlayerRefs();
+        
+        max_speed_cache = movement_node.MaxMoveSpeed;
+        movement_node.MaxMoveSpeed = CappedMaxSpeed;
+
+        is_holding_input = true;
+    }
+
+    public void EndCharge()
+    {
+        if (player != null)
+        {
+            is_holding_input = false;
+            movement_node.MaxMoveSpeed = max_speed_cache;
+
+            if (input_time >= ChargeMinTime)
+            {
+                float t = input_time / ChargeMaxTime;
+                final_charge_force = Mathf.Lerp(ChargeMinForce, ChargeMaxForce, t);
+                final_charge_duration = Mathf.Lerp(ChargeMinDuration, ChargeMaxDuration, t);
+
+                player.rb.AddForce(player.transform.forward * ChargeImpulseForce, ForceMode.Impulse);
+                movement_node.MaxMoveSpeed = max_speed_cache;
+
+                StopAllCoroutines();
+                StartCoroutine(ApplyCharge());
+            }
+            else
+            {
+                is_charging = false;
+                input_time = 0;
+            }
+        }
+    }
+
+    private void Update()
+    {
+        if (is_holding_input)
+        {
+            if (input_time < ChargeMaxTime)
+            {
+                input_time += Time.deltaTime;
+            }
+        }
+        
+        if (is_charging && player != null)
+        {
+            player.rb.AddForce(transform.forward * final_charge_force, ForceMode.Acceleration);
+        }
+    }
+
+    private IEnumerator ApplyCharge()
+    {
+        is_charging = true;
+        yield return new WaitForSeconds(final_charge_duration);
+        is_charging = false;
+        input_time = 0;
+    }
+}

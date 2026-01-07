@@ -75,7 +75,6 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
             if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)
             {
                 float turningSpeedMod = Mathf.Lerp(1, speedModifierWhileTurning, Mathf.Clamp01((targetAngleDifference - 3) / 10));
-                Debug.Log(forward * force * turningSpeedMod);
                 player.rb.AddForce(
                     forward * force * turningSpeedMod,
                     ForceMode.Acceleration);

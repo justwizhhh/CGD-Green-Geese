@@ -233,9 +233,9 @@ public class AttachNodeManager : MonoBehaviour
 
     public void OnInputMovementAction(bool value)
     {
-        if (currentMovementNode != null)
+        if (_movement_node != null)
         {
-            currentMovementNode.OnAction(value);
+            _movement_node.OnAction(value);
         }
     }
 

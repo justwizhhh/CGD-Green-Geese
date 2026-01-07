@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public class BaseMovementAction : MonoBehaviour
+{
+    // ------------------------------------
+    //
+    // Base class for all player movement action components.
+    // Functions in these components get called by the 'ActionEventStart' and 'ActionEventEnd' events in 'BasePlayerMovementNode'.
+    //
+    // ------------------------------------
+
+    protected bool is_holding_input;
+    protected float input_time;
+
+    protected PlayerController player;
+    protected BasePlayerMovementNode movement_node;
+
+    protected void GetPlayerRefs()
+    {
+        player = GetComponentInParent<PlayerController>();
+        movement_node = GetComponentInParent<BasePlayerMovementNode>();
+    }
+}

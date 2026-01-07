@@ -161,6 +161,7 @@ public class AttachNodeManager : MonoBehaviour
         {
             oldNode.enabled = false;
             oldNode.transform.parent = null;
+            DestroyConfigJoint(oldNode.GetComponent<Rigidbody>());
             oldNode.transform.position = discardPoint.position;
             ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
             oldNode.OnNodeDetatch(point);

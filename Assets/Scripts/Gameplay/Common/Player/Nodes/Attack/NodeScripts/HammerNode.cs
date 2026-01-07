@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class HammerNode : BasePlayerAttackNode
 {
@@ -20,10 +21,12 @@ public class HammerNode : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        ouchyTrigger.canAttack = true;
+        if (ouchyTrigger)
+            ouchyTrigger.canAttack = true;
         anim.SetBool("Attack", true);
         yield return new WaitForSeconds(attackDuration);
-        ouchyTrigger.canAttack = false;
+        if (ouchyTrigger)
+            ouchyTrigger.canAttack = false;
         anim.SetBool("Attack", false);
         yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;

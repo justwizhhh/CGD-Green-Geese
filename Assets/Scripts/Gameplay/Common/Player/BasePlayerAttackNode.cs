@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class BasePlayerAttackNode : BasePlayerNode
@@ -16,6 +17,13 @@ public class BasePlayerAttackNode : BasePlayerNode
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
 
+
+    [SerializeField]
+    private ConfigurableJoint physicsDriver;
+
+    [SerializeField]
+    private Transform controllerTarget;
+
     protected AttachNodeManager.AttachPoint attachPoint;
     protected Collider[] colliders;
     protected Animator anim;
@@ -25,6 +33,11 @@ public class BasePlayerAttackNode : BasePlayerNode
         anim = GetComponentInChildren<Animator>();
         if (anim == null)
             anim = GetComponent<Animator>();
+
+        for(int i=0; i < controllerTarget.childCount; i++) 
+        {
+            controllerTarget.GetChild(i).SetParent(physicsDriver.transform);
+        }
     }
 
     public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
@@ -36,12 +49,20 @@ public class BasePlayerAttackNode : BasePlayerNode
         internalNodeOffsets[(int)point] = data;
     }
 
+
     protected override void OnEnable()
     {
         base.OnEnable();
         RefreshTriggers();
     }
-    
+    protected virtual void FixedUpdate()
+    {
+        physicsDriver.targetPosition = controllerTarget.transform.localPosition;
+        physicsDriver.targetRotation = controllerTarget.transform.localRotation;
+    }
+
+
+
     public void AssignOwner(Owner owner) 
     {
         ITeamReciever[] teams = GetComponentsInChildren<ITeamReciever>();

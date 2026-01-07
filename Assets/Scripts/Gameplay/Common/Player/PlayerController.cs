@@ -39,11 +39,12 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>(); 
 
-    private void Awake()
+    private void Start()
     {
         user = GetComponentInParent<LocalUser>();
         if (user == null)
         {
+            this.enabled = false;
             return;
         }
         user.OnFaceButtonPressed += OnFaceButtonPress;

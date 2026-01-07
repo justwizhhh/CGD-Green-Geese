@@ -152,6 +152,7 @@ public class AttachNodeManager : MonoBehaviour
         if (point == AttachPoint.Movement) // If this is a movement node
         {
             oldNode.enabled = false;
+            DestroyConfigJoint(oldNode.GetComponent<Rigidbody>());
             oldNode.transform.position = discardPoint.position;
             oldNode.OnNodeDetatch(point);
             _attachedNodes.Remove(AttachPoint.Movement);
@@ -172,10 +173,12 @@ public class AttachNodeManager : MonoBehaviour
         BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
         oldNode.enabled = false;
         oldNode.transform.position = discardPoint.position;
+        DestroyConfigJoint(oldNode.GetComponent<Rigidbody>());
         oldNode.OnNodeDetatch(AttachPoint.Movement);
         _attachedNodes.Remove(AttachPoint.Movement);
 
         new_node.transform.parent = movementAttachPoint;
+        SetupConfigJoint(new_node.GetComponent<Rigidbody>());
 
         new_node.transform.position = movementAttachPoint.position;
         new_node.transform.rotation = movementAttachPoint.rotation;
@@ -194,6 +197,7 @@ public class AttachNodeManager : MonoBehaviour
         if (oldNode != null)
         {
             oldNode.transform.parent = null;
+            DestroyConfigJoint(oldNode.GetComponent<Rigidbody>());
             oldNode.transform.position = discardPoint.position;
             oldNode.AssignOwner(Owner.None);
             oldNode.OnNodeDetatch((AttachPoint)number);
@@ -201,7 +205,8 @@ public class AttachNodeManager : MonoBehaviour
         }
 
         // Attach new node
-        new_node.transform.SetParent(attackAttachPoints[number].transform, true);
+        SetupConfigJoint(new_node.GetComponent<Rigidbody>());
+        //new_node.transform.SetParent(attackAttachPoints[number].transform, true);
 
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive((AttachPoint)number);
@@ -216,6 +221,16 @@ public class AttachNodeManager : MonoBehaviour
         _attachedNodes.Add((AttachPoint)number, new_node);
 
         StartCoroutine(DelayAttackNodeInput(number));
+    }
+
+    private void SetupConfigJoint(Rigidbody weaponRB)
+    {
+
+    }
+
+    private void DestroyConfigJoint(Rigidbody weaponRB) 
+    {
+        
     }
 
     private IEnumerator DelayAttackNodeInput(int button)

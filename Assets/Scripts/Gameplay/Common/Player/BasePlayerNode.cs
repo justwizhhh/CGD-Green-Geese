@@ -82,15 +82,5 @@ public class BasePlayerNode : MonoBehaviour
                 SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
             }
         }
-
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.isKinematic = false;
-        }
-        else
-        {
-            gameObject.AddComponent<Rigidbody>();
-        }
     }
 }

@@ -52,6 +52,7 @@ public class DebugGameplayController : MonoBehaviour
             }
 
             PlayerController new_player = Instantiate(PlayerPrefab, users[i].transform).GetComponent<PlayerController>();
+            new_player.gameObject.SetActive(true);
             new_player.GetComponent<PlayerHealth>().CanReceiveDamage = true;
             new_player.AssignCamera(cam);
 

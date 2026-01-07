@@ -42,6 +42,10 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         user = GetComponentInParent<LocalUser>();
+        if (user == null)
+        {
+            return;
+        }
         user.OnFaceButtonPressed += OnFaceButtonPress;
         health = GetComponentInParent<PlayerHealth>();
         main_col = GetComponent<BoxCollider>();

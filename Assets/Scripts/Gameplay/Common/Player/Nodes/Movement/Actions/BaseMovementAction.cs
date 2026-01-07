@@ -18,6 +18,9 @@ public class BaseMovementAction : MonoBehaviour
     protected void GetPlayerRefs()
     {
         player = GetComponentInParent<PlayerController>();
-        movement_node = GetComponentInParent<BasePlayerMovementNode>();
+
+        movement_node = GetComponent<BasePlayerMovementNode>();
+        if (movement_node == null)
+            movement_node = GetComponentInParent<BasePlayerMovementNode>();
     }
 }

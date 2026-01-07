@@ -1,12 +1,11 @@
 using System.Collections;
 using UnityEngine;
-using static UnityEngine.UI.GridLayoutGroup;
 
 public class PlayerState_Fire : BasePlayerState
 {
     // -----------------------------
     //
-    // Deals gradual DPS damage to the player while attached
+    // Player Status State - Deals gradual DPS damage to the player while attached
     //
     // -----------------------------
 

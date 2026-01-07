@@ -4,7 +4,8 @@ public class PlayerState_Zapped : BasePlayerState
 {
     // -----------------------------
     //
-    // Temporarily disables player input and stuns them
+    // WORK-IN-PROGRESS
+    // CODE HAS BEEN MOVED TO "STUNNED" STATE, THIS WILL HOPEFULLY BE CHANGED TO SOMETHING ELSE LATER
     //
     // -----------------------------
 

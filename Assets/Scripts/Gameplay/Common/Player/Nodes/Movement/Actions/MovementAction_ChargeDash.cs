@@ -86,4 +86,9 @@ public class MovementAction_ChargeDash : BaseMovementAction
         is_charging = false;
         input_time = 0;
     }
+
+    private void OnDisable()
+    {
+        EndCharge();
+    }
 }

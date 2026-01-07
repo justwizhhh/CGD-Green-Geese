@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     
     [Header("General Player Toggles")]
     public bool IsActive = true;
+    public bool IsMovementActive = true;
 
     [Space()]
     [Header("REQUIRED")]
@@ -102,7 +103,10 @@ public class PlayerController : MonoBehaviour
                 _nodeManager._movement_node.UpdateGravity();
                 _nodeManager._movement_node.SetSpeed();
                 // Input
-                _nodeManager._movement_node.OnMove(user.GameplayInput_Movement);
+                if (IsMovementActive)
+                {
+                    _nodeManager._movement_node.OnMove(user.GameplayInput_Movement);
+                }
             }
 
             _nodeManager.HandleInputWeapons(user);
@@ -200,6 +204,7 @@ public class PlayerController : MonoBehaviour
     /// <param name="duration"> How long the state affects the player for. Set to 0 to make state remain on the player permanently. </param>
     public void AssignPlayerState(BasePlayerState state_type, float duration)
     {
+        // To-do: add bool for being able to add multiple states of the same type
         if (!states.Contains(state_type))
         {
             var new_state = Instantiate(state_type, transform);

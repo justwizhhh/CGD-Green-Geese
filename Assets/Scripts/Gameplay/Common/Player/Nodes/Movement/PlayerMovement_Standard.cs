@@ -31,8 +31,8 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
 
     public override void OnMove(Vector2 input)
     {
-        float force = !is_grounded ? MidairMoveForce : MoveForce;
-        float turn_speed = !is_grounded ? MidairTurnSpeed : TurnSpeed;
+        float force = !IsGrounded ? MidairMoveForce : MoveForce;
+        float turn_speed = !IsGrounded ? MidairTurnSpeed : TurnSpeed;
 
         if (input.magnitude > 0.3f)
         {

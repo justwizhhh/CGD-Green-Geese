@@ -35,9 +35,12 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float AdditionalGravityScale;
     private float global_gravity = -9.81f;
 
+    [Space(10)]
+    [Header("Current Physics Info")]
+    public bool IsGrounded;
+
     // Private variables
     protected Vector3 prev_move_input;
-    protected bool is_grounded;
     protected Collider current_ground;
 
     protected List<Collider> solid_colliders = new List<Collider>();
@@ -118,7 +121,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     {
         if (MovementSound.isValid())
         {
-            float isground = is_grounded ? 1.0f : 0.0f;
+            float isground = IsGrounded ? 1.0f : 0.0f;
             MovementSound.setParameterByName("Is Grounded", isground);
             if (speed < 2)
             {
@@ -195,16 +198,16 @@ public class BasePlayerMovementNode : BasePlayerNode
         Ray ground_ray = new Ray(player.rb.position, -Vector3.up);
         RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.main_col.size.x);
 
-        is_grounded = false;
+        IsGrounded = false;
         current_ground = null;
         foreach (RaycastHit hit in ground_check)
         {
             if (hit.rigidbody != player.rb && hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground"))
             {
-                if (hit.distance <= player.main_col.size.y)
+                if (hit.distance <= player.main_col.size.y / 2)
                 {
                     current_ground = hit.collider;
-                    is_grounded = true;
+                    IsGrounded = true;
                     break;
                 }
             }
@@ -217,7 +220,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public virtual void UpdateSlopeMovement()
     {
         Vector3 new_up = Vector3.up;
-        if (is_grounded)
+        if (IsGrounded)
         {
             // Here, 'SlopeCheckOffset' is used to check for slopes slightly ahead of the player's
             // box collider(s) for better accuracy
@@ -352,7 +355,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// </summary>
     public virtual void UpdateGravity()
     {
-        if (!is_grounded && player.rb.useGravity)
+        if (!IsGrounded && player.rb.useGravity)
         {
             player.rb.AddForce(Vector3.up * global_gravity * AdditionalGravityScale, ForceMode.Acceleration);
         }

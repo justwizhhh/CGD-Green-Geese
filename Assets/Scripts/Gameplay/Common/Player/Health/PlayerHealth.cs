@@ -12,6 +12,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [Space]
 
     [Header("Reaction Parameters")]
+    public float KnockbackResistance;
     [SerializeField] private float knockback_per_velocity = 2;
     [SerializeField] private float invincibility_time = 0.2f;
 
@@ -113,13 +114,15 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 // Knockback can be set to either scale based on dealt damage,
                 // or be managed by a separate 'knockback' value inside the 'Attack' struct
                 Vector3 force = Vector3.zero;
+                float knocback_damping = 1 - (KnockbackResistance / 100);
+
                 if (is_damage_dependent)
                 {
-                    force = attack.direction * attack.damage * knockback_per_velocity;
+                    force = attack.direction * (attack.damage * knockback_per_velocity) * knocback_damping;
                 }
                 else
                 {
-                    force = attack.direction * attack.knockback;
+                    force = attack.direction * attack.knockback * knocback_damping;
                 }
                 rb.AddForce(force, ForceMode.Impulse);
             }

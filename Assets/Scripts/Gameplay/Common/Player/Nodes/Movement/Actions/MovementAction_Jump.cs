@@ -19,9 +19,9 @@ public class MovementAction_Jump : BaseMovementAction
 
     public void Jump()
     {
-        GetPlayerRefs();
         if (!is_on_cooldown)
         {
+            GetPlayerRefs();
             player.rb.AddForce(Vector3.up * JumpForce, ForceMode.Impulse);
             if (IsMovementDisabled)
             {

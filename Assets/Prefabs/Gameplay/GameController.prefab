@@ -1045,6 +1045,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4013564187693750334}
   - component: {fileID: 2681573843459482630}
+  - component: {fileID: 8833111837790975483}
   - component: {fileID: 6136068682197181830}
   m_Layer: 0
   m_Name: GameController
@@ -1118,12 +1119,27 @@ MonoBehaviour:
   m_RoundCompleted:
     m_PersistentCalls:
       m_Calls: []
+  m_ResultsScreenLoaded:
+    m_PersistentCalls:
+      m_Calls: []
   m_UpdateRoundUI:
     m_PersistentCalls:
       m_Calls: []
   m_UpdateTimeUI:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8833111837790975483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8700644511243814246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96d37ee75ee411f4787d90d7898519f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!95 &6136068682197181830
 Animator:
   serializedVersion: 7

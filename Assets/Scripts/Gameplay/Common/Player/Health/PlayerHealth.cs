@@ -88,7 +88,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         if (CanReceiveDamage)
         {
-            Debug.Log(attack.damage);
+            // Damage logging temporarily disables for audio logging purposes
+            //Debug.Log(attack.damage);
             current_health -= attack.damage;
 
             HealthThresholds();

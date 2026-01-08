@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+using Unity.Cinemachine;
+using UnityEngine;
+
+public class GameplayMusicManager : MonoBehaviour
+{
+    // -----------------------------
+    //
+    // Class for triggering different music/sound cues during phase transitions of a full round
+    //
+    // -----------------------------
+
+    private bool search_first_trigger = true;
+    private bool destroy_first_trigger = true;
+
+    private GameplayController gameplay;
+
+    private void OnEnable()
+    {
+        gameplay = GetComponent<GameplayController>();
+
+        gameplay.m_SearchPhaseStarted.AddListener(LoadSearchPhaseMusic);
+        gameplay.m_SearchPhaseEnded.AddListener(UnloadSearchPhaseMusic);
+        gameplay.m_DestroyPhaseStarted.AddListener(LoadDestroyPhaseMusic);
+        gameplay.m_RoundCompleted.AddListener(UnloadDestroyPhaseMusic);
+        gameplay.m_DestroyPhaseSuddenDeath.AddListener(LoadSuddenDeathMusic);
+        gameplay.m_DestroyPhaseEnded.AddListener(LoadGameCompleteMusic);
+        gameplay.m_ResultsScreenLoaded.AddListener(LoadResultsScreenMusic);
+    }
+
+    private void OnDisable()
+    {
+        gameplay.m_SearchPhaseStarted.RemoveListener(LoadSearchPhaseMusic);
+        gameplay.m_SearchPhaseEnded.RemoveListener(UnloadSearchPhaseMusic);
+        gameplay.m_DestroyPhaseStarted.RemoveListener(LoadDestroyPhaseMusic);
+        gameplay.m_RoundCompleted.RemoveListener(UnloadDestroyPhaseMusic);
+        gameplay.m_DestroyPhaseSuddenDeath.RemoveListener(LoadSuddenDeathMusic);
+        gameplay.m_DestroyPhaseEnded.RemoveListener(LoadGameCompleteMusic);
+        gameplay.m_ResultsScreenLoaded.RemoveListener(LoadResultsScreenMusic);
+    }
+
+    private void LoadSearchPhaseMusic(List<PlayerController> players, List<CinemachineCamera> cameras)
+    {
+        if (search_first_trigger)
+        {
+            Debug.Log("MUSIC TRIGGER - Search Phase Start (first time)");
+            search_first_trigger = false;
+        }
+        else
+        {
+            Debug.Log("MUSIC TRIGGER - Search Phase Start");
+        }
+
+        // Start playing search phase music here - function parameters can be ignored here
+    }
+
+    private void UnloadSearchPhaseMusic()
+    {
+        Debug.Log("MUSIC TRIGGER - Search Phase End");
+        // Start fade-out for search phase music here
+    }
+
+    private void LoadDestroyPhaseMusic()
+    {
+        if (destroy_first_trigger)
+        {
+            Debug.Log("MUSIC TRIGGER - Destroy Phase Start (first time)");
+            destroy_first_trigger = false;
+        }
+        else
+        {
+            Debug.Log("MUSIC TRIGGER - Destroy Phase Start");
+        }
+        // Start playing destroy phase music here
+    }
+
+    private void LoadSuddenDeathMusic()
+    {
+        Debug.Log("MUSIC TRIGGER - Sudden Death");
+        // Start playing sudden death music here
+    }
+
+    private void UnloadDestroyPhaseMusic(int winning_player, List<int> player_score)
+    {
+        Debug.Log("MUSIC TRIGGER - Destroy Phase End");
+        // Start fade-out for destroy phase music here - function parameters can be ignored here
+    }
+
+    private void LoadGameCompleteMusic(int winning_player)
+    {
+        Debug.Log("MUSIC TRIGGER - Game Completed");
+        // Start fade-out for destroy phase music here - function parameters can be ignored here
+        // Here the game is completed, and we're just about to transition into the results screen
+    }
+
+    private void LoadResultsScreenMusic()
+    {
+        Debug.Log("MUSIC TRIGGER - Results Screen Loaded");
+        // Start playing results screen music here
+    }
+}

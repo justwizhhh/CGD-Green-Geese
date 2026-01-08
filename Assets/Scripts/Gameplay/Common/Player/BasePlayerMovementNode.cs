@@ -29,6 +29,7 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     [Space(10)]
     public float SlopeChangeSpeed;
+    public float MidairSlopeChangeSpeed;
     public float SlopeCheckOffset;
 
     [Space(10)]
@@ -195,7 +196,8 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// </summary>
     public virtual void UpdateGroundCheck()
     {
-        Ray ground_ray = new Ray(player.rb.position, -Vector3.up);
+        // Maybe we change this back to vector3.up? Might be buggy? idk
+        Ray ground_ray = new Ray(player.rb.position, -transform.up);
         RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.main_col.size.x);
 
         IsGrounded = false;
@@ -226,57 +228,44 @@ public class BasePlayerMovementNode : BasePlayerNode
             // box collider(s) for better accuracy
             Bounds bounds = GetPlayerBounds();
             float forward_extent = Mathf.Abs(Vector3.Dot(
-                bounds.extents, 
+                bounds.extents,
                 transform.forward.normalized)) + SlopeCheckOffset;
+            float right_extent = Mathf.Abs(Vector3.Dot(
+                bounds.extents,
+                transform.right.normalized));
 
-            // Check IN FRONT of the player for sloped surfaces
-            RaycastHit front_slope_check;
-            Physics.Raycast(
-                player.rb.position + (transform.forward * forward_extent),
-                Vector3.down,
-                out front_slope_check,
-                Mathf.Infinity,
-                ForegroundLayer);
+            // Check each corner of the player's bounding box for sloped surfaces
+            Vector3[] ray_offsets =
+            {
+                (transform.forward * forward_extent) + (transform.right * right_extent),
+                (transform.forward * forward_extent) - (transform.right * right_extent),
+                -(transform.forward * forward_extent) + (transform.right * right_extent),
+                -(transform.forward * forward_extent) - (transform.right * right_extent),
+                Vector3.zero
+            };
+            RaycastHit[] slope_checks = new RaycastHit[ray_offsets.Length];
+            Vector3[] slope_hit_points = new Vector3[ray_offsets.Length];
+            Vector3[] slope_hit_normals = new Vector3[ray_offsets.Length];
+            Vector3 overall_slope_normal = Vector3.zero;
 
-            Vector3 front_slope_point = front_slope_check.point;
-            Vector3 front_slope_normal = front_slope_check.normal;
+            for (int i = 0; i < ray_offsets.Length; i++)
+            {
+                Physics.Raycast(
+                    player.rb.position + ray_offsets[i],
+                    -transform.up,
+                    out slope_checks[i],
+                    Mathf.Infinity,
+                    ForegroundLayer);
 
-            // Check the player's CURRENT centre position for sloped surfaces
-            RaycastHit centre_slope_check;
-            Physics.Raycast(
-                player.rb.position,
-                Vector3.down,
-                out centre_slope_check,
-                Mathf.Infinity,
-                ForegroundLayer);
+                slope_hit_points[i] = slope_checks[i].point;
+                slope_hit_normals[i] = slope_checks[i].normal;
 
-            Vector3 centre_slope_point = centre_slope_check.point;
-            Vector3 centre_slope_normal = centre_slope_check.normal;
+                Debug.DrawRay(slope_hit_points[i], slope_hit_normals[i], Color.red);
 
-            // Check BEHIND the player for sloped surfaces
-            RaycastHit back_slope_check;
-            Physics.Raycast(
-                player.rb.position - (transform.forward * forward_extent), 
-                Vector3.down,
-                out back_slope_check,
-                Mathf.Infinity,
-                ForegroundLayer);
+                overall_slope_normal += slope_hit_normals[i];
+            }
 
-            Vector3 back_slope_point = back_slope_check.point;
-            Vector3 back_slope_normal = back_slope_check.normal;
-
-            Debug.DrawRay(front_slope_point, front_slope_normal, Color.red);
-            Debug.DrawRay(back_slope_point, back_slope_normal, Color.red);
-
-            // Get the inbetween value of all three vectors
-            float total_x = front_slope_normal.x + centre_slope_normal.x + back_slope_normal.x;
-            float total_y = front_slope_normal.y + centre_slope_normal.y + back_slope_normal.y;
-            float total_z = front_slope_normal.z + centre_slope_normal.z + back_slope_normal.z;
-
-            new_up = new Vector3(
-                total_x / 3,
-                total_y / 3,
-                total_z / 3);
+            new_up = overall_slope_normal / ray_offsets.Length;
         }
 
         // Rotate the player towards the new "up direction"
@@ -284,7 +273,7 @@ public class BasePlayerMovementNode : BasePlayerNode
             Quaternion.RotateTowards(
                 transform.rotation,
                 Quaternion.FromToRotation(transform.up, new_up) * transform.rotation,
-                SlopeChangeSpeed * Time.deltaTime);
+                (IsGrounded ? SlopeChangeSpeed : MidairSlopeChangeSpeed) * Time.deltaTime);
         current_slope_angle = Vector3.Angle(Vector3.up, new_up) * Mathf.Rad2Deg;
         player.transform.rotation = current_slope_rotation;
     }
@@ -325,20 +314,23 @@ public class BasePlayerMovementNode : BasePlayerNode
         int layer = LayerMask.NameToLayer("Foreground");
         if (collision.gameObject.layer == layer)
         {
-            RaycastHit[] wall_check = Physics.SphereCastAll(
+            RaycastHit[] wall_check = Physics.RaycastAll(
                 player.rb.position,
-                solid_colliders[0].bounds.size.x / 2,
-                collision.GetContact(0).point - player.rb.position, 
+                player.transform.forward, 
                 Mathf.Infinity);
 
             // Iterate through and check for all horizontal surfaces that are probably walls
             foreach (RaycastHit hit in wall_check)
             {
-                if (hit.normal.y <= KnockbackAngleTolerance && hit.normal.y >= -KnockbackAngleTolerance)
+                if (hit.collider == collision.collider)
                 {
-                    Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
-                    player.rb.AddForce(hit.normal.normalized * KnockbackForce, ForceMode.Impulse);
-                    break;
+                    if (hit.normal.y <= KnockbackAngleTolerance && hit.normal.y >= -KnockbackAngleTolerance)
+                    {
+                        Debug.Log(hit.normal.y);
+                        Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
+                        player.rb.AddForce(hit.normal.normalized * KnockbackForce, ForceMode.Impulse);
+                        break;
+                    }
                 }
             }
         }

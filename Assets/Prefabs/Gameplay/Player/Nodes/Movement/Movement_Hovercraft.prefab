@@ -88,16 +88,18 @@ MonoBehaviour:
   MaxMoveSpeed: 750
   DecelerationTime: 0.001
   MidairMoveForce: 0
-  KnockbackForce: 0
-  KnockbackAngleTolerance: 0
+  KnockbackForce: 10
+  KnockbackAngleTolerance: 0.25
   AttachUpwardsForce: 5
   TurnSpeed: 35
   MaxTurnSpeed: 5
   TurningStopTime: 1
   MidairTurnSpeed: 0
-  SlopeChangeSpeed: 0
-  SlopeCheckOffset: 0
+  SlopeChangeSpeed: 250
+  MidairSlopeChangeSpeed: 35
+  SlopeCheckOffset: 0.25
   AdditionalGravityScale: 0
+  IsGrounded: 0
   ActionEventStart:
     m_PersistentCalls:
       m_Calls: []

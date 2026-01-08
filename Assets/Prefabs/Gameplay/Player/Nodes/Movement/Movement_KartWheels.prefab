@@ -1,115 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &97466911296407858
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5695866541918158833}
-  - component: {fileID: 5491109424121242240}
-  m_Layer: 0
-  m_Name: Wheels1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5695866541918158833
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 97466911296407858}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -0.17, z: 1.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5937300847080981764}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!136 &5491109424121242240
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 97466911296407858}
-  m_Material: {fileID: 13400000, guid: dadbece95239a1e4596857b5124c37d9, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.6
-  m_Height: 4.58
-  m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &1066883699597016022
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1389813098306871325}
-  - component: {fileID: 4674318951655324500}
-  m_Layer: 0
-  m_Name: Wheels1 (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1389813098306871325
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1066883699597016022}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: -0.17, z: -1.5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5937300847080981764}
-  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
---- !u!136 &4674318951655324500
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1066883699597016022}
-  m_Material: {fileID: 13400000, guid: dadbece95239a1e4596857b5124c37d9, type: 2}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.6
-  m_Height: 4.58
-  m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1777350723488994273
 GameObject:
   m_ObjectHideFlags: 0
@@ -119,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5937300847080981764}
-  - component: {fileID: 6919015928255926879}
+  - component: {fileID: 601569862292318432}
   m_Layer: 0
   m_Name: Collisions
   m_TagString: Untagged
@@ -139,19 +29,17 @@ Transform:
   m_LocalPosition: {x: 0.05, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5695866541918158833}
-  - {fileID: 1389813098306871325}
+  m_Children: []
   m_Father: {fileID: 4944839713366111264}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &6919015928255926879
-BoxCollider:
+--- !u!136 &601569862292318432
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1777350723488994273}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 0817c9c78492c1e40acd1d62c2a2b081, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -162,9 +50,11 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.68, y: 1, z: 3.13}
-  m_Center: {x: 0, y: -0.19, z: 0}
+  serializedVersion: 2
+  m_Radius: 1.2
+  m_Height: 4.53
+  m_Direction: 2
+  m_Center: {x: 0, y: 0.36, z: 0}
 --- !u!1 &2420689239226567945
 GameObject:
   m_ObjectHideFlags: 0
@@ -222,16 +112,18 @@ MonoBehaviour:
   MaxMoveSpeed: 460
   DecelerationTime: 1
   MidairMoveForce: 5
-  KnockbackForce: 8.5
+  KnockbackForce: 10
   KnockbackAngleTolerance: 0.25
   AttachUpwardsForce: 5
   TurnSpeed: 80
   MaxTurnSpeed: 7.5
   TurningStopTime: 13
   MidairTurnSpeed: 30
-  SlopeChangeSpeed: 100
+  SlopeChangeSpeed: 250
+  MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
   AdditionalGravityScale: 1
+  IsGrounded: 0
   ActionEventStart:
     m_PersistentCalls:
       m_Calls:

@@ -55,6 +55,8 @@ public class BasePlayerNode : MonoBehaviour
     /// <param name="pointAttachedTo"> Which part of the player robot this node has been ATTACHED TO </param>
     public virtual void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        player = GetComponentInParent<PlayerController>();
+
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {

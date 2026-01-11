@@ -4,14 +4,16 @@ public class PlayerState_Zapped : BasePlayerState
 {
     // -----------------------------
     //
-    // WORK-IN-PROGRESS
-    // CODE HAS BEEN MOVED TO "STUNNED" STATE, THIS WILL HOPEFULLY BE CHANGED TO SOMETHING ELSE LATER
+    // Player Status State - Temporarily disables player input and knocks them awway for a short period of time
     //
     // -----------------------------
+
+    public float KnockbackForce;
 
     public override void Activate()
     {
         base.Activate();
+        player.rb.AddForce(-transform.forward * KnockbackForce, ForceMode.Impulse);
         player.IsActive = false;
     }
 

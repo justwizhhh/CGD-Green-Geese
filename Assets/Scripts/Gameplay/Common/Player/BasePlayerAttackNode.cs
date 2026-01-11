@@ -61,6 +61,12 @@ public class BasePlayerAttackNode : BasePlayerNode
 
         attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);
+
+        RefreshTriggers();
+        foreach (DamageTrigger trigger in damage_triggers)
+        {
+            trigger._Owner = player._owner;
+        }
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

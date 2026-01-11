@@ -1,5 +1,6 @@
 using FMODUnity;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerHealth : MonoBehaviour, IAttackReciever
 {
@@ -8,6 +9,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public bool CanReceiveDamage;
     public bool CanReceiveKnockback;
     [SerializeField] private float max_health = 100;
+
+    [HideInInspector] public UnityEvent<Owner> m_PlayerAttacked = new UnityEvent<Owner>();
 
     [Space]
 
@@ -96,6 +99,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             controller.anim.SetTrigger("Damage");
         }
 
+        m_PlayerAttacked.Invoke(attack.owner);
         damage_event.InvokeSafe(attack.position, attack.direction);
     }
 

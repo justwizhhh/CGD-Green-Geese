@@ -33,8 +33,8 @@ public class PopcornGun : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        damageTrigger.canAttack = true;
         damageTrigger.gameObject.SetActive(true);
+        damageTrigger.canAttack = true;
         anim.SetTrigger("Shoot");
         player.rb.AddForce(-transform.forward * shootKickbackForce, ForceMode.Impulse);
 

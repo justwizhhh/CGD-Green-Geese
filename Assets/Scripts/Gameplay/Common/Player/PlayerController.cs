@@ -205,7 +205,7 @@ public class PlayerController : MonoBehaviour
     public void AssignPlayerState(BasePlayerState state_type, float duration)
     {
         // To-do: add bool for being able to add multiple states of the same type
-        if (!states.Contains(state_type))
+        if (states.Find(x => x.GetType() == state_type.GetType()) == null)
         {
             var new_state = Instantiate(state_type, transform);
             states.Add(new_state);

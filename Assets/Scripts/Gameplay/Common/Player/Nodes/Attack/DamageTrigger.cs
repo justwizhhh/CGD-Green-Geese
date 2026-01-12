@@ -8,8 +8,15 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
 
+    [Space(10)]
+    public float hitMinDistance = 0;
+    public float hitMaxDistance = 0;
+
+    [Space(10)]
     public float damage;
+    public float minDamage = 0;
     public float knockback;
+    public float minKnockback = 0;
 
     [Space]
     [Header("Audio")]
@@ -77,12 +84,25 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
         if (attackReciever != null && canAttack)
         {
-            Debug.Log("PLAYER GETTING OUCHIED");
             Vector3 direction = (other.transform.position - transform.position).normalized;
+
+            // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based
+            // on how far away the opponent player is
+            float final_damage = damage;
+            float final_knockback = knockback;
+            if (hitMinDistance != 0 && hitMaxDistance != 0)
+            {
+                float distance = Vector3.Distance(transform.position, other.transform.position);
+                float percent = Mathf.InverseLerp(hitMaxDistance, hitMinDistance, distance);
+
+                final_damage = Mathf.Lerp(minDamage, damage, percent);
+                final_knockback = Mathf.Lerp(minKnockback, knockback, percent);
+            }
+
             Attack attack = new Attack
             {
-                damage = damage,
-                knockback = knockback,
+                damage = final_damage,
+                knockback = final_knockback,
                 direction = direction,
                 position = other.transform.position,
                 reaction = ReactionType.Knockback,
@@ -114,6 +134,19 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             }
             Gizmos.color = Color.red;
             ScrapMetalEditor.EditorDrawGizmoStatics.DrawColliderShaded(thisCollider);
+        }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (hitMinDistance != 0 && hitMaxDistance != 0)
+        {
+            Gizmos.color = Color.yellow;
+            Vector3 minStart = transform.position + (transform.right * 0.1f);
+            Gizmos.DrawLine(minStart, minStart + (transform.forward * hitMinDistance));
+            Gizmos.color = Color.blue;
+            Vector3 maxStart = transform.position + (transform.right * -0.1f);
+            Gizmos.DrawLine(maxStart, maxStart + (transform.forward * hitMaxDistance));
         }
     }
 

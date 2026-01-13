@@ -4,10 +4,12 @@ using UnityEngine;
 public class Flamethrower : BasePlayerAttackNode
 {
     public ParticleSystem particles;
+    public FlamethrowerTrigger triggerObject;
     public BasePlayerState fireStatePrefab;
     public float fireStateDuration;
 
     [Space(10)]
+    public float attackDelayTime;
     [SerializeField] private float attackDuration;
     [SerializeField] private float coolDownDuration;
 
@@ -25,6 +27,12 @@ public class Flamethrower : BasePlayerAttackNode
         material_cache = mesh.material;
     }
 
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        triggerObject.GetOwnerPlayer();
+    }
+
     public override void OnAttack(bool input)
     {
         if (input && !IsAttacking)
@@ -34,13 +42,13 @@ public class Flamethrower : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        particles.gameObject.SetActive(true);
+        triggerObject.enabled = true;
         particles.Play();
         anim.SetBool("Attack", true);
 
         yield return new WaitForSeconds(attackDuration);
         mesh.material = cooldownMaterial;
-        particles.gameObject.SetActive(false);
+        triggerObject.enabled = false;
         anim.SetBool("Attack", false);
 
         yield return new WaitForSeconds(coolDownDuration);

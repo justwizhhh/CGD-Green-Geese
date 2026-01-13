@@ -11,13 +11,16 @@ GameObject:
   - component: {fileID: 2221113106272106410}
   - component: {fileID: 7246957653198823801}
   - component: {fileID: 7258061453083301429}
+  - component: {fileID: 1169622197543150938}
+  - component: {fileID: 607735166818539030}
+  - component: {fileID: 5035895252811098014}
   m_Layer: 0
   m_Name: FlamesParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2221113106272106410
 Transform:
   m_ObjectHideFlags: 0
@@ -31,7 +34,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1576862091506285375}
   - {fileID: 5369224287987235729}
   m_Father: {fileID: 3789502635708407887}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -50,9 +52,9 @@ ParticleSystem:
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
-  looping: 1
+  looping: 0
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -3630,7 +3632,7 @@ ParticleSystem:
         m_NumAlphaKeys: 2
     range: {x: 0, y: 1}
   CollisionModule:
-    enabled: 0
+    enabled: 1
     serializedVersion: 4
     type: 1
     collisionMode: 0
@@ -3809,11 +3811,11 @@ ParticleSystem:
     radiusScale: 0.25
     collidesWith:
       serializedVersion: 2
-      m_Bits: 4294967295
+      m_Bits: 87
     maxCollisionShapes: 256
     quality: 0
     voxelSize: 0.5
-    collisionMessages: 0
+    collisionMessages: 1
     collidesWithDynamic: 1
     interiorCollisions: 0
   TriggerModule:
@@ -4856,6 +4858,67 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &1169622197543150938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083204730521558496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 199c93b94e5bbf4429e2f90b8f6ca5cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!65 &607735166818539030
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083204730521558496}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2, y: 1, z: 8.9}
+  m_Center: {x: 0, y: 0, z: 3.8}
+--- !u!114 &5035895252811098014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1083204730521558496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canAttack: 0
+  hitMinDistance: 0
+  hitMaxDistance: 0
+  damage: 2
+  minDamage: 0
+  knockback: 6.5
+  minKnockback: 0
+  impactEvent:
+    Guid:
+      Data1: 767430544
+      Data2: 1289690056
+      Data3: 545561218
+      Data4: 1134503838
+    Path: event:/Player/Impact/Saw Impact
+  doOnce: 1
+  OnStay: 1
 --- !u!1 &3728462284545981073
 GameObject:
   m_ObjectHideFlags: 0
@@ -4965,72 +5028,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &3846149068890442807
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1576862091506285375}
-  - component: {fileID: 1373349033786348459}
-  - component: {fileID: 5522776202763272392}
-  m_Layer: 7
-  m_Name: FlameEffectTrigger
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1576862091506285375
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3846149068890442807}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 3.01}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2221113106272106410}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1373349033786348459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3846149068890442807}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 199c93b94e5bbf4429e2f90b8f6ca5cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!65 &5522776202763272392
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3846149068890442807}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2, y: 1, z: 12.5}
-  m_Center: {x: 0, y: 0, z: 3.16}
 --- !u!1 &4212234343316443087
 GameObject:
   m_ObjectHideFlags: 0
@@ -5081,7 +5078,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -9998,7 +9995,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Flamethrower
   IsAttacking: 0
-  damage_triggers: []
+  damage_triggers:
+  - {fileID: 5035895252811098014}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
@@ -10009,8 +10007,10 @@ MonoBehaviour:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   particles: {fileID: 7246957653198823801}
+  triggerObject: {fileID: 1169622197543150938}
   fireStatePrefab: {fileID: 2694515698417807087, guid: 7be81aaa08f65c44d92c302aa9d0fc5a, type: 3}
   fireStateDuration: 5
+  attackDelayTime: 0.2
   attackDuration: 5
   coolDownDuration: 5
   cooldownMaterial: {fileID: 2100000, guid: 4084a843b9ef6af45a63b7163f9fbefb, type: 2}

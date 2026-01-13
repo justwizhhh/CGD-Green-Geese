@@ -218,7 +218,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
+            //Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
         }
     }
 

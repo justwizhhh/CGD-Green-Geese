@@ -5,14 +5,23 @@ using UnityEngine;
 
 public class RandomSpawner : MonoBehaviour
 {
-    public List<GameObject> Spawnables = new List<GameObject>();
+    // -----------------------------
+    //
+    // Spawns in different player nodes at random positions in the search phase arenas of the game
+    //
+    // -----------------------------
+
+    [Tooltip("What objects can the spawner instantiate, and how many duplicates can be pooled of each?")]
+    public List<RandomSpawnerEntry> Spawnables = new List<RandomSpawnerEntry>();
     public float MinSpawnTime;
     public float MaxSpawnTime;
 
     [Space(10)]
-    public int SpawnPooledObjectsCount;
-    public int PooledObjectsDuplicates;
+    [Tooltip("How many objects does the search arena come pre-installed with?")]
+    public int PhaseStartObjectsCount;
+    [Tooltip("When an object is spawned, how far should it be from the previously-spawned object?")]
     public float DistanceFromPreviousSpawn;
+    [Tooltip("When an object is spawned, how far should it be from the player(s)?")]
     public float DistanceFromPlayer;
 
     [Space(10)]
@@ -28,14 +37,14 @@ public class RandomSpawner : MonoBehaviour
 
     void Start()
     {
-        //get position of the 2 bounds
         bound1Pos = bound1.transform.position;
         bound2Pos = bound2.transform.position;
 
         players = FindObjectsByType<PlayerController>(FindObjectsSortMode.InstanceID).ToList();
         GenerateSpawnablesPool();
 
-        for (int i = 0; i < SpawnPooledObjectsCount; i++)
+        // Fill up the search arena with pre-instantiated nodes before the players load in
+        for (int i = 0; i < PhaseStartObjectsCount; i++)
         {
             SpawnObject(GetRandomSpawn());
         }
@@ -45,14 +54,31 @@ public class RandomSpawner : MonoBehaviour
 
     private void GenerateSpawnablesPool()
     {
-        // Create a pool of preinstantiated objects, along with optional duplicates for more randomised object variety
-        for (int i = 0; i < PooledObjectsDuplicates; i++)
+        // Create a pool of preinstantiated objects, along with optional duplicates for more controlled object variety
+        foreach (RandomSpawnerEntry obj in Spawnables)
         {
-            foreach (GameObject go in Spawnables)
+            float total_duplicates = Mathf.FloorToInt(obj.Duplicates);
+            float random_chance = obj.Duplicates - total_duplicates;
+            
+            // Pool all duplicates for an object that are 100% sure to be spawned in
+            for (int i = 0; i < total_duplicates; i++)
             {
-                GameObject new_object = Instantiate(go, Vector3.zero, Quaternion.identity);
+                GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);
                 new_object.SetActive(false);
                 pooled_spawnables.Add(new_object);
+            }
+
+            // Randomly pool another duplicate based on the excess decimal value
+            if (random_chance != 0.0f)
+            {
+                float random = Random.Range(0.0f, 1.0f);
+                Debug.Log(random);
+                if (random <= random_chance)
+                {
+                    GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);
+                    new_object.SetActive(false);
+                    pooled_spawnables.Add(new_object);
+                }
             }
         }
     }

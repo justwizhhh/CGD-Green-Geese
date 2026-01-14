@@ -53,10 +53,13 @@ public class BasePlayerAttackNode : BasePlayerNode
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        colliders = GetComponentsInChildren<Collider>();
-        foreach (Collider col in colliders)
+        if (attachPoint == 0)
         {
-            col.excludeLayers += LayerMask.GetMask("Foreground") - 1;
+            colliders = GetComponentsInChildren<Collider>();
+            foreach (Collider col in colliders)
+            {
+                col.excludeLayers += LayerMask.GetMask("Foreground") - 1;
+            }
         }
 
         attachPoint = pointAttachedTo;

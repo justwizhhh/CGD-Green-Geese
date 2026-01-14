@@ -15,6 +15,12 @@ public class BaseMovementAction : MonoBehaviour
     protected PlayerController player;
     protected BasePlayerMovementNode movement_node;
 
+    public virtual void SetUp()
+    {
+        is_holding_input = false;
+        input_time = 0;
+    }
+
     protected void GetPlayerRefs()
     {
         player = GetComponentInParent<PlayerController>();

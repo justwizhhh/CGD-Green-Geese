@@ -28,6 +28,15 @@ public class MovementAction_Stun : BaseMovementAction
     private Collider stun_collider;
     private MeshRenderer mesh;
 
+    public override void SetUp()
+    {
+        base.SetUp();
+
+        is_attack_active = false;
+        stun_collider.enabled = false;
+        mesh.enabled = false;
+    }
+
     public void PerformAttack()
     {
         if (!is_on_cooldown)

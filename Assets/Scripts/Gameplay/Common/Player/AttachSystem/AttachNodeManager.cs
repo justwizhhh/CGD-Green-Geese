@@ -228,6 +228,14 @@ public class AttachNodeManager : MonoBehaviour
         delayedButton = -1;
     }
 
+    public void RefreshNodes()
+    {
+        foreach (KeyValuePair<AttachPoint, BasePlayerNode> node in _attachedNodes)
+        {
+            node.Value.OnNodeActive(node.Key);
+        }
+    }
+
     // ------------------------------------
     //
     // These functions take input values from PlayerController, and passes them to all currently attached nodes on the player

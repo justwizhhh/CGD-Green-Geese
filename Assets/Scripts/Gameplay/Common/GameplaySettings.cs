@@ -17,6 +17,14 @@ public class GameplaySettings : MonoBehaviour
         DontDestroyOnLoad(this);
     }
 
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
+    }
+
     public void TogglePlayerKnockback(TMP_Text button_text)
     {
         CanPlayerTakeKnockback = !CanPlayerTakeKnockback;

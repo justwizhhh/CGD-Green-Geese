@@ -20,6 +20,7 @@ public class ToolBoxNode : BasePlayerAttackNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
+        // Create a new pool of droppables for each scene in the game (separate pools in search/destroy)
         PoolNewDroppables();
     }
 

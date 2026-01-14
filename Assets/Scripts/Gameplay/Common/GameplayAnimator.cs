@@ -1,8 +1,6 @@
-using System;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class GameplayAnimator : MonoBehaviour
 {
@@ -13,13 +11,10 @@ public class GameplayAnimator : MonoBehaviour
     private List<SceneTransitionMagnet> outro_magnets = new List<SceneTransitionMagnet>();
     private GameplayController gameplay;
 
-    private void Awake()
+    private void Start()
     {
         gameplay = GameplayController.instance;
-    }
 
-    private void OnEnable()
-    {
         gameplay.m_SearchPhaseStarted.AddListener(Search_CreateOutroMagnets);
         gameplay.m_SearchPhaseEnded.AddListener(Search_PlayOutro);
 

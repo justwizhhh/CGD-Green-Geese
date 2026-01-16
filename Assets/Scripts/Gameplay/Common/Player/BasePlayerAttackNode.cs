@@ -47,9 +47,12 @@ public class BasePlayerAttackNode : BasePlayerNode
 
         rb = GetComponentInChildren<Rigidbody>();
 
-        for(int i=0; i < controllerTarget.childCount; i++) 
+        if (controllerTarget != null)
         {
-            controllerTarget.GetChild(i).SetParent(rb.transform);
+            for (int i = 0; i < controllerTarget.childCount; i++)
+            {
+                controllerTarget.GetChild(i).SetParent(rb.transform);
+            }
         }
     }
 
@@ -70,8 +73,11 @@ public class BasePlayerAttackNode : BasePlayerNode
     }
     protected virtual void FixedUpdate()
     {
-        physicsDriver.targetPosition = controllerTarget.transform.localPosition;
-        physicsDriver.targetRotation = Quaternion.Inverse(controllerTarget.transform.localRotation);
+        if (controllerTarget)
+        {
+            physicsDriver.targetPosition = controllerTarget.transform.localPosition;
+            physicsDriver.targetRotation = Quaternion.Inverse(controllerTarget.transform.localRotation);
+        }
     }
 
 

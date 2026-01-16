@@ -194,6 +194,13 @@ public class AttachNodeManager : MonoBehaviour
         oldNode.OnNodeDetatch(AttachPoint.Movement);
         _attachedNodes.Remove(AttachPoint.Movement);
 
+
+        Rigidbody rb = new_node.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            Destroy(rb);
+        }
+
         new_node.transform.parent = movementAttachPoint;
 
         new_node.transform.position = movementAttachPoint.position;
@@ -258,6 +265,31 @@ public class AttachNodeManager : MonoBehaviour
         joint.angularXMotion = jointData.AngularXMotion;
         joint.angularYMotion = jointData.AngularYMotion;
         joint.angularZMotion = jointData.AngularZMotion;
+
+        joint.linearLimit = new SoftJointLimit()
+        {
+            limit = jointData.XYZLimit
+        };
+
+        joint.lowAngularXLimit = new SoftJointLimit()
+        {
+            limit = -jointData.angularXYZLimit
+        };
+
+        joint.highAngularXLimit = new SoftJointLimit()
+        {
+            limit = jointData.angularXYZLimit
+        };
+
+        joint.angularYLimit = new SoftJointLimit()
+        {
+            limit = jointData.angularXYZLimit
+        };
+
+        joint.angularZLimit = new SoftJointLimit()
+        {
+            limit = jointData.angularXYZLimit
+        };
 
         joint.anchor = Vector3.zero;
         joint.axis = Vector3.right;

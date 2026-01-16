@@ -6,6 +6,12 @@ public class ConfigureJointData
     public ConfigurableJointMotion XMotion, YMotion, ZMotion;
     public ConfigurableJointMotion AngularXMotion, AngularYMotion, AngularZMotion;
 
+    [Tooltip("Position Limits from 0,0,0 used when the motion is set to LIMITIED")]
+    public float XYZLimit;
+
+    [Tooltip("Angular limits only used when the angularMotion is set to LIMITIED")]
+    public float angularXYZLimit;
+
     public BasicJointDrive XYZDrive;
     public BasicJointDrive rotationalDrive;
 

@@ -153,7 +153,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Circus Ball
+  attached: 0
   IsAttacking: 0
+  jointData:
+    XMotion: 0
+    YMotion: 0
+    ZMotion: 0
+    AngularXMotion: 0
+    AngularYMotion: 0
+    AngularZMotion: 0
+    XYZDrive:
+      positionSpring: 0
+      positionDamper: 0
+      maximumForce: 0
+    rotationalDrive:
+      positionSpring: 0
+      positionDamper: 0
+      maximumForce: 0
+  rb: {fileID: 0}
   damage_triggers: []
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
@@ -164,6 +181,8 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+  physicsDriver: {fileID: 0}
+  controllerTarget: {fileID: 0}
   throwForce: 30
   throwTime: 0.7
 --- !u!114 &5319009829009737887

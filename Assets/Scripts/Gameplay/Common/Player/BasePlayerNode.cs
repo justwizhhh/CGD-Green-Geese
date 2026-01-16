@@ -64,11 +64,6 @@ public class BasePlayerNode : MonoBehaviour
     public virtual void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         attached = true;
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            Destroy(rb);
-        }
 
         nodeAttachPoint = pointAttachedTo;
     }

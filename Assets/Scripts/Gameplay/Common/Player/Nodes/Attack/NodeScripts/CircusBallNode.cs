@@ -18,6 +18,7 @@ public class CircusBallNode : BasePlayerAttackNode
 
     public override void Awake()
     {
+        base.Awake();
         GetComponent<MeshRenderer>().material.color = Random.ColorHSV(0, 1, 1, 1, 1, 1);
 
         ui = GetComponentInChildren<Canvas>();

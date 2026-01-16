@@ -130,7 +130,7 @@ public class AttachNodeManager : MonoBehaviour
         if (node != null)
         {
             _attachedNodes.Add(point, node);
-            node.transform.position = part.position;
+            AttachNode(point, node);
         }
     }
 
@@ -144,6 +144,23 @@ public class AttachNodeManager : MonoBehaviour
                 break;
             }
         }
+    }
+
+    public void AttachNode(AttachPoint point, BasePlayerNode node) 
+    {
+        if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode))) 
+        {
+            SwitchMovementNode((BasePlayerMovementNode)node); 
+        }
+        else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode))) 
+        {
+            SwitchAttackNode((BasePlayerAttackNode)node, (int)point);
+        }
+        else 
+        {
+            Debug.LogError("Unimplemented Node Type!");
+        }
+
     }
 
     public void DetachNodeFromPoint(AttachPoint point)
@@ -198,7 +215,7 @@ public class AttachNodeManager : MonoBehaviour
             oldNode.enabled = false;
             oldNode.transform.parent = null;
             DestroyConfigJoint(oldNode.rb);
-            oldNode.transform.position = discardPoint.position;
+            oldNode.rb.transform.position = discardPoint.position; // Move rb since weapon parent doesn't move
             oldNode.AssignOwner(Owner.None);
             oldNode.OnNodeDetatch((AttachPoint)number);
             _attachedNodes.Remove((AttachPoint)number);
@@ -328,7 +345,7 @@ public class AttachNodeManager : MonoBehaviour
     {
         CheckInputFaceButtons();
 
-        CheckInputBodyButtons();
+        //CheckInputBodyButtons(); // Unused!
 
         CheckInputMovementButtons();
     }
@@ -395,13 +412,6 @@ public class AttachNodeManager : MonoBehaviour
 
         bodyAttachValue = Mathf.Clamp01(bodyAttachValue);
         bodyUI.PopulateSliderValue(0, bodyAttachValue);
-
-        if (bodyAttachValue >= 1)
-        {
-            bodyAttachValue = 0;
-            if (currentBodyNode != null)
-                playerController.SwitchBrainNode(currentBodyNode);
-        }
     }
 
     private void CheckInputMovementButtons()
@@ -493,7 +503,7 @@ public class AttachNodeManager : MonoBehaviour
         {
             weaponUI.gameObject.SetActive(true);
             weaponUI.AssignCamera(playerController.cam);
-            weaponUI.boundObject = node.transform;
+            weaponUI.boundObject = node.WorldTransform;
             currentAttackNode = (BasePlayerAttackNode)node;
 
             // Update the names and colors of the player's currently-attached weapons
@@ -519,7 +529,7 @@ public class AttachNodeManager : MonoBehaviour
         {
             movementUI.gameObject.SetActive(true);
             movementUI.AssignCamera(playerController.cam);
-            movementUI.boundObject = node.transform;
+            movementUI.boundObject = node.WorldTransform;
             currentMovementNode = (BasePlayerMovementNode)node;
 
             if (_movement_node != null)
@@ -539,7 +549,7 @@ public class AttachNodeManager : MonoBehaviour
         {
             bodyUI.gameObject.SetActive(true);
             bodyUI.AssignCamera(playerController.cam);
-            bodyUI.boundObject = node.transform;
+            bodyUI.boundObject = node.WorldTransform;
             currentBodyNode = (BasePlayerBrainNode)node;
         }
         else

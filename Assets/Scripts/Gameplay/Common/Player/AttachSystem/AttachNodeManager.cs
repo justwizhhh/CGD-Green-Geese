@@ -161,7 +161,7 @@ public class AttachNodeManager : MonoBehaviour
         {
             oldNode.enabled = false;
             oldNode.transform.parent = null;
-            DestroyConfigJoint(oldNode.GetComponent<Rigidbody>());
+            DestroyConfigJoint(((BasePlayerAttackNode)oldNode).rb);
             oldNode.transform.position = discardPoint.position;
             ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
             oldNode.OnNodeDetatch(point);
@@ -174,12 +174,10 @@ public class AttachNodeManager : MonoBehaviour
         BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
         oldNode.enabled = false;
         oldNode.transform.position = discardPoint.position;
-        DestroyConfigJoint(oldNode.GetComponent<Rigidbody>());
         oldNode.OnNodeDetatch(AttachPoint.Movement);
         _attachedNodes.Remove(AttachPoint.Movement);
 
         new_node.transform.parent = movementAttachPoint;
-        SetupConfigJoint(new_node.GetComponent<Rigidbody>());
 
         new_node.transform.position = movementAttachPoint.position;
         new_node.transform.rotation = movementAttachPoint.rotation;
@@ -197,41 +195,72 @@ public class AttachNodeManager : MonoBehaviour
         BasePlayerAttackNode oldNode = GetWeaponNodes(number);
         if (oldNode != null)
         {
+            oldNode.enabled = false;
             oldNode.transform.parent = null;
-            DestroyConfigJoint(oldNode.GetComponent<Rigidbody>());
+            DestroyConfigJoint(oldNode.rb);
             oldNode.transform.position = discardPoint.position;
             oldNode.AssignOwner(Owner.None);
             oldNode.OnNodeDetatch((AttachPoint)number);
             _attachedNodes.Remove((AttachPoint)number);
         }
 
-        // Attach new node
-        SetupConfigJoint(new_node.GetComponent<Rigidbody>());
-        //new_node.transform.SetParent(attackAttachPoints[number].transform, true);
+
+        new_node.transform.SetParent(attackAttachPoints[number].transform);
 
         new_node.AssignOwner(playerController._owner);
-        new_node.OnNodeActive((AttachPoint)number);
-
-
-        Transform targetTransform = attackAttachPoints[number];
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
         new_node.transform.localPosition = offsetData.position_offset;
         new_node.transform.localRotation = offsetData.rotation_offset;
 
         _attachedNodes.Add((AttachPoint)number, new_node);
+        new_node.OnNodeActive((AttachPoint)number);
+
+        // Attach new node
+        SetupConfigJoint(new_node, new_node.rb);
+
+        new_node.enabled = true;
 
         StartCoroutine(DelayAttackNodeInput(number));
     }
 
-    private void SetupConfigJoint(Rigidbody weaponRB)
+    private void SetupConfigJoint(BasePlayerAttackNode new_node, Rigidbody weaponRB)
     {
+        ConfigureJointData jointData = new_node.jointData;
+
+        ConfigurableJoint joint = weaponRB.gameObject.AddComponent<ConfigurableJoint>();
+
+        joint.connectedBody = playerController.rb;
+
+        //Copy from Joint Data
+
+        joint.xMotion = jointData.XMotion;
+        joint.yMotion = jointData.YMotion;
+        joint.zMotion = jointData.ZMotion;
+
+        joint.angularXMotion = jointData.AngularXMotion;
+        joint.angularYMotion = jointData.AngularYMotion;
+        joint.angularZMotion = jointData.AngularZMotion;
+
+        joint.anchor = Vector3.zero;
+        joint.axis = Vector3.right;
+
+        joint.xDrive = jointData.XYZDrive.ToJointDrive();
+        joint.yDrive = jointData.XYZDrive.ToJointDrive();
+        joint.zDrive = jointData.XYZDrive.ToJointDrive();
+
+        joint.angularXDrive = jointData.rotationalDrive.ToJointDrive();
+        joint.angularYZDrive = jointData.rotationalDrive.ToJointDrive();
+
+        new_node.physicsDriver = joint;
 
     }
 
     private void DestroyConfigJoint(Rigidbody weaponRB) 
     {
-        
+        ConfigurableJoint joint = weaponRB.GetComponent<ConfigurableJoint>();
+        if (joint != null)
+            Destroy(joint);
     }
 
     private IEnumerator DelayAttackNodeInput(int button)
@@ -532,8 +561,10 @@ public class AttachNodeManager : MonoBehaviour
 
         foreach (RaycastHit hitObject in hitObjects)
         {
-            BasePlayerNode playerNode = hitObject.transform.GetComponentInParent<BasePlayerNode>();
+            BasePlayerNode playerNode = hitObject.transform.GetComponentInParent<BasePlayerNode>(true);
             if (playerNode == null)
+                continue;
+            else if (playerNode.attached)
                 continue;
 
             nearbyPlayerNodes.Add(new System.Tuple<BasePlayerNode, float>(playerNode, hitObject.distance));

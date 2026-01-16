@@ -1,0 +1,56 @@
+using UnityEngine;
+
+[System.Serializable]   
+public class ConfigureJointData
+{
+    public ConfigurableJointMotion XMotion, YMotion, ZMotion;
+    public ConfigurableJointMotion AngularXMotion, AngularYMotion, AngularZMotion;
+
+    public BasicJointDrive XYZDrive;
+    public BasicJointDrive rotationalDrive;
+
+    public ConfigureJointData() 
+    {
+        XMotion = ConfigurableJointMotion.Locked;
+        YMotion = ConfigurableJointMotion.Locked;
+        ZMotion = ConfigurableJointMotion.Locked;
+
+        AngularXMotion = ConfigurableJointMotion.Free;
+        AngularYMotion = ConfigurableJointMotion.Free;
+        AngularZMotion = ConfigurableJointMotion.Free;
+    }
+}
+
+[System.Serializable]
+public class BasicJointDrive 
+{
+
+    public BasicJointDrive() 
+    {
+        maximumForce = Mathf.Infinity;
+    }
+
+    public JointDrive ToJointDrive() 
+    {
+        JointDrive drive = new JointDrive()
+        {
+            positionDamper = positionDamper,
+            positionSpring = positionSpring,
+            maximumForce = maximumForce
+        };
+        return drive;
+    }
+    //
+    // Summary:
+    //     Strength of a rubber-band pull toward the defined direction. Only used if mode
+    //     includes Position.
+    public float positionSpring;
+    //
+    // Summary:
+    //     Resistance strength against the Position Spring. Only used if mode includes Position.
+    public float positionDamper;
+    //
+    // Summary:
+    //     Amount of force applied to push the object toward the defined direction.
+    public float maximumForce;
+}

@@ -13,7 +13,6 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
-        player.rb.linearDamping = 1;
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
@@ -51,7 +50,8 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
                 }
 
                 //Add turn speed
-                player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * turn_speed * targetSlowDown);
+                player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * turn_speed * targetSlowDown * player.rb.mass);
+                
 
 
                 //Add damping to avoid overshooting end target

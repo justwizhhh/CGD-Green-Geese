@@ -9,9 +9,19 @@ public class BasePlayerNode : MonoBehaviour
     // These are child objects of the main 'PlayerController' object
     //
     // -----------------------------
+    public virtual Transform WorldTransform
+    {
+        get
+        {
+            return transform;
+        }
+    }
+
 
     public string NodeName;
     [Space(10)]
+
+    public bool attached = false;
 
     //public DescriptionData nodeData;
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
@@ -53,6 +63,7 @@ public class BasePlayerNode : MonoBehaviour
     /// <param name="pointAttachedTo"> Which part of the player robot this node has been ATTACHED TO </param>
     public virtual void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        attached = true;
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {
@@ -68,6 +79,7 @@ public class BasePlayerNode : MonoBehaviour
     /// <param name="pointDetachedFrom"> Which part of the player robot this node has been REMOVED FROM </param>
     public virtual void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
+        attached = false;   
         // Find the current gameplay scene and move the node to that active scene (out of GameplaySetup)
         if (gameObject.scene.buildIndex != -1)
         {

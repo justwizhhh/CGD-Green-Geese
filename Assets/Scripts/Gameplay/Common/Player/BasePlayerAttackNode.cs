@@ -9,7 +9,21 @@ public class BasePlayerAttackNode : BasePlayerNode
     //
     // -----------------------------
 
+    public override Transform WorldTransform
+    {
+        get
+        {
+            return rb.transform;
+        }
+    }
+
+    [HideInInspector]
     public bool IsAttacking = false;
+
+    public ConfigureJointData jointData;
+    
+    [HideInInspector]
+    public Rigidbody rb;
 
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
@@ -17,26 +31,25 @@ public class BasePlayerAttackNode : BasePlayerNode
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
 
-
-    [SerializeField]
-    private ConfigurableJoint physicsDriver;
+    [HideInInspector]
+    public ConfigurableJoint physicsDriver;
 
     [SerializeField]
     private Transform controllerTarget;
 
     protected AttachNodeManager.AttachPoint attachPoint;
     protected Collider[] colliders;
-    protected Animator anim;
+    protected Animator anim; // REMOVE?
 
     public virtual void Awake()
     {
-        anim = GetComponentInChildren<Animator>();
-        if (anim == null)
-            anim = GetComponent<Animator>();
+        anim = GetComponentInChildren<Animator>(); // Gets any object on itself no need for duplicate GetComponent call
+
+        rb = GetComponentInChildren<Rigidbody>();
 
         for(int i=0; i < controllerTarget.childCount; i++) 
         {
-            controllerTarget.GetChild(i).SetParent(physicsDriver.transform);
+            controllerTarget.GetChild(i).SetParent(rb.transform);
         }
     }
 
@@ -58,7 +71,7 @@ public class BasePlayerAttackNode : BasePlayerNode
     protected virtual void FixedUpdate()
     {
         physicsDriver.targetPosition = controllerTarget.transform.localPosition;
-        physicsDriver.targetRotation = controllerTarget.transform.localRotation;
+        physicsDriver.targetRotation = Quaternion.Inverse(controllerTarget.transform.localRotation);
     }
 
 
@@ -79,6 +92,10 @@ public class BasePlayerAttackNode : BasePlayerNode
         {
             col.excludeLayers += LayerMask.GetMask("Foreground");
         }
+
+        rb.transform.localPosition = Vector3.zero;
+        rb.transform.localRotation = Quaternion.identity;
+
 
         attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);

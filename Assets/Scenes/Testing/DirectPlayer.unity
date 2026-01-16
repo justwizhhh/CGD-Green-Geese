@@ -2000,7 +2000,7 @@ ConfigurableJoint:
   m_EnableCollision: 0
   m_EnablePreprocessing: 1
   m_MassScale: 1
-  m_ConnectedMassScale: 1
+  m_ConnectedMassScale: 0.00001
 --- !u!1 &1503953714
 GameObject:
   m_ObjectHideFlags: 0
@@ -2565,6 +2565,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4210763904875341924, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: m_Mass
+      value: 113
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210763904875341924, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: m_InertiaTensor.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4210763904875341924, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: m_InertiaTensor.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7601428662572697932, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.33386
@@ -2604,6 +2616,30 @@ PrefabInstance:
     - target: {fileID: 7601428662572697932, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7758949138714074213, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: NodeName
+      value: Wheels
+      objectReference: {fileID: 0}
+    - target: {fileID: 7758949138714074213, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: attached
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7758949138714074213, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: TurnSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7758949138714074213, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: MaxTurnSpeed
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 7758949138714074213, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: MidairTurnSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7758949138714074213, guid: 8a62b73599219154e9c0c0a936a07ce5, type: 3}
+      propertyPath: TurningStopTime
+      value: 3.4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -2677,6 +2713,63 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1001 &1537889079192709632
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -5.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10.31473
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 2213712243262000064, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3146931842654007262, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_Name
+      value: HammerCompleteV2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
 --- !u!4 &2183336922887218270
 Transform:
   m_ObjectHideFlags: 0
@@ -2874,7 +2967,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Hammer
+  attached: 0
   IsAttacking: 0
+  jointData:
+    XMotion: 0
+    YMotion: 0
+    ZMotion: 0
+    AngularXMotion: 0
+    AngularYMotion: 0
+    AngularZMotion: 0
+    XYZDrive:
+      positionSpring: 0
+      positionDamper: 0
+      maximumForce: 0
+    rotationalDrive:
+      positionSpring: 2400
+      positionDamper: 300
+      maximumForce: 3.402823e+38
+  rb: {fileID: 0}
   damage_triggers: []
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
@@ -2961,3 +3071,4 @@ SceneRoots:
   - {fileID: 813991603}
   - {fileID: 2120535145}
   - {fileID: 620405268}
+  - {fileID: 1537889079192709632}

@@ -61,7 +61,7 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
         base.UpdateGroundCheck();
 
         Ray ground_ray = new Ray(player.rb.position, -Vector3.up);
-        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.col.size.x);
+        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.main_col.size.x);
         float ground_dist = 255f;
 
         foreach (RaycastHit hit in ground_check)

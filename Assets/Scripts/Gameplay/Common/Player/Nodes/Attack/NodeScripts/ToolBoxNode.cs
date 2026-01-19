@@ -14,6 +14,8 @@ public class ToolBoxNode : BasePlayerAttackNode
 
     private List<GameObject> PooledDroppables = new List<GameObject>();
 
+    private bool is_in_cooldown = false;
+
     public override void Awake()
     {
         base.Awake();
@@ -30,18 +32,22 @@ public class ToolBoxNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
-        if (input && !IsAttacking)
-            StartCoroutine("AttackWait");
+        if (input && !IsAttacking && !is_in_cooldown)
+            StartCoroutine("AttackAction");
     }
 
-    IEnumerator AttackWait()
+    IEnumerator AttackAction()
     {
+        //set is attacking
         IsAttacking = true;
 
         //spawn new cog
         SpawnDroppable();
         yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
+        is_in_cooldown = true;
+        yield return new WaitForSeconds(coolDownDuration);
+        is_in_cooldown = false;
     }
 
     //Called when spawning droppable

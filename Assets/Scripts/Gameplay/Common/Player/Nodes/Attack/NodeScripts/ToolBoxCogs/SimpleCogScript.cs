@@ -11,18 +11,18 @@ public class SimpleCogScript : MonoBehaviour
 
     [SerializeField]
     private DamageTrigger ouchyTrigger;
-
-    void Awake()
+    private void OnEnable()
     {
-        StartCoroutine("Despawn");
         ouchyTrigger.canAttack = false;
+        StartCoroutine("Despawn");
     }
 
     IEnumerator Despawn()
     {
+        //wait for despawn time
+        yield return new WaitForSeconds(DespawnTime);
         ouchyTrigger.canAttack = false;
         gameObject.SetActive(false);
-        yield return new WaitForSeconds(DespawnTime);
     }
 
     public void OnTriggerExit(Collider other)
@@ -30,7 +30,7 @@ public class SimpleCogScript : MonoBehaviour
         if (doOnce)
         {
             doOnce = false;
-            ouchyTrigger.canAttack = true;
+            ouchyTrigger.canAttack = false;
         }
     }
 }

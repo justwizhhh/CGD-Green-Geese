@@ -137,7 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdf73583d8a2fd1449eefa533f816bad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DespawnTime: 5
+  DespawnTime: 10
   ouchyTrigger: {fileID: 1715870155518899632}
 --- !u!114 &1715870155518899632
 MonoBehaviour:
@@ -152,8 +152,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canAttack: 0
+  hitMinDistance: 0
+  hitMaxDistance: 0
   damage: 8
+  minDamage: 0
   knockback: 0
+  minKnockback: 0
   impactEvent:
     Guid:
       Data1: 0

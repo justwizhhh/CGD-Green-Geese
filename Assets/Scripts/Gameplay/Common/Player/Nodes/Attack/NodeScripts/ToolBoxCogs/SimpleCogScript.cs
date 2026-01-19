@@ -13,6 +13,8 @@ public class SimpleCogScript : MonoBehaviour
     private DamageTrigger ouchyTrigger;
     private void OnEnable()
     {
+        //reset do once set ouchy trigger to false, start coroutine
+        doOnce = true;
         ouchyTrigger.canAttack = false;
         StartCoroutine("Despawn");
     }
@@ -27,10 +29,11 @@ public class SimpleCogScript : MonoBehaviour
 
     public void OnTriggerExit(Collider other)
     {
+        //first time you exit trigger turn do once off, turn attack trigger on (so it doesnt hurt you when you put the cog down)
         if (doOnce)
         {
+            ouchyTrigger.canAttack = true;
             doOnce = false;
-            ouchyTrigger.canAttack = false;
         }
     }
 }

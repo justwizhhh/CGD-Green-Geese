@@ -11,7 +11,7 @@ public class GameplayAnimator : MonoBehaviour
     private List<SceneTransitionMagnet> outro_magnets = new List<SceneTransitionMagnet>();
     private GameplayController gameplay;
 
-    private void OnEnable()
+    private void Start()
     {
         gameplay = GameplayController.instance;
 

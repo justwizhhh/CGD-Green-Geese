@@ -46,13 +46,28 @@ public class AxeNode : BasePlayerAttackNode
         }
     }
 
+    private void ResetAxeAttack()
+    {
+        charge_activated = false;
+        current_charge_timer = 0;
+        ui_mask.sizeDelta = new Vector2(0, 0);
+
+        anim.SetTrigger("Reset");
+        anim.enabled = false;
+        IsAttacking = false;
+    }
+
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
+        ResetAxeAttack();
+        enabled = true;
+
         anim.enabled = true;
         anim.SetBool("IsSwinging", false);
         anim.SetTrigger("Reset");
         swing_start_activated = false;
+
         ColliderToggle(false);
     }
 
@@ -60,9 +75,6 @@ public class AxeNode : BasePlayerAttackNode
     {
         base.OnAttack(input);
         charge_activated = input;
-
-        if (input)
-            enabled = true;
     }
 
     private void Update()
@@ -126,13 +138,7 @@ public class AxeNode : BasePlayerAttackNode
         enabled = false;
         StopAllCoroutines();
 
-        charge_activated = false;
-        current_charge_timer = 0;
-        ui_mask.sizeDelta = new Vector2(0, 0);
-
-        anim.SetTrigger("Reset");
-        anim.enabled = false;
-        IsAttacking = false;
+        ResetAxeAttack();
 
         ColliderToggle(true);
         base.OnNodeDetatch(pointAttachedTo);

@@ -48,13 +48,6 @@ public class SuddenDeathManager : MonoBehaviour
         GameplayController.instance.m_DestroyPhaseSuddenDeath.RemoveListener(Activate);
     }
 
-    // Previews the circle area that bombs will be randomly spawned from
-    private void OnDrawGizmosSelected()
-    {
-        Handles.color = Color.yellow;
-        Handles.DrawWireDisc(transform.position, transform.up, BombSpawnRadius);
-    }
-
     [ContextMenu("Activate")]
     public void Activate()
     {
@@ -95,4 +88,13 @@ public class SuddenDeathManager : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(BombMinSpawnTime, BombMaxSpawnTime));
         }
     }
+
+#if UNITY_EDITOR
+    // Previews the circle area that bombs will be randomly spawned from
+    private void OnDrawGizmosSelected()
+    {
+        Handles.color = Color.yellow;
+        Handles.DrawWireDisc(transform.position, transform.up, BombSpawnRadius);
+    }
+#endif
 }

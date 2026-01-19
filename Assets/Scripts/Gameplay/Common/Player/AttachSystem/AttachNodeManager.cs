@@ -56,6 +56,7 @@ public class AttachNodeManager : MonoBehaviour
     [Space]
 
     [Header("UI Prefabs")]
+    [SerializeField] private GameObject pickUIParentPrefab;
     [SerializeField] private GameObject weaponPickupUIPrefab;
     [SerializeField] private GameObject movementPickupUIPrefab;
     [SerializeField] private GameObject bodyUIPrefab;
@@ -94,7 +95,7 @@ public class AttachNodeManager : MonoBehaviour
 
     private void Start()
     {
-        GameObject parent = new GameObject("UI Overlay");
+        GameObject parent = Instantiate(pickUIParentPrefab);
 
         // Temporary support for DebugGameplayController
         Canvas canvas = null;
@@ -106,7 +107,8 @@ public class AttachNodeManager : MonoBehaviour
         {
             canvas = DebugGameplayController.instance.transform.GetComponentInChildren<Canvas>();
         }
-        parent.transform.parent = canvas.transform;
+        parent.transform.SetParent(canvas.transform, false);
+        Canvas.ForceUpdateCanvases();
 
         // Position is set early to make sure they don't flash on the first frame of loading the game
         bodyUI = Instantiate(bodyUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
@@ -224,6 +226,14 @@ public class AttachNodeManager : MonoBehaviour
         delayedButton = button;
         yield return new WaitForSeconds(attachDelayTime);
         delayedButton = -1;
+    }
+
+    public void RefreshNodes()
+    {
+        foreach (KeyValuePair<AttachPoint, BasePlayerNode> node in _attachedNodes)
+        {
+            node.Value.OnNodeActive(node.Key);
+        }
     }
 
     // ------------------------------------

@@ -23,12 +23,16 @@ public class SearchLevelInfo : MonoBehaviour
     public CinemachineCamera OutroCamera;
     public CinemachineBrain OutroCameraBrain;
 
+    private RandomSpawner spawner;
+
     [HideInInspector] public List<CinemachineCamera> cameras = new List<CinemachineCamera>();
     [HideInInspector] public List<CinemachineBrain> brains = new List<CinemachineBrain>();
 
     public void InitialiseIntro(List<PlayerController> players)
     {
         OutroCamera.gameObject.SetActive(false);
+
+        spawner = FindFirstObjectByType<RandomSpawner>();
 
         for (int i = 0; i < players.Count; i++)
         {
@@ -37,11 +41,11 @@ public class SearchLevelInfo : MonoBehaviour
             player.transform.rotation = PlayerSpawnPoints[i].rotation;
 
             var new_cam = Instantiate(GameplayCameraPrefab);
-            player.AssignCamera(new_cam.transform);
+            var new_brain = Instantiate(GameplayCameraBrainPrefab);
+            player.AssignCamera(new_brain);
             new_cam.Target.TrackingTarget = player.transform;
             new_cam.Target.LookAtTarget = player.transform;
 
-            var new_brain = Instantiate(GameplayCameraBrainPrefab);
             if (players[i]._owner == Owner.Player1)
             {
                 // Player 1 camera
@@ -83,5 +87,15 @@ public class SearchLevelInfo : MonoBehaviour
 
         OutroCamera.gameObject.SetActive(true);
         OutroCameraBrain.gameObject.SetActive(true);
+    }
+
+    public void EnableSpawner()
+    {
+        spawner.gameObject.SetActive(true);
+    }
+    public void DisableSpawner()
+    {
+        spawner.StopAllCoroutines();
+        spawner.gameObject.SetActive(false);
     }
 }

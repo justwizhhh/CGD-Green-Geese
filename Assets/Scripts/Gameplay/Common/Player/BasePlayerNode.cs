@@ -10,9 +10,14 @@ public class BasePlayerNode : MonoBehaviour
     //
     // -----------------------------
 
+    public string NodeName;
+    [Space(10)]
+
     //public DescriptionData nodeData;
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
+
+    private NodeRigidbodyCache rb_cache;
 
     protected virtual void OnEnable()
     {
@@ -37,14 +42,25 @@ public class BasePlayerNode : MonoBehaviour
     }
 
     /// <summary>
+    /// Returns the formal name of the current node, for UI display purposes for example
+    /// </summary>
+    public string GetNodeName()
+    {
+        return NodeName == null ? "ERROR" : NodeName;
+    }
+
+    /// <summary>
     /// Called when the node is attached and being used by the player
     /// </summary>
     /// <param name="pointAttachedTo"> Which part of the player robot this node has been ATTACHED TO </param>
     public virtual void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        player = GetComponentInParent<PlayerController>();
+
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {
+            rb_cache.SetCachedValues(rb);
             Destroy(rb);
         }
 
@@ -79,7 +95,8 @@ public class BasePlayerNode : MonoBehaviour
         }
         else
         {
-            gameObject.AddComponent<Rigidbody>();
+            Rigidbody new_rb = gameObject.AddComponent<Rigidbody>();
+            rb_cache.AssignCachedValuesToRigidbody(new_rb);
         }
     }
 }

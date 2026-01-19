@@ -80,18 +80,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 694467ee9c35d2a499a0c104239e91f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  NodeName: Hoverboard
+  ForegroundLayer:
+    serializedVersion: 2
+    m_Bits: 0
   MoveForce: 45
-  MaxMoveSpeed: 560
+  MaxMoveSpeed: 750
   DecelerationTime: 0.001
   MidairMoveForce: 0
+  KnockbackForce: 10
+  KnockbackAngleTolerance: 0.25
+  AttachUpwardsForce: 5
   TurnSpeed: 35
   MaxTurnSpeed: 5
   TurningStopTime: 1
   MidairTurnSpeed: 0
-  GravityScale: 0.9
+  SlopeChangeSpeed: 250
+  MidairSlopeChangeSpeed: 35
+  SlopeCheckOffset: 0.25
+  AdditionalGravityScale: 0
+  IsGrounded: 0
+  ActionEventStart:
+    m_PersistentCalls:
+      m_Calls: []
+  ActionEventEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  MovementSoundEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   newLinearDamping: 0
-  hoverHeight: 0.15
-  testBool: 1
 --- !u!135 &7898492193699243612
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -121,8 +143,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6660941621208847575}
   serializedVersion: 5
-  m_Mass: 5
-  m_LinearDamping: 0
+  m_Mass: 1
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -138,7 +160,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!1 &7252478869999515729
 GameObject:

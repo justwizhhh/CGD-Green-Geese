@@ -23,7 +23,7 @@ public class GameplayAnimator : MonoBehaviour
         gameplay.m_SearchPhaseStarted.AddListener(Search_CreateOutroMagnets);
         gameplay.m_SearchPhaseEnded.AddListener(Search_PlayOutro);
 
-        gameplay.m_DestoryPhaseStarted.AddListener(Destroy_DestroyOutroMagnets);
+        gameplay.m_DestroyPhaseStarted.AddListener(Destroy_DestroyOutroMagnets);
     }
 
     private void OnDisable()
@@ -31,7 +31,7 @@ public class GameplayAnimator : MonoBehaviour
         gameplay.m_SearchPhaseStarted.RemoveListener(Search_CreateOutroMagnets);
         gameplay.m_SearchPhaseEnded.RemoveListener(Search_PlayOutro);
 
-        gameplay.m_DestoryPhaseStarted.RemoveListener(Destroy_DestroyOutroMagnets);
+        gameplay.m_DestroyPhaseStarted.RemoveListener(Destroy_DestroyOutroMagnets);
     }
 
     // -----------------------------

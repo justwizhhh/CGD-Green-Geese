@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
 
 public class BasePlayerAttackNode : BasePlayerNode
 {
@@ -9,13 +8,24 @@ public class BasePlayerAttackNode : BasePlayerNode
     //
     // -----------------------------
 
-    
+    public bool IsAttacking = false;
+
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
 
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
-    
+
+    protected AttachNodeManager.AttachPoint attachPoint;
+    protected Collider[] colliders;
+    protected Animator anim;
+
+    public virtual void Awake()
+    {
+        anim = GetComponentInChildren<Animator>();
+        if (anim == null)
+            anim = GetComponent<Animator>();
+    }
 
     public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
     {
@@ -26,20 +36,12 @@ public class BasePlayerAttackNode : BasePlayerNode
         internalNodeOffsets[(int)point] = data;
     }
 
-    /// <summary>
-    /// Called whenever the player presses the face button associated to that weapon node
-    /// </summary>
-    /// <param name="input"> Current input state </param>
-
     protected override void OnEnable()
     {
         base.OnEnable();
         RefreshTriggers();
     }
-    public virtual void OnAttack(bool input) { }
-
-    public virtual void UpdateInput(bool input) { }
-
+    
     public void AssignOwner(Owner owner) 
     {
         ITeamReciever[] teams = GetComponentsInChildren<ITeamReciever>();
@@ -49,18 +51,58 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
     }
 
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider col in colliders)
+        {
+            col.excludeLayers += LayerMask.GetMask("Foreground") - 1;
+        }
+
+        attachPoint = pointAttachedTo;
+        base.OnNodeActive(pointAttachedTo);
+
+        RefreshTriggers();
+        foreach (DamageTrigger trigger in damage_triggers)
+        {
+            trigger._Owner = player._owner;
+        }
+    }
+
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
+        if (colliders.Length == 0)
+            colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider col in colliders)
+        {
+            col.excludeLayers -= LayerMask.GetMask("Foreground") - 1;
+        }
+
         foreach (DamageTrigger trigger in damage_triggers)
         {
             trigger.canAttack = false;
         }
 
+        attachPoint = 0;
         base.OnNodeDetatch(pointDetachedFrom);
     }
 
-        public void RefreshTriggers()
+    public void RefreshTriggers()
     {
         damage_triggers = GetComponentsInChildren<DamageTrigger>();
     }
+
+    // ------------------------------------
+    // Movement trigger functions
+    //
+    // These should be called in FixedUpdate()
+    // ------------------------------------
+
+    /// <summary>
+    /// Called whenever the player presses the face button associated to that weapon node
+    /// </summary>
+    /// <param name="input"> Current input state </param>
+    public virtual void OnAttack(bool input) { }
+
+    public virtual void UpdateInput(bool input) { }
 }

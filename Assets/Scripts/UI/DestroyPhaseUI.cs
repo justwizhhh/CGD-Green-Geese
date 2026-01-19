@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class DestroyPhaseUI : MonoBehaviour
@@ -13,24 +14,39 @@ public class DestroyPhaseUI : MonoBehaviour
     // -----------------------------
 
     public TMP_Text TimerUI;
+    public TMP_Text RoundUI;
+    public TMP_Text EndOfRoundPlayerUI;
+
+    [Space(10)]
+    public TMP_Text Player1ScoreUI;
+    public TMP_Text Player2ScoreUI;
 
     private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
-    private CinemachineCamera cam;
     private GameplayController gameplay;
+    private Animator gameplay_anim;
 
     private void Awake()
     {
         gameplay = transform.parent.GetComponentInParent<GameplayController>();
+        gameplay_anim = gameplay.GetComponent<Animator>();
     }
 
     private void OnEnable()
     {
         gameplay.m_UpdateTimeUI.AddListener(UpdateTimeUI);
+        gameplay.m_UpdateRoundUI.AddListener(UpdateRoundUI);
+
+        gameplay.m_DestroyPhaseSuddenDeath.AddListener(ShowSuddenDeath);
+        gameplay.m_RoundCompleted.AddListener(UpdateRoundCompletedUI);
     }
 
     private void OnDisable()
     {
         gameplay.m_UpdateTimeUI.RemoveListener(UpdateTimeUI);
+        gameplay.m_UpdateRoundUI.RemoveListener(UpdateRoundUI);
+
+        gameplay.m_DestroyPhaseSuddenDeath.RemoveListener(ShowSuddenDeath);
+        gameplay.m_RoundCompleted.RemoveListener(UpdateRoundCompletedUI);
     }
 
     // ---------------------------
@@ -70,6 +86,30 @@ public class DestroyPhaseUI : MonoBehaviour
         {
             TimerUI.text = GenerateTimeString(new_time);
         }
+    }
+
+    private void UpdateRoundUI(int new_round)
+    {
+        RoundUI.text = new_round.ToString();
+    }
+
+    private void UpdateRoundCompletedUI(int winning_player, List<int> player_scores)
+    {
+        if (winning_player == -1)
+        {
+            EndOfRoundPlayerUI.text = "Time out!";
+        }
+        else
+        {
+            EndOfRoundPlayerUI.text = "Player " + winning_player.ToString() + " wins!";
+            Player1ScoreUI.text = player_scores[0].ToString();
+            Player2ScoreUI.text = player_scores[1].ToString();
+        }
+    }
+
+    private void ShowSuddenDeath()
+    {
+        gameplay_anim.SetTrigger("SuddenDeathStart");
     }
 
     public void EnablePlayerIcons()

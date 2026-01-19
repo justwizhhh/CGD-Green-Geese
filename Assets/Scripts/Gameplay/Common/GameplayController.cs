@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
@@ -47,6 +48,7 @@ public class GameplayController : MonoBehaviour
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;
     public int TotalPlayers;
+    public int MaxPlayerPoints;
     public string SearchPhaseScene;
     public string DestroyPhaseScene;
     public string ResultsScreenScene;
@@ -76,19 +78,33 @@ public class GameplayController : MonoBehaviour
         = new UnityEvent<List<PlayerController>, List<CinemachineCamera>>();
     [HideInInspector] public UnityEvent m_SearchPhaseEnded
         = new UnityEvent();
-    [HideInInspector]public UnityEvent m_DestoryPhaseStarted
+    [HideInInspector] public UnityEvent m_DestroyPhaseStarted
+        = new UnityEvent();
+    [HideInInspector] public UnityEvent m_DestroyPhaseSuddenDeath
         = new UnityEvent();
     [HideInInspector] public UnityEvent<int> m_DestroyPhaseEnded 
         = new UnityEvent<int>();
+
+    [HideInInspector]public UnityEvent<List<int>> m_RoundStarted
+        = new UnityEvent<List<int>>();
+    [HideInInspector] public UnityEvent<int, List<int>> m_RoundCompleted
+        = new UnityEvent<int, List<int>>();
+
     private UnityAction TransitionComplete;
 
+    [HideInInspector] public UnityEvent<int> m_UpdateRoundUI;
     [HideInInspector] public UnityEvent<float> m_UpdateTimeUI;
 
     // Private variables
     private bool is_initialised = false;
+    private int current_game_round;
     private float current_game_time;
+
+    private List<int> current_player_score = new List<int>();
     private int winning_player_id;
+
     private bool is_phase_transitioning;
+    private bool sudden_death_called;
 
     private SearchLevelInfo search_level_info;
     private DestroyLevelInfo destroy_level_info;
@@ -136,21 +152,31 @@ public class GameplayController : MonoBehaviour
         {
             Search_UI.gameObject.SetActive(true);
             CreatePlayers();
+            ResetGame();
             Search_IntroTransition();
             is_initialised = true;
 
-            // DEMO - toggle player knockback on or off based on the menu settings
-            if (settings != null)
+            CheckGameplaySettings();
+        }
+    }
+
+    private void CheckGameplaySettings()
+    {
+        // DEMO - toggle player knockback on or off based on the menu settings
+        if (settings != null)
+        {
+            if (settings.CanPlayerTakeKnockback)
             {
-                if (settings.CanPlayerTakeKnockback)
-                {
-                    PlayerKnockbackOn();
-                }
-                else
-                {
-                    PlayerKnockbackOff();
-                }
+                PlayerKnockbackOn();
             }
+            else
+            {
+                PlayerKnockbackOff();
+            }
+        }
+        else
+        {
+            PlayerKnockbackOn();
         }
     }
 
@@ -167,7 +193,11 @@ public class GameplayController : MonoBehaviour
             var user = users[i];
             user.SwitchActionMap("Gameplay");
 
-            PlayerController new_player = Instantiate(PlayerPrefab, user.transform).GetComponent<PlayerController>();
+            // Make sure players don't overlap and push each others' nodes around when first spawned
+            Vector3 spawn_pos = new Vector3(i * 10, 25, 0);
+            PlayerController new_player = 
+                Instantiate(PlayerPrefab, spawn_pos, Quaternion.identity, user.transform)
+                    .GetComponent<PlayerController>();
             new_player.AssignMaterial(PlayerMaterials[i]);
 
             // Assign player number
@@ -177,21 +207,22 @@ public class GameplayController : MonoBehaviour
             }
 
             players.Add(new_player);
+            current_player_score.Add(0);
         }
     }
 
     // Update every player's score, and keep track of the one that just got defeated
-    private void UpdatePlayerTallies(int player_id)
+    private void UpdatePlayerTallies(int losing_player_id)
     {
-        winning_player_id = player_id;
-
-        if (winning_player_id != -1)
+        if (losing_player_id != -1)
         {
             for (int i = 0; i < players.Count; i++)
             {
-                if (i != winning_player_id)
+                if (i != losing_player_id)
                 {
-                    continue;
+                    winning_player_id = i;
+                    current_player_score[i]++;
+                    break;
                 }
             }
         }
@@ -223,8 +254,11 @@ public class GameplayController : MonoBehaviour
                         current_game_time -= Time.deltaTime;
                         if (current_game_time <= 0)
                         {
-                            UpdatePlayerTallies(-1);
-                            Destroy_OutroTransition();
+                            if (!sudden_death_called)
+                            {
+                                sudden_death_called = true;
+                                m_DestroyPhaseSuddenDeath.Invoke();
+                            }
                         }
 
                         for (int i = 0; i < players.Count; i++)
@@ -264,6 +298,17 @@ public class GameplayController : MonoBehaviour
         }
     }
 
+    public void ResetGame()
+    {
+        // Reset time, score, and round counters if game has been restarted from the results screen
+        current_game_time = 0;
+        current_game_round = 0;
+        for (int i = 0; i < users.Count; i++)
+        {
+            current_player_score[i] = 0;
+        }
+    }
+
     // Start of the Search phase
     public void Search_IntroTransition()
     {
@@ -288,15 +333,17 @@ public class GameplayController : MonoBehaviour
 
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
-        // Data/variable updates
-        current_game_time = Search_MaxTime;
-        is_phase_transitioning = false;
-        search_level_info.EnableCameras();
-
         // Object updates
         EnableAllPlayers();
         PlayerInvincibilityOn();
         search_level_info.InitialiseIntro(players);
+
+        // Data/variable updates
+        current_game_round++;
+        current_game_time = Search_MaxTime;
+        is_phase_transitioning = false;
+        search_level_info.EnableCameras();
+        search_level_info.EnableSpawner();
 
         m_SearchPhaseStarted.Invoke(players, search_level_info.cameras);
 
@@ -304,6 +351,7 @@ public class GameplayController : MonoBehaviour
         Destroy_UI.gameObject.SetActive(false);
         Search_UI.gameObject.SetActive(true);
         m_UpdateTimeUI.Invoke(current_game_time);
+        m_UpdateRoundUI.Invoke(current_game_round);
         Search_UI.EnablePlayerIcons();
         Search_UI.GetNewCameras(search_level_info.brains);
         // TO-DO: make these player icons persistent across games
@@ -322,6 +370,8 @@ public class GameplayController : MonoBehaviour
             }
         }
         */
+        m_RoundStarted.Invoke(current_player_score);
+
         anim.SetTrigger("SearchIntro");
     }
 
@@ -333,6 +383,7 @@ public class GameplayController : MonoBehaviour
         is_phase_transitioning = true;
         DisableAllPlayers();
         search_level_info.InitialiseOutro();
+        search_level_info.DisableSpawner();
 
         m_SearchPhaseEnded.Invoke();
 
@@ -359,7 +410,6 @@ public class GameplayController : MonoBehaviour
     // Setting up the scene for the start of the Destroy phase
     private void Destroy_OnSceneLoad(AsyncOperation operation)
     {
-        // UI updates
         CurrentGameplayState = GameplayStates.Destroy;
 
         SceneManager.SetActiveScene(GetActiveScene);
@@ -371,18 +421,20 @@ public class GameplayController : MonoBehaviour
         DisableAllPlayers();
         PlayerInvincibilityOff();
         destroy_level_info.InitialiseIntro(players);
-
-        // Object updates
-        m_DestoryPhaseStarted.Invoke();
+        sudden_death_called = false;
 
         // UI updates
         Search_UI.gameObject.SetActive(false);
         Destroy_UI.gameObject.SetActive(true);
         m_UpdateTimeUI.Invoke(current_game_time);
+        m_UpdateRoundUI.Invoke(current_game_round);
         Destroy_UI.EnablePlayerIcons();
         Destroy_UI.GetNewCameras(destroy_level_info.GameplayCameraBrains);
 
         TransitionComplete = EnableAllPlayers;
+
+        m_DestroyPhaseStarted.Invoke();
+
         anim.SetTrigger("DestroyIntro");
     }
 
@@ -393,21 +445,22 @@ public class GameplayController : MonoBehaviour
 
         is_phase_transitioning = true;
         DisableAllPlayers();
+        Destroy_UI.DisablePlayerIcons();
         destroy_level_info.InitialiseOutro();
 
-        if (winning_player_id == -1)
+        m_RoundCompleted.Invoke(winning_player_id + 1, current_player_score);
+        if (current_player_score.Contains(MaxPlayerPoints))
         {
-            // Load results screen on a draw
-            m_DestroyPhaseEnded.Invoke(-1);
+            m_DestroyPhaseEnded.Invoke(winning_player_id + 1);
+
+            TransitionComplete = Results_IntroTransition;
+            anim.SetTrigger("GameOver");
         }
         else
         {
-            // Load results screen with a winning player
-            m_DestroyPhaseEnded.Invoke(winning_player_id);
+            TransitionComplete = Search_IntroTransition;
+            anim.SetTrigger("DestroyOutro");
         }
-
-        TransitionComplete = Results_IntroTransition;
-        anim.SetTrigger("GameOver");
     }
 
     // Start of the Results screen
@@ -415,17 +468,23 @@ public class GameplayController : MonoBehaviour
     {
         Debug.Log("Results screen has been loaded");
 
-        AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
-        loadOp.completed += Results_OnSceneLoad;
-
+        AsyncOperation unloadOp;
         if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
         {
-            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+            unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
         }
-        if (SceneManager.GetSceneByName(DestroyPhaseScene).isLoaded)
+        else
         {
-            AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+            unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
         }
+
+        unloadOp.completed += Results_OnPrevSceneUnload;
+    }
+
+    private void Results_OnPrevSceneUnload(AsyncOperation opration)
+    {
+        AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
+        loadOp.completed += Results_OnSceneLoad;
     }
 
     // Setting up the scene at the start of the Search phase
@@ -466,6 +525,7 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.IsActive = true;
+            player.EnableCollision(true);
             player.health.enabled = true;
             player.health.ResetHealth();
         }

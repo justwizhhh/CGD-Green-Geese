@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class BasePlayerMovementNode : BasePlayerNode
 {
@@ -9,11 +10,16 @@ public class BasePlayerMovementNode : BasePlayerNode
     //
     // -----------------------------
 
+    public LayerMask ForegroundLayer;
+
     [Header("Physics Toggles")]
     public float MoveForce;
     public float MaxMoveSpeed;
     public float DecelerationTime = 1;
     public float MidairMoveForce;
+    public float KnockbackForce;
+    public float KnockbackAngleTolerance;
+    public float AttachUpwardsForce;
 
     [Space(10)]
     public float TurnSpeed;
@@ -22,16 +28,41 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float MidairTurnSpeed;
 
     [Space(10)]
-    public float GravityScale;
+    public float SlopeChangeSpeed;
+    public float MidairSlopeChangeSpeed;
+    public float SlopeCheckOffset;
 
-    public static float global_gravity = -9.81f;
+    [Space(10)]
+    public float AdditionalGravityScale;
+    private float global_gravity = -9.81f;
+
+    [Space(10)]
+    [Header("Current Physics Info")]
+    public bool IsGrounded;
 
     // Private variables
     protected Vector3 prev_move_input;
-    protected bool is_grounded;
     protected Collider current_ground;
 
     protected List<Collider> solid_colliders = new List<Collider>();
+
+    protected Quaternion current_slope_rotation;
+    protected float current_slope_angle;
+
+    [Space(10)]
+    [Header("Action Settings")]
+    public UnityEvent ActionEventStart = new UnityEvent();
+    public UnityEvent ActionEventEnd = new UnityEvent();
+
+    [Space(10)]
+    [Header("Audio Toggles")]
+    [SerializeField] FMODUnity.EventReference MovementSoundEvent;
+
+    FMOD.Studio.EventInstance MovementSound;
+
+    // Private variables
+    protected float speed;
+    protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
 
     private void Awake()
     {
@@ -45,8 +76,74 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
     }
 
-    // If switching nodes results in the player clipping into the ground, push them out of the floor
-    private void RemoveFromGround()
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        
+        if (player != null)
+        {
+            if (!MovementSoundEvent.IsNull)
+            {
+                MovementSound = FMODUnity.RuntimeManager.CreateInstance(MovementSoundEvent);
+                FMODUnity.RuntimeManager.AttachInstanceToGameObject(MovementSound, gameObject, player.rb);
+                MovementSound.start();
+            }
+        }
+    }
+
+    protected override void OnDisable()
+    {
+        if (MovementSound.isValid())
+        {
+            MovementSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        }
+        base.OnDisable();     
+    }
+
+    private void Start()
+    {
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+    }
+
+    public void SetSpeed()
+    {
+        if (player.rb != null)
+        {
+            Vector3 speedvec;
+            speedvec = player.rb.linearVelocity;
+            speedvec.y *= 0;
+            speed = speedvec.magnitude;
+        }
+            UpdateSound();
+    }
+
+    public void UpdateSound()
+    {
+        if (MovementSound.isValid())
+        {
+            float isground = IsGrounded ? 1.0f : 0.0f;
+            MovementSound.setParameterByName("Is Grounded", isground);
+            if (speed < 2)
+            {
+                speed = 0;
+            }
+            if (is_moving == 1.0f)
+            {
+                MovementSound.setParameterByName("Player Speed", speed);
+            }
+            else
+            {
+                MovementSound.setParameterByName("Player Speed", 5);
+            }
+
+                MovementSound.setParameterByName("Player Moving", is_moving);
+
+            //Debug.Log("OnGround: " + isground.ToString() + ", Speed: " + speed.ToString() + ", Is Moving:" + is_moving.ToString());
+        }
+    }
+
+    private Bounds GetPlayerBounds()
     {
         Bounds bounds = solid_colliders[0].bounds;
         bounds.center = transform.position;
@@ -54,6 +151,15 @@ public class BasePlayerMovementNode : BasePlayerNode
         {
             bounds.Encapsulate(col.bounds);
         }
+        return bounds;
+    }
+
+    // If switching nodes results in the player clipping into the ground, push them out of the floor
+    private void RemoveFromGround()
+    {
+        UpdateGroundCheck();
+
+        Bounds bounds = GetPlayerBounds();
 
         // Maths might not be fully correct here but it works for now (will re-evaluate this later)
         RaycastHit[] intersect_check = Physics.RaycastAll(bounds.center + new Vector3(0, bounds.size.y / 2, 0), -Vector3.up);
@@ -62,14 +168,16 @@ public class BasePlayerMovementNode : BasePlayerNode
             if (hit.collider == current_ground)
             {
                 player.rb.position += new Vector3(0, hit.distance / 4, 0);
+                player.rb.AddForce(Vector3.up * AttachUpwardsForce, ForceMode.Impulse);
+                break;
             }
         }
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        base.OnNodeActive(pointAttachedTo);
         RemoveFromGround();
+        base.OnNodeActive(pointAttachedTo);
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
@@ -88,19 +196,20 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// </summary>
     public virtual void UpdateGroundCheck()
     {
-        Ray ground_ray = new Ray(player.rb.position, -Vector3.up);
-        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.col.size.x);
+        // Maybe we change this back to vector3.up? Might be buggy? idk
+        Ray ground_ray = new Ray(player.rb.position, -transform.up);
+        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.main_col.size.x);
 
-        is_grounded = false;
+        IsGrounded = false;
         current_ground = null;
         foreach (RaycastHit hit in ground_check)
         {
-            if (hit.rigidbody != player.rb)
+            if (hit.rigidbody != player.rb && hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground"))
             {
-                if (hit.distance <= player.col.size.y)
+                if (hit.distance <= player.main_col.size.y / 2)
                 {
                     current_ground = hit.collider;
-                    is_grounded = true;
+                    IsGrounded = true;
                     break;
                 }
             }
@@ -108,13 +217,122 @@ public class BasePlayerMovementNode : BasePlayerNode
     }
 
     /// <summary>
-    /// Stores a cache of the movement diretion the player was previously moving in a frame before
+    /// Gathers info on the angle of the slope the player is currently on, and rotates the player to that angle accordingly
+    /// </summary>
+    public virtual void UpdateSlopeMovement()
+    {
+        Vector3 new_up = Vector3.up;
+        if (IsGrounded)
+        {
+            // Here, 'SlopeCheckOffset' is used to check for slopes slightly ahead of the player's
+            // box collider(s) for better accuracy
+            Bounds bounds = GetPlayerBounds();
+            float forward_extent = Mathf.Abs(Vector3.Dot(
+                bounds.extents,
+                transform.forward.normalized)) + SlopeCheckOffset;
+            float right_extent = Mathf.Abs(Vector3.Dot(
+                bounds.extents,
+                transform.right.normalized));
+
+            // Check each corner of the player's bounding box for sloped surfaces
+            Vector3[] ray_offsets =
+            {
+                (transform.forward * forward_extent) + (transform.right * right_extent),
+                (transform.forward * forward_extent) - (transform.right * right_extent),
+                -(transform.forward * forward_extent) + (transform.right * right_extent),
+                -(transform.forward * forward_extent) - (transform.right * right_extent),
+                Vector3.zero
+            };
+            RaycastHit[] slope_checks = new RaycastHit[ray_offsets.Length];
+            Vector3[] slope_hit_points = new Vector3[ray_offsets.Length];
+            Vector3[] slope_hit_normals = new Vector3[ray_offsets.Length];
+            Vector3 overall_slope_normal = Vector3.zero;
+
+            for (int i = 0; i < ray_offsets.Length; i++)
+            {
+                Physics.Raycast(
+                    player.rb.position + ray_offsets[i],
+                    -transform.up,
+                    out slope_checks[i],
+                    Mathf.Infinity,
+                    ForegroundLayer);
+
+                slope_hit_points[i] = slope_checks[i].point;
+                slope_hit_normals[i] = slope_checks[i].normal;
+
+                Debug.DrawRay(slope_hit_points[i], slope_hit_normals[i], Color.red);
+
+                overall_slope_normal += slope_hit_normals[i];
+            }
+
+            new_up = overall_slope_normal / ray_offsets.Length;
+        }
+
+        // Rotate the player towards the new "up direction"
+        current_slope_rotation =
+            Quaternion.RotateTowards(
+                transform.rotation,
+                Quaternion.FromToRotation(transform.up, new_up) * transform.rotation,
+                (IsGrounded ? SlopeChangeSpeed : MidairSlopeChangeSpeed) * Time.deltaTime);
+        current_slope_angle = Vector3.Angle(Vector3.up, new_up) * Mathf.Rad2Deg;
+        player.transform.rotation = current_slope_rotation;
+    }
+
+    /// <summary>
+    /// Stores a cache of the movement direction the player was previously moving in a frame before
     /// </summary>
     public virtual void UpdateMoveDirections()
     {
         if (player.user.GameplayInput_Movement != Vector2.zero)
         {
-            prev_move_input = player.user.GameplayInput_Movement;
+            if (is_moving == 0.0f)
+            {
+                MovementSound.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+            }
+            is_moving = 1.0f;
+
+            FMOD.Studio.PLAYBACK_STATE state;
+            MovementSound.getPlaybackState(out state);
+            if (state == FMOD.Studio.PLAYBACK_STATE.STOPPED)
+            {
+                MovementSound.start();
+                FMODUnity.RuntimeManager.AttachInstanceToGameObject(MovementSound, gameObject, player.rb);
+            }
+                prev_move_input = player.user.GameplayInput_Movement;
+        }
+        else
+        {
+            is_moving = 0.0f;
+        }
+    }
+
+    /// <summary>
+    /// Pushes the player away if they collide with any sort of wall
+    /// </summary>
+    public void ForcePlayerAwayFromWall(Collision collision)
+    {
+        int layer = LayerMask.NameToLayer("Foreground");
+        if (collision.gameObject.layer == layer)
+        {
+            RaycastHit[] wall_check = Physics.RaycastAll(
+                player.rb.position,
+                player.transform.forward, 
+                Mathf.Infinity);
+
+            // Iterate through and check for all horizontal surfaces that are probably walls
+            foreach (RaycastHit hit in wall_check)
+            {
+                if (hit.collider == collision.collider)
+                {
+                    if (hit.normal.y <= KnockbackAngleTolerance && hit.normal.y >= -KnockbackAngleTolerance)
+                    {
+                        Debug.Log(hit.normal.y);
+                        Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
+                        player.rb.AddForce(hit.normal.normalized * KnockbackForce, ForceMode.Impulse);
+                        break;
+                    }
+                }
+            }
         }
     }
 
@@ -125,13 +343,13 @@ public class BasePlayerMovementNode : BasePlayerNode
     // ------------------------------------
 
     /// <summary>
-    /// (UNUSED) Applies customisable gravity forces on the player
+    /// Applies customisable gravity forces on the player, on top of the player's default gravity
     /// </summary>
     public virtual void UpdateGravity()
     {
-        if (!is_grounded)
+        if (!IsGrounded && player.rb.useGravity)
         {
-            //player.rb.AddForce(Vector3.up * global_gravity * GravityScale, ForceMode.Acceleration);
+            player.rb.AddForce(Vector3.up * global_gravity * AdditionalGravityScale, ForceMode.Acceleration);
         }
     }
 
@@ -140,4 +358,20 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// </summary>
     /// <param name="input"> Current movement direction </param>
     public virtual void OnMove(Vector2 input) { }
+
+    /// <summary>
+    /// Called whenever the player presses A to perform the ult-move associated with their current movement node
+    /// </summary>
+    /// <param name="input"> Current input state </param>
+    public virtual void OnAction(bool input)
+    {
+        if (input)
+        {
+            ActionEventStart.Invoke();
+        }
+        else
+        {
+            ActionEventEnd.Invoke();
+        }
+    }
 }

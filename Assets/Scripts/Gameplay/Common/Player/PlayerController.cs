@@ -1,3 +1,7 @@
+using System.Collections;
+using System.Collections.Generic;
+using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -8,15 +12,10 @@ public class PlayerController : MonoBehaviour
     // Triggers functions for movement and attack systems attached to the player
     //
     // -----------------------------
-
+    
     [Header("General Player Toggles")]
     public bool IsActive = true;
-
-    [Space(10)]
-    [Header("DEBUG / DEMO FEATURES (Will be removed soon")]
-    public bool IsInCombat;
-    public GameObject CombatCameraTarget;
-    public float CombatRotateSpeed;
+    public bool IsMovementActive = true;
 
     [Space()]
     [Header("REQUIRED")]
@@ -27,23 +26,52 @@ public class PlayerController : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference weldEvent;
 
-    // Component references
+    // Component/child references
     [HideInInspector] public LocalUser user;
-    [HideInInspector] public Transform cam;
+
+    [HideInInspector] public CinemachineBrain cam;
     [HideInInspector] public PlayerHealth health;
-    [HideInInspector] public BoxCollider col;
+
+    [HideInInspector] public BoxCollider main_col;
+    [HideInInspector] public List<Collider> child_cols = new List<Collider>();
     [HideInInspector] public Rigidbody rb;
+
     [HideInInspector] public Animator anim;
+
+    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>(); 
 
     private void Awake()
     {
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
         health = GetComponentInParent<PlayerHealth>();
+        main_col = GetComponent<BoxCollider>();
 
-        col = GetComponent<BoxCollider>();
+        foreach (Collider col in GetComponentsInChildren<Collider>())
+        {
+            if (!col.isTrigger)
+            {
+                child_cols.Add(col);
+            }
+        }
+
         rb = GetComponent<Rigidbody>();
         anim = GetComponentInChildren<Animator>();
+    }
+
+    private void OnFaceButtonPress(int button, bool pressed)
+    {
+        if (IsActive)
+        {
+            if (button == 0)
+            {
+                _nodeManager.OnInputMovementAction(pressed);
+            }
+            else
+            {
+                _nodeManager.OnInputWeapon(button, pressed);
+            }
+        }
     }
 
     private void Update()
@@ -53,6 +81,15 @@ public class PlayerController : MonoBehaviour
         {
             _nodeManager._movement_node.UpdateMoveDirections();
             _nodeManager._movement_node.UpdateGroundCheck();
+            _nodeManager._movement_node.UpdateSlopeMovement();
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (_nodeManager._movement_node != null)
+        {
+            _nodeManager._movement_node.ForcePlayerAwayFromWall(collision);
         }
     }
 
@@ -64,16 +101,25 @@ public class PlayerController : MonoBehaviour
             if (_nodeManager._movement_node != null)
             {
                 _nodeManager._movement_node.UpdateGravity();
-
+                _nodeManager._movement_node.SetSpeed();
                 // Input
-                _nodeManager._movement_node.OnMove(user.GameplayInput_Movement);
+                if (IsMovementActive)
+                {
+                    _nodeManager._movement_node.OnMove(user.GameplayInput_Movement);
+                }
             }
 
             _nodeManager.HandleInputWeapons(user);
         }
     }
 
-    public void AssignCamera(Transform new_camera)
+    // ------------------------------------
+    // 
+    // Reference assignment functions
+    // 
+    // ------------------------------------
+
+    public void AssignCamera(CinemachineBrain new_camera)
     {
         cam = new_camera;
     }
@@ -82,6 +128,12 @@ public class PlayerController : MonoBehaviour
     {
         transform.GetChild(0).GetComponent<MeshRenderer>().sharedMaterial = new_material;
     }
+
+    // ------------------------------------
+    // 
+    // Node switching functions
+    // 
+    // ------------------------------------
 
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
@@ -102,9 +154,102 @@ public class PlayerController : MonoBehaviour
         Debug.LogError("Swap brain node - Not Implemented");
     }
 
-    private void OnFaceButtonPress(int button, bool pressed)
+    // ------------------------------------
+    // 
+    // Misc. utility functions
+    // 
+    // ------------------------------------
+    
+    public void EnableCollision(bool reload_colliders)
     {
-        if (IsActive)
-            _nodeManager.OnInputWeapon(button, pressed);
+        // If nodes on player have changed since Awake, relocate all of the player's colliders again
+        if (reload_colliders)
+        {
+            child_cols.Clear();
+            foreach (Collider col in GetComponentsInChildren<Collider>())
+            {
+                if (!col.isTrigger)
+                {
+                    child_cols.Add(col);
+                }
+            }
+        }
+        
+        if (child_cols.Count > 0)
+        {
+            foreach (Collider col in child_cols)
+            {
+                col.enabled = true;
+            }
+        }
+        rb.useGravity = true;
+    }
+
+    public void DisableCollision()
+    {
+        if (child_cols.Count > 0)
+        {
+            foreach (Collider col in child_cols)
+            {
+                col.enabled = false;
+            }
+        } 
+        rb.useGravity = false;
+    }
+
+    /// <summary>
+    /// Assign a player with a special status effect "state"
+    /// </summary>
+    /// <param name="state_type"> The state object you want to attach to the player. </param>
+    /// <param name="duration"> How long the state affects the player for. Set to 0 to make state remain on the player permanently. </param>
+    public void AssignPlayerState(BasePlayerState state_type, float duration)
+    {
+        // To-do: add bool for being able to add multiple states of the same type
+        if (states.Find(x => x.GetType() == state_type.GetType()) == null)
+        {
+            var new_state = Instantiate(state_type, transform);
+            states.Add(new_state);
+            new_state.Activate();
+
+            if (duration != 0)
+            {
+                StartCoroutine(PlayerStateTimer(state_type, duration));
+            }
+        }
+        else
+        {
+            //Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
+        }
+    }
+
+    private IEnumerator PlayerStateTimer(BasePlayerState tracked_state, float duration)
+    {
+        yield return new WaitForSeconds(duration);
+        RemovePlayerState(tracked_state);
+    }
+
+    /// <summary>
+    /// Manually remove a specific status effect "state" from the player
+    /// </summary>
+    public void RemovePlayerState(BasePlayerState state_type)
+    {
+        BasePlayerState state = states.Find(x => x.GetType() == state_type.GetType());
+        if (state != null)
+        {
+            state.Deactivate();
+            states.Remove(state);
+            Destroy(state.gameObject);
+        }
+    }
+
+    /// <summary>
+    /// Clears the player of all currently-active states
+    /// </summary>
+    public void RemoveAllPlayerStates()
+    {
+        foreach (var state in states)
+        {
+            RemovePlayerState(state);
+        }
     }
 }

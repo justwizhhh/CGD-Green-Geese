@@ -115,9 +115,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsActive: 1
-  IsInCombat: 0
-  CombatCameraTarget: {fileID: 0}
-  CombatRotateSpeed: 25
   _nodeManager: {fileID: 6485382955152939188}
   _owner: 1
   weldEvent:
@@ -130,7 +127,8 @@ MonoBehaviour:
   user: {fileID: 0}
   cam: {fileID: 0}
   health: {fileID: 0}
-  col: {fileID: 0}
+  main_col: {fileID: 0}
+  child_cols: []
   rb: {fileID: 0}
   anim: {fileID: 0}
 --- !u!54 &4210763904875341924
@@ -350,9 +348,35 @@ MonoBehaviour:
       _PersistentArguments: []
   death_event:
     _PersistentCalls:
-    - _Target: {fileID: 459575719426113604}
-      _MemberName: set_parent
+    - _Target: {fileID: 0}
+      _MemberName: VFXUtility, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+        PublicKeyToken=null.CloneVFXInWorldSpace
       _PersistentArguments:
+      - _Type: 13
+        _Int: 0
+        _String: UnityEngine.ParticleSystem, UnityEngine.ParticleSystemModule, Version=0.0.0.0,
+          Culture=neutral, PublicKeyToken=null
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 337214107626374430}
+      - _Type: 14
+        _Int: 0
+        _String: 
+        _X: 7
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
+      - _Type: 9
+        _Int: 0
+        _String: 
+        _X: 0
+        _Y: 0
+        _Z: 0
+        _W: 0
+        _Object: {fileID: 0}
       - _Type: 13
         _Int: 0
         _String: UnityEngine.Transform, UnityEngine.CoreModule, Version=0.0.0.0,
@@ -362,22 +386,6 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 0}
-      _MemberName: UltEventStatics, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
-        PublicKeyToken=null.MoveGameObjectToActiveScene
-      _PersistentArguments:
-      - _Type: 13
-        _Int: 0
-        _String: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
-          Culture=neutral, PublicKeyToken=null
-        _X: 0
-        _Y: 0
-        _Z: 0
-        _W: 0
-        _Object: {fileID: 462107221983561742}
-    - _Target: {fileID: 462107221983561742}
-      _MemberName: SetActive
-      _PersistentArguments:
       - _Type: 1
         _Int: 1
         _String: 
@@ -386,8 +394,17 @@ MonoBehaviour:
         _Z: 0
         _W: 0
         _Object: {fileID: 0}
-    - _Target: {fileID: 337214107626374430}
-      _MemberName: Play
+    - _Target: {fileID: 4573782563872734517}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 1245187826413917324}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 6204141526061300544}
+      _MemberName: Stop
+      _PersistentArguments: []
+    - _Target: {fileID: 2754639270468199541}
+      _MemberName: Stop
       _PersistentArguments: []
   destroy_on_death: 0
   DeathSound:
@@ -561,10 +578,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8864346722775699914}
-  - {fileID: 459575719426113604}
   - {fileID: 8539796597408021910}
   - {fileID: 3093418214785394587}
   - {fileID: 1130306201621237184}
+  - {fileID: 459575719426113604}
   m_Father: {fileID: 7601428662572697932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1213352037996619343
@@ -593,6 +610,7 @@ GameObject:
   - component: {fileID: 8949573702708922774}
   - component: {fileID: 2358582519295491206}
   - component: {fileID: 8247795675993690518}
+  - component: {fileID: 5476399451642384662}
   m_Layer: 0
   m_Name: Renderer
   m_TagString: Untagged
@@ -669,6 +687,28 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!95 &5476399451642384662
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960004415656274987}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: da73cccb4df206140af6e5e88980b4a8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2391994799686149710
 GameObject:
   m_ObjectHideFlags: 0
@@ -827,9 +867,12 @@ MonoBehaviour:
     m_Bits: 128
   attachTime: 0.6782
   fadeTime: 0.76
+  attachDelayTime: 0.3
   weaponPickupUIPrefab: {fileID: 927926267456832590, guid: b69d99e802e1c4f4581b252c28b0acc5, type: 3}
   movementPickupUIPrefab: {fileID: 4845697874553165678, guid: 9d09875de59facd42bce06a6710fcbcb, type: 3}
   bodyUIPrefab: {fileID: 3857412282959248872, guid: 1f580c291674be742a7a7cb07ce1c0f1, type: 3}
+  unequippedNodeColor: {r: 1, g: 1, b: 1, a: 1}
+  equippedNodeColor: {r: 0.5849056, g: 0.5849056, b: 0.5849056, a: 1}
 --- !u!1 &6067732086455209847
 GameObject:
   m_ObjectHideFlags: 0
@@ -902,7 +945,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
       propertyPath: m_Name
-      value: SmallExplosion
+      value: DeathExplosion
       objectReference: {fileID: 0}
     - target: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
       propertyPath: m_IsActive
@@ -996,11 +1039,6 @@ ParticleSystem:
 --- !u!4 &459575719426113604 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4361801158873524, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
-  m_PrefabInstance: {fileID: 463803306866512368}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &462107221983561742 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1828176872806910, guid: 64891a0eb28db934898420d80ca07cb3, type: 3}
   m_PrefabInstance: {fileID: 463803306866512368}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1941206773305868632

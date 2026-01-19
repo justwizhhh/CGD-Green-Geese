@@ -28,6 +28,7 @@ public class DestroyLevelInfo : MonoBehaviour
             var player = players[i];
             player.transform.position = PlayerSpawnPoints[i].position;
             player.transform.rotation = PlayerSpawnPoints[i].rotation;
+            player.AssignCamera(GameplayCameraBrains[i]);
             GameplayCameraTargets.AddMember(player.transform, 1, 1);
         }
 

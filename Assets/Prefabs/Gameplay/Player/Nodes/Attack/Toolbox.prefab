@@ -129,7 +129,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Toolbox
   IsAttacking: 0
+  attackDuration: 3
+  coolDownDuration: 10
   damage_triggers: []
+  main_damage_trigger: {fileID: 0}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
@@ -139,7 +142,6 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
-  coolDownDuration: 3
   DroppablePoolSize: 10
   Droppable: {fileID: 5453060715836301484, guid: 42fdfda420230124488b5bbed59575ad, type: 3}
   DroppableSpawnPosition: {fileID: 4789382722813620390}

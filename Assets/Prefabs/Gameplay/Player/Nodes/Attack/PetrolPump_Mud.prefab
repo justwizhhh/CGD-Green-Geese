@@ -51,7 +51,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Mud Cannon
   IsAttacking: 0
+  attackDuration: 0.5
+  coolDownDuration: 5
   damage_triggers: []
+  main_damage_trigger: {fileID: 0}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
@@ -64,8 +67,6 @@ MonoBehaviour:
   PetrolProjectile: {fileID: 3429012960139378823, guid: 62b18321992ec2e47acbc1943b630be5, type: 3}
   ProjectileSpawnPosition: {fileID: 4710425323770858910}
   ProjectilePoolSize: 3
-  AttackDuration: 0.5
-  CoolDownDuration: 5
 --- !u!95 &7871378204712823780
 Animator:
   serializedVersion: 7

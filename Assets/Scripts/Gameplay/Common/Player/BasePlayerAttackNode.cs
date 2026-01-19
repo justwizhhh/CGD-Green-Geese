@@ -9,9 +9,12 @@ public class BasePlayerAttackNode : BasePlayerNode
     // -----------------------------
 
     public bool IsAttacking = false;
+    public float attackDuration;
+    public float coolDownDuration;
 
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
+    public DamageTrigger main_damage_trigger;
 
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];

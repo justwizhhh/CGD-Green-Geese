@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class Flamethrower : BasePlayerAttackNode
 {
+    [Space(10)]
     public ParticleSystem particles;
     public FlamethrowerTrigger triggerObject;
     public BasePlayerState fireStatePrefab;
@@ -10,8 +11,6 @@ public class Flamethrower : BasePlayerAttackNode
 
     [Space(10)]
     public float attackDelayTime;
-    [SerializeField] private float attackDuration;
-    [SerializeField] private float coolDownDuration;
 
     [Space(10)]
     [SerializeField] Material cooldownMaterial;

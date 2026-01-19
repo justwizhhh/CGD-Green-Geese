@@ -3,12 +3,8 @@ using UnityEngine;
 
 public class PopcornGun : BasePlayerAttackNode
 {
-    [SerializeField] private DamageTrigger damageTrigger;
-    [SerializeField] private float shootKickbackForce;
-
     [Space(10)]
-    [SerializeField] private float attackDuration;
-    [SerializeField] private float coolDownDuration;
+    [SerializeField] private float shootKickbackForce;
 
     [Space(10)]
     [SerializeField] Material cooldownMaterial;
@@ -33,15 +29,15 @@ public class PopcornGun : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        damageTrigger.gameObject.SetActive(true);
-        damageTrigger.canAttack = true;
+        main_damage_trigger.gameObject.SetActive(true);
+        main_damage_trigger.canAttack = true;
         anim.SetTrigger("Shoot");
         player.rb.AddForce(-transform.forward * shootKickbackForce, ForceMode.Impulse);
 
         yield return new WaitForSeconds(attackDuration);
         mesh.material = cooldownMaterial;
-        damageTrigger.canAttack = false;
-        damageTrigger.gameObject.SetActive(false);
+        main_damage_trigger.canAttack = false;
+        main_damage_trigger.gameObject.SetActive(false);
 
         yield return new WaitForSeconds(coolDownDuration);
         mesh.material = material_cache;

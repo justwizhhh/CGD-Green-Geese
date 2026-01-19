@@ -228,8 +228,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Axe
   IsAttacking: 0
+  attackDuration: 0.25
+  coolDownDuration: 1
   damage_triggers:
   - {fileID: 6836036686668577943}
+  main_damage_trigger: {fileID: 6836036686668577943}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 1}
@@ -239,10 +242,7 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 1, w: -0.00000004371139}
   - position_offset: {x: 0, y: 0.28, z: -0.53}
     rotation_offset: {x: 0.49999997, y: -0.49999997, z: -0.49999997, w: -0.49999997}
-  chargeTime: 1.5
-  damageTrigger: {fileID: 6836036686668577943}
-  attackDuration: 0.25
-  coolDownDuration: 1
+  ChargeTime: 1.5
 --- !u!95 &7253674114898154807
 Animator:
   serializedVersion: 7

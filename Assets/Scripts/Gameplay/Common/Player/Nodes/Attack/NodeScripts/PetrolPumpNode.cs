@@ -9,11 +9,6 @@ public class PetrolPumpNode : BasePlayerAttackNode
     public Transform ProjectileSpawnPosition;
     public int ProjectilePoolSize;
 
-    [SerializeField]
-    private float AttackDuration;
-    [SerializeField]
-    private float CoolDownDuration;
-
     private bool is_in_cooldown;
     private List<GameObject> pooled_projectiles = new List<GameObject>();
 
@@ -50,10 +45,10 @@ public class PetrolPumpNode : BasePlayerAttackNode
     {
         anim.SetTrigger("Attack");
         IsAttacking = true;
-        yield return new WaitForSeconds(AttackDuration);
+        yield return new WaitForSeconds(attackDuration);
         IsAttacking = false;
         is_in_cooldown = true;
-        yield return new WaitForSeconds(CoolDownDuration);
+        yield return new WaitForSeconds(coolDownDuration);
         is_in_cooldown = false;
     }
 

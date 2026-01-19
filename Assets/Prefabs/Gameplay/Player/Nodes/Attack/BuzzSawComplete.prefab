@@ -294,8 +294,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Buzzsaw
   IsAttacking: 0
+  attackDuration: 0.1
+  coolDownDuration: 0.05
   damage_triggers:
   - {fileID: 8853130746411588664}
+  main_damage_trigger: {fileID: 8853130746411588664}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
@@ -305,9 +308,6 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
-  ouchyTrigger: {fileID: 8853130746411588664}
-  attackDuration: 0.1
-  coolDownDuration: 0.05
 --- !u!135 &4409597694887869830
 SphereCollider:
   m_ObjectHideFlags: 0

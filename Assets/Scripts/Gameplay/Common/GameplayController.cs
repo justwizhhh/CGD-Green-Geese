@@ -539,7 +539,7 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.IsActive = false;
-            player._nodeManager.RefreshNodes();
+            //player._nodeManager.RefreshNodes();
         }
     }
 

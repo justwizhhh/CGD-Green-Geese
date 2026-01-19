@@ -16,7 +16,6 @@ public class BasePlayerAttackNode : BasePlayerNode
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
 
-    private bool foregroundCollision = true;
     protected AttachNodeManager.AttachPoint attachPoint;
     protected Collider[] colliders;
     protected Animator anim;

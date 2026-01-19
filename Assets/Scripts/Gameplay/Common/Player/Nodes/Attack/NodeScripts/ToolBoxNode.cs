@@ -1,6 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ToolBoxNode : BasePlayerAttackNode
 {
@@ -14,17 +17,27 @@ public class ToolBoxNode : BasePlayerAttackNode
 
     private List<GameObject> PooledDroppables = new List<GameObject>();
 
-    public override void Awake()
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
-        base.Awake();
-        
+        base.OnNodeActive(pointAttachedTo);
+        // Create a new pool of droppables for each scene in the game (separate pools in search/destroy)
+        PoolNewDroppables();
+    }
+
+    private void PoolNewDroppables()
+    {
         //for loop using droppablepoolsize make new droppable and add to array
-        for (int i = 0; i < DroppablePoolSize; i++)
+        PooledDroppables.Clear();
+        if (PooledDroppables.Count == 0)
         {
-            //makes new droppable, instantiates it, sets active to false, then adds to pooled dropopables
-            GameObject new_droppable = Instantiate(Droppable, transform);
-            new_droppable.SetActive(false);
-            PooledDroppables.Add(new_droppable);
+            for (int i = 0; i < DroppablePoolSize; i++)
+            {
+                //makes new droppable, instantiates it, sets active to false, then adds to pooled dropopables
+                GameObject new_droppable = Instantiate(Droppable);
+                SceneManager.MoveGameObjectToScene(new_droppable, GameplayController.instance.GetActiveScene);
+                new_droppable.SetActive(false);
+                PooledDroppables.Add(new_droppable);
+            }
         }
     }
 

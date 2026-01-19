@@ -54,9 +54,11 @@ public class BasePlayerAttackNode : BasePlayerNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         colliders = GetComponentsInChildren<Collider>();
+        int foregroundMask = LayerMask.GetMask("Foreground");
         foreach (Collider col in colliders)
         {
-            col.excludeLayers += LayerMask.GetMask("Foreground") - 1;
+            // These are bitwise operations to make every child collider ignore the "Foreground" layer. No I don't like them either
+            col.excludeLayers |= foregroundMask;
         }
 
         attachPoint = pointAttachedTo;
@@ -73,9 +75,10 @@ public class BasePlayerAttackNode : BasePlayerNode
     {
         if (colliders.Length == 0)
             colliders = GetComponentsInChildren<Collider>();
+        int foregroundMask = LayerMask.GetMask("Foreground");
         foreach (Collider col in colliders)
         {
-            col.excludeLayers -= LayerMask.GetMask("Foreground") - 1;
+            col.excludeLayers &= ~foregroundMask;
         }
 
         foreach (DamageTrigger trigger in damage_triggers)

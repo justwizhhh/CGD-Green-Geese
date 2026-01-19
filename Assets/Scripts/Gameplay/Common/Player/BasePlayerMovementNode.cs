@@ -51,6 +51,7 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     [Space(10)]
     [Header("Action Settings")]
+    public UnityEvent ActionEventAwake = new UnityEvent();
     public UnityEvent ActionEventStart = new UnityEvent();
     public UnityEvent ActionEventEnd = new UnityEvent();
 
@@ -178,6 +179,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     {
         RemoveFromGround();
         base.OnNodeActive(pointAttachedTo);
+        ActionEventAwake?.Invoke();
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

@@ -1,5 +1,6 @@
 using FMODUnity;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerHealth : MonoBehaviour, IAttackReciever
 {
@@ -9,9 +10,12 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public bool CanReceiveKnockback;
     [SerializeField] private float max_health = 100;
 
+    [HideInInspector] public UnityEvent<Owner> m_PlayerAttacked = new UnityEvent<Owner>();
+
     [Space]
 
     [Header("Reaction Parameters")]
+    public float KnockbackResistance;
     [SerializeField] private float knockback_per_velocity = 2;
     [SerializeField] private float invincibility_time = 0.2f;
 
@@ -95,6 +99,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             controller.anim.SetTrigger("Damage");
         }
 
+        m_PlayerAttacked.Invoke(attack.owner);
         damage_event.InvokeSafe(attack.position, attack.direction);
     }
 
@@ -113,13 +118,15 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 // Knockback can be set to either scale based on dealt damage,
                 // or be managed by a separate 'knockback' value inside the 'Attack' struct
                 Vector3 force = Vector3.zero;
+                float knocback_damping = 1 - (KnockbackResistance / 100);
+
                 if (is_damage_dependent)
                 {
-                    force = attack.direction * attack.damage * knockback_per_velocity;
+                    force = attack.direction * (attack.damage * knockback_per_velocity) * knocback_damping;
                 }
                 else
                 {
-                    force = attack.direction * attack.knockback;
+                    force = attack.direction * attack.knockback * knocback_damping;
                 }
                 rb.AddForce(force, ForceMode.Impulse);
             }

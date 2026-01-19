@@ -17,6 +17,8 @@ public class BasePlayerNode : MonoBehaviour
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
 
+    private NodeRigidbodyCache rb_cache;
+
     protected virtual void OnEnable()
     {
         player = GetComponentInParent<PlayerController>();
@@ -53,9 +55,12 @@ public class BasePlayerNode : MonoBehaviour
     /// <param name="pointAttachedTo"> Which part of the player robot this node has been ATTACHED TO </param>
     public virtual void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        player = GetComponentInParent<PlayerController>();
+
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {
+            rb_cache.SetCachedValues(rb);
             Destroy(rb);
         }
 
@@ -90,7 +95,8 @@ public class BasePlayerNode : MonoBehaviour
         }
         else
         {
-            gameObject.AddComponent<Rigidbody>();
+            Rigidbody new_rb = gameObject.AddComponent<Rigidbody>();
+            rb_cache.AssignCachedValuesToRigidbody(new_rb);
         }
     }
 }

@@ -34,11 +34,8 @@ public class MovementAction_Stun : BaseMovementAction
         {
             GetPlayerRefs();
 
-            if (stun_collider == null)
-            {
-                stun_collider = GetComponent<Collider>();
-                mesh = GetComponent<MeshRenderer>();
-            }
+            stun_collider = GetComponent<Collider>();
+            mesh = GetComponent<MeshRenderer>();
             stun_collider.enabled = true;
             mesh.enabled = true;
 

@@ -88,17 +88,22 @@ MonoBehaviour:
   MaxMoveSpeed: 750
   DecelerationTime: 0.001
   MidairMoveForce: 0
-  KnockbackForce: 0
-  KnockbackAngleTolerance: 0
+  KnockbackForce: 10
+  KnockbackAngleTolerance: 0.25
   AttachUpwardsForce: 5
   TurnSpeed: 35
   MaxTurnSpeed: 5
   TurningStopTime: 1
   MidairTurnSpeed: 0
-  SlopeChangeSpeed: 0
-  SlopeCheckOffset: 0
+  SlopeChangeSpeed: 250
+  MidairSlopeChangeSpeed: 35
+  SlopeCheckOffset: 0.25
   AdditionalGravityScale: 0
-  ActionEvent:
+  IsGrounded: 0
+  ActionEventStart:
+    m_PersistentCalls:
+      m_Calls: []
+  ActionEventEnd:
     m_PersistentCalls:
       m_Calls: []
   MovementSoundEvent:
@@ -139,7 +144,7 @@ Rigidbody:
   m_GameObject: {fileID: 6660941621208847575}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -155,7 +160,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 0
+  m_Constraints: 80
   m_CollisionDetection: 0
 --- !u!1 &7252478869999515729
 GameObject:

@@ -131,6 +131,7 @@ public class AttachNodeManager : MonoBehaviour
         {
             _attachedNodes.Add(point, node);
             node.transform.position = part.position;
+            node.OnNodeActive(point);
         }
     }
 
@@ -233,19 +234,26 @@ public class AttachNodeManager : MonoBehaviour
 
     public void OnInputMovementAction(bool value)
     {
-        if (_movement_node != null)
+        // Make sure the player is not triggering any movement action if they're trying to attach a new node
+        if (!movementUI.gameObject.activeInHierarchy)
         {
-            _movement_node.OnAction(value);
+            if (_movement_node != null)
+            {
+                _movement_node.OnAction(value);
+            }
         }
     }
 
     public void OnInputWeapon(int button, bool value)
     {
-        if (GetWeaponNodes(button) != null)
+        if (!weaponUI.gameObject.activeInHierarchy)
         {
-            if (button != delayedButton)
+            if (GetWeaponNodes(button) != null)
             {
-                GetWeaponNodes(button).OnAttack(value);
+                if (button != delayedButton)
+                {
+                    GetWeaponNodes(button).OnAttack(value);
+                }
             }
         }
     }

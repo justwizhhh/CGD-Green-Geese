@@ -56,19 +56,26 @@ public class BasePlayerAttackNode : BasePlayerNode
         colliders = GetComponentsInChildren<Collider>();
         foreach (Collider col in colliders)
         {
-            col.excludeLayers += LayerMask.GetMask("Foreground");
+            col.excludeLayers += LayerMask.GetMask("Foreground") - 1;
         }
 
         attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);
+
+        RefreshTriggers();
+        foreach (DamageTrigger trigger in damage_triggers)
+        {
+            trigger._Owner = player._owner;
+        }
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
-        colliders = GetComponentsInChildren<Collider>();
+        if (colliders.Length == 0)
+            colliders = GetComponentsInChildren<Collider>();
         foreach (Collider col in colliders)
         {
-            col.excludeLayers -= LayerMask.GetMask("Foreground");
+            col.excludeLayers -= LayerMask.GetMask("Foreground") - 1;
         }
 
         foreach (DamageTrigger trigger in damage_triggers)

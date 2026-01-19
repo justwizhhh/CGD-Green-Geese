@@ -30,10 +30,13 @@ public class MovementAction_ChargeDash : BaseMovementAction
     {
         GetPlayerRefs();
         
-        max_speed_cache = movement_node.MaxMoveSpeed;
-        movement_node.MaxMoveSpeed = CappedMaxSpeed;
+        if (movement_node.IsGrounded)
+        {
+            max_speed_cache = movement_node.MaxMoveSpeed;
+            movement_node.MaxMoveSpeed = CappedMaxSpeed;
 
-        is_holding_input = true;
+            is_holding_input = true;
+        }
     }
 
     public void EndCharge()

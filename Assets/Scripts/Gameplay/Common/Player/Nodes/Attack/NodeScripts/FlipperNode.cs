@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class FlipperNode : BasePlayerAttackNode
 {
-    private bool is_on_cooldown = false;
-
     [SerializeField]
     private DamageTrigger ouchyTrigger;
 
@@ -13,18 +11,6 @@ public class FlipperNode : BasePlayerAttackNode
 
     [SerializeField]
     private float attackDelay;
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public override void OnAttack(bool input)
     {

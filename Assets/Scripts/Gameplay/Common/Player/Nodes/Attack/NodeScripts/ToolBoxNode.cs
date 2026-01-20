@@ -34,7 +34,14 @@ public class ToolBoxNode : BasePlayerAttackNode
             {
                 //makes new droppable, instantiates it, sets active to false, then adds to pooled dropopables
                 GameObject new_droppable = Instantiate(Droppable);
-                SceneManager.MoveGameObjectToScene(new_droppable, GameplayController.instance.GetActiveScene);
+                if (GameplayController.instance != null)
+                {
+                    SceneManager.MoveGameObjectToScene(new_droppable, GameplayController.instance.GetActiveScene);
+                }
+                else
+                {
+                    SceneManager.MoveGameObjectToScene(new_droppable, SceneManager.GetActiveScene());
+                }
                 new_droppable.SetActive(false);
                 PooledDroppables.Add(new_droppable);
             }

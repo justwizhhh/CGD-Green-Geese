@@ -18,6 +18,10 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public float knockback;
     public float minKnockback = 0;
 
+
+    [Range(0,90), Tooltip("Degree the knockback is applied at, 90 is purely vertcial, 0 is purely horizontal")]
+    public int integerRange;
+
     [Space]
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference impactEvent;

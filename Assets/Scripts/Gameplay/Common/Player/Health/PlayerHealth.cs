@@ -144,7 +144,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         var meshes = GetComponentsInChildren<MeshRenderer>(true);
         foreach (var mesh in meshes)
         {
-            mesh.enabled = true;
+            if (mesh.GetComponentInParent<BaseMovementAction>() == null)
+                mesh.enabled = true;
         }
     }
 

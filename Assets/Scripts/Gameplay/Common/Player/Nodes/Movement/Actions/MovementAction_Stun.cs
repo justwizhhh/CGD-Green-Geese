@@ -47,13 +47,13 @@ public class MovementAction_Stun : BaseMovementAction
     {
         if (!is_on_cooldown)
         {
-            stun_collider.enabled = true;
-            mesh.enabled = true;
-
             if (IsInputDisabled)
             {
                 player.IsMovementActive = false;
             }
+
+            stun_collider.enabled = true;
+            mesh.enabled = true;
 
             StopAllCoroutines();
             StartCoroutine(StunTimer());

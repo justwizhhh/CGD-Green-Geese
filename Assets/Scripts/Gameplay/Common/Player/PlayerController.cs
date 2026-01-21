@@ -148,12 +148,6 @@ public class PlayerController : MonoBehaviour
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
-    public void SwitchBrainNode(BasePlayerBrainNode new_node)
-    {
-        //Not implemented
-        Debug.LogError("Swap brain node - Not Implemented");
-    }
-
     // ------------------------------------
     // 
     // Misc. utility functions

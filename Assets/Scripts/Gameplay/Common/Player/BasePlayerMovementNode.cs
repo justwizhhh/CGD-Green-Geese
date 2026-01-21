@@ -181,8 +181,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         RemoveFromGround();
-        if (ActionEventAwake != null)
-            ActionEventAwake.Invoke();
+        ActionEventAwake.Invoke();
 
         base.OnNodeActive(pointAttachedTo);
     }

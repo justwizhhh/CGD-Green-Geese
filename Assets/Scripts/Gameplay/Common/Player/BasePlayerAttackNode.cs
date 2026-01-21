@@ -30,7 +30,13 @@ public class BasePlayerAttackNode : BasePlayerNode
             anim = GetComponent<Animator>();
     }
 
-    public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        RefreshTriggers();
+    }
+
+    public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point)
     {
         return internalNodeOffsets[(int)point];
     }
@@ -39,12 +45,6 @@ public class BasePlayerAttackNode : BasePlayerNode
         internalNodeOffsets[(int)point] = data;
     }
 
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-        RefreshTriggers();
-    }
-    
     public void AssignOwner(Owner owner) 
     {
         ITeamReciever[] teams = GetComponentsInChildren<ITeamReciever>();

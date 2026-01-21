@@ -11,8 +11,8 @@ public class BasePlayerNode : MonoBehaviour
     // -----------------------------
 
     public string NodeName;
-    [Space(10)]
 
+    [Space(10)]
     //public DescriptionData nodeData;
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;

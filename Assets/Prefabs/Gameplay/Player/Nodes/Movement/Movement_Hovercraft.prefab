@@ -88,8 +88,9 @@ MonoBehaviour:
   MaxMoveSpeed: 750
   DecelerationTime: 0.001
   MidairMoveForce: 0
-  KnockbackForce: 10
-  KnockbackAngleTolerance: 0.25
+  PlayerKnockbackForce: 5
+  WallKnockbackForce: 10
+  WallKnockbackAngleTolerance: 0.25
   AttachUpwardsForce: 5
   TurnSpeed: 35
   MaxTurnSpeed: 5
@@ -100,6 +101,9 @@ MonoBehaviour:
   SlopeCheckOffset: 0.25
   AdditionalGravityScale: 0
   IsGrounded: 0
+  ActionEventAwake:
+    m_PersistentCalls:
+      m_Calls: []
   ActionEventStart:
     m_PersistentCalls:
       m_Calls: []

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -11,8 +12,11 @@ public class GameplayAnimator : MonoBehaviour
     private List<SceneTransitionMagnet> outro_magnets = new List<SceneTransitionMagnet>();
     private GameplayController gameplay;
 
-    private void Start()
+    private IEnumerator Start()
     {
+        while (GameplayController.instance == null)
+            yield return null;
+
         gameplay = GameplayController.instance;
 
         if (gameplay != null)

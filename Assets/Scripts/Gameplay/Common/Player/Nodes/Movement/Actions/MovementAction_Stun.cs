@@ -32,7 +32,13 @@ public class MovementAction_Stun : BaseMovementAction
     {
         base.SetUp();
 
+        StopAllCoroutines();
+        stun_collider = GetComponent<Collider>();
+        mesh = GetComponent<MeshRenderer>();
+
         is_attack_active = false;
+        is_on_cooldown = false;
+
         stun_collider.enabled = false;
         mesh.enabled = false;
     }
@@ -41,10 +47,6 @@ public class MovementAction_Stun : BaseMovementAction
     {
         if (!is_on_cooldown)
         {
-            GetPlayerRefs();
-
-            stun_collider = GetComponent<Collider>();
-            mesh = GetComponent<MeshRenderer>();
             stun_collider.enabled = true;
             mesh.enabled = true;
 

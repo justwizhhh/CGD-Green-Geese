@@ -17,8 +17,11 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float MaxMoveSpeed;
     public float DecelerationTime = 1;
     public float MidairMoveForce;
-    public float KnockbackForce;
-    public float KnockbackAngleTolerance;
+
+    [Space(10)]
+    public float PlayerKnockbackForce;
+    public float WallKnockbackForce;
+    public float WallKnockbackAngleTolerance;
     public float AttachUpwardsForce;
 
     [Space(10)]
@@ -178,8 +181,10 @@ public class BasePlayerMovementNode : BasePlayerNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         RemoveFromGround();
+        if (ActionEventAwake != null)
+            ActionEventAwake.Invoke();
+
         base.OnNodeActive(pointAttachedTo);
-        ActionEventAwake?.Invoke();
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
@@ -311,27 +316,42 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// <summary>
     /// Pushes the player away if they collide with any sort of wall
     /// </summary>
-    public void ForcePlayerAwayFromWall(Collision collision)
+    public void ForcePlayerAwayFromObject(Collision collision)
     {
-        int layer = LayerMask.NameToLayer("Foreground");
-        if (collision.gameObject.layer == layer)
+        // Apply knockback if you run into another player
+        if (collision.gameObject.CompareTag("Player"))
         {
-            RaycastHit[] wall_check = Physics.RaycastAll(
-                player.rb.position,
-                player.transform.forward, 
-                Mathf.Infinity);
-
-            // Iterate through and check for all horizontal surfaces that are probably walls
-            foreach (RaycastHit hit in wall_check)
+            Rigidbody other_player = collision.gameObject.GetComponent<Rigidbody>();
+            if (other_player.linearVelocity.sqrMagnitude < player.rb.linearVelocity.sqrMagnitude)
             {
-                if (hit.collider == collision.collider)
+                Vector3 knockback_dir = player.rb.position - other_player.position;
+                knockback_dir = new Vector3(knockback_dir.x, 0, knockback_dir.z);
+
+                player.rb.AddForce(knockback_dir * PlayerKnockbackForce, ForceMode.Impulse);
+            }
+        }
+        else
+        {
+            // Otherwise, apply knockback based on a wall surface collision
+            int layer = LayerMask.NameToLayer("Foreground");
+            if (collision.gameObject.layer == layer)
+            {
+                RaycastHit[] wall_check = Physics.RaycastAll(
+                    player.rb.position,
+                    player.transform.forward,
+                    Mathf.Infinity);
+
+                // Iterate through and check for all horizontal surfaces that are probably walls
+                foreach (RaycastHit hit in wall_check)
                 {
-                    if (hit.normal.y <= KnockbackAngleTolerance && hit.normal.y >= -KnockbackAngleTolerance)
+                    if (hit.collider == collision.collider)
                     {
-                        Debug.Log(hit.normal.y);
-                        Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
-                        player.rb.AddForce(hit.normal.normalized * KnockbackForce, ForceMode.Impulse);
-                        break;
+                        if (hit.normal.y <= WallKnockbackAngleTolerance && hit.normal.y >= -WallKnockbackAngleTolerance)
+                        {
+                            Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
+                            player.rb.AddForce(knockback_dir * WallKnockbackForce, ForceMode.Impulse);
+                            break;
+                        }
                     }
                 }
             }

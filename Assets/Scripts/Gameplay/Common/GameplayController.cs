@@ -526,8 +526,8 @@ public class GameplayController : MonoBehaviour
         {
             player.IsActive = true;
             player.IsMovementActive = true;
-            player._nodeManager.RefreshNodes();
             player.EnableCollision(true);
+            player._nodeManager.RefreshNodes();
             player.health.enabled = true;
             player.health.ResetHealth();
         }
@@ -539,7 +539,8 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.IsActive = false;
-            //player._nodeManager.RefreshNodes();
+            player.IsMovementActive = false;
+            player._nodeManager.RefreshNodes();
         }
     }
 

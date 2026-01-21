@@ -89,7 +89,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_nodeManager._movement_node != null)
         {
-            _nodeManager._movement_node.ForcePlayerAwayFromWall(collision);
+            _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
         }
     }
 

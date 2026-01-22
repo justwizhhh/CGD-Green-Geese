@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8500812414667283772}
   - component: {fileID: 7766997233657403872}
   - component: {fileID: 1820326622898628546}
-  - component: {fileID: 7040519251307659131}
+  - component: {fileID: 5575359201409311060}
   m_Layer: 7
   m_Name: Wheel
   m_TagString: Untagged
@@ -88,8 +88,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &7040519251307659131
-CapsuleCollider:
+--- !u!65 &5575359201409311060
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -106,11 +106,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  serializedVersion: 3
+  m_Size: {x: 1.0000001, y: 2.5, z: 1.0000007}
+  m_Center: {x: 0.000000059604645, y: 0.0000038146973, z: -0.0000005662442}
 --- !u!1 &2952183632191150394
 GameObject:
   m_ObjectHideFlags: 0
@@ -215,7 +213,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Airbag
   IsAttacking: 0
+  attackDuration: 1
+  coolDownDuration: 2.5
   damage_triggers: []
+  main_damage_trigger: {fileID: 0}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
@@ -225,8 +226,6 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0, w: 1}
   - position_offset: {x: 0, y: 0, z: 0.41}
     rotation_offset: {x: 0, y: 0, z: 0, w: 1}
-  attackDuration: 1
-  coolDownDuration: 2.5
   knockbackArea: {fileID: 7445635732030033145}
   burstDuration: 0.5
   poppedDuration: 2
@@ -326,8 +325,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   canAttack: 0
+  hitMinDistance: 0
+  hitMaxDistance: 0
   damage: 0
+  minDamage: 0
   knockback: 65
+  minKnockback: 0
   impactEvent:
     Guid:
       Data1: -1567531854
@@ -444,8 +447,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 1.54, z: 2.4}
-  m_Center: {x: 0, y: 0, z: -0.78}
+  m_Size: {x: 1, y: 1.54, z: 3.62}
+  m_Center: {x: 0, y: 0, z: -0.62}
 --- !u!114 &2176616298811453732
 MonoBehaviour:
   m_ObjectHideFlags: 0

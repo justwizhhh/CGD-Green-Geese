@@ -4,16 +4,10 @@ using Unity.VisualScripting;
 
 public class ShieldNode : BasePlayerAttackNode
 {
-    [SerializeField]
-    private float attackDuration;
-    [SerializeField]
-    private float coolDownDuration;
-    [SerializeField]
-    private DamageTrigger knockbackArea;
-    [SerializeField]
-    private float burstDuration;
-    [SerializeField]
-    private float poppedDuration;
+    [Space(10)]
+    [SerializeField] private DamageTrigger knockbackArea;
+    [SerializeField] private float burstDuration;
+    [SerializeField] private float poppedDuration;
 
     public bool IsPopped = false;
 

@@ -1,16 +1,11 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ToolBoxNode : BasePlayerAttackNode
 {
-    [SerializeField]
-    private float coolDownDuration;
-    
-    [SerializeField]
+    [Space(10)]
     public int DroppablePoolSize;
     public GameObject Droppable;
     public Transform DroppableSpawnPosition;
@@ -34,14 +29,8 @@ public class ToolBoxNode : BasePlayerAttackNode
             {
                 //makes new droppable, instantiates it, sets active to false, then adds to pooled dropopables
                 GameObject new_droppable = Instantiate(Droppable);
-                if (GameplayController.instance != null)
-                {
-                    SceneManager.MoveGameObjectToScene(new_droppable, GameplayController.instance.GetActiveScene);
-                }
-                else
-                {
-                    SceneManager.MoveGameObjectToScene(new_droppable, SceneManager.GetActiveScene());
-                }
+                // To-do: add support for debug gameplay controller
+                SceneManager.MoveGameObjectToScene(new_droppable, GameplayController.instance.GetActiveScene);
                 new_droppable.SetActive(false);
                 PooledDroppables.Add(new_droppable);
             }

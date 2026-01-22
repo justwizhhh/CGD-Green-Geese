@@ -9,9 +9,12 @@ public class BasePlayerAttackNode : BasePlayerNode
     // -----------------------------
 
     public bool IsAttacking = false;
+    public float attackDuration;
+    public float coolDownDuration;
 
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
+    public DamageTrigger main_damage_trigger;
 
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
@@ -27,7 +30,13 @@ public class BasePlayerAttackNode : BasePlayerNode
             anim = GetComponent<Animator>();
     }
 
-    public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        RefreshTriggers();
+    }
+
+    public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point)
     {
         return internalNodeOffsets[(int)point];
     }
@@ -36,12 +45,6 @@ public class BasePlayerAttackNode : BasePlayerNode
         internalNodeOffsets[(int)point] = data;
     }
 
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-        RefreshTriggers();
-    }
-    
     public void AssignOwner(Owner owner) 
     {
         ITeamReciever[] teams = GetComponentsInChildren<ITeamReciever>();

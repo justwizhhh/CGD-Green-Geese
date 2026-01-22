@@ -137,7 +137,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Oil Pump
   IsAttacking: 0
+  attackDuration: 0.5
+  coolDownDuration: 5
   damage_triggers: []
+  main_damage_trigger: {fileID: 0}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
@@ -150,8 +153,6 @@ MonoBehaviour:
   PetrolProjectile: {fileID: 6950208937164659960, guid: ac600e81a1a33424fa10aa14553c8ed2, type: 3}
   ProjectileSpawnPosition: {fileID: 6378825613266985900}
   ProjectilePoolSize: 3
-  AttackDuration: 0.5
-  CoolDownDuration: 5
 --- !u!95 &5719449949525607212
 Animator:
   serializedVersion: 7

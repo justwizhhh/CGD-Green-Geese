@@ -89,7 +89,19 @@ public class PlayerController : MonoBehaviour
     {
         if (_nodeManager._movement_node != null)
         {
-            _nodeManager._movement_node.ForcePlayerAwayFromWall(collision);
+            // If colliding with the player, make sure this collision only happens with the player's body
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                if (collision.gameObject.GetComponent<PlayerController>() != null 
+                    && collision.contactCount <= 1)
+                {
+                    _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+                }
+            }
+            else
+            {
+                _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+            }
         }
     }
 
@@ -146,12 +158,6 @@ public class PlayerController : MonoBehaviour
     {
         _nodeManager.SwitchAttackNode(new_node, number);
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
-    }
-
-    public void SwitchBrainNode(BasePlayerBrainNode new_node)
-    {
-        //Not implemented
-        Debug.LogError("Swap brain node - Not Implemented");
     }
 
     // ------------------------------------

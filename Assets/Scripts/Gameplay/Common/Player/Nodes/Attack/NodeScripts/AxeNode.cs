@@ -4,15 +4,8 @@ using UnityEngine.UI;
 
 public class AxeNode : BasePlayerAttackNode
 {
-    [SerializeField] private float chargeTime;
-
-    [SerializeField]
-    private DamageTrigger damageTrigger;
-
-    [SerializeField]
-    private float attackDuration;
-    [SerializeField]
-    private float coolDownDuration;
+    [Space(10)]
+    public float ChargeTime;
 
     private bool charge_activated;
     private float current_charge_timer;
@@ -81,7 +74,7 @@ public class AxeNode : BasePlayerAttackNode
     {
         if (!charge_activated)
         {
-            if (current_charge_timer >= chargeTime)
+            if (current_charge_timer >= ChargeTime)
             {
                 StartCoroutine("AttackAction");
                 charge_activated = false;
@@ -113,7 +106,7 @@ public class AxeNode : BasePlayerAttackNode
                 Mathf.Lerp(
                 0,
                 ui_arrow_size.height,
-                current_charge_timer / chargeTime));
+                current_charge_timer / ChargeTime));
         }
         else
         {
@@ -126,9 +119,9 @@ public class AxeNode : BasePlayerAttackNode
         // Swing either left or right
         anim.SetTrigger("EndSwing");
         IsAttacking = true;
-        damageTrigger.canAttack = true;
+        main_damage_trigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
-        damageTrigger.canAttack = false;
+        main_damage_trigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
     }

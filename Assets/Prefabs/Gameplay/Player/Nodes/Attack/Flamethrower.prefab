@@ -120,7 +120,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0.75
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -173,7 +173,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 8
+      scalar: 12
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -9995,8 +9995,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Flamethrower
   IsAttacking: 0
+  attackDuration: 5
+  coolDownDuration: 5
   damage_triggers:
   - {fileID: 5035895252811098014}
+  main_damage_trigger: {fileID: 5035895252811098014}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
@@ -10011,8 +10014,6 @@ MonoBehaviour:
   fireStatePrefab: {fileID: 2694515698417807087, guid: 7be81aaa08f65c44d92c302aa9d0fc5a, type: 3}
   fireStateDuration: 5
   attackDelayTime: 0.2
-  attackDuration: 5
-  coolDownDuration: 5
   cooldownMaterial: {fileID: 2100000, guid: 4084a843b9ef6af45a63b7163f9fbefb, type: 2}
 --- !u!54 &6190988397610922897
 Rigidbody:

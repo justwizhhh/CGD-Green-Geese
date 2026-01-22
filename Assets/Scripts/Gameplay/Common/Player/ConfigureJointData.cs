@@ -34,6 +34,8 @@ public class BasicJointDrive
     public BasicJointDrive() 
     {
         maximumForce = Mathf.Infinity;
+        positionSpring = 2400;
+        positionDamper = 300;
     }
 
     public JointDrive ToJointDrive() 

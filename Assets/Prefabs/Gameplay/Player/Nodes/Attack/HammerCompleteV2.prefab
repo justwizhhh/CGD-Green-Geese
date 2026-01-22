@@ -187,12 +187,14 @@ MonoBehaviour:
     AngularXMotion: 2
     AngularYMotion: 2
     AngularZMotion: 2
+    XYZLimit: 0
+    angularXYZLimit: 0
     XYZDrive:
       positionSpring: 0
       positionDamper: 0
       maximumForce: 0
     rotationalDrive:
-      positionSpring: 2400
+      positionSpring: 24000
       positionDamper: 300
       maximumForce: 3.402823e+38
   rb: {fileID: 0}

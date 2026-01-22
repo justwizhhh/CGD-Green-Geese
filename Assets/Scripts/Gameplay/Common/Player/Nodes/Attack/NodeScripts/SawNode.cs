@@ -13,7 +13,13 @@ public class SawNode : BasePlayerAttackNode
     [SerializeField]
     private float coolDownDuration;
 
-    //move to base class
+    [SerializeField]
+    private ConfigurableJoint physicsBlade;
+
+    [SerializeField]
+    private Vector3 bladeTargetRotVelocity;
+
+    
     public override void OnAttack(bool input)
     {
         //Add functionality for Weapon here
@@ -28,9 +34,7 @@ public class SawNode : BasePlayerAttackNode
         anim.SetInteger("AttackSide", Side);
         anim.SetTrigger("Attack");
         IsAttacking = true;
-        ouchyTrigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
-        ouchyTrigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
     }
@@ -50,6 +54,8 @@ public class SawNode : BasePlayerAttackNode
     {
         base.OnNodeActive(pointAttachedTo);
 
+        physicsBlade.targetAngularVelocity = bladeTargetRotVelocity;
+
         anim.enabled = true;
         // Start with an attack straight away upon being attached
         switch (pointAttachedTo)
@@ -65,13 +71,11 @@ public class SawNode : BasePlayerAttackNode
                 break;
         }
         anim.SetInteger("AttackSide", Side);
-
-        ColliderToggle(false);
     }
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeDetatch(pointAttachedTo);
         anim.enabled = false;
-        ColliderToggle(true);
+        physicsBlade.targetAngularVelocity = Vector3.zero;
     }
 }

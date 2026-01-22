@@ -20,6 +20,7 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     [Space(10)]
     public float PlayerKnockbackForce;
+    public float PlayerKnockbackDamping;
     public float WallKnockbackForce;
     public float WallKnockbackAngleTolerance;
     public float AttachUpwardsForce;
@@ -321,13 +322,13 @@ public class BasePlayerMovementNode : BasePlayerNode
         if (collision.gameObject.CompareTag("Player"))
         {
             Rigidbody other_player = collision.gameObject.GetComponent<Rigidbody>();
-            if (other_player.linearVelocity.sqrMagnitude < player.rb.linearVelocity.sqrMagnitude)
-            {
-                Vector3 knockback_dir = player.rb.position - other_player.position;
-                knockback_dir = new Vector3(knockback_dir.x, 0, knockback_dir.z);
+            Vector3 knockback_dir = player.rb.position - other_player.position;
+            knockback_dir = new Vector3(knockback_dir.x, 0, knockback_dir.z);
 
-                player.rb.AddForce(knockback_dir * PlayerKnockbackForce, ForceMode.Impulse);
-            }
+            player.rb.AddForce(
+                knockback_dir * (PlayerKnockbackForce 
+                    * (player.rb.linearVelocity.sqrMagnitude * PlayerKnockbackDamping)), 
+                ForceMode.Impulse);
         }
         else
         {

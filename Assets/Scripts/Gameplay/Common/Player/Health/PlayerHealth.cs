@@ -128,7 +128,16 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 {
                     force = attack.direction * attack.knockback * knocback_damping;
                 }
-                rb.AddForce(force, ForceMode.Impulse);
+
+                // Don't force the opponent player downwards if you're already on the ground 
+                if (controller._nodeManager._movement_node.IsGrounded)
+                {
+                    rb.AddForce(new Vector3(force.x, 0, force.z), ForceMode.Impulse);
+                }
+                else
+                {
+                    rb.AddForce(force, ForceMode.Impulse);
+                }
             }
         }
 

@@ -16,12 +16,12 @@ public class Tredmill : MonoBehaviour
 
     //Force to throw object
     public Material material;
+
     [HideInInspector] public int SpeedIndex = 0;
-    [HideInInspector] public string[] Speed = new string[] { "Fast", "Medium", "Slow" };
+
     [HideInInspector] public int forceAmount;
 
     [HideInInspector] public int DirectionIndex = 0;
-    [HideInInspector] public string[] Direction = new string[] { "North", "East", "South", "West" };
 
     //
     //Private variables
@@ -32,6 +32,7 @@ public class Tredmill : MonoBehaviour
     //is this activated or not?
     private bool activated = true;
     private Vector3 matOffset;
+    private Vector3 offsetAdd = new Vector3(0,0,0);
     private float trednum = 2.4f;
     private float tredSpeed = 0.01f;
     
@@ -50,6 +51,7 @@ public class Tredmill : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        InvokeRepeating("MoveTredmill", 0, tredSpeed);
         if (SpeedIndex == 0)
         {
             tredSpeed = 0.005f;
@@ -66,13 +68,36 @@ public class Tredmill : MonoBehaviour
             forceAmount = 25;
         }
 
+        if (DirectionIndex == 0)
+        {
+            transform.eulerAngles = new Vector3(0,0,0);
+            material.SetInt("_Rotation", 0);
+            offsetAdd = new Vector3(0, 0, 0.1f);
+        }
+        else if (DirectionIndex == 1)
+        {
+            transform.eulerAngles = new Vector3(0, 90, 0);
+            material.SetInt("_Rotation", 90);
+            offsetAdd = new Vector3(-0.1f, 0, 0);
+        }
+        else if (DirectionIndex == 2)
+        {
+            transform.eulerAngles = new Vector3(0, 180, 0);
+            material.SetInt("_Rotation",180 );
+            offsetAdd = new Vector3(0, 0, -0.1f);
+        }
+        else if (DirectionIndex == 3)
+        {
+            transform.eulerAngles = new Vector3(0, 270, 0);
+            material.SetInt("_Rotation", 270);
+            offsetAdd = new Vector3(0.1f, 0, 0);
+        }
+
         //if onTimer is set to true, then calls TurnOnOff function every (repeatRate) seconds
         if (TurnsOnOff)
         {
             InvokeRepeating("TurnOnOff", 0, repeatRate);
         }
-
-        InvokeRepeating("MoveTredmill", 0, tredSpeed);
     }
 
     // Update is called once per frame
@@ -99,12 +124,14 @@ public class Tredmill : MonoBehaviour
     {
         if (activated)
         {
-            matOffset = new Vector3(matOffset.x, matOffset.y, Mathf.Clamp(matOffset.z + 0.1f,0 ,trednum));
-            if (matOffset.z == trednum)
+            matOffset = matOffset + offsetAdd;
+            
+            if (matOffset.z > trednum || matOffset.x > trednum || matOffset.z < trednum*-1 || matOffset.x < trednum*-1)
             {
                 matOffset = new Vector3(0, 0, 0);
             }
-            material.SetVector("_AnimationOffset", new Vector3(matOffset.x, matOffset.y, matOffset.z));
+
+            material.SetVector("_AnimationOffset", matOffset);
         }
     }
 

@@ -6,6 +6,10 @@ public class JumpPadEditor : Editor
 {
     Tredmill tredmill;
 
+    private string[] Speed = new string[] { "Fast", "Medium", "Slow" };
+
+    private string[] Direction = new string[] { "North", "East", "South", "West" };
+
     SerializedProperty m_TurnsOnOff;
     SerializedProperty m_repeatRate;
 
@@ -20,10 +24,10 @@ public class JumpPadEditor : Editor
 
     public override void OnInspectorGUI()
     {
-        EditorGUI.BeginChangeCheck();
-        GUIContent SpeedDropDown = new GUIContent("Speed");
-        tredmill.SpeedIndex = EditorGUILayout.Popup(SpeedDropDown, tredmill.SpeedIndex, tredmill.Speed);
-        EditorGUI.EndChangeCheck();
+        tredmill.SpeedIndex = EditorGUILayout.Popup("Speed", tredmill.SpeedIndex, Speed);
+
+        tredmill.DirectionIndex = EditorGUILayout.Popup("Direction", tredmill.DirectionIndex, Direction);
+
 
         base.OnInspectorGUI();
 

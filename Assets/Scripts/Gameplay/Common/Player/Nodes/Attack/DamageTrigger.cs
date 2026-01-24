@@ -7,6 +7,9 @@ using static Unity.Burst.Intrinsics.X86.Avx;
 [RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever
 {
+    //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
+    public bool OnStay = false;
+
     public bool canAttack = false;
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
 
@@ -26,9 +29,6 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     //do once bool so the popcorn gun only goes off once if using onStay
     public bool doOnce = true;
-
-    //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
-    public bool OnStay = false;
 
     private Collider thisCollider; // for Editor stuff
     private Owner currentTeam;
@@ -74,7 +74,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
         if (OnStay && doOnce && canAttack)
         {
             //Call Attack function
-            AttackFunction(other, true);
+            AttackFunction(other, false);
         }
         //In the weapon after the cool downs doOnce should be reset to True
         //PLEASE DONT FORGET THIS

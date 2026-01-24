@@ -6,12 +6,6 @@ public class FlipperNode : BasePlayerAttackNode
     [SerializeField]
     private DamageTrigger ouchyTrigger;
 
-    [SerializeField]
-    private float attackDuration;
-
-    [SerializeField]
-    private float attackDelay;
-
     public override void OnAttack(bool input)
     {
         if (input && !IsAttacking)
@@ -22,13 +16,13 @@ public class FlipperNode : BasePlayerAttackNode
 
     IEnumerator AttackAction()
     {
+        anim.SetTrigger("Attack");
+        yield return new WaitForSeconds(0.2f);
         ouchyTrigger.canAttack = true;
         IsAttacking = true;
-        yield return new WaitForSeconds(0.1f);
-        anim.SetTrigger("Attack");
         yield return new WaitForSeconds(attackDuration);
         ouchyTrigger.canAttack = false;
-        yield return new WaitForSeconds(attackDelay);
+        yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
     }
 }

@@ -6,9 +6,6 @@ public class ProderNode : BasePlayerAttackNode
     [SerializeField]
     private DamageTrigger ouchyTrigger;
 
-    [SerializeField]
-    private float attackDelay;
-
     public override void OnAttack(bool input)
     {
         if (input && !IsAttacking)
@@ -24,7 +21,7 @@ public class ProderNode : BasePlayerAttackNode
         anim.SetTrigger("Attack");
         yield return new WaitForSeconds(attackDuration);
         ouchyTrigger.canAttack = false;
-        yield return new WaitForSeconds(attackDelay);
+        yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
     }
 }

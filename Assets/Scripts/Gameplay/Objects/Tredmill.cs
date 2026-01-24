@@ -9,14 +9,11 @@ using UnityEditor;
 public class Tredmill : MonoBehaviour
 {
     [SerializeField]
+    bool isJumpPad;
 
     //
     //Public variables
-    //
-
-    //Force to throw object
-    public Material material;
-
+    //  
     [HideInInspector] public int SpeedIndex = 0;
 
     [HideInInspector] public int forceAmount;
@@ -35,7 +32,7 @@ public class Tredmill : MonoBehaviour
     private Vector3 offsetAdd = new Vector3(0,0,0);
     private float trednum = 2.4f;
     private float tredSpeed = 0.01f;
-    
+
 
 
     //
@@ -47,11 +44,12 @@ public class Tredmill : MonoBehaviour
     public bool TurnsOnOff;
     //Rate it should turn on and off
     [HideInInspector] public float repeatRate = 1;
+    [HideInInspector] public Material material;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        InvokeRepeating("MoveTredmill", 0, tredSpeed);
+        
         if (SpeedIndex == 0)
         {
             tredSpeed = 0.005f;
@@ -68,9 +66,11 @@ public class Tredmill : MonoBehaviour
             forceAmount = 25;
         }
 
+        InvokeRepeating("MoveTredmill", 0, tredSpeed);
+
         if (DirectionIndex == 0)
         {
-            transform.eulerAngles = new Vector3(0,0,0);
+            transform.eulerAngles = new Vector3(0,180,0);
             material.SetInt("_Rotation", 0);
             offsetAdd = new Vector3(0, 0, 0.1f);
         }
@@ -82,7 +82,7 @@ public class Tredmill : MonoBehaviour
         }
         else if (DirectionIndex == 2)
         {
-            transform.eulerAngles = new Vector3(0, 180, 0);
+            transform.eulerAngles = new Vector3(0,0, 0);
             material.SetInt("_Rotation",180 );
             offsetAdd = new Vector3(0, 0, -0.1f);
         }

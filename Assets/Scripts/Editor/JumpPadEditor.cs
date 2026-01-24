@@ -6,7 +6,7 @@ public class JumpPadEditor : Editor
 {
     Tredmill tredmill;
 
-    private string[] Speed = new string[] { "Fast", "Medium", "Slow" };
+    private string[] Speed = new string[] { "Strong", "Medium", "Weak" };
 
     private string[] Direction = new string[] { "North", "East", "South", "West" };
 
@@ -30,10 +30,12 @@ public class JumpPadEditor : Editor
     {
         base.OnInspectorGUI();
 
+        tredmill.SpeedIndex = EditorGUILayout.Popup("Speed/Force", tredmill.SpeedIndex, Speed);
+
         if (!m_isJumpPad.boolValue)
         {
 
-            tredmill.SpeedIndex = EditorGUILayout.Popup("Speed", tredmill.SpeedIndex, Speed);
+            
 
             tredmill.DirectionIndex = EditorGUILayout.Popup("Direction", tredmill.DirectionIndex, Direction);
 

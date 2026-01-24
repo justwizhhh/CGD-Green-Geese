@@ -33,6 +33,9 @@ public class Tredmill : MonoBehaviour
     private float trednum = 2.4f;
     private float tredSpeed = 0.01f;
 
+    private bool bounceOnce = true;
+    private Animator anim;
+
 
 
     //
@@ -49,7 +52,7 @@ public class Tredmill : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        //set tred speed and force amount
         if (SpeedIndex == 0)
         {
             tredSpeed = 0.005f;
@@ -66,32 +69,44 @@ public class Tredmill : MonoBehaviour
             forceAmount = 25;
         }
 
-        InvokeRepeating("MoveTredmill", 0, tredSpeed);
+        //if not jump pad set direction and speed
+        if (!isJumpPad)
+        {
+            InvokeRepeating("MoveTredmill", 0, tredSpeed);
+            if (DirectionIndex == 0)
+            {
+                transform.eulerAngles = new Vector3(0, 180, 0);
+                material.SetInt("_Rotation", 0);
+                offsetAdd = new Vector3(0, 0, 0.1f);
+            }
+            else if (DirectionIndex == 1)
+            {
+                transform.eulerAngles = new Vector3(0, 90, 0);
+                material.SetInt("_Rotation", 90);
+                offsetAdd = new Vector3(-0.1f, 0, 0);
+            }
+            else if (DirectionIndex == 2)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 0);
+                material.SetInt("_Rotation", 180);
+                offsetAdd = new Vector3(0, 0, -0.1f);
+            }
+            else if (DirectionIndex == 3)
+            {
+                transform.eulerAngles = new Vector3(0, 270, 0);
+                material.SetInt("_Rotation", 270);
+                offsetAdd = new Vector3(0.1f, 0, 0);
+            }
+        }
+        else if (isJumpPad)
+        {
+            anim = GetComponentInChildren<Animator>();
+            if (anim == null)
+                anim = GetComponent<Animator>();
+        }
 
-        if (DirectionIndex == 0)
-        {
-            transform.eulerAngles = new Vector3(0,180,0);
-            material.SetInt("_Rotation", 0);
-            offsetAdd = new Vector3(0, 0, 0.1f);
-        }
-        else if (DirectionIndex == 1)
-        {
-            transform.eulerAngles = new Vector3(0, 90, 0);
-            material.SetInt("_Rotation", 90);
-            offsetAdd = new Vector3(-0.1f, 0, 0);
-        }
-        else if (DirectionIndex == 2)
-        {
-            transform.eulerAngles = new Vector3(0,0, 0);
-            material.SetInt("_Rotation",180 );
-            offsetAdd = new Vector3(0, 0, -0.1f);
-        }
-        else if (DirectionIndex == 3)
-        {
-            transform.eulerAngles = new Vector3(0, 270, 0);
-            material.SetInt("_Rotation", 270);
-            offsetAdd = new Vector3(0.1f, 0, 0);
-        }
+
+
 
         //if onTimer is set to true, then calls TurnOnOff function every (repeatRate) seconds
         if (TurnsOnOff)
@@ -109,7 +124,18 @@ public class Tredmill : MonoBehaviour
             //add force to the rigid bodies of the objects in the array
             foreach (Rigidbody current in whatOnTreadmill)
             {
-                current.AddForce(gameObject.transform.forward * forceAmount, ForceMode.Force);
+                if(!isJumpPad)
+                {
+                    current.AddForce(gameObject.transform.forward * forceAmount, ForceMode.Force);
+                }
+                else if (bounceOnce && isJumpPad && activated)
+                {
+                    bounceOnce = false;
+                    current.AddForce(gameObject.transform.up * forceAmount, ForceMode.Impulse);
+                    anim.SetTrigger("Activate");
+                    UnityEngine.Debug.Log("JUMPPAD");
+
+                }
             }
         }
     }
@@ -149,6 +175,8 @@ public class Tredmill : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        if (isJumpPad)
+            bounceOnce = true;
         //get rigid body of parent of colliding object
         Rigidbody rb = other.GetComponentInParent<Rigidbody>();
         //if list isnt null, and does contain collider rigid body

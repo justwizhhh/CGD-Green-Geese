@@ -29,7 +29,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2696424281837657626}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.3701287, z: -0, w: 0.9289805}
+  m_LocalRotation: {x: 0, y: -0.37012783, z: 0, w: 0.9289808}
   m_LocalPosition: {x: -5.346, y: 0.076, z: -0.28}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.6}
   m_ConstrainProportionsScale: 0
@@ -120,19 +120,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: 
   IsAttacking: 0
+  attackDuration: 0.25
+  coolDownDuration: 2
   damage_triggers:
   - {fileID: 3138858422833086338}
+  main_damage_trigger: {fileID: 0}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
-  - position_offset: {x: 0.5, y: 0, z: 1}
-    rotation_offset: {x: 0, y: 0.9659258, z: 0, w: 0.25881907}
   - position_offset: {x: -0.5, y: 0, z: 1}
+    rotation_offset: {x: 0, y: 0.9659258, z: 0, w: 0.25881907}
+  - position_offset: {x: 0.5, y: 0, z: 1}
     rotation_offset: {x: 0, y: 0.9659258, z: 0, w: -0.25881904}
   - position_offset: {x: 0, y: -0.25, z: 1.5}
     rotation_offset: {x: -0.000000047354753, y: -0.99619466, z: -0.08715612, w: 0.000000047354764}
-  ouchyTrigger: {fileID: 0}
-  attackDuration: 0
+  ouchyTrigger: {fileID: 3138858422833086338}
 --- !u!95 &5707944174933751978
 Animator:
   serializedVersion: 7
@@ -219,6 +221,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 459da3751e9b3764d97f59d4fb928fe9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 5e88a93148f69984e968ecc92408960f, type: 2}
+    - target: {fileID: -5591730732205011879, guid: 459da3751e9b3764d97f59d4fb928fe9, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d1a5903867c8f0a4a8a94c3fe36dad11, type: 2}
     - target: {fileID: 919132149155446097, guid: 459da3751e9b3764d97f59d4fb928fe9, type: 3}
       propertyPath: m_Name
       value: Case
@@ -258,13 +268,13 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 1
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 246
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
-  m_ProvidesContacts: 0
+  m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
   m_Radius: 0.25
@@ -281,12 +291,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canAttack: 0
+  OnStay: 1
+  canAttack: 1
   hitMinDistance: 0
-  hitMaxDistance: 0
+  hitMaxDistance: 10
   damage: 9
   minDamage: 0
-  knockback: 0
+  knockback: 10
   minKnockback: 0
   impactEvent:
     Guid:
@@ -296,4 +307,3 @@ MonoBehaviour:
       Data4: -1459017959
     Path: event:/Player/Impact/Hammer
   doOnce: 1
-  OnStay: 0

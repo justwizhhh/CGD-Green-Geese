@@ -1,5 +1,7 @@
 using System.Runtime.CompilerServices;
+using System.Xml.Xsl;
 using UnityEngine;
+using static Unity.Burst.Intrinsics.X86.Avx;
 
 
 [RequireComponent(typeof(Collider))]
@@ -17,10 +19,6 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public float minDamage = 0;
     public float knockback;
     public float minKnockback = 0;
-
-
-    [Range(0,90), Tooltip("Degree the knockback is applied at, 90 is purely vertcial, 0 is purely horizontal")]
-    public int integerRange;
 
     [Space]
     [Header("Audio")]

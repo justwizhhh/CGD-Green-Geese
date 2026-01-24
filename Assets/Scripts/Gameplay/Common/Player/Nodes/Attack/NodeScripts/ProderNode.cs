@@ -7,9 +7,6 @@ public class ProderNode : BasePlayerAttackNode
     private DamageTrigger ouchyTrigger;
 
     [SerializeField]
-    private float attackDuration;
-
-    [SerializeField]
     private float attackDelay;
 
     public override void OnAttack(bool input)

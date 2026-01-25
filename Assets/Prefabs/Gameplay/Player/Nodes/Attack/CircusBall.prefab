@@ -154,16 +154,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Circus Ball
   IsAttacking: 0
+  attackDuration: 0
+  coolDownDuration: 0
   damage_triggers: []
+  main_damage_trigger: {fileID: 0}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
-  - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
+  - position_offset: {x: 0, y: 0.3, z: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   throwForce: 30
   throwTime: 0.7
 --- !u!114 &5319009829009737887
@@ -178,9 +181,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  allow_damage_while_stationary: 0
-  impact_velocity_threshold: 20.8
-  damage_velocity: 0.04
+  damage: 10
+  knockback: 20
+  minimumDamageVelocity: 14
   BallSound:
     Guid:
       Data1: -1567531854

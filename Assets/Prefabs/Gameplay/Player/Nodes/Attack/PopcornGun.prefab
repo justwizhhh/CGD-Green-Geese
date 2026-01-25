@@ -157,7 +157,7 @@ MonoBehaviour:
   NodeName: Popcorn Cannon
   IsAttacking: 0
   attackDuration: 0.4
-  coolDownDuration: 5
+  coolDownDuration: 7
   damage_triggers: []
   main_damage_trigger: {fileID: 38001586059958778}
   internalNodeOffsets:
@@ -439,6 +439,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnStay: 0
   canAttack: 1
   hitMinDistance: 2.25
   hitMaxDistance: 5.5
@@ -454,7 +455,6 @@ MonoBehaviour:
       Data4: 1134503838
     Path: event:/Player/Impact/Saw Impact
   doOnce: 1
-  OnStay: 0
 --- !u!1 &8358310895891317009
 GameObject:
   m_ObjectHideFlags: 0

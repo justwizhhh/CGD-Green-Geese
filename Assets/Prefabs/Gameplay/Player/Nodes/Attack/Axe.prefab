@@ -207,13 +207,13 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.38268343, z: 0, w: 0.92387956}
   m_LocalPosition: {x: 32.350002, y: -6.9300003, z: 9.18}
-  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1621143452484347125}
   - {fileID: 4888771847700355260}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
 --- !u!114 &8938646643067117153
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,13 +235,13 @@ MonoBehaviour:
   main_damage_trigger: {fileID: 6836036686668577943}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 1}
-  - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 1}
-  - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 1, w: -0.00000004371139}
-  - position_offset: {x: 0, y: 0.28, z: -0.53}
-    rotation_offset: {x: 0.49999997, y: -0.49999997, z: -0.49999997, w: -0.49999997}
+    rotation_offset: {x: 0, y: 0, z: 0}
+  - position_offset: {x: -0.25, y: 0, z: -0.2}
+    rotation_offset: {x: 0, y: 0, z: 0}
+  - position_offset: {x: 0.25, y: 0, z: -0.2}
+    rotation_offset: {x: 0, y: 0, z: 1}
+  - position_offset: {x: -0.23, y: -0.1, z: 0}
+    rotation_offset: {x: -109, y: 180, z: 90}
   ChargeTime: 1.5
 --- !u!95 &7253674114898154807
 Animator:
@@ -665,6 +665,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnStay: 0
   canAttack: 0
   hitMinDistance: 0
   hitMaxDistance: 0
@@ -680,4 +681,3 @@ MonoBehaviour:
       Data4: 1134503838
     Path: event:/Player/Impact/Saw Impact
   doOnce: 1
-  OnStay: 0

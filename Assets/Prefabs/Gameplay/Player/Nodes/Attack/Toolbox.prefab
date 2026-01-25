@@ -32,6 +32,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4789382722813620390}
   - {fileID: 7341394154158957854}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -111,7 +112,7 @@ MonoBehaviour:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0, w: 0}
   DroppablePoolSize: 10
-  Droppable: {fileID: 5453060715836301484, guid: 42fdfda420230124488b5bbed59575ad, type: 3}
+  Droppable: {fileID: 6320125779657566727, guid: 42fdfda420230124488b5bbed59575ad, type: 3}
   DroppableSpawnPosition: {fileID: 4789382722813620390}
 --- !u!1 &8025531881015764573
 GameObject:
@@ -138,11 +139,11 @@ Transform:
   m_GameObject: {fileID: 8025531881015764573}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.11, z: 0}
+  m_LocalPosition: {x: -0, y: 1.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7341394154158957854}
+  m_Father: {fileID: 176134712625809294}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &7091874649121440501
 PrefabInstance:
@@ -218,10 +219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 235b4babe97a8d54da886fdf501e9a90, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4789382722813620390}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 235b4babe97a8d54da886fdf501e9a90, type: 3}
       insertIndex: -1

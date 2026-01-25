@@ -44,20 +44,6 @@ public class FlamethrowerTrigger : MonoBehaviour
         }
     }
 
-    private void OnTriggerStay(Collider other)
-    {
-        if (GetPlayer(other.gameObject) != null)
-        {
-            damage_tick_timer += Time.deltaTime;
-            if (damage_tick_timer >= flamethrower.attackDelayTime)
-            {
-                damageTrigger.doOnce = true;
-                damageTrigger.canAttack = true;
-                damage_tick_timer = 0;
-            }
-        }
-    }
-
     private void OnTriggerExit(Collider other)
     {
         if (GetPlayer(other.gameObject) != null)

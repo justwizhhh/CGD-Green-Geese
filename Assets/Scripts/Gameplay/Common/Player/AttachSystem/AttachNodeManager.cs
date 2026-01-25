@@ -149,7 +149,7 @@ public class AttachNodeManager : MonoBehaviour
         }
     }
 
-    public void DetachNode(BasePlayerNode node)
+    public void DetachNode(BasePlayerNode node, bool stay_enable = false)
     {
         foreach (var (key, value) in _attachedNodes)
         {
@@ -159,7 +159,7 @@ public class AttachNodeManager : MonoBehaviour
                 // Detach a movement node
                 if (key == AttachPoint.Movement) 
                 {
-                    oldNode.enabled = false;
+                    oldNode.enabled = stay_enable;
                     oldNode.transform.position = discardPoint.position;
                     oldNode.OnNodeDetatch(key);
                     _attachedNodes.Remove(AttachPoint.Movement);
@@ -167,7 +167,7 @@ public class AttachNodeManager : MonoBehaviour
                 // Detach a weapon node
                 else
                 {
-                    oldNode.enabled = false;
+                    oldNode.enabled = stay_enable;
                     oldNode.transform.parent = null;
                     oldNode.transform.position = discardPoint.position;
                     ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);

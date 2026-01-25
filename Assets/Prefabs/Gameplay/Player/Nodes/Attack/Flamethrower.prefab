@@ -1312,8 +1312,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1, g: 0.9945616, b: 0.9945616, a: 1}
-        key1: {r: 1, g: 0.7688679, b: 0.7688679, a: 1}
+        key0: {r: 1, g: 0.9945616, b: 0.9945616, a: 0.27450982}
+        key1: {r: 1, g: 0.7688679, b: 0.7688679, a: 0.20784314}
         key2: {r: 1, g: 0.7688679, b: 0.7688679, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -1329,7 +1329,7 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 36815
+        atime1: 35659
         atime2: 65535
         atime3: 0
         atime4: 0
@@ -1337,7 +1337,7 @@ ParticleSystem:
         atime6: 0
         atime7: 0
         m_Mode: 0
-        m_ColorSpace: -1
+        m_ColorSpace: 0
         m_NumColorKeys: 2
         m_NumAlphaKeys: 3
       minGradient:
@@ -4903,6 +4903,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnStay: 1
   canAttack: 0
   hitMinDistance: 0
   hitMaxDistance: 0
@@ -4918,7 +4919,6 @@ MonoBehaviour:
       Data4: 1134503838
     Path: event:/Player/Impact/Saw Impact
   doOnce: 1
-  OnStay: 1
 --- !u!1 &3728462284545981073
 GameObject:
   m_ObjectHideFlags: 0

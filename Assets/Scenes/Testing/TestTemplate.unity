@@ -2303,8 +2303,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: 
-  isDirKnockback: 0
-  dirKnockback: 0
   IsAttacking: 0
   attackDuration: 0
   coolDownDuration: 0
@@ -2628,6 +2626,10 @@ PrefabInstance:
       value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 6324875228103597033, guid: c27f6085d3a7c4d409c2ef2341140a24, type: 3}
+      propertyPath: dirKnockback
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6324875228103597033, guid: c27f6085d3a7c4d409c2ef2341140a24, type: 3}
       propertyPath: minKnockback
       value: 25
       objectReference: {fileID: 0}
@@ -2638,6 +2640,10 @@ PrefabInstance:
     - target: {fileID: 6324875228103597033, guid: c27f6085d3a7c4d409c2ef2341140a24, type: 3}
       propertyPath: hitMaxDistance
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6324875228103597033, guid: c27f6085d3a7c4d409c2ef2341140a24, type: 3}
+      propertyPath: isDirKnockback
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6468471419315499238, guid: c27f6085d3a7c4d409c2ef2341140a24, type: 3}
       propertyPath: m_LocalScale.x
@@ -2698,6 +2704,10 @@ PrefabInstance:
     - target: {fileID: 7219934399415840140, guid: c27f6085d3a7c4d409c2ef2341140a24, type: 3}
       propertyPath: attackDuration
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219934399415840140, guid: c27f6085d3a7c4d409c2ef2341140a24, type: 3}
+      propertyPath: isDirKnockback
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7219934399415840140, guid: c27f6085d3a7c4d409c2ef2341140a24, type: 3}
       propertyPath: coolDownDuration

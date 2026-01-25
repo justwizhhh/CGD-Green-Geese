@@ -7,12 +7,6 @@ public class BasePlayerAttackNode : BasePlayerNode
     // Base class for attack node objects attached to the player
     //
     // -----------------------------
-    [HideInInspector]
-    public bool isDirKnockback;
-
-    [HideInInspector, Range(0,90)]
-    public int dirKnockback;
-
     public bool IsAttacking = false;
     public float attackDuration;
     public float coolDownDuration;

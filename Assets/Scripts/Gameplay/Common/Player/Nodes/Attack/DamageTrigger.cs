@@ -7,6 +7,12 @@ using static Unity.Burst.Intrinsics.X86.Avx;
 [RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever
 {
+    [HideInInspector]
+    public bool isDirKnockback;
+
+    [HideInInspector, Range(0, 90)]
+    public int dirKnockback;
+
     //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
     public bool OnStay = false;
 

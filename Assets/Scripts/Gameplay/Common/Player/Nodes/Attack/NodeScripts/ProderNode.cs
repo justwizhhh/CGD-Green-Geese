@@ -3,9 +3,6 @@ using UnityEngine;
 
 public class ProderNode : BasePlayerAttackNode
 {
-    [SerializeField]
-    private DamageTrigger ouchyTrigger;
-
     public override void OnAttack(bool input)
     {
         if (input && !IsAttacking)
@@ -16,12 +13,14 @@ public class ProderNode : BasePlayerAttackNode
 
     IEnumerator AttackAction()
     {
-        ouchyTrigger.canAttack = true;
+        main_damage_trigger.doOnce = true;
+        main_damage_trigger.canAttack = true;
         IsAttacking = true;
         anim.SetTrigger("Attack");
         yield return new WaitForSeconds(attackDuration);
-        ouchyTrigger.canAttack = false;
+        main_damage_trigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
+        main_damage_trigger.canAttack = true;
     }
 }

@@ -8,15 +8,24 @@ using static Unity.Burst.Intrinsics.X86.Avx;
 public class DamageTrigger : MonoBehaviour, ITeamReciever
 {
     [HideInInspector]
-    public bool isDirKnockback;
+    public bool IsDirectionalKnockback;
 
     [HideInInspector, Range(0, 90)]
-    public int dirKnockback;
+    public float DirectionalKnockback;
+
+    private Vector3 direction;
+
+    public GameObject owningPlayer;
 
     //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
     public bool OnStay = false;
 
     public bool canAttack = false;
+
+    //do once bool so the popcorn gun only goes off once if using onStay
+    //please make true before doing attack, and made true after cool down in the node scripts
+    public bool doOnce = true;
+
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
 
     [Space(10)]
@@ -33,8 +42,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference impactEvent;
 
-    //do once bool so the popcorn gun only goes off once if using onStay
-    public bool doOnce = true;
+    
 
     private Collider thisCollider; // for Editor stuff
     private Owner currentTeam;
@@ -79,8 +87,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
         //if using OnStay and doOnce is ready
         if (OnStay && doOnce && canAttack)
         {
-            //Call Attack function
-            AttackFunction(other, false);
+            //Call Attack function, because using do once, disable attack is true
+            AttackFunction(other, true);
         }
         //In the weapon after the cool downs doOnce should be reset to True
         //PLEASE DONT FORGET THIS
@@ -92,11 +100,28 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
         if (attackReciever != null && canAttack)
         {
-            Vector3 direction = (other.transform.position - transform.position).normalized;
+            
+            if (IsDirectionalKnockback)
+            {
+                //i dont know what this does. please dont touch it
+                direction = (other.transform.position - owningPlayer.transform.position).normalized;
 
-            // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based
-            // on how far away the opponent player is
-            float final_damage = damage;
+                Vector3 horizontalDirection = new Vector3(direction.x, 0, direction.z).normalized;
+                
+                float verticalComp = Mathf.Sin(DirectionalKnockback * Mathf.Deg2Rad);
+                float horizontalComp = Mathf.Cos(DirectionalKnockback * Mathf.Deg2Rad);
+
+                Vector3 knockbackDirection = (horizontalDirection * horizontalComp + Vector3.up * verticalComp).normalized;
+                direction = knockbackDirection;
+            }
+            else
+            {
+                direction = (other.transform.position - transform.position).normalized;
+            }
+
+                // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based
+                // on how far away the opponent player is
+                float final_damage = damage;
             float final_knockback = knockback;
             if (hitMinDistance != 0 && hitMaxDistance != 0)
             {

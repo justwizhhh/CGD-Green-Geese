@@ -156,6 +156,7 @@ public class PlayerController : MonoBehaviour
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
     public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
     {
+        _nodeManager.owningPlayer = gameObject;
         _nodeManager.SwitchAttackNode(new_node, number);
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }

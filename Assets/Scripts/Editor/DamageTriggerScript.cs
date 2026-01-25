@@ -9,8 +9,8 @@ public class DamageTriggerEditor : Editor
 
     private void OnEnable()
     {
-        m_isDirKnockback = serializedObject.FindProperty("isDirKnockback");
-        m_dirKnockback = serializedObject.FindProperty("dirKnockback");
+        m_isDirKnockback = serializedObject.FindProperty("IsDirectionalKnockback");
+        m_dirKnockback = serializedObject.FindProperty("DirectionalKnockback");
     }
 
     public override void OnInspectorGUI()

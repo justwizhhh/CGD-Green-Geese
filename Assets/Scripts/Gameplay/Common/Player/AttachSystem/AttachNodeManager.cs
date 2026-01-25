@@ -6,6 +6,10 @@ using UnityEngine;
 
 public class AttachNodeManager : MonoBehaviour
 {
+
+    public GameObject owningPlayer;
+
+    public int test1;
     public enum AttachPoint
     {
         Movement = 4,       // Movement node (at the bottom of the player)
@@ -224,6 +228,9 @@ public class AttachNodeManager : MonoBehaviour
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
         new_node.transform.localPosition = offsetData.position_offset;
         new_node.transform.localRotation = offsetData.rotation_offset;
+
+
+        new_node.main_damage_trigger.owningPlayer = owningPlayer;
 
         _attachedNodes.Add((AttachPoint)number, new_node);
 

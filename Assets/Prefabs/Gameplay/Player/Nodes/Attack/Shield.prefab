@@ -213,7 +213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Airbag
   IsAttacking: 0
-  attackDuration: 1
+  attackDuration: 0
   coolDownDuration: 2.5
   damage_triggers: []
   main_damage_trigger: {fileID: 0}
@@ -228,7 +228,7 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0, w: 1}
   knockbackArea: {fileID: 7445635732030033145}
   burstDuration: 0.5
-  poppedDuration: 2
+  poppedDuration: 10
   IsPopped: 0
   CooldownMaterial: {fileID: 2100000, guid: 4084a843b9ef6af45a63b7163f9fbefb, type: 2}
 --- !u!54 &1845438792860867099
@@ -324,6 +324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnStay: 0
   canAttack: 0
   hitMinDistance: 0
   hitMaxDistance: 0
@@ -339,7 +340,6 @@ MonoBehaviour:
       Data4: -1967863240
     Path: event:/Player/Impact/Ball Squeak
   doOnce: 1
-  OnStay: 0
 --- !u!1 &8175203609076113541
 GameObject:
   m_ObjectHideFlags: 0

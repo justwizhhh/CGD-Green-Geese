@@ -258,9 +258,6 @@ PrefabInstance:
       addedObject: {fileID: 6324875228103597033}
     - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 9f5e0eea5dad59d48a413cb6537acab1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3956865049466496477}
-    - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 9f5e0eea5dad59d48a413cb6537acab1, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 2630093846260432398}
   m_SourcePrefab: {fileID: 100100000, guid: 9f5e0eea5dad59d48a413cb6537acab1, type: 3}
 --- !u!1 &2540082485565627482 stripped
@@ -285,6 +282,7 @@ MonoBehaviour:
   owningPlayer: {fileID: 0}
   OnStay: 1
   canAttack: 1
+  doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 5
   damage: 5
@@ -298,28 +296,6 @@ MonoBehaviour:
       Data3: 1780136102
       Data4: -1459017959
     Path: event:/Player/Impact/Hammer
-  doOnce: 1
---- !u!65 &3956865049466496477
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2540082485565627482}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2, y: 2, z: 0.5}
-  m_Center: {x: 0, y: -0.5, z: -1.5}
 --- !u!135 &2630093846260432398
 SphereCollider:
   m_ObjectHideFlags: 0

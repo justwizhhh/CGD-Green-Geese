@@ -15,15 +15,18 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     private Vector3 direction;
 
+    [HideInInspector]
     public GameObject owningPlayer;
 
     //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
     public bool OnStay = false;
 
+    [HideInInspector]
     public bool canAttack = false;
 
     //do once bool so the popcorn gun only goes off once if using onStay
     //please make true before doing attack, and made true after cool down in the node scripts
+    [HideInInspector]
     public bool doOnce = true;
 
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }

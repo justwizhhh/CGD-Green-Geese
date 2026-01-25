@@ -223,7 +223,7 @@ public class AttachNodeManager : MonoBehaviour
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
         new_node.transform.localPosition = offsetData.position_offset;
-        new_node.transform.localRotation = offsetData.rotation_offset;
+        new_node.transform.localRotation = Quaternion.Euler(offsetData.rotation_offset);
 
         _attachedNodes.Add((AttachPoint)number, new_node);
 

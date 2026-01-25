@@ -2303,6 +2303,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: 
+  isDirKnockback: 0
+  dirKnockback: 0
   IsAttacking: 0
   attackDuration: 0
   coolDownDuration: 0
@@ -2332,12 +2334,20 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 801197869882264073, guid: 7e275478de67c4248993c9c5df23cf9f, type: 3}
+      propertyPath: dirKnockback
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 801197869882264073, guid: 7e275478de67c4248993c9c5df23cf9f, type: 3}
       propertyPath: ouchyTrigger
       value: 
       objectReference: {fileID: 1483124103}
     - target: {fileID: 801197869882264073, guid: 7e275478de67c4248993c9c5df23cf9f, type: 3}
       propertyPath: attackDuration
       value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 801197869882264073, guid: 7e275478de67c4248993c9c5df23cf9f, type: 3}
+      propertyPath: isDirKnockback
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 801197869882264073, guid: 7e275478de67c4248993c9c5df23cf9f, type: 3}
       propertyPath: coolDownDuration

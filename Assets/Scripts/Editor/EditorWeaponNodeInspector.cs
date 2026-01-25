@@ -4,8 +4,27 @@ using UnityEditor;
 [CustomEditor(typeof(BasePlayerAttackNode), true)]
 public class EditorWeaponNodeInspector : Editor
 {
+    SerializedProperty m_isDirKnockback;
+    SerializedProperty m_dirKnockback;
+
+    private void OnEnable()
+    {
+        m_isDirKnockback = serializedObject.FindProperty("isDirKnockback");
+        m_dirKnockback = serializedObject.FindProperty("dirKnockback");
+    }
+
     public override void OnInspectorGUI()
     {
+        EditorGUI.BeginChangeCheck();
+        EditorGUILayout.PropertyField(m_isDirKnockback);
+        if (m_isDirKnockback.boolValue)
+        {
+            EditorGUILayout.PropertyField(m_dirKnockback);
+        }
+
+        EditorGUI.EndChangeCheck();
+        serializedObject.ApplyModifiedProperties();
+
         BasePlayerAttackNode node = (BasePlayerAttackNode)target;
 
         DrawDefaultInspector(); // draws fields in child classes

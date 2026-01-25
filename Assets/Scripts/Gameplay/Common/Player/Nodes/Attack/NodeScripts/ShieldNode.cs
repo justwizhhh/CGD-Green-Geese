@@ -46,7 +46,11 @@ public class ShieldNode : BasePlayerAttackNode
         yield return new WaitForSeconds(coolDownDuration);
 
         IsAttacking = false;
-        mesh.material = material_cache;
+        if (!IsPopped)
+        {
+            mesh.material = material_cache;
+        }
+        
     }
 
     public void Burst()

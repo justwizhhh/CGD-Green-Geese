@@ -1433,8 +1433,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
   OnStay: 0
   canAttack: 0
+  doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
   damage: 5
@@ -1448,7 +1452,6 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  doOnce: 1
 --- !u!1 &939895275
 GameObject:
   m_ObjectHideFlags: 0
@@ -3742,7 +3745,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4509379625162860502, guid: 773614eb00859a14fba97e06517df76d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.75
+      value: -14.74
       objectReference: {fileID: 0}
     - target: {fileID: 4509379625162860502, guid: 773614eb00859a14fba97e06517df76d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3862,6 +3865,10 @@ PrefabInstance:
     - target: {fileID: 3146931842654007262, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
       propertyPath: m_Name
       value: HammerComplete
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005303430162956400, guid: 66717c14a22a910459e6e9a0f8a14318, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4084,31 +4091,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.31
+      value: -2.08
       objectReference: {fileID: 0}
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.9909997
+      value: -5.5319996
       objectReference: {fileID: 0}
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.244
+      value: 6.428
       objectReference: {fileID: 0}
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.5756666
+      value: 0.579228
       objectReference: {fileID: 0}
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.41061902
+      value: -0.4055798
       objectReference: {fileID: 0}
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.41061896
+      value: 0.4055798
       objectReference: {fileID: 0}
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.5756666
+      value: 0.579228
       objectReference: {fileID: 0}
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4121,6 +4128,26 @@ PrefabInstance:
     - target: {fileID: 7203920451490144471, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 8938646643067117153, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
+      propertyPath: internalNodeOffsets.Array.data[2].rotation_offset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8938646643067117153, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
+      propertyPath: internalNodeOffsets.Array.data[2].rotation_offset.z
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 8938646643067117153, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
+      propertyPath: internalNodeOffsets.Array.data[3].position_offset.x
+      value: 0.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 8938646643067117153, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
+      propertyPath: internalNodeOffsets.Array.data[3].rotation_offset.x
+      value: -70
+      objectReference: {fileID: 0}
+    - target: {fileID: 8938646643067117153, guid: 62985e97d6fe92840beb06e0242ac158, type: 3}
+      propertyPath: internalNodeOffsets.Array.data[3].rotation_offset.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

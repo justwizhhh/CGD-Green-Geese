@@ -116,6 +116,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             else
             {
                 direction = (other.transform.position - transform.position).normalized;
+                Debug.Log(direction);
             }
 
                 // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based

@@ -128,11 +128,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 {
                     force = attack.direction * attack.knockback * knocback_damping;
                 }
-
+                
                 // Don't force the opponent player downwards if you're already on the ground 
                 if (controller._nodeManager._movement_node.IsGrounded)
                 {
-                    rb.AddForce(new Vector3(force.x, force.y, force.z), ForceMode.Impulse);
+                    rb.AddForce(new Vector3(force.x, 0, force.z), ForceMode.Impulse);
                 }
                 else
                 {
@@ -153,7 +153,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         var meshes = GetComponentsInChildren<MeshRenderer>(true);
         foreach (var mesh in meshes)
         {
-            if (mesh.GetComponentInParent<BaseMovementAction>() == null)
+            if (mesh.GetComponent<BaseMovementAction>() == null)
                 mesh.enabled = true;
         }
     }

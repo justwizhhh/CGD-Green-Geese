@@ -104,7 +104,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -122,12 +122,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 1
+  DirectionalKnockback: 90
+  owningPlayer: {fileID: 0}
+  OnStay: 0
   canAttack: 0
+  doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
   damage: 7
   minDamage: 0
-  knockback: 8
+  knockback: 6
   minKnockback: 0
   impactEvent:
     Guid:
@@ -136,8 +141,6 @@ MonoBehaviour:
       Data3: 1780136102
       Data4: -1459017959
     Path: event:/Player/Impact/Hammer
-  doOnce: 1
-  OnStay: 0
 --- !u!65 &5023236120303517353
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -187,14 +190,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3146931842654007262}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 26.594704, y: -6.23, z: 9.470478}
   m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 289055419099599199}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!135 &4384415117158982923
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -237,13 +240,14 @@ MonoBehaviour:
   main_damage_trigger: {fileID: 8213795869665902013}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
+  handle_collider: {fileID: 6005303430162956400}
 --- !u!95 &1660752797187340105
 Animator:
   serializedVersion: 7
@@ -396,7 +400,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

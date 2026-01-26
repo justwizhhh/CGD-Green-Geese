@@ -1,8 +1,4 @@
-using System.Runtime.CompilerServices;
-using System.Xml.Xsl;
 using UnityEngine;
-using static Unity.Burst.Intrinsics.X86.Avx;
-
 
 [RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever
@@ -120,6 +116,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             else
             {
                 direction = (other.transform.position - transform.position).normalized;
+                Debug.Log(direction);
             }
 
                 // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based

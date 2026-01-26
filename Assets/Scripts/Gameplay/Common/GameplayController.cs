@@ -533,14 +533,16 @@ public class GameplayController : MonoBehaviour
         }
     }
 
-    public void DisableAllPlayers()
+    public void DisableAllPlayers(bool refresh_nodes = true)
     {
         is_phase_transitioning = true;
         foreach (PlayerController player in players)
         {
             player.IsActive = false;
             player.IsMovementActive = false;
-            player._nodeManager.RefreshNodes();
+
+            if (refresh_nodes)
+                player._nodeManager.RefreshNodes();
         }
     }
 
@@ -574,5 +576,15 @@ public class GameplayController : MonoBehaviour
         {
             player.health.CanReceiveKnockback = false;
         }
+    }
+
+    public void EnableResultsUIComp()
+    {
+        GetComponentInChildren<ResultsScreenUI>().enabled = true;
+    }
+
+    public void DisableResultsUIComp()
+    {
+        GetComponentInChildren<ResultsScreenUI>().enabled = false;
     }
 }

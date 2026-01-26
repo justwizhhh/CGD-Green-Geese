@@ -121,9 +121,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
+  OnStay: 1
   canAttack: 1
-  damage: 100
+  doOnce: 1
+  hitMinDistance: 0
+  hitMaxDistance: 0
+  damage: 25
+  minDamage: 0
   knockback: 0
+  minKnockback: 0
   impactEvent:
     Guid:
       Data1: 0
@@ -131,8 +140,6 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
-  doOnce: 1
-  OnStay: 1
 --- !u!1 &8707060618320368062
 GameObject:
   m_ObjectHideFlags: 0

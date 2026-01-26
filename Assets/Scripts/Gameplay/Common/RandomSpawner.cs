@@ -142,7 +142,10 @@ public class RandomSpawner : MonoBehaviour
             GenerateSpawnablesPool();
         }
 
+        float random_angle = Random.Range(0, 360);
+
         selected_object.transform.position = randomPos;
+        selected_object.transform.eulerAngles = new Vector3(0, random_angle, 0);
         selected_object.SetActive(true);
     }
 }

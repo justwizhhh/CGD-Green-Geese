@@ -3,15 +3,11 @@ using UnityEngine;
 public class FlamethrowerTrigger : MonoBehaviour
 {
     private Flamethrower flamethrower;
-    private DamageTrigger damageTrigger;
     private PlayerController owner_player;
-
-    private float damage_tick_timer;
 
     private void OnEnable()
     {
         flamethrower = GetComponentInParent<Flamethrower>();
-        damageTrigger = GetComponent<DamageTrigger>();
     }
 
     public void GetOwnerPlayer()
@@ -41,14 +37,6 @@ public class FlamethrowerTrigger : MonoBehaviour
             {
                 GetPlayer(other).AssignPlayerState(flamethrower.fireStatePrefab, flamethrower.fireStateDuration);
             }
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (GetPlayer(other.gameObject) != null)
-        {
-            damage_tick_timer = 0;
         }
     }
 }

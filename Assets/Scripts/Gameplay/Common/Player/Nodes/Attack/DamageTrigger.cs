@@ -1,8 +1,4 @@
-using System.Runtime.CompilerServices;
-using System.Xml.Xsl;
 using UnityEngine;
-using static Unity.Burst.Intrinsics.X86.Avx;
-
 
 [RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever

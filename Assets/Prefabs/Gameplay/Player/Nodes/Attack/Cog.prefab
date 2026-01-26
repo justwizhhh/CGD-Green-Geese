@@ -153,8 +153,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
   OnStay: 0
   canAttack: 0
+  doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
   damage: 8
@@ -163,12 +167,11 @@ MonoBehaviour:
   minKnockback: 0
   impactEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  doOnce: 1
+      Data1: 1582914443
+      Data2: 1116991743
+      Data3: 939891365
+      Data4: -2104253422
+    Path: event:/Player/Impact/Deep Hammer
 --- !u!65 &6240843039585679280
 BoxCollider:
   m_ObjectHideFlags: 0

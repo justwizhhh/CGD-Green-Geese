@@ -31,6 +31,7 @@ public class PopcornGun : BasePlayerAttackNode
     {
         IsAttacking = true;
         shootMesh.SetActive(true);
+        main_damage_trigger.doOnce = true;
         main_damage_trigger.canAttack = true;
         anim.SetTrigger("Shoot");
         player.rb.AddForce(-transform.forward * shootKickbackForce, ForceMode.Impulse);

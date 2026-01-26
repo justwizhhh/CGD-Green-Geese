@@ -216,7 +216,7 @@ MonoBehaviour:
   NodeName: Airbag
   IsAttacking: 0
   attackDuration: 0
-  coolDownDuration: 2.5
+  coolDownDuration: 5
   damage_triggers:
   - {fileID: 6241386075145141747}
   main_damage_trigger: {fileID: 6241386075145141747}
@@ -306,6 +306,8 @@ MonoBehaviour:
   minDamage: 0
   knockback: 0
   minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
   impactEvent:
     Guid:
       Data1: 0
@@ -391,6 +393,8 @@ MonoBehaviour:
   minDamage: 0
   knockback: 65
   minKnockback: 0
+  appliedStatusEffect: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
+  statusEffectTime: 3
   impactEvent:
     Guid:
       Data1: -1567531854

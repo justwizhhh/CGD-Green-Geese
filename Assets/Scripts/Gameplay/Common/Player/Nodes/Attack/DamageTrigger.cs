@@ -37,6 +37,10 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public float knockback;
     public float minKnockback = 0;
 
+    [Space(10)]
+    public BasePlayerState appliedStatusEffect;
+    public float statusEffectTime;
+
     [Space]
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference impactEvent;
@@ -116,7 +120,6 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             else
             {
                 direction = (other.transform.position - transform.position).normalized;
-                Debug.Log(direction);
             }
 
                 // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based
@@ -144,6 +147,12 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             };
             attackReciever.TakeDamage(attack);
             attackReciever.TakeKnockback(attack, false);
+
+            // Apply status effect on opponent player if any has been assigned
+            if (appliedStatusEffect != null)
+            {
+                other.GetComponentInParent<PlayerController>().AssignPlayerState(appliedStatusEffect, statusEffectTime);
+            }
 
             if (disableAttack)
             {

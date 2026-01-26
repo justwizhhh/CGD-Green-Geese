@@ -229,7 +229,7 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.localPosition = offsetData.position_offset;
         new_node.transform.localRotation = Quaternion.Euler(offsetData.rotation_offset);
 
-
+        //Reference to player for angle knockback - David
         new_node.main_damage_trigger.owningPlayer = owningPlayer;
 
         _attachedNodes.Add((AttachPoint)number, new_node);

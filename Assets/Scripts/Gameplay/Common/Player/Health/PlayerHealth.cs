@@ -173,7 +173,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         {
             if (!major_damage_event_triggered)
             {
-                major_damage_event?.Invoke();
+                major_damage_event.Invoke();
                 major_damage_event_triggered = true;
             }
         }
@@ -181,7 +181,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         {
             if (!minor_damage_event_triggered)
             {
-                minor_damage_event?.Invoke();
+                minor_damage_event.Invoke();
                 minor_damage_event_triggered = true;
             }
         }
@@ -189,7 +189,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         {
             if (!signs_of_damage_event_triggered)
             {
-                signs_of_damage_event?.Invoke();
+                signs_of_damage_event.Invoke();
                 signs_of_damage_event_triggered = true;
             }
         }

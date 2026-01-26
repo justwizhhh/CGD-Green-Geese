@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -5845517411098912800}
   - component: {fileID: 8763716342322620653}
   - component: {fileID: 5319009829009737887}
+  - component: {fileID: 749742648805590386}
   m_Layer: 7
   m_Name: CircusBall
   m_TagString: Untagged
@@ -156,8 +157,9 @@ MonoBehaviour:
   IsAttacking: 0
   attackDuration: 0
   coolDownDuration: 0
-  damage_triggers: []
-  main_damage_trigger: {fileID: 0}
+  damage_triggers:
+  - {fileID: 749742648805590386}
+  main_damage_trigger: {fileID: 749742648805590386}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
@@ -191,6 +193,37 @@ MonoBehaviour:
       Data3: -760508023
       Data4: -1967863240
     Path: event:/Player/Impact/Ball Squeak
+--- !u!114 &749742648805590386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338017057013938776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
+  OnStay: 0
+  canAttack: 0
+  doOnce: 1
+  hitMinDistance: 0
+  hitMaxDistance: 0
+  damage: 0
+  minDamage: 0
+  knockback: 0
+  minKnockback: 0
+  impactEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &2505209835063488406
 GameObject:
   m_ObjectHideFlags: 0

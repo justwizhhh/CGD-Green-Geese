@@ -239,9 +239,9 @@ MonoBehaviour:
   - position_offset: {x: -0.25, y: 0, z: -0.2}
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0.25, y: 0, z: -0.2}
-    rotation_offset: {x: 0, y: 0, z: 1}
-  - position_offset: {x: -0.23, y: -0.1, z: 0}
-    rotation_offset: {x: -109, y: 180, z: 90}
+    rotation_offset: {x: 0, y: 0, z: 180}
+  - position_offset: {x: 0.23, y: -0.1, z: 0}
+    rotation_offset: {x: -70, y: 0, z: 90}
   ChargeTime: 1.5
 --- !u!95 &7253674114898154807
 Animator:
@@ -651,8 +651,8 @@ BoxCollider:
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.2, y: 1.5, z: 8}
-  m_Center: {x: 0.0075995014, y: 1.7587825, z: -2.79}
+  m_Size: {x: 2.2, y: 1.6, z: 9}
+  m_Center: {x: 0.0075995014, y: 1.7587825, z: 0}
 --- !u!114 &6836036686668577943
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -665,14 +665,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
   OnStay: 0
   canAttack: 0
+  doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
   damage: 12
   minDamage: 0
   knockback: 30
   minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
   impactEvent:
     Guid:
       Data1: 767430544
@@ -680,4 +686,3 @@ MonoBehaviour:
       Data3: 545561218
       Data4: 1134503838
     Path: event:/Player/Impact/Saw Impact
-  doOnce: 1

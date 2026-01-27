@@ -1,8 +1,4 @@
-using System.Runtime.CompilerServices;
-using System.Xml.Xsl;
 using UnityEngine;
-using static Unity.Burst.Intrinsics.X86.Avx;
-
 
 [RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever
@@ -40,6 +36,10 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public float minDamage = 0;
     public float knockback;
     public float minKnockback = 0;
+
+    [Space(10)]
+    public BasePlayerState appliedStatusEffect;
+    public float statusEffectTime;
 
     [Space]
     [Header("Audio")]
@@ -147,6 +147,12 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             };
             attackReciever.TakeDamage(attack);
             attackReciever.TakeKnockback(attack, false);
+
+            // Apply status effect on opponent player if any has been assigned
+            if (appliedStatusEffect != null)
+            {
+                other.GetComponentInParent<PlayerController>().AssignPlayerState(appliedStatusEffect, statusEffectTime);
+            }
 
             if (disableAttack)
             {

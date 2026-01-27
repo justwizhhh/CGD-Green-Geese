@@ -4,5 +4,5 @@ using UnityEngine;
 public class NodeOffsetData 
 {
     public Vector3 position_offset;
-    public Quaternion rotation_offset;
+    public Vector3 rotation_offset;
 }

@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using UnityEngine;
 
@@ -153,7 +152,7 @@ public class AttachNodeManager : MonoBehaviour
         }
     }
 
-    public void DetachNode(BasePlayerNode node)
+    public void DetachNode(BasePlayerNode node, bool stay_enable = false)
     {
         foreach (var (key, value) in _attachedNodes)
         {
@@ -163,7 +162,7 @@ public class AttachNodeManager : MonoBehaviour
                 // Detach a movement node
                 if (key == AttachPoint.Movement) 
                 {
-                    oldNode.enabled = false;
+                    oldNode.enabled = stay_enable;
                     oldNode.transform.position = discardPoint.position;
                     oldNode.OnNodeDetatch(key);
                     _attachedNodes.Remove(AttachPoint.Movement);
@@ -171,7 +170,7 @@ public class AttachNodeManager : MonoBehaviour
                 // Detach a weapon node
                 else
                 {
-                    oldNode.enabled = false;
+                    oldNode.enabled = stay_enable;
                     oldNode.transform.parent = null;
                     oldNode.transform.position = discardPoint.position;
                     ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
@@ -227,9 +226,9 @@ public class AttachNodeManager : MonoBehaviour
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
         new_node.transform.localPosition = offsetData.position_offset;
-        new_node.transform.localRotation = offsetData.rotation_offset;
+        new_node.transform.localRotation = Quaternion.Euler(offsetData.rotation_offset);
 
-
+        //Reference to player for angle knockback - David
         new_node.main_damage_trigger.owningPlayer = owningPlayer;
 
         _attachedNodes.Add((AttachPoint)number, new_node);

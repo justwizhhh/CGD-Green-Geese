@@ -7,10 +7,10 @@ public class ToolBoxNode : BasePlayerAttackNode
 {
     [Space(10)]
     public int DroppablePoolSize;
-    public GameObject Droppable;
+    public SimpleCogScript Droppable;
     public Transform DroppableSpawnPosition;
 
-    private List<GameObject> PooledDroppables = new List<GameObject>();
+    private List<SimpleCogScript> PooledDroppables = new List<SimpleCogScript>();
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
@@ -28,10 +28,17 @@ public class ToolBoxNode : BasePlayerAttackNode
             for (int i = 0; i < DroppablePoolSize; i++)
             {
                 //makes new droppable, instantiates it, sets active to false, then adds to pooled dropopables
-                GameObject new_droppable = Instantiate(Droppable);
-                // To-do: add support for debug gameplay controller
-                SceneManager.MoveGameObjectToScene(new_droppable, GameplayController.instance.GetActiveScene);
-                new_droppable.SetActive(false);
+                SimpleCogScript new_droppable = Instantiate(Droppable);
+                if (GameplayController.instance != null)
+                {
+                    SceneManager.MoveGameObjectToScene(new_droppable.gameObject, GameplayController.instance.GetActiveScene);
+                }
+                else
+                {
+                    SceneManager.MoveGameObjectToScene(new_droppable.gameObject, SceneManager.GetActiveScene());
+                }
+
+                new_droppable.gameObject.SetActive(false);
                 PooledDroppables.Add(new_droppable);
             }
         }
@@ -57,16 +64,17 @@ public class ToolBoxNode : BasePlayerAttackNode
     public void SpawnDroppable()
     {
         //find pooled droppable that isnt active
-        foreach (GameObject Droppable in PooledDroppables)
+        foreach (SimpleCogScript Droppable in PooledDroppables)
         {
             //if not active
-            if (!Droppable.activeSelf)
+            if (!Droppable.gameObject.activeSelf)
             {
                 //make parent equal to null, set position rotation and set droppable to true
                 Droppable.transform.parent = null;
                 Droppable.transform.position = DroppableSpawnPosition.position;
-                Droppable.transform.rotation = DroppableSpawnPosition.rotation;
-                Droppable.SetActive(true);
+                Droppable.gameObject.SetActive(true);
+
+                Droppable.Initiate(DroppableSpawnPosition);
 
                 break;
             }

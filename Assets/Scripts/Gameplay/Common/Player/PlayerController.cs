@@ -92,8 +92,7 @@ public class PlayerController : MonoBehaviour
             // If colliding with the player, make sure this collision only happens with the player's body
             if (collision.gameObject.CompareTag("Player"))
             {
-                if (collision.gameObject.GetComponent<PlayerController>() != null 
-                    && collision.contactCount <= 1)
+                if (collision.gameObject.GetComponentInParent<PlayerController>() != null)
                 {
                     _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
                 }
@@ -101,6 +100,20 @@ public class PlayerController : MonoBehaviour
             else
             {
                 _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+            }
+        }
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        if (_nodeManager._movement_node != null)
+        {
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                if (collision.gameObject.GetComponentInParent<PlayerController>() != null)
+                {
+                    _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+                }
             }
         }
     }

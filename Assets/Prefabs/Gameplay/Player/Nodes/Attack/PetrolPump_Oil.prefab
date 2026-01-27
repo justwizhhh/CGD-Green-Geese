@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 5719449949525607212}
   - component: {fileID: 5164474692015800811}
   - component: {fileID: 2233778664731511244}
+  - component: {fileID: -7149539546716800731}
   m_Layer: 7
   m_Name: PetrolPump_Oil
   m_TagString: Untagged
@@ -139,17 +140,18 @@ MonoBehaviour:
   IsAttacking: 0
   attackDuration: 0.5
   coolDownDuration: 5
-  damage_triggers: []
-  main_damage_trigger: {fileID: 0}
+  damage_triggers:
+  - {fileID: -7149539546716800731}
+  main_damage_trigger: {fileID: -7149539546716800731}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   PetrolProjectile: {fileID: 6950208937164659960, guid: ac600e81a1a33424fa10aa14553c8ed2, type: 3}
   ProjectileSpawnPosition: {fileID: 6378825613266985900}
   ProjectilePoolSize: 3
@@ -223,6 +225,37 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.05
   m_Center: {x: -0.175, y: 0.77, z: -0.27}
+--- !u!114 &-7149539546716800731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2283530693999138773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
+  OnStay: 0
+  canAttack: 0
+  doOnce: 1
+  hitMinDistance: 0
+  hitMaxDistance: 0
+  damage: 0
+  minDamage: 0
+  knockback: 0
+  minKnockback: 0
+  impactEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &3875203954335131596
 GameObject:
   m_ObjectHideFlags: 0

@@ -6,16 +6,29 @@ public class SimpleCogScript : MonoBehaviour
     [SerializeField]
     //time befoer despawning
     public float DespawnTime;
+    public float SpawnForce;
+    public float SpawnAngleRange;
 
     private bool doOnce = true;
 
     [SerializeField]
-    private DamageTrigger ouchyTrigger;
-    private void OnEnable()
+    private DamageTrigger damageTrigger;
+
+    private Rigidbody rb;
+
+    public void Initiate(Transform toolbox_transform)
     {
+        rb = GetComponent<Rigidbody>();
+        
         //reset do once set ouchy trigger to false, start coroutine
         doOnce = true;
-        ouchyTrigger.canAttack = false;
+        damageTrigger.canAttack = false;
+
+        Vector3 dir = Quaternion.AngleAxis(
+            Random.Range(0f, SpawnAngleRange),
+            Random.onUnitSphere) * toolbox_transform.up;
+        rb.AddForce(dir * SpawnForce, ForceMode.Impulse);
+
         StartCoroutine("Despawn");
     }
 
@@ -23,7 +36,7 @@ public class SimpleCogScript : MonoBehaviour
     {
         //wait for despawn time
         yield return new WaitForSeconds(DespawnTime);
-        ouchyTrigger.canAttack = false;
+        damageTrigger.canAttack = false;
         gameObject.SetActive(false);
     }
 
@@ -32,7 +45,7 @@ public class SimpleCogScript : MonoBehaviour
         //first time you exit trigger turn do once off, turn attack trigger on (so it doesnt hurt you when you put the cog down)
         if (doOnce)
         {
-            ouchyTrigger.canAttack = true;
+            damageTrigger.canAttack = true;
             doOnce = false;
         }
     }

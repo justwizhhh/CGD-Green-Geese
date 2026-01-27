@@ -32,6 +32,15 @@ public class Flamethrower : BasePlayerAttackNode
         triggerObject.GetOwnerPlayer();
     }
 
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        base.OnNodeDetatch(pointDetachedFrom);
+
+        mesh.material = material_cache;
+        DisableAttack();
+        IsAttacking = false;
+    }
+
     public override void OnAttack(bool input)
     {
         if (input && !IsAttacking)
@@ -41,17 +50,25 @@ public class Flamethrower : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
+        main_damage_trigger.canAttack = true;
         triggerObject.enabled = true;
         particles.Play();
         anim.SetBool("Attack", true);
 
         yield return new WaitForSeconds(attackDuration);
         mesh.material = cooldownMaterial;
-        triggerObject.enabled = false;
-        anim.SetBool("Attack", false);
+        DisableAttack();
 
         yield return new WaitForSeconds(coolDownDuration);
         mesh.material = material_cache;
         IsAttacking = false;
+    }
+
+    private void DisableAttack()
+    {
+        Debug.Log("Attack over");
+        main_damage_trigger.canAttack = false;
+        triggerObject.enabled = false;
+        anim.SetBool("Attack", false);
     }
 }

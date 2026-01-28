@@ -113,7 +113,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 float verticalComp = Mathf.Sin(DirectionalKnockback * Mathf.Deg2Rad);
                 float horizontalComp = Mathf.Cos(DirectionalKnockback * Mathf.Deg2Rad);
 
-                Vector3 knockbackDirection = (horizontalDirection * horizontalComp + Vector3.up * verticalComp).normalized;
+                Vector3 knockbackDirection = ((horizontalDirection * horizontalComp) + (Vector3.up * verticalComp)).normalized;
                 direction = knockbackDirection;
             }
             else

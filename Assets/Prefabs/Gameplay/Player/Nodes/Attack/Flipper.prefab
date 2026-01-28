@@ -119,7 +119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Flipper
   IsAttacking: 0
-  attackDuration: 0
+  attackDuration: 0.5
   coolDownDuration: 1
   damage_triggers:
   - {fileID: 6324875228103597033}
@@ -128,9 +128,9 @@ MonoBehaviour:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: -0.25, y: 0.5, z: -0.25}
-    rotation_offset: {x: 25, y: 0, z: 0}
+    rotation_offset: {x: 20, y: 0, z: 0}
   - position_offset: {x: 0.25, y: 0.5, z: -0.25}
-    rotation_offset: {x: 25, y: 0, z: 0}
+    rotation_offset: {x: 20, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0.25}
     rotation_offset: {x: 25, y: 0, z: 0}
 --- !u!1001 &2939808340073950782
@@ -249,17 +249,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsDirectionalKnockback: 1
-  DirectionalKnockback: 90
+  DirectionalKnockback: 70
   owningPlayer: {fileID: 0}
   OnStay: 1
-  canAttack: 1
+  canAttack: 0
   doOnce: 1
   hitMinDistance: 0
-  hitMaxDistance: 5
+  hitMaxDistance: 0
   damage: 5
-  minDamage: 25
-  knockback: 25
-  minKnockback: 25
+  minDamage: 0
+  knockback: 40
+  minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
   impactEvent:

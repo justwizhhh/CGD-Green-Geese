@@ -119,8 +119,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Flipper
   IsAttacking: 0
-  attackDuration: 0.5
-  coolDownDuration: 1
+  attackDuration: 0.3
+  coolDownDuration: 1.25
   damage_triggers:
   - {fileID: 6324875228103597033}
   main_damage_trigger: {fileID: 6324875228103597033}
@@ -133,6 +133,7 @@ MonoBehaviour:
     rotation_offset: {x: 20, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0.25}
     rotation_offset: {x: 25, y: 0, z: 0}
+  chargeUpDuration: 0.05
 --- !u!1001 &2939808340073950782
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -21,7 +21,7 @@ public class ResultsScreenUI : MonoBehaviour
     public string TitlescreenScene;
 
     private int ui_state;
-    private bool is_input_allowed;
+    private bool is_input_allowed = false;
 
     private List<LocalUser> user_inputs = new List<LocalUser>();
 
@@ -61,7 +61,7 @@ public class ResultsScreenUI : MonoBehaviour
 
     private void UIifyPlayers()
     {
-        GameplayController.instance.DisableAllPlayers();
+        GameplayController.instance.DisableAllPlayers(false);
         foreach (var user in user_inputs)
         {
             user.SwitchActionMap("UI");
@@ -109,6 +109,8 @@ public class ResultsScreenUI : MonoBehaviour
     {
         gameObject.SetActive(false);
         AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SceneManager.GetActiveScene());
+
+        enabled = false;
     }
 
     // UI button functions

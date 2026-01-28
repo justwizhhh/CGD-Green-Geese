@@ -69,6 +69,7 @@ public class ToolBoxNode : BasePlayerAttackNode
             //if not active
             if (!Droppable.gameObject.activeSelf)
             {
+                anim.SetTrigger("Attack");
                 //make parent equal to null, set position rotation and set droppable to true
                 Droppable.transform.parent = null;
                 Droppable.transform.position = DroppableSpawnPosition.position;

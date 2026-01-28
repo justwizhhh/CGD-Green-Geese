@@ -7,6 +7,7 @@ public class PopcornGun : BasePlayerAttackNode
     [SerializeField] private float shootKickbackForce;
 
     [Space(10)]
+    [SerializeField] private GameObject shootMesh;
     [SerializeField] Material cooldownMaterial;
 
     private Material material_cache;
@@ -29,15 +30,16 @@ public class PopcornGun : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        main_damage_trigger.gameObject.SetActive(true);
+        shootMesh.SetActive(true);
+        main_damage_trigger.doOnce = true;
         main_damage_trigger.canAttack = true;
         anim.SetTrigger("Shoot");
         player.rb.AddForce(-transform.forward * shootKickbackForce, ForceMode.Impulse);
 
         yield return new WaitForSeconds(attackDuration);
         mesh.material = cooldownMaterial;
+        shootMesh.SetActive(false);
         main_damage_trigger.canAttack = false;
-        main_damage_trigger.gameObject.SetActive(false);
 
         yield return new WaitForSeconds(coolDownDuration);
         mesh.material = material_cache;

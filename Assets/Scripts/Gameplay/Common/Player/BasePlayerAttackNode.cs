@@ -61,6 +61,10 @@ public class BasePlayerAttackNode : BasePlayerNode
         {
             // These are bitwise operations to make every child collider ignore the "Foreground" layer. No I don't like them either
             col.excludeLayers |= foregroundMask;
+            if (col.GetComponent<DamageTrigger>() == null)
+            {
+                col.isTrigger = true;
+            }
         }
 
         attachPoint = pointAttachedTo;
@@ -81,6 +85,11 @@ public class BasePlayerAttackNode : BasePlayerNode
         foreach (Collider col in colliders)
         {
             col.excludeLayers &= ~foregroundMask;
+            if (col.GetComponent<DamageTrigger>() == null 
+                && col.GetComponent<BasePlayerAttackNode>() == null)
+            {
+                col.isTrigger = false;
+            }
         }
 
         foreach (DamageTrigger trigger in damage_triggers)

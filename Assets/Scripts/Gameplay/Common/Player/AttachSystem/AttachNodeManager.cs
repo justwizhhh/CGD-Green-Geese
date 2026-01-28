@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AttachNodeManager : MonoBehaviour
@@ -272,14 +272,20 @@ public class AttachNodeManager : MonoBehaviour
 
     public void OnInputWeapon(int button, bool value)
     {
-        if (!weaponUI.gameObject.activeInHierarchy)
+        if (GameplayController.instance != null)
         {
-            if (GetWeaponNodes(button) != null)
+            if (GameplayController.instance.CurrentGameplayState == GameplayController.GameplayStates.Search
+            && weaponUI.gameObject.activeInHierarchy)
             {
-                if (button != delayedButton)
-                {
-                    GetWeaponNodes(button).OnAttack(value);
-                }
+                return;
+            }
+        }
+
+        if (GetWeaponNodes(button) != null)
+        {
+            if (button != delayedButton)
+            {
+                GetWeaponNodes(button).OnAttack(value);
             }
         }
     }

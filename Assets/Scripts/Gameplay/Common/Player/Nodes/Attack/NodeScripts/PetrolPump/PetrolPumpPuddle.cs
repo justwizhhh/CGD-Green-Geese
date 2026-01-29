@@ -34,6 +34,7 @@ public class PetrolPumpPuddle : MonoBehaviour
     // ------------------------------------
     private void OnCollisionEnter(Collision collision)
     {
+       
         PlayerController player;
         //gets player from game object colliding
         collision.gameObject.TryGetComponent(out player);
@@ -43,11 +44,13 @@ public class PetrolPumpPuddle : MonoBehaviour
             //adds player to containing players
             containing_players.Add(player);
         }
+        
     }
 
     //when something exits
     private void OnCollisionExit(Collision collision)
     {
+        
         //looks to see if its a player
         PlayerController player;
         collision.gameObject.TryGetComponent(out player);
@@ -60,6 +63,7 @@ public class PetrolPumpPuddle : MonoBehaviour
                 containing_players.Remove(player);
             }
         }
+        
     }
 
     private void Update()

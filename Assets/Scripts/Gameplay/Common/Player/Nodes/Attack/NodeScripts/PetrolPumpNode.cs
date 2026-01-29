@@ -33,7 +33,7 @@ public class PetrolPumpNode : BasePlayerAttackNode
     {
         if (input && !IsAttacking)
         {
-            if (!IsAttacking && !is_in_cooldown)
+            if (!is_in_cooldown)
             {
                 StartCoroutine("AttackAction");
             }

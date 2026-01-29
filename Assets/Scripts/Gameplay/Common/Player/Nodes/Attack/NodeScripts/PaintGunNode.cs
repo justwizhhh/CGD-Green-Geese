@@ -1,7 +1,9 @@
 using NUnit.Framework;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.Windows;
 
 public class PaintGunNode : BasePlayerAttackNode
 {
@@ -17,6 +19,17 @@ public class PaintGunNode : BasePlayerAttackNode
 
     private List<GameObject> pooled_projectiles = new List<GameObject>();
 
+    [SerializeField] private float throwTime;
+
+    private bool throw_activated = false;
+    [SerializeField] private float current_throw_timer;
+
+    private Rect ui_arrow_size;
+
+    private Canvas ui;
+    private RectTransform ui_sprite;
+    private RectTransform ui_mask;
+
     public override void Awake()
     {
         base.Awake();
@@ -28,14 +41,22 @@ public class PaintGunNode : BasePlayerAttackNode
             new_projectile.SetActive(false);
             pooled_projectiles.Add(new_projectile);
         }
+        ui = GetComponentInChildren<Canvas>();
+        ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
+        ui_sprite = ui_mask.GetChild(0).GetComponent<RectTransform>();
+
+        ui_arrow_size = ui_sprite.rect;
     }
 
     public override void OnAttack(bool input)
     {
-        if(input && !IsAttacking && !is_in_cool_down)
-        {
-            StartCoroutine("AttackAction");
-        }
+        base.OnAttack(input);
+
+        throw_activated = input;
+
+        if (input)
+            enabled = true;
+
     }
 
     IEnumerator AttackAction()
@@ -47,6 +68,9 @@ public class PaintGunNode : BasePlayerAttackNode
         is_in_cool_down = true;
         yield return new WaitForSeconds(coolDownDuration);
         is_in_cool_down = false;
+        enabled = false;
+        throw_activated = false;
+        current_throw_timer = 0;
     }
 
     private void ShootProjectile()
@@ -63,4 +87,39 @@ public class PaintGunNode : BasePlayerAttackNode
             }
     }
 
+    private void Update()
+    {
+        // If the player's attack input is held down, start a timer for throwing the ball
+        // Do not detach the ball from the player until their throw is fully charged
+        if (!throw_activated)
+        {
+            if (current_throw_timer > 0)
+                current_throw_timer -= Time.deltaTime;
+
+            if (current_throw_timer >= throwTime)
+            {
+                if (!IsAttacking && !is_in_cool_down)
+                {
+                    StartCoroutine(AttackAction());
+                    
+                }
+            }
+        }
+        else
+        {
+            current_throw_timer += Time.deltaTime;
+        }
+
+        // Position the UI arrow in the shooting direction (AKA the player's forward direction)
+        if (current_throw_timer > 0)
+        {
+            ui_mask.sizeDelta = new Vector2(ui_arrow_size.width,
+                Mathf.Lerp(
+                0,
+                ui_arrow_size.height,
+                current_throw_timer / throwTime));
+        }
+        else
+            ui_mask.sizeDelta = new Vector2(0, 0);
+    }
 }

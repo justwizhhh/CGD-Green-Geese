@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3023582071553020446}
   - component: {fileID: 6438764024798508699}
   - component: {fileID: 4323535917934859326}
+  - component: {fileID: -3496188006667336349}
   m_Layer: 0
   m_Name: PaintProjectile
   m_TagString: Untagged
@@ -51,6 +52,7 @@ MonoBehaviour:
   forceDown: 1
   ShootForce: 50
   PetrolPool: {fileID: 1303895598462068049, guid: d433a62a47f244b41a83a48ca4c54c89, type: 3}
+  DT: {fileID: -3496188006667336349}
 --- !u!33 &2982933767933994393
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -152,3 +154,36 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 2
+--- !u!114 &-3496188006667336349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1949733018979717729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
+  OnStay: 0
+  canAttack: 1
+  doOnce: 1
+  hitMinDistance: 0
+  hitMaxDistance: 0
+  damage: 25
+  minDamage: 0
+  knockback: 0
+  minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
+  impactEvent:
+    Guid:
+      Data1: -1567531854
+      Data2: 1225276961
+      Data3: -760508023
+      Data4: -1967863240
+    Path: event:/Player/Impact/Ball Squeak

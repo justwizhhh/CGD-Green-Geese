@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PetrolPumpProjectile : MonoBehaviour
@@ -7,6 +8,8 @@ public class PetrolPumpProjectile : MonoBehaviour
 
     public float ShootForce;
     public GameObject PetrolPool;
+
+    public DamageTrigger DT;
     
     private Rigidbody rb;
     //on awake get rigid body
@@ -27,12 +30,21 @@ public class PetrolPumpProjectile : MonoBehaviour
         }
     }
 
+
     //when colliding with something
     private void OnTriggerEnter(Collider other)
     {
-        //if colliding with anything on foreground layer
-        if (other.gameObject.layer == LayerMask.NameToLayer("Foreground"))
+        /*if (other.GetComponent<IAttackReciever>() != null)
         {
+            DT.canAttack = true;
+            gameObject.SetActive(false);
+        }*/
+
+
+        //if colliding with anything on foreground layer
+        if (other.gameObject.layer == LayerMask.NameToLayer("Foreground") || other.GetComponent<IAttackReciever>() != null)
+        {
+            DT.canAttack = true;
             //raycast to make sure ground is flat
             RaycastHit[] flat_ground_check = Physics.RaycastAll(rb.position + Vector3.up, Vector3.down);
             //for each cast

@@ -17,7 +17,6 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
     public bool OnStay = false;
 
-    [HideInInspector]
     public bool canAttack = false;
 
     //do once bool so the popcorn gun only goes off once if using onStay

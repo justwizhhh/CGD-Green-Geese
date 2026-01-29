@@ -51,10 +51,11 @@ public class PaintGunNode : BasePlayerAttackNode
     public override void OnAttack(bool input)
     {
         base.OnAttack(input);
+        if (!is_in_cool_down && !IsAttacking)
+            throw_activated = input;
 
-        throw_activated = input;
-
-        if (input)
+        //what is enabled, and why does setting it false make me drop the weapon???
+         if (input)
             enabled = true;
 
     }
@@ -68,9 +69,7 @@ public class PaintGunNode : BasePlayerAttackNode
         is_in_cool_down = true;
         yield return new WaitForSeconds(coolDownDuration);
         is_in_cool_down = false;
-        enabled = false;
-        throw_activated = false;
-        current_throw_timer = 0;
+      
     }
 
     private void ShootProjectile()
@@ -101,7 +100,8 @@ public class PaintGunNode : BasePlayerAttackNode
                 if (!IsAttacking && !is_in_cool_down)
                 {
                     StartCoroutine(AttackAction());
-                    
+                    current_throw_timer = 0;
+                    throw_activated = false;
                 }
             }
         }
@@ -111,7 +111,7 @@ public class PaintGunNode : BasePlayerAttackNode
         }
 
         // Position the UI arrow in the shooting direction (AKA the player's forward direction)
-        if (current_throw_timer > 0)
+        if (current_throw_timer > 0 && !is_in_cool_down && !IsAttacking)
         {
             ui_mask.sizeDelta = new Vector2(ui_arrow_size.width,
                 Mathf.Lerp(

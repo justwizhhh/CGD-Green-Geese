@@ -10,6 +10,10 @@ public class PetrolPumpProjectile : MonoBehaviour
     public GameObject PetrolPool;
 
     public DamageTrigger DT;
+
+    private Vector3 startPos;
+
+    public float Restriction;
     
     private Rigidbody rb;
     //on awake get rigid body
@@ -21,6 +25,7 @@ public class PetrolPumpProjectile : MonoBehaviour
     //on enable set linear velocity and add a force to it
     private void OnEnable()
     {
+        startPos = transform.position;
         rb.linearVelocity = Vector3.zero;
         rb.AddForce(transform.forward * ShootForce, ForceMode.Impulse);
 
@@ -30,6 +35,13 @@ public class PetrolPumpProjectile : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (Vector3.Distance(startPos, gameObject.transform.position) > Restriction)
+        {
+            gameObject.SetActive(false);
+        }
+    }
 
     //when colliding with something
     private void OnTriggerEnter(Collider other)

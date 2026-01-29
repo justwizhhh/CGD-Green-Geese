@@ -32,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.38666, y: -2.65, z: -10.66124}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -50,9 +50,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forceDown: 1
-  ShootForce: 50
+  ShootForce: 100
   PetrolPool: {fileID: 1303895598462068049, guid: d433a62a47f244b41a83a48ca4c54c89, type: 3}
   DT: {fileID: -3496188006667336349}
+  Restriction: 200
 --- !u!33 &2982933767933994393
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -174,7 +175,7 @@ MonoBehaviour:
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
-  damage: 25
+  damage: 50
   minDamage: 0
   knockback: 0
   minKnockback: 0

@@ -18,9 +18,9 @@ public class ProderNode : BasePlayerAttackNode
         IsAttacking = true;
         anim.SetTrigger("Attack");
         yield return new WaitForSeconds(attackDuration);
+        IsAttacking = false;
         main_damage_trigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
-        IsAttacking = false;
         main_damage_trigger.canAttack = true;
     }
 }

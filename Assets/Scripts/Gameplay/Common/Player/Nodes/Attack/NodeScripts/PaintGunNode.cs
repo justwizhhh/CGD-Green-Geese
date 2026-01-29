@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Windows;
@@ -65,11 +66,14 @@ public class PaintGunNode : BasePlayerAttackNode
         IsAttacking = true;
         ShootProjectile();
         yield return new WaitForSeconds(attackDuration);
-        IsAttacking = false;
-        is_in_cool_down = true;
-        yield return new WaitForSeconds(coolDownDuration);
-        is_in_cool_down = false;
-      
+        AttachNodeManager nodeManager = GetComponentInParent<AttachNodeManager>();
+        nodeManager.DetachNode(this);
+        enabled = false;
+        gameObject.SetActive(false);
+        //IsAttacking = false;
+        //is_in_cool_down = true;
+        //yield return new WaitForSeconds(coolDownDuration);
+        //is_in_cool_down = false;
     }
 
     private void ShootProjectile()

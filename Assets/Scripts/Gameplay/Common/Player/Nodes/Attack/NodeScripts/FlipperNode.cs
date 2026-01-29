@@ -13,11 +13,11 @@ public class FlipperNode : BasePlayerAttackNode
 
     IEnumerator AttackAction()
     {
+        IsAttacking = true;
         main_damage_trigger.doOnce = true;
         anim.SetTrigger("Attack");
         yield return new WaitForSeconds(0.2f);
         main_damage_trigger.canAttack = true;
-        IsAttacking = true;
         yield return new WaitForSeconds(attackDuration);
         main_damage_trigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);

@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class PetrolPumpProjectile : MonoBehaviour
 {
+    //force down is for paint ball so it doesnt float forever (gravity is turned off for it)
+    public bool forceDown;
+
     public float ShootForce;
     public GameObject PetrolPool;
     
@@ -17,6 +20,11 @@ public class PetrolPumpProjectile : MonoBehaviour
     {
         rb.linearVelocity = Vector3.zero;
         rb.AddForce(transform.forward * ShootForce, ForceMode.Impulse);
+
+        if (forceDown)
+        {
+            rb.AddForce(0,-2,0, ForceMode.Impulse);
+        }
     }
 
     //when colliding with something

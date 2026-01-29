@@ -5,6 +5,10 @@ using UnityEngine;
 
 public class PaintGunNode : BasePlayerAttackNode
 {
+    /*Idea for paint cannon, does 25 initial damage, and then applies painted affect, which deals  25 damage which heals over time
+     means player has to run away to get the health back otherwise they die*/
+
+
     public GameObject PaintProjectile;
     public Transform ProjectileSpawnPosition;
     public int ProjectilePoolSize;

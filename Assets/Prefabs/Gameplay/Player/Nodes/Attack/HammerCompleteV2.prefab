@@ -156,7 +156,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3146931842654007262}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 6.98, y: -5.66, z: 10.31473}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 1
@@ -187,12 +187,14 @@ MonoBehaviour:
     AngularXMotion: 2
     AngularYMotion: 2
     AngularZMotion: 2
+    XYZLimit: 0
+    angularXYZLimit: 0
     XYZDrive:
       positionSpring: 0
       positionDamper: 0
       maximumForce: 0
     rotationalDrive:
-      positionSpring: 2400
+      positionSpring: 24000
       positionDamper: 300
       maximumForce: 3.402823e+38
   rb: {fileID: 0}

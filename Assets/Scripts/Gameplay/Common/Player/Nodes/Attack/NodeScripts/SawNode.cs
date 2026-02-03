@@ -28,9 +28,11 @@ public class SawNode : BasePlayerAttackNode
         anim.SetInteger("AttackSide", Side);
         anim.SetTrigger("Attack");
         IsAttacking = true;
-        ouchyTrigger.canAttack = true;
+        if (ouchyTrigger)
+            ouchyTrigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
-        ouchyTrigger.canAttack = false;
+        if (ouchyTrigger)
+            ouchyTrigger.canAttack = false;
         yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
     }
@@ -66,12 +68,12 @@ public class SawNode : BasePlayerAttackNode
         }
         anim.SetInteger("AttackSide", Side);
 
-        ColliderToggle(false);
+        //ColliderToggle(false);
     }
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeDetatch(pointAttachedTo);
         anim.enabled = false;
-        ColliderToggle(true);
+       // ColliderToggle(true);
     }
 }

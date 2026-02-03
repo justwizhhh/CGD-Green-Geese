@@ -49,7 +49,7 @@ public class BasePlayerAttackNode : BasePlayerNode
 
         if (controllerTarget != null)
         {
-            for (int i = 0; i < controllerTarget.childCount; i++)
+            for (int i = controllerTarget.childCount - 1; i >= 0; i--)
             {
                 controllerTarget.GetChild(i).SetParent(rb.transform);
             }

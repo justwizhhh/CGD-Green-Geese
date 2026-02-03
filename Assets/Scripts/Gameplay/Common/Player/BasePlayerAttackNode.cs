@@ -126,8 +126,9 @@ public class BasePlayerAttackNode : BasePlayerNode
 
         attachPoint = 0;
 
-        DeactivateCooldownMaterials();
         base.OnNodeDetatch(pointDetachedFrom);
+        StopAllCoroutines();
+        DeactivateCooldownMaterials();
     }
 
     public void RefreshTriggers()

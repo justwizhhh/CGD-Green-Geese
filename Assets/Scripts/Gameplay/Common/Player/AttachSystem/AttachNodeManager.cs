@@ -9,7 +9,6 @@ public class AttachNodeManager : MonoBehaviour
 
     public GameObject owningPlayer;
 
-    public int test1;
     public enum AttachPoint
     {
         Movement = 4,       // Movement node (at the bottom of the player)
@@ -134,19 +133,19 @@ public class AttachNodeManager : MonoBehaviour
         if (node != null)
         {
             _attachedNodes.Add(point, node);
-            AttachNode(point, node);
+            AttachNode(point, node, false);
         }
     }
 
-    public void AttachNode(AttachPoint point, BasePlayerNode node)
+    public void AttachNode(AttachPoint point, BasePlayerNode node, bool disable_old = true)
     {
         if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
-            SwitchMovementNode((BasePlayerMovementNode)node);
+            SwitchMovementNode((BasePlayerMovementNode)node, disable_old);
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
         {
-            SwitchAttackNode((BasePlayerAttackNode)node, (int)point);
+            SwitchAttackNode((BasePlayerAttackNode)node, (int)point, disable_old);
         }
         else
         {
@@ -184,12 +183,13 @@ public class AttachNodeManager : MonoBehaviour
         }
     }
 
-    public void SwitchMovementNode(BasePlayerMovementNode new_node)
+    public void SwitchMovementNode(BasePlayerMovementNode new_node, bool disable_old = true)
     {
         BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
         oldNode.enabled = false;
         oldNode.transform.position = discardPoint.position;
-        oldNode.OnNodeDetatch(AttachPoint.Movement);
+        if (disable_old)
+            oldNode.OnNodeDetatch(AttachPoint.Movement);
         _attachedNodes.Remove(AttachPoint.Movement);
 
         new_node.transform.parent = movementAttachPoint;
@@ -204,31 +204,28 @@ public class AttachNodeManager : MonoBehaviour
     }
 
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
-    public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
+    public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0, bool disable_old = true)
     {
         //DETACH EXISTING!
         BasePlayerAttackNode oldNode = GetWeaponNodes(number);
-        if (oldNode != null)
-        {
-            oldNode.transform.parent = null;
-            oldNode.transform.position = discardPoint.position;
-            oldNode.AssignOwner(Owner.None);
+        oldNode.transform.parent = null;
+        oldNode.transform.position = discardPoint.position;
+        oldNode.AssignOwner(Owner.None);
+        if (disable_old)
             oldNode.OnNodeDetatch((AttachPoint)number);
-            _attachedNodes.Remove((AttachPoint)number);
-        }
+        _attachedNodes.Remove((AttachPoint)number);
 
         // Attach new node
-        new_node.transform.SetParent(attackAttachPoints[number].transform, true);
+        new_node.transform.SetParent(attackAttachPoints[number].transform, false);
 
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive((AttachPoint)number);
 
-
-        Transform targetTransform = attackAttachPoints[number];
-
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
-        new_node.transform.localPosition = offsetData.position_offset;
-        new_node.transform.localRotation = Quaternion.Euler(offsetData.rotation_offset);
+        new_node.transform.localPosition = Vector3.zero;
+        new_node.transform.SetLocalPositionAndRotation(
+            offsetData.position_offset, 
+            Quaternion.Euler(offsetData.rotation_offset));
 
         //Reference to player for angle knockback - David
         new_node.main_damage_trigger.owningPlayer = owningPlayer;

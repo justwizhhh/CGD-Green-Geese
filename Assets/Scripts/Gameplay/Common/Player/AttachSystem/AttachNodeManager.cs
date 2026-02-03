@@ -56,6 +56,7 @@ public class AttachNodeManager : MonoBehaviour
     [SerializeField] private float attachTime = 3;
     [SerializeField] private float fadeTime = 3;
     [SerializeField] private float attachDelayTime;
+    public Material nodeCooldownMaterial;
 
     [Space]
 

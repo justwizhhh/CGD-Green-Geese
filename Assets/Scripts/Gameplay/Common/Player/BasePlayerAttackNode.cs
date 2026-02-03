@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BasePlayerAttackNode : BasePlayerNode
@@ -20,10 +22,19 @@ public class BasePlayerAttackNode : BasePlayerNode
 
     protected AttachNodeManager.AttachPoint attachPoint;
     protected Collider[] colliders;
+
+    protected List<MeshRenderer> meshes = new List<MeshRenderer>();
+    protected List<Material> mesh_materials = new List<Material>();
     protected Animator anim;
 
     public virtual void Awake()
     {
+        foreach (MeshRenderer mesh in GetComponentsInChildren<MeshRenderer>())
+        {
+            meshes.Add(mesh);
+            mesh_materials.Add(mesh.material);
+        }
+
         anim = GetComponentInChildren<Animator>();
         if (anim == null)
             anim = GetComponent<Animator>();
@@ -50,6 +61,22 @@ public class BasePlayerAttackNode : BasePlayerNode
         foreach(ITeamReciever team in teams) 
         {
             team.OwnerChange(owner);
+        }
+    }
+
+    protected void ActivateCooldownMaterials()
+    {
+        for (int i = 0; i < meshes.Count; i++)
+        {
+            meshes[i].material = player.nodeManager.nodeCooldownMaterial;
+        }
+    }
+
+    protected void DeactivateCooldownMaterials()
+    {
+        for (int i = 0; i < meshes.Count; i++)
+        {
+            meshes[i].material = mesh_materials[i];
         }
     }
 
@@ -89,6 +116,8 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
 
         attachPoint = 0;
+
+        DeactivateCooldownMaterials();
         base.OnNodeDetatch(pointDetachedFrom);
     }
 

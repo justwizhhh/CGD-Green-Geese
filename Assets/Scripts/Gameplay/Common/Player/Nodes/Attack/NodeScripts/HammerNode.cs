@@ -17,7 +17,9 @@ public class HammerNode : BasePlayerAttackNode
         yield return new WaitForSeconds(attackDuration);
         main_damage_trigger.canAttack = false;
         anim.SetBool("Attack", false);
+        ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+        DeactivateCooldownMaterials();
         IsAttacking = false;
     }
 }

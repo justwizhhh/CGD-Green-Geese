@@ -31,6 +31,7 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public CinemachineBrain cam;
     [HideInInspector] public PlayerHealth health;
+    [HideInInspector] public AttachNodeManager nodeManager;
 
     [HideInInspector] public BoxCollider main_col;
     [HideInInspector] public List<Collider> child_cols = new List<Collider>();
@@ -45,6 +46,7 @@ public class PlayerController : MonoBehaviour
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
         health = GetComponentInParent<PlayerHealth>();
+        nodeManager = GetComponentInChildren<AttachNodeManager>();
         main_col = GetComponent<BoxCollider>();
 
         foreach (Collider col in GetComponentsInChildren<Collider>())

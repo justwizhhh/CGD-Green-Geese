@@ -301,7 +301,7 @@ public class AttachNodeManager : MonoBehaviour
         joint.angularXDrive = jointData.rotationalDrive.ToJointDrive();
         joint.angularYZDrive = jointData.rotationalDrive.ToJointDrive();
 
-        joint.connectedMassScale = 0.1f; // Can't set to 0 for reasons
+        joint.connectedMassScale = 0.01f;
 
         new_node.physicsDriver = joint;
 

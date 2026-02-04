@@ -16,8 +16,10 @@ public class SimpleCogScript : MonoBehaviour
 
     private Rigidbody rb;
 
+
     public void Initiate(Transform toolbox_transform)
     {
+        damageTrigger.canAttack = true;
         rb = GetComponent<Rigidbody>();
         
         //reset do once set ouchy trigger to false, start coroutine

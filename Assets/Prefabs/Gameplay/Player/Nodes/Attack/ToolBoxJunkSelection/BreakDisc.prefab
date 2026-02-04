@@ -22,15 +22,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 066afdfc12e505f41a7a60d3c326a103, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16.03
+      value: -20.03177
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 066afdfc12e505f41a7a60d3c326a103, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.492
+      value: -5.4063807
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 066afdfc12e505f41a7a60d3c326a103, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 7.18
+      value: 9.069319
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 066afdfc12e505f41a7a60d3c326a103, type: 3}
       propertyPath: m_LocalRotation.w
@@ -101,7 +101,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4462186596487726376}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 5
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -139,7 +139,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 3
+  m_Radius: 5
   m_Center: {x: 0.26445794, y: 0.049026687, z: 0}
 --- !u!114 &6589774040020922629
 MonoBehaviour:
@@ -173,11 +173,11 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 0
-  canAttack: 0
+  canAttack: 1
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
-  damage: 0
+  damage: 8
   minDamage: 0
   knockback: 0
   minKnockback: 0

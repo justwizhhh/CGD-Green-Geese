@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BasePlayerAttackNode : BasePlayerNode
@@ -20,10 +22,19 @@ public class BasePlayerAttackNode : BasePlayerNode
 
     protected AttachNodeManager.AttachPoint attachPoint;
     protected Collider[] colliders;
+
+    protected List<MeshRenderer> meshes = new List<MeshRenderer>();
+    protected List<Material> mesh_materials = new List<Material>();
     protected Animator anim;
 
     public virtual void Awake()
     {
+        foreach (MeshRenderer mesh in GetComponentsInChildren<MeshRenderer>())
+        {
+            meshes.Add(mesh);
+            mesh_materials.Add(mesh.material);
+        }
+
         anim = GetComponentInChildren<Animator>();
         if (anim == null)
             anim = GetComponent<Animator>();
@@ -53,6 +64,22 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
     }
 
+    protected void ActivateCooldownMaterials()
+    {
+        for (int i = 0; i < meshes.Count; i++)
+        {
+            meshes[i].material = player.nodeManager.nodeCooldownMaterial;
+        }
+    }
+
+    protected void DeactivateCooldownMaterials()
+    {
+        for (int i = 0; i < meshes.Count; i++)
+        {
+            meshes[i].material = mesh_materials[i];
+        }
+    }
+
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         colliders = GetComponentsInChildren<Collider>();
@@ -61,6 +88,10 @@ public class BasePlayerAttackNode : BasePlayerNode
         {
             // These are bitwise operations to make every child collider ignore the "Foreground" layer. No I don't like them either
             col.excludeLayers |= foregroundMask;
+            if (col.GetComponent<DamageTrigger>() == null)
+            {
+                col.isTrigger = true;
+            }
         }
 
         attachPoint = pointAttachedTo;
@@ -81,6 +112,11 @@ public class BasePlayerAttackNode : BasePlayerNode
         foreach (Collider col in colliders)
         {
             col.excludeLayers &= ~foregroundMask;
+            if (col.GetComponent<DamageTrigger>() == null 
+                && col.GetComponent<BasePlayerAttackNode>() == null)
+            {
+                col.isTrigger = false;
+            }
         }
 
         foreach (DamageTrigger trigger in damage_triggers)
@@ -89,7 +125,10 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
 
         attachPoint = 0;
+
         base.OnNodeDetatch(pointDetachedFrom);
+        StopAllCoroutines();
+        DeactivateCooldownMaterials();
     }
 
     public void RefreshTriggers()

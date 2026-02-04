@@ -11,9 +11,7 @@ GameObject:
   - component: {fileID: 6468471419315499238}
   - component: {fileID: 5537599039914684018}
   - component: {fileID: 4472972847799119935}
-  - component: {fileID: 3351909917851255568}
   - component: {fileID: 7219934399415840140}
-  - component: {fileID: 796569428022551969}
   m_Layer: 7
   m_Name: Flipper
   m_TagString: Untagged
@@ -31,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -6.73768, y: -4.06, z: -29.37275}
-  m_LocalScale: {x: 0.5, y: 0.6, z: 0.5}
+  m_LocalScale: {x: 0.5, y: 0.6, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3406679967116544469}
@@ -85,27 +83,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!65 &3351909917851255568
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7135233052627284173}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 0.5, z: 5}
-  m_Center: {x: 0, y: 0, z: 2.5}
 --- !u!114 &7219934399415840140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -120,48 +97,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Flipper
   IsAttacking: 0
-  attackDuration: 0.5
-  coolDownDuration: 1
+  attackDuration: 0.3
+  coolDownDuration: 1.25
   damage_triggers:
   - {fileID: 6324875228103597033}
   main_damage_trigger: {fileID: 6324875228103597033}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
+    rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: -0.25, y: 0.5, z: -0.25}
-    rotation_offset: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
+    rotation_offset: {x: 20, y: 0, z: 0}
   - position_offset: {x: 0.25, y: 0.5, z: -0.25}
-    rotation_offset: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
+    rotation_offset: {x: 20, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0.25}
-    rotation_offset: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
---- !u!114 &796569428022551969
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7135233052627284173}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e87f5d860c2c80444aae636e27e6143f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  NodeName: 
-  IsAttacking: 0
-  attackDuration: 0
-  coolDownDuration: 0
-  damage_triggers:
-  - {fileID: 6324875228103597033}
-  main_damage_trigger: {fileID: 0}
-  internalNodeOffsets:
-  - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 0, y: 0, z: 0, w: 0}
-  - position_offset: {x: -0.25, y: 0.5, z: -0.25}
-    rotation_offset: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
-  - position_offset: {x: 0.25, y: 0.5, z: -0.25}
-    rotation_offset: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
-  - position_offset: {x: 0, y: 0, z: 0.25}
-    rotation_offset: {x: 0.21643962, y: 0, z: 0, w: 0.976296}
+    rotation_offset: {x: 25, y: 0, z: 0}
+  chargeUpDuration: 0.05
 --- !u!1001 &2939808340073950782
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -253,6 +203,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f5e0eea5dad59d48a413cb6537acab1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6765847564565469872}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9f5e0eea5dad59d48a413cb6537acab1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3077867605013288280}
     - targetCorrespondingSourceObject: {fileID: -8391222552659086748, guid: 9f5e0eea5dad59d48a413cb6537acab1, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6324875228103597033}
@@ -278,17 +231,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   IsDirectionalKnockback: 1
-  DirectionalKnockback: 90
+  DirectionalKnockback: 70
   owningPlayer: {fileID: 0}
   OnStay: 1
-  canAttack: 1
+  canAttack: 0
   doOnce: 1
   hitMinDistance: 0
-  hitMaxDistance: 5
+  hitMaxDistance: 0
   damage: 5
   minDamage: 0
-  knockback: 25
-  minKnockback: 25
+  knockback: 40
+  minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
   impactEvent:
     Guid:
       Data1: -2139999562
@@ -344,6 +299,27 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!65 &3077867605013288280
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2597774126451757935}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 0.5, z: 3.5}
+  m_Center: {x: 0, y: 0, z: 1.75}
 --- !u!4 &3406679967116544469 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9f5e0eea5dad59d48a413cb6537acab1, type: 3}

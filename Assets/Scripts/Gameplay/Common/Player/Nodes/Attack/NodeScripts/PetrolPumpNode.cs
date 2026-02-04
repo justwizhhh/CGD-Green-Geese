@@ -33,7 +33,7 @@ public class PetrolPumpNode : BasePlayerAttackNode
     {
         if (input && !IsAttacking)
         {
-            if (!IsAttacking && !is_in_cooldown)
+            if (!is_in_cooldown)
             {
                 StartCoroutine("AttackAction");
             }
@@ -48,7 +48,9 @@ public class PetrolPumpNode : BasePlayerAttackNode
         yield return new WaitForSeconds(attackDuration);
         IsAttacking = false;
         is_in_cooldown = true;
+        ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+        DeactivateCooldownMaterials();
         is_in_cooldown = false;
     }
 

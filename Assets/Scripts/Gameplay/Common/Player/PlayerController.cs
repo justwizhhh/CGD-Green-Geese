@@ -31,6 +31,7 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public CinemachineBrain cam;
     [HideInInspector] public PlayerHealth health;
+    [HideInInspector] public AttachNodeManager nodeManager;
 
     [HideInInspector] public BoxCollider main_col;
     [HideInInspector] public List<Collider> child_cols = new List<Collider>();
@@ -45,6 +46,7 @@ public class PlayerController : MonoBehaviour
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
         health = GetComponentInParent<PlayerHealth>();
+        nodeManager = GetComponentInChildren<AttachNodeManager>();
         main_col = GetComponent<BoxCollider>();
 
         foreach (Collider col in GetComponentsInChildren<Collider>())
@@ -92,8 +94,7 @@ public class PlayerController : MonoBehaviour
             // If colliding with the player, make sure this collision only happens with the player's body
             if (collision.gameObject.CompareTag("Player"))
             {
-                if (collision.gameObject.GetComponent<PlayerController>() != null 
-                    && collision.contactCount <= 1)
+                if (collision.gameObject.GetComponentInParent<PlayerController>() != null)
                 {
                     _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
                 }
@@ -101,6 +102,20 @@ public class PlayerController : MonoBehaviour
             else
             {
                 _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+            }
+        }
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        if (_nodeManager._movement_node != null)
+        {
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                if (collision.gameObject.GetComponentInParent<PlayerController>() != null)
+                {
+                    _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+                }
             }
         }
     }

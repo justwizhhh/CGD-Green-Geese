@@ -16,6 +16,7 @@ public class GameplayController : MonoBehaviour
 
     public enum GameplayStates
     {
+        None,
         Search,
         Destroy,
         Inactive // This state is enabled during UI transitions, or when the game is over
@@ -311,6 +312,8 @@ public class GameplayController : MonoBehaviour
     // Start of the Search phase
     public void Search_IntroTransition()
     {
+        if (CurrentGameplayState == GameplayStates.Search)
+            return;
         Debug.Log("Search phase STARTED");
 
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(SearchPhaseScene, LoadSceneMode.Additive);
@@ -395,6 +398,8 @@ public class GameplayController : MonoBehaviour
     // Start of the Destroy phase
     public void Destroy_IntroTransition()
     {
+        if (CurrentGameplayState == GameplayStates.Destroy)
+            return;
         Debug.Log("Destroy phase STARTED");
 
         AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);

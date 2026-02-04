@@ -144,8 +144,10 @@ public class RandomSpawner : MonoBehaviour
 
         float random_angle = Random.Range(0, 360);
 
+        Vector3 original_rotation = selected_object.transform.eulerAngles;
+
         selected_object.transform.position = randomPos;
-        selected_object.transform.eulerAngles = new Vector3(0, random_angle, 0);
+        selected_object.transform.eulerAngles = new Vector3(original_rotation.x, random_angle, original_rotation.z);
         selected_object.SetActive(true);
     }
 }

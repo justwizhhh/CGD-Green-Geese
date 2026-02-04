@@ -4902,14 +4902,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
   OnStay: 1
   canAttack: 0
+  doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
   damage: 2
   minDamage: 0
   knockback: 0.5
   minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
   impactEvent:
     Guid:
       Data1: 767430544
@@ -4917,7 +4923,6 @@ MonoBehaviour:
       Data3: 545561218
       Data4: 1134503838
     Path: event:/Player/Impact/Saw Impact
-  doOnce: 1
 --- !u!1 &3728462284545981073
 GameObject:
   m_ObjectHideFlags: 0
@@ -5256,9 +5261,8 @@ MonoBehaviour:
   particles: {fileID: 7246957653198823801}
   triggerObject: {fileID: 1169622197543150938}
   fireStatePrefab: {fileID: 2694515698417807087, guid: 7be81aaa08f65c44d92c302aa9d0fc5a, type: 3}
-  fireStateDuration: 5
+  fireStateDuration: 3
   attackDelayTime: 0.2
-  cooldownMaterial: {fileID: 2100000, guid: 4084a843b9ef6af45a63b7163f9fbefb, type: 2}
 --- !u!54 &6190988397610922897
 Rigidbody:
   m_ObjectHideFlags: 0

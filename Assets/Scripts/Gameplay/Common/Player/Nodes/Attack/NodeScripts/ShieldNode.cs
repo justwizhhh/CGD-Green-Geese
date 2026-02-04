@@ -33,7 +33,6 @@ public class ShieldNode : BasePlayerAttackNode
 
         //Deflate Sound
         anim.SetBool("Attack", false);
-        ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
 
         IsAttacking = false;
@@ -41,7 +40,6 @@ public class ShieldNode : BasePlayerAttackNode
         {
             DeactivateCooldownMaterials();
         }
-        
     }
 
     public void Burst()

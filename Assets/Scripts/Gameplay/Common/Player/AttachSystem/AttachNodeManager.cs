@@ -219,15 +219,14 @@ public class AttachNodeManager : MonoBehaviour
         }
 
         // Attach new node
-        new_node.transform.SetParent(attackAttachPoints[number].transform, false);
+        new_node.transform.SetParent(attackAttachPoints[number].transform, true);
 
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive((AttachPoint)number);
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
-        new_node.transform.SetLocalPositionAndRotation(
-            offsetData.position_offset, 
-            Quaternion.Euler(offsetData.rotation_offset));
+        new_node.transform.localPosition = offsetData.position_offset;
+        new_node.transform.localRotation = Quaternion.Euler(offsetData.rotation_offset);
 
         //Reference to player for angle knockback - David
         new_node.main_damage_trigger.owningPlayer = owningPlayer;

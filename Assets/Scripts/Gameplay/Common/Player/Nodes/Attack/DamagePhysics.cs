@@ -5,13 +5,9 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     private Owner team_owner;
 
     [Header("Damage Params")]
-
-    [SerializeField] private bool allow_damage_while_stationary = true;
-
-    [SerializeField] private float impact_velocity_threshold;
-
-    [Range(0,1)]
-    [SerializeField] private float damage_velocity = 3;
+    [SerializeField] private float damage;
+    [SerializeField] private float knockback;
+    [SerializeField] private float minimumDamageVelocity;
 
     [Space]
     [Header("Audio")]
@@ -21,35 +17,32 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.relativeVelocity.sqrMagnitude > impact_velocity_threshold) 
+        if (GetComponent<Rigidbody>().linearVelocity.sqrMagnitude >= minimumDamageVelocity)
         {
-            CheckCollision(collision);
+            if ((collision.gameObject.CompareTag("Player") || collision.gameObject.GetComponentInParent<PlayerController>()) 
+                && team_owner == Owner.None)
+            {
+                CheckCollision(collision);
+            }
         }
     }
 
     private void CheckCollision(Collision collision)
     {
-        //Find all IAttackRecievers above the collider (in the heirarchy)
+        //Find all IAttackRecievers above the collider (in the hierarchy)
         IAttackReciever[] recievers = collision.collider.GetComponents<IAttackReciever>();
 
         if (recievers.Length == 0)
             return; // no point calculating damage if there is nothing to damage
 
-        if (!allow_damage_while_stationary && GetComponent<Rigidbody>().linearVelocity.sqrMagnitude < 8)
-            return;
-
-
         ContactPoint contactPoint = collision.GetContact(0);
         Vector3 contactPosition = contactPoint.point;
         Vector3 normal = contactPoint.normal;
 
-        // Unneeded complicated calculations woops got carried away!
-        float velocityAtFace = Vector3.Scale(normal, collision.relativeVelocity).sqrMagnitude;
-        float damage = velocityAtFace * damage_velocity;
-
         Attack attack = new Attack
         {
             damage = damage,
+            knockback = knockback,
             direction = normal,
             owner = team_owner,
             position = contactPosition,

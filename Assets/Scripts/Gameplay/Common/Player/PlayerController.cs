@@ -31,6 +31,7 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public CinemachineBrain cam;
     [HideInInspector] public PlayerHealth health;
+    [HideInInspector] public AttachNodeManager nodeManager;
 
     [HideInInspector] public BoxCollider main_col;
     [HideInInspector] public List<Collider> child_cols = new List<Collider>();
@@ -45,6 +46,7 @@ public class PlayerController : MonoBehaviour
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
         health = GetComponentInParent<PlayerHealth>();
+        nodeManager = GetComponentInChildren<AttachNodeManager>();
         main_col = GetComponent<BoxCollider>();
 
         foreach (Collider col in GetComponentsInChildren<Collider>())
@@ -89,7 +91,32 @@ public class PlayerController : MonoBehaviour
     {
         if (_nodeManager._movement_node != null)
         {
-            _nodeManager._movement_node.ForcePlayerAwayFromWall(collision);
+            // If colliding with the player, make sure this collision only happens with the player's body
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                if (collision.gameObject.GetComponentInParent<PlayerController>() != null)
+                {
+                    _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+                }
+            }
+            else
+            {
+                _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+            }
+        }
+    }
+
+    private void OnCollisionStay(Collision collision)
+    {
+        if (_nodeManager._movement_node != null)
+        {
+            if (collision.gameObject.CompareTag("Player"))
+            {
+                if (collision.gameObject.GetComponentInParent<PlayerController>() != null)
+                {
+                    _nodeManager._movement_node.ForcePlayerAwayFromObject(collision);
+                }
+            }
         }
     }
 
@@ -144,14 +171,9 @@ public class PlayerController : MonoBehaviour
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
     public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
     {
+        _nodeManager.owningPlayer = gameObject;
         _nodeManager.SwitchAttackNode(new_node, number);
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
-    }
-
-    public void SwitchBrainNode(BasePlayerBrainNode new_node)
-    {
-        //Not implemented
-        Debug.LogError("Swap brain node - Not Implemented");
     }
 
     // ------------------------------------
@@ -205,7 +227,7 @@ public class PlayerController : MonoBehaviour
     public void AssignPlayerState(BasePlayerState state_type, float duration)
     {
         // To-do: add bool for being able to add multiple states of the same type
-        if (!states.Contains(state_type))
+        if (states.Find(x => x.GetType() == state_type.GetType()) == null)
         {
             var new_state = Instantiate(state_type, transform);
             states.Add(new_state);
@@ -218,7 +240,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
+            //Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
         }
     }
 

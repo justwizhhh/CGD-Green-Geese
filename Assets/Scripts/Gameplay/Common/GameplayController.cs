@@ -16,6 +16,7 @@ public class GameplayController : MonoBehaviour
 
     public enum GameplayStates
     {
+        None,
         Search,
         Destroy,
         Inactive // This state is enabled during UI transitions, or when the game is over
@@ -316,6 +317,8 @@ public class GameplayController : MonoBehaviour
     // Start of the Search phase
     public void Search_IntroTransition()
     {
+        if (CurrentGameplayState == GameplayStates.Search)
+            return;
         Debug.Log("Search phase STARTED");
 
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(SearchPhaseScene, LoadSceneMode.Additive);
@@ -400,6 +403,8 @@ public class GameplayController : MonoBehaviour
     // Start of the Destroy phase
     public void Destroy_IntroTransition()
     {
+        if (CurrentGameplayState == GameplayStates.Destroy)
+            return;
         Debug.Log("Destroy phase STARTED");
 
         AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
@@ -531,18 +536,24 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.IsActive = true;
+            player.IsMovementActive = true;
             player.EnableCollision(true);
+            player._nodeManager.RefreshNodes();
             player.health.enabled = true;
             player.health.ResetHealth();
         }
     }
 
-    public void DisableAllPlayers()
+    public void DisableAllPlayers(bool refresh_nodes = true)
     {
         is_phase_transitioning = true;
         foreach (PlayerController player in players)
         {
             player.IsActive = false;
+            player.IsMovementActive = false;
+
+            if (refresh_nodes)
+                player._nodeManager.RefreshNodes();
         }
     }
 
@@ -576,5 +587,15 @@ public class GameplayController : MonoBehaviour
         {
             player.health.CanReceiveKnockback = false;
         }
+    }
+
+    public void EnableResultsUIComp()
+    {
+        GetComponentInChildren<ResultsScreenUI>().enabled = true;
+    }
+
+    public void DisableResultsUIComp()
+    {
+        GetComponentInChildren<ResultsScreenUI>().enabled = false;
     }
 }

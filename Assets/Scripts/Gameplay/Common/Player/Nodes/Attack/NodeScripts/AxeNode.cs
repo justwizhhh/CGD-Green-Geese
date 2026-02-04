@@ -4,15 +4,8 @@ using UnityEngine.UI;
 
 public class AxeNode : BasePlayerAttackNode
 {
-    [SerializeField] private float chargeTime;
-
-    [SerializeField]
-    private DamageTrigger damageTrigger;
-
-    [SerializeField]
-    private float attackDuration;
-    [SerializeField]
-    private float coolDownDuration;
+    [Space(10)]
+    public float ChargeTime;
 
     private bool charge_activated;
     private float current_charge_timer;
@@ -46,13 +39,28 @@ public class AxeNode : BasePlayerAttackNode
         }
     }
 
+    private void ResetAxeAttack()
+    {
+        charge_activated = false;
+        current_charge_timer = 0;
+        ui_mask.sizeDelta = new Vector2(0, 0);
+
+        anim.SetTrigger("Reset");
+        anim.enabled = false;
+        IsAttacking = false;
+    }
+
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
+        ResetAxeAttack();
+        enabled = true;
+
         anim.enabled = true;
         anim.SetBool("IsSwinging", false);
         anim.SetTrigger("Reset");
         swing_start_activated = false;
+
         ColliderToggle(false);
     }
 
@@ -60,16 +68,13 @@ public class AxeNode : BasePlayerAttackNode
     {
         base.OnAttack(input);
         charge_activated = input;
-
-        if (input)
-            enabled = true;
     }
 
     private void Update()
     {
         if (!charge_activated)
         {
-            if (current_charge_timer >= chargeTime)
+            if (current_charge_timer >= ChargeTime)
             {
                 StartCoroutine("AttackAction");
                 charge_activated = false;
@@ -101,7 +106,7 @@ public class AxeNode : BasePlayerAttackNode
                 Mathf.Lerp(
                 0,
                 ui_arrow_size.height,
-                current_charge_timer / chargeTime));
+                current_charge_timer / ChargeTime));
         }
         else
         {
@@ -114,10 +119,12 @@ public class AxeNode : BasePlayerAttackNode
         // Swing either left or right
         anim.SetTrigger("EndSwing");
         IsAttacking = true;
-        damageTrigger.canAttack = true;
+        main_damage_trigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
-        damageTrigger.canAttack = false;
+        main_damage_trigger.canAttack = false;
+        ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+        DeactivateCooldownMaterials();
         IsAttacking = false;
     }
 
@@ -126,13 +133,7 @@ public class AxeNode : BasePlayerAttackNode
         enabled = false;
         StopAllCoroutines();
 
-        charge_activated = false;
-        current_charge_timer = 0;
-        ui_mask.sizeDelta = new Vector2(0, 0);
-
-        anim.SetTrigger("Reset");
-        anim.enabled = false;
-        IsAttacking = false;
+        ResetAxeAttack();
 
         ColliderToggle(true);
         base.OnNodeDetatch(pointAttachedTo);

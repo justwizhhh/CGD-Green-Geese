@@ -18,7 +18,6 @@ namespace ScrapMetalEditor
             {
                 Gizmos.DrawWireSphere(sphere.center, sphere.radius * (1 - (0.001f * i)));
             }
-
         }
 
         public static void DrawColliderOutline(Collider col, float repeatForThickness = 1)
@@ -35,10 +34,9 @@ namespace ScrapMetalEditor
             }
             else
             {
-                Gizmos.DrawIcon(col.transform.position, "green.tiff");
+                Gizmos.DrawIcon(col.transform.position, "colGizmoError.tif");
             }
         }
-
 
         public static void DrawColliderShaded(BoxCollider box)
         {
@@ -64,7 +62,7 @@ namespace ScrapMetalEditor
             }
             else 
             {
-                Gizmos.DrawIcon(col.transform.position, "green.tif"); ;
+                Gizmos.DrawIcon(col.transform.position, "colGizmoError.tif");
             }
         }
     }

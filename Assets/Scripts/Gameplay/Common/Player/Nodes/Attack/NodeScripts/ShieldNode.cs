@@ -4,31 +4,16 @@ using Unity.VisualScripting;
 
 public class ShieldNode : BasePlayerAttackNode
 {
-    [SerializeField]
-    private float attackDuration;
-    [SerializeField]
-    private float coolDownDuration;
-    [SerializeField]
-    private DamageTrigger knockbackArea;
-    [SerializeField]
-    private float burstDuration;
-    [SerializeField]
-    private float poppedDuration;
+    [Space(10)]
+    [SerializeField] private DamageTrigger knockbackArea;
+    [SerializeField] private float burstDuration;
+    [SerializeField] private float poppedDuration;
 
     public bool IsPopped = false;
-
-    [Space(10)]
-    public Material CooldownMaterial;
-
-    private Material material_cache;
-    private MeshRenderer mesh;
 
     public override void Awake()
     {
         base.Awake();
-        
-        mesh = GetComponentInChildren<MeshRenderer>();
-        material_cache = mesh.material;
     }
 
     //Begin inflation of airbag
@@ -48,11 +33,15 @@ public class ShieldNode : BasePlayerAttackNode
 
         //Deflate Sound
         anim.SetBool("Attack", false);
-        mesh.material = CooldownMaterial;
+        ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
 
         IsAttacking = false;
-        mesh.material = material_cache;
+        if (!IsPopped)
+        {
+            DeactivateCooldownMaterials();
+        }
+        
     }
 
     public void Burst()
@@ -73,11 +62,11 @@ public class ShieldNode : BasePlayerAttackNode
 
         knockbackArea.canAttack = false;
         knockbackArea.gameObject.SetActive(false);
-        mesh.material = CooldownMaterial;
+        ActivateCooldownMaterials();
         anim.SetBool("Pop", false);
         yield return new WaitForSeconds(poppedDuration);
 
         IsPopped = false;
-        mesh.material = material_cache;
+        DeactivateCooldownMaterials();
     }
 }

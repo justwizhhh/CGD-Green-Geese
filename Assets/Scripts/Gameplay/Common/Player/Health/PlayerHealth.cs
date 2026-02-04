@@ -1,5 +1,6 @@
 using FMODUnity;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerHealth : MonoBehaviour, IAttackReciever
 {
@@ -8,6 +9,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public bool CanReceiveDamage;
     public bool CanReceiveKnockback;
     [SerializeField] private float max_health = 100;
+
+    [HideInInspector] public UnityEvent<Owner> m_PlayerAttacked = new UnityEvent<Owner>();
 
     [Space]
 
@@ -97,6 +100,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             controller.anim.SetTrigger("Damage");
         }
 
+        m_PlayerAttacked.Invoke(attack.owner);
         damage_event.InvokeSafe(attack.position, attack.direction);
     }
 
@@ -125,7 +129,16 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 {
                     force = attack.direction * attack.knockback * knocback_damping;
                 }
-                rb.AddForce(force, ForceMode.Impulse);
+                
+                // Don't force the opponent player downwards if you're already on the ground 
+                if (controller._nodeManager._movement_node.IsGrounded)
+                {
+                    rb.AddForce(new Vector3(force.x, Mathf.Max(0, force.y), force.z), ForceMode.Impulse);
+                }
+                else
+                {
+                    rb.AddForce(force, ForceMode.Impulse);
+                }
             }
         }
 
@@ -141,7 +154,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         var meshes = GetComponentsInChildren<MeshRenderer>(true);
         foreach (var mesh in meshes)
         {
-            mesh.enabled = true;
+            if (mesh.GetComponent<BaseMovementAction>() == null)
+                mesh.enabled = true;
         }
     }
 
@@ -160,7 +174,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         {
             if (!major_damage_event_triggered)
             {
-                major_damage_event?.Invoke();
+                major_damage_event.Invoke();
                 major_damage_event_triggered = true;
             }
         }
@@ -168,7 +182,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         {
             if (!minor_damage_event_triggered)
             {
-                minor_damage_event?.Invoke();
+                minor_damage_event.Invoke();
                 minor_damage_event_triggered = true;
             }
         }
@@ -176,7 +190,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         {
             if (!signs_of_damage_event_triggered)
             {
-                signs_of_damage_event?.Invoke();
+                signs_of_damage_event.Invoke();
                 signs_of_damage_event_triggered = true;
             }
         }

@@ -1,10 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AttachNodeManager : MonoBehaviour
 {
+
+    public GameObject owningPlayer;
+
     public enum AttachPoint
     {
         Movement = 4,       // Movement node (at the bottom of the player)
@@ -52,35 +56,34 @@ public class AttachNodeManager : MonoBehaviour
     [SerializeField] private float attachTime = 3;
     [SerializeField] private float fadeTime = 3;
     [SerializeField] private float attachDelayTime;
+    public Material nodeCooldownMaterial;
 
     [Space]
 
     [Header("UI Prefabs")]
+    [SerializeField] private GameObject pickUIParentPrefab;
     [SerializeField] private GameObject weaponPickupUIPrefab;
     [SerializeField] private GameObject movementPickupUIPrefab;
     [SerializeField] private GameObject bodyUIPrefab;
     //[SerializeField] private GameObject descriptionUIPrefab;
 
     [Space]
-    [SerializeField] private Color unequippedNodeColor;
-    [SerializeField] private Color equippedNodeColor;
+    [SerializeField] private UnityEngine.Color unequippedNodeColor;
+    [SerializeField] private UnityEngine.Color equippedNodeColor;
 
     /// ============ UI VARIABLES ==============
 
     //Currently selected nodes
     private BasePlayerAttackNode currentAttackNode;
-    private BasePlayerBrainNode currentBodyNode;
     private BasePlayerMovementNode currentMovementNode;
 
     //Individual UIs for each implementation
-    private UIControllerAttachPopup bodyUI;
     private UIControllerAttachPopup movementUI;
     private UIControllerAttachPopup weaponUI;
     //private UINodeDescriptionPopup descriptionUI;
 
     //Counters for attaching each attachment
     private float[] faceButtonAttachValues = new float[4];
-    private float bodyAttachValue = 0;
     private float movementAttachValue = 0;
 
     // Internal
@@ -94,7 +97,7 @@ public class AttachNodeManager : MonoBehaviour
 
     private void Start()
     {
-        GameObject parent = new GameObject("UI Overlay");
+        GameObject parent = Instantiate(pickUIParentPrefab);
 
         // Temporary support for DebugGameplayController
         Canvas canvas = null;
@@ -106,10 +109,10 @@ public class AttachNodeManager : MonoBehaviour
         {
             canvas = DebugGameplayController.instance.transform.GetComponentInChildren<Canvas>();
         }
-        parent.transform.parent = canvas.transform;
+        parent.transform.SetParent(canvas.transform, false);
+        Canvas.ForceUpdateCanvases();
 
         // Position is set early to make sure they don't flash on the first frame of loading the game
-        bodyUI = Instantiate(bodyUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
         movementUI = Instantiate(movementPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
         weaponUI = Instantiate(weaponPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
 
@@ -130,50 +133,63 @@ public class AttachNodeManager : MonoBehaviour
         if (node != null)
         {
             _attachedNodes.Add(point, node);
-            node.transform.position = part.position;
-            node.OnNodeActive(point);
+            AttachNode(point, node, false);
         }
     }
 
-    public void DetachNode(BasePlayerNode node)
+    public void AttachNode(AttachPoint point, BasePlayerNode node, bool disable_old = true)
+    {
+        if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
+        {
+            SwitchMovementNode((BasePlayerMovementNode)node, disable_old);
+        }
+        else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
+        {
+            SwitchAttackNode((BasePlayerAttackNode)node, (int)point, disable_old);
+        }
+        else
+        {
+            Debug.LogError("Unimplemented Node Type!");
+        }
+    }
+
+    public void DetachNode(BasePlayerNode node, bool stay_enable = false)
     {
         foreach (var (key, value) in _attachedNodes)
         {
             if (value == node)
             {
-                DetachNodeFromPoint(key);
+                BasePlayerNode oldNode = _attachedNodes[key];
+                // Detach a movement node
+                if (key == AttachPoint.Movement) 
+                {
+                    oldNode.enabled = stay_enable;
+                    oldNode.transform.position = discardPoint.position;
+                    oldNode.OnNodeDetatch(key);
+                    _attachedNodes.Remove(AttachPoint.Movement);
+                }
+                // Detach a weapon node
+                else
+                {
+                    oldNode.enabled = stay_enable;
+                    oldNode.transform.parent = null;
+                    oldNode.transform.position = discardPoint.position;
+                    ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
+                    oldNode.OnNodeDetatch(key);
+                    _attachedNodes.Remove(key);
+                }
                 break;
             }
         }
     }
 
-    public void DetachNodeFromPoint(AttachPoint point)
-    {
-        BasePlayerNode oldNode = _attachedNodes[point];
-        if (point == AttachPoint.Movement) // If this is a movement node
-        {
-            oldNode.enabled = false;
-            oldNode.transform.position = discardPoint.position;
-            oldNode.OnNodeDetatch(point);
-            _attachedNodes.Remove(AttachPoint.Movement);
-        }
-        else // If this is a weapon node
-        {
-            oldNode.enabled = false;
-            oldNode.transform.parent = null;
-            oldNode.transform.position = discardPoint.position;
-            ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
-            oldNode.OnNodeDetatch(point);
-            _attachedNodes.Remove(point);
-        }
-    }
-
-    public void SwitchMovementNode(BasePlayerMovementNode new_node)
+    public void SwitchMovementNode(BasePlayerMovementNode new_node, bool disable_old = true)
     {
         BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
         oldNode.enabled = false;
         oldNode.transform.position = discardPoint.position;
-        oldNode.OnNodeDetatch(AttachPoint.Movement);
+        if (disable_old)
+            oldNode.OnNodeDetatch(AttachPoint.Movement);
         _attachedNodes.Remove(AttachPoint.Movement);
 
         new_node.transform.parent = movementAttachPoint;
@@ -188,31 +204,31 @@ public class AttachNodeManager : MonoBehaviour
     }
 
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
-    public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
+    public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0, bool disable_old = true)
     {
         //DETACH EXISTING!
         BasePlayerAttackNode oldNode = GetWeaponNodes(number);
-        if (oldNode != null)
-        {
-            oldNode.transform.parent = null;
-            oldNode.transform.position = discardPoint.position;
-            oldNode.AssignOwner(Owner.None);
+        oldNode.transform.parent = null;
+        oldNode.transform.position = discardPoint.position;
+        oldNode.AssignOwner(Owner.None);
+        if (disable_old)
             oldNode.OnNodeDetatch((AttachPoint)number);
-            _attachedNodes.Remove((AttachPoint)number);
-        }
+        _attachedNodes.Remove((AttachPoint)number);
 
         // Attach new node
-        new_node.transform.SetParent(attackAttachPoints[number].transform, true);
+        new_node.transform.SetParent(attackAttachPoints[number].transform, false);
 
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive((AttachPoint)number);
 
-
-        Transform targetTransform = attackAttachPoints[number];
-
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
-        new_node.transform.localPosition = offsetData.position_offset;
-        new_node.transform.localRotation = offsetData.rotation_offset;
+        new_node.transform.localPosition = Vector3.zero;
+        new_node.transform.SetLocalPositionAndRotation(
+            offsetData.position_offset, 
+            Quaternion.Euler(offsetData.rotation_offset));
+
+        //Reference to player for angle knockback - David
+        new_node.main_damage_trigger.owningPlayer = owningPlayer;
 
         _attachedNodes.Add((AttachPoint)number, new_node);
 
@@ -224,6 +240,14 @@ public class AttachNodeManager : MonoBehaviour
         delayedButton = button;
         yield return new WaitForSeconds(attachDelayTime);
         delayedButton = -1;
+    }
+
+    public void RefreshNodes()
+    {
+        foreach (KeyValuePair<AttachPoint, BasePlayerNode> node in _attachedNodes)
+        {
+            node.Value.OnNodeActive(node.Key);
+        }
     }
 
     // ------------------------------------
@@ -246,14 +270,20 @@ public class AttachNodeManager : MonoBehaviour
 
     public void OnInputWeapon(int button, bool value)
     {
-        if (!weaponUI.gameObject.activeInHierarchy)
+        if (GameplayController.instance != null)
         {
-            if (GetWeaponNodes(button) != null)
+            if (GameplayController.instance.CurrentGameplayState == GameplayController.GameplayStates.Search
+            && weaponUI.gameObject.activeInHierarchy)
             {
-                if (button != delayedButton)
-                {
-                    GetWeaponNodes(button).OnAttack(value);
-                }
+                return;
+            }
+        }
+
+        if (GetWeaponNodes(button) != null)
+        {
+            if (button != delayedButton)
+            {
+                GetWeaponNodes(button).OnAttack(value);
             }
         }
     }
@@ -290,8 +320,6 @@ public class AttachNodeManager : MonoBehaviour
     private void CheckInputs()
     {
         CheckInputFaceButtons();
-
-        CheckInputBodyButtons();
 
         CheckInputMovementButtons();
     }
@@ -335,35 +363,6 @@ public class AttachNodeManager : MonoBehaviour
                 if (currentAttackNode != null)
                     playerController.SwitchAttackNode(currentAttackNode, i);
             }
-        }
-    }
-
-    private void CheckInputBodyButtons()
-    {
-        if (!bodyUI.gameObject.activeInHierarchy)
-        {
-            bodyAttachValue = 0;
-            return;
-        }
-
-        if (playerController.user.GameplayInput_rightBody &&
-            playerController.user.GameplayInput_leftBody)
-        {
-            bodyAttachValue += Time.fixedDeltaTime * (1 / attachTime);
-        }
-        else
-        {
-            bodyAttachValue -= Time.fixedDeltaTime * (1 / fadeTime);
-        }
-
-        bodyAttachValue = Mathf.Clamp01(bodyAttachValue);
-        bodyUI.PopulateSliderValue(0, bodyAttachValue);
-
-        if (bodyAttachValue >= 1)
-        {
-            bodyAttachValue = 0;
-            if (currentBodyNode != null)
-                playerController.SwitchBrainNode(currentBodyNode);
         }
     }
 
@@ -422,11 +421,12 @@ public class AttachNodeManager : MonoBehaviour
 
     private void DisableAllUI()
     {
-        bodyUI.gameObject.SetActive(false);
         movementUI.gameObject.SetActive(false);
         weaponUI.gameObject.SetActive(false);
         //descriptionUI.gameObject.SetActive(false);
     }
+
+
     /*
     private void DisplayDescriptionUI(BasePlayerNode node)
     {
@@ -497,13 +497,6 @@ public class AttachNodeManager : MonoBehaviour
             }
 
             movementUI.SetNewNodeText(currentMovementNode.GetNodeName());
-        }
-        else if (node.GetType().IsSubclassOf(typeof(BasePlayerBrainNode)))
-        {
-            bodyUI.gameObject.SetActive(true);
-            bodyUI.AssignCamera(playerController.cam);
-            bodyUI.boundObject = node.transform;
-            currentBodyNode = (BasePlayerBrainNode)node;
         }
         else
             Debug.Log($"Couldn't find node type: {node.gameObject.ToString()}");

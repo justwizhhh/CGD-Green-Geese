@@ -42,15 +42,6 @@ public class PlayerNodePickup : MonoBehaviour
                 {
                     player.SwitchAttackNode(attack);
                 }
-                else
-                {
-                    // Hot-swap player brain node
-                    BasePlayerBrainNode brain;
-                    if (TryGetComponent<BasePlayerBrainNode>(out brain))
-                    {
-                        player.SwitchBrainNode(brain);
-                    }
-                }
             }
         }
     }

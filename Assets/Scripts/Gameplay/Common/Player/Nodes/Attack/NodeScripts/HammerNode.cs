@@ -3,14 +3,18 @@ using UnityEngine;
 
 public class HammerNode : BasePlayerAttackNode
 {
-    [SerializeField]
-    private DamageTrigger ouchyTrigger;
 
-    [SerializeField]
-    private float attackDuration;
-    [SerializeField]
-    private float coolDownDuration;
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        anim.enabled = true;
+    }
 
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        base.OnNodeDetatch(pointDetachedFrom);
+        anim.enabled = false;
+    }
     public override void OnAttack(bool input)
     {
         if (input && !IsAttacking)
@@ -20,12 +24,14 @@ public class HammerNode : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        ouchyTrigger.canAttack = true;
+        main_damage_trigger.canAttack = true;
         anim.SetBool("Attack", true);
         yield return new WaitForSeconds(attackDuration);
-        ouchyTrigger.canAttack = false;
+        main_damage_trigger.canAttack = false;
         anim.SetBool("Attack", false);
+        ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+        DeactivateCooldownMaterials();
         IsAttacking = false;
     }
 }

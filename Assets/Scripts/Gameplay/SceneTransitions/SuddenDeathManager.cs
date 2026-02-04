@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SuddenDeathManager : MonoBehaviour
 {
@@ -27,7 +28,9 @@ public class SuddenDeathManager : MonoBehaviour
     public float BombRandomPosOffset;
     
     private List<SuddenDeathBomb> pooled_bomb_list = new List<SuddenDeathBomb>();
-    
+
+    private GameplayController gameplay;
+
     private void Awake()
     {
         for (int i = 0; i < BombPoolCount; i++)
@@ -38,21 +41,25 @@ public class SuddenDeathManager : MonoBehaviour
         }
     }
 
-    private void OnEnable()
+    private IEnumerator Start()
     {
-        GameplayController.instance.m_DestroyPhaseSuddenDeath.AddListener(Activate);
+        while (GameplayController.instance == null)
+            yield return null;
+
+        gameplay = GameplayController.instance;
+
+        if (gameplay != null)
+        {
+            gameplay.m_DestroyPhaseSuddenDeath.AddListener(Activate);
+        }
     }
 
     private void OnDisable()
     {
-        GameplayController.instance.m_DestroyPhaseSuddenDeath.RemoveListener(Activate);
-    }
-
-    // Previews the circle area that bombs will be randomly spawned from
-    private void OnDrawGizmosSelected()
-    {
-        Handles.color = Color.yellow;
-        Handles.DrawWireDisc(transform.position, transform.up, BombSpawnRadius);
+        if (gameplay != null)
+        {
+            gameplay.m_DestroyPhaseSuddenDeath.RemoveListener(Activate);
+        }
     }
 
     [ContextMenu("Activate")]
@@ -95,4 +102,13 @@ public class SuddenDeathManager : MonoBehaviour
             yield return new WaitForSeconds(Random.Range(BombMinSpawnTime, BombMaxSpawnTime));
         }
     }
+
+#if UNITY_EDITOR
+    // Previews the circle area that bombs will be randomly spawned from
+    private void OnDrawGizmosSelected()
+    {
+        Handles.color = Color.yellow;
+        Handles.DrawWireDisc(transform.position, transform.up, BombSpawnRadius);
+    }
+#endif
 }

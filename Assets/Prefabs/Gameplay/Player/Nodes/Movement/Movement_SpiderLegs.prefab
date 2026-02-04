@@ -177,8 +177,10 @@ MonoBehaviour:
   MaxMoveSpeed: 30
   DecelerationTime: 600
   MidairMoveForce: 30
-  KnockbackForce: 10
-  KnockbackAngleTolerance: 0.25
+  PlayerKnockbackForce: 5
+  PlayerKnockbackDamping: 0.025
+  WallKnockbackForce: 10
+  WallKnockbackAngleTolerance: 0.25
   AttachUpwardsForce: 5
   TurnSpeed: 400
   MaxTurnSpeed: 15
@@ -189,6 +191,21 @@ MonoBehaviour:
   SlopeCheckOffset: 0.25
   AdditionalGravityScale: 1
   IsGrounded: 0
+  ActionEventAwake:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7360029026500496796}
+        m_TargetAssemblyTypeName: MovementAction_Stun, Assembly-CSharp
+        m_MethodName: SetUp
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   ActionEventStart:
     m_PersistentCalls:
       m_Calls:

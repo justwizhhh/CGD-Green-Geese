@@ -44,7 +44,7 @@ public class EditorNodePlacer : EditorWindow
             // Editable fields
             NodeOffsetData offsetData = baseNode.GetNodeOffsetData((AttachNodeManager.AttachPoint)_currentAttachPreview);
             offsetData.position_offset = EditorGUILayout.Vector3Field("Position Offset", offsetData.position_offset);
-            offsetData.rotation_offset = Quaternion.Euler(EditorGUILayout.Vector3Field("Rotation Offset", offsetData.rotation_offset.eulerAngles));
+            offsetData.rotation_offset = EditorGUILayout.Vector3Field("Rotation Offset", offsetData.rotation_offset);
 
             baseNode.SetNodeOffsetData((AttachNodeManager.AttachPoint)_currentAttachPreview, offsetData);
             UnityEditor.EditorUtility.SetDirty(baseNode);
@@ -66,7 +66,7 @@ public class EditorNodePlacer : EditorWindow
 
         NodeOffsetData offsetData = baseNode.GetNodeOffsetData((AttachNodeManager.AttachPoint)_currentAttachPreview);
         baseNode.transform.position = targetTransform.position + offsetData.position_offset;
-        baseNode.transform.rotation = targetTransform.rotation * offsetData.rotation_offset;
+        baseNode.transform.rotation = targetTransform.rotation * Quaternion.Euler(offsetData.rotation_offset);
     }
 
     private void OnDestroy()

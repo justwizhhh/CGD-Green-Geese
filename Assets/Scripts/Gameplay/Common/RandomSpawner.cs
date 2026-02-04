@@ -1,17 +1,28 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class RandomSpawner : MonoBehaviour
 {
-    public List<GameObject> Spawnables = new List<GameObject>();
+    // -----------------------------
+    //
+    // Spawns in different player nodes at random positions in the search phase arenas of the game
+    //
+    // -----------------------------
+
+    [Tooltip("What objects can the spawner instantiate, and how many duplicates can be pooled of each?")]
+    public List<RandomSpawnerEntry> Spawnables = new List<RandomSpawnerEntry>();
     public float MinSpawnTime;
     public float MaxSpawnTime;
 
     [Space(10)]
-    public int SpawnPooledObjectsCount;
-    public int PooledObjectsDuplicates;
+    [Tooltip("How many objects does the search arena come pre-installed with?")]
+    public int PhaseStartObjectsCount;
+    [Tooltip("When an object is spawned, how far should it be from the previously-spawned object?")]
     public float DistanceFromPreviousSpawn;
+    [Tooltip("When an object is spawned, how far should it be from the player(s)?")]
+    public float DistanceFromPlayer;
 
     [Space(10)]
     public GameObject bound1;
@@ -22,15 +33,18 @@ public class RandomSpawner : MonoBehaviour
     private Vector3 prev_spawn;
     private List<GameObject> pooled_spawnables = new List<GameObject>();
 
+    private List<PlayerController> players = new List<PlayerController>();
+
     void Start()
     {
-        //get position of the 2 bounds
         bound1Pos = bound1.transform.position;
         bound2Pos = bound2.transform.position;
 
+        players = FindObjectsByType<PlayerController>(FindObjectsSortMode.InstanceID).ToList();
         GenerateSpawnablesPool();
 
-        for (int i = 0; i < SpawnPooledObjectsCount; i++)
+        // Fill up the search arena with pre-instantiated nodes before the players load in
+        for (int i = 0; i < PhaseStartObjectsCount; i++)
         {
             SpawnObject(GetRandomSpawn());
         }
@@ -40,14 +54,31 @@ public class RandomSpawner : MonoBehaviour
 
     private void GenerateSpawnablesPool()
     {
-        // Create a pool of preinstantiated objects, along with optional duplicates for more randomised object variety
-        for (int i = 0; i < PooledObjectsDuplicates; i++)
+        // Create a pool of preinstantiated objects, along with optional duplicates for more controlled object variety
+        foreach (RandomSpawnerEntry obj in Spawnables)
         {
-            foreach (GameObject go in Spawnables)
+            float total_duplicates = Mathf.FloorToInt(obj.Duplicates);
+            float random_chance = obj.Duplicates - total_duplicates;
+            
+            // Pool all duplicates for an object that are 100% sure to be spawned in
+            for (int i = 0; i < total_duplicates; i++)
             {
-                GameObject new_object = Instantiate(go, Vector3.zero, Quaternion.identity);
+                GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);
                 new_object.SetActive(false);
                 pooled_spawnables.Add(new_object);
+            }
+
+            // Randomly pool another duplicate based on the excess decimal value
+            if (random_chance != 0.0f)
+            {
+                float random = Random.Range(0.0f, 1.0f);
+                Debug.Log(random);
+                if (random <= random_chance)
+                {
+                    GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);
+                    new_object.SetActive(false);
+                    pooled_spawnables.Add(new_object);
+                }
             }
         }
     }
@@ -56,15 +87,38 @@ public class RandomSpawner : MonoBehaviour
     private Vector3 GetRandomSpawn()
     {
         Vector3 spawn_pos = prev_spawn;
+        bool valid_spawn;
 
         // Only use a position that is far enough away from the previous one, to cover more area more efficiently
-        while (Vector3.Distance(prev_spawn, spawn_pos) < DistanceFromPreviousSpawn)
+        do
         {
+            valid_spawn = true;
+            
             spawn_pos = new Vector3(
                 Random.Range(bound1Pos.x, bound2Pos.x),
                 Random.Range(bound1Pos.y, bound2Pos.y),
                 Random.Range(bound1Pos.z, bound2Pos.z));
+
+            if (Vector3.Distance(prev_spawn, spawn_pos) < DistanceFromPreviousSpawn)
+            {
+                valid_spawn = false;
+            }
+
+            // Make sure objects are spawned right next to where the players spawn
+            foreach (var player in players)
+            {
+                Vector3 player_pos = new Vector3(
+                    player.transform.position.x,
+                    spawn_pos.y,
+                    player.transform.position.z);
+                if (Vector3.Distance(player_pos, spawn_pos) < DistanceFromPlayer)
+                {
+                    valid_spawn = false;
+                    break;
+                }
+            }
         }
+        while (!valid_spawn);
 
         prev_spawn = spawn_pos;
         return spawn_pos;
@@ -88,7 +142,10 @@ public class RandomSpawner : MonoBehaviour
             GenerateSpawnablesPool();
         }
 
+        float random_angle = Random.Range(0, 360);
+
         selected_object.transform.position = randomPos;
+        selected_object.transform.eulerAngles = new Vector3(0, random_angle, 0);
         selected_object.SetActive(true);
     }
 }

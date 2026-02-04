@@ -3,15 +3,7 @@ using UnityEngine;
 
 public class SawNode : BasePlayerAttackNode
 {
-    int Side = 1;
-
-    [SerializeField]
-    private DamageTrigger ouchyTrigger;
-    
-    [SerializeField]
-    private float attackDuration;
-    [SerializeField]
-    private float coolDownDuration;
+    private int Side = 1;
 
     //move to base class
     public override void OnAttack(bool input)
@@ -28,10 +20,7 @@ public class SawNode : BasePlayerAttackNode
         anim.SetInteger("AttackSide", Side);
         anim.SetTrigger("Attack");
         IsAttacking = true;
-        ouchyTrigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
-        ouchyTrigger.canAttack = false;
-        yield return new WaitForSeconds(coolDownDuration);
         IsAttacking = false;
     }
 
@@ -64,14 +53,17 @@ public class SawNode : BasePlayerAttackNode
                 Side = -1;
                 break;
         }
-        anim.SetInteger("AttackSide", Side);
+        StartCoroutine("AttackAction");
 
+        main_damage_trigger.canAttack = true;
         ColliderToggle(false);
     }
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeDetatch(pointAttachedTo);
         anim.enabled = false;
+
+        main_damage_trigger.canAttack = false;
         ColliderToggle(true);
     }
 }

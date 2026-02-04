@@ -15,6 +15,15 @@ public class BaseMovementAction : MonoBehaviour
     protected PlayerController player;
     protected BasePlayerMovementNode movement_node;
 
+    // This function gets called by the Movement Node's "ActionEventAwake" event, to make sure the action gets reset on scene reload 
+    public virtual void SetUp()
+    {
+        GetPlayerRefs();
+
+        is_holding_input = false;
+        input_time = 0;
+    }
+
     protected void GetPlayerRefs()
     {
         player = GetComponentInParent<PlayerController>();

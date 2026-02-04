@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class SearchLevelInfo : MonoBehaviour
 {
@@ -10,7 +12,20 @@ public class SearchLevelInfo : MonoBehaviour
     //
     // -----------------------------
 
-    public List<Transform> PlayerSpawnPoints = new List<Transform>();
+    public Transform[] PlayerSpawnPoints 
+    {
+        get 
+        {
+            return currentArenaVarient.spawn_player_positions;
+        }
+    }
+
+    //public List<Transform> PlayerSpawnPoints = new List<Transform>();
+    public List<SearchPhaseVariant> searchArenaVariants = new List<SearchPhaseVariant>();
+
+    [HideInInspector] public SearchPhaseVariant currentArenaVarient;
+    
+
 
     [Space(15)]
     [Header("Camera Settings")]
@@ -33,6 +48,8 @@ public class SearchLevelInfo : MonoBehaviour
         OutroCamera.gameObject.SetActive(false);
 
         spawner = FindFirstObjectByType<RandomSpawner>();
+
+        GenerateRandomLevel();
 
         for (int i = 0; i < players.Count; i++)
         {
@@ -78,6 +95,17 @@ public class SearchLevelInfo : MonoBehaviour
         OutroCameraBrain.gameObject.SetActive(false);
     }
 
+    public void GenerateRandomLevel() 
+    {
+        foreach(SearchPhaseVariant variant in searchArenaVariants) 
+        {
+            variant.gameObject.SetActive(false);
+        }
+
+        currentArenaVarient = searchArenaVariants[Random.Range(0, searchArenaVariants.Count)];
+        currentArenaVarient.gameObject.SetActive(true);
+    }
+
     public void InitialiseOutro()
     {
         foreach (CinemachineBrain cam in brains)
@@ -86,6 +114,8 @@ public class SearchLevelInfo : MonoBehaviour
         }
 
         OutroCamera.gameObject.SetActive(true);
+        OutroCamera.transform.position = currentArenaVarient.end_phase_camera.position;
+        OutroCamera.transform.rotation = currentArenaVarient.end_phase_camera.rotation;
         OutroCameraBrain.gameObject.SetActive(true);
     }
 

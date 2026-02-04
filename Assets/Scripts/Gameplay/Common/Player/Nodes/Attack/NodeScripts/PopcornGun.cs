@@ -3,13 +3,16 @@ using UnityEngine;
 
 public class PopcornGun : BasePlayerAttackNode
 {
-    [SerializeField]
-    private DamageTrigger ouchyTrigger;
+    [Space(10)]
+    [SerializeField] private float shootKickbackForce;
 
-    [SerializeField]
-    private float attackDuration;
-    [SerializeField]
-    private float coolDownDuration;
+    [Space(10)]
+    [SerializeField] private GameObject shootMesh;
+
+    public override void Awake()
+    {
+        base.Awake();
+    }
 
     public override void OnAttack(bool input)
     {
@@ -20,11 +23,19 @@ public class PopcornGun : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        ouchyTrigger.canAttack = true;
+        shootMesh.SetActive(true);
+        main_damage_trigger.doOnce = true;
+        main_damage_trigger.canAttack = true;
+        anim.SetTrigger("Shoot");
+        player.rb.AddForce(-transform.forward * shootKickbackForce, ForceMode.Impulse);
+
         yield return new WaitForSeconds(attackDuration);
-        ouchyTrigger.canAttack = false;
+        ActivateCooldownMaterials();
+        shootMesh.SetActive(false);
+        main_damage_trigger.canAttack = false;
+
         yield return new WaitForSeconds(coolDownDuration);
+        DeactivateCooldownMaterials();
         IsAttacking = false;
-        ouchyTrigger.doOnce = true;
     }
 }

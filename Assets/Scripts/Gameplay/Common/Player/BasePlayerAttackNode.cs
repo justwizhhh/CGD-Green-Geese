@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BasePlayerAttackNode : BasePlayerNode
@@ -7,27 +9,44 @@ public class BasePlayerAttackNode : BasePlayerNode
     // Base class for attack node objects attached to the player
     //
     // -----------------------------
-
     public bool IsAttacking = false;
+    public float attackDuration;
+    public float coolDownDuration;
 
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
+    public DamageTrigger main_damage_trigger;
 
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];
 
     protected AttachNodeManager.AttachPoint attachPoint;
     protected Collider[] colliders;
+
+    protected List<MeshRenderer> meshes = new List<MeshRenderer>();
+    protected List<Material> mesh_materials = new List<Material>();
     protected Animator anim;
 
     public virtual void Awake()
     {
+        foreach (MeshRenderer mesh in GetComponentsInChildren<MeshRenderer>())
+        {
+            meshes.Add(mesh);
+            mesh_materials.Add(mesh.material);
+        }
+
         anim = GetComponentInChildren<Animator>();
         if (anim == null)
             anim = GetComponent<Animator>();
     }
 
-    public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point) 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        RefreshTriggers();
+    }
+
+    public NodeOffsetData GetNodeOffsetData(AttachNodeManager.AttachPoint point)
     {
         return internalNodeOffsets[(int)point];
     }
@@ -36,12 +55,6 @@ public class BasePlayerAttackNode : BasePlayerNode
         internalNodeOffsets[(int)point] = data;
     }
 
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-        RefreshTriggers();
-    }
-    
     public void AssignOwner(Owner owner) 
     {
         ITeamReciever[] teams = GetComponentsInChildren<ITeamReciever>();
@@ -51,24 +64,59 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
     }
 
+    protected void ActivateCooldownMaterials()
+    {
+        for (int i = 0; i < meshes.Count; i++)
+        {
+            meshes[i].material = player.nodeManager.nodeCooldownMaterial;
+        }
+    }
+
+    protected void DeactivateCooldownMaterials()
+    {
+        for (int i = 0; i < meshes.Count; i++)
+        {
+            meshes[i].material = mesh_materials[i];
+        }
+    }
+
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         colliders = GetComponentsInChildren<Collider>();
+        int foregroundMask = LayerMask.GetMask("Foreground");
         foreach (Collider col in colliders)
         {
-            col.excludeLayers += LayerMask.GetMask("Foreground");
+            // These are bitwise operations to make every child collider ignore the "Foreground" layer. No I don't like them either
+            col.excludeLayers |= foregroundMask;
+            if (col.GetComponent<DamageTrigger>() == null)
+            {
+                col.isTrigger = true;
+            }
         }
 
         attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);
+
+        RefreshTriggers();
+        foreach (DamageTrigger trigger in damage_triggers)
+        {
+            trigger._Owner = player._owner;
+        }
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
-        colliders = GetComponentsInChildren<Collider>();
+        if (colliders.Length == 0)
+            colliders = GetComponentsInChildren<Collider>();
+        int foregroundMask = LayerMask.GetMask("Foreground");
         foreach (Collider col in colliders)
         {
-            col.excludeLayers -= LayerMask.GetMask("Foreground");
+            col.excludeLayers &= ~foregroundMask;
+            if (col.GetComponent<DamageTrigger>() == null 
+                && col.GetComponent<BasePlayerAttackNode>() == null)
+            {
+                col.isTrigger = false;
+            }
         }
 
         foreach (DamageTrigger trigger in damage_triggers)
@@ -77,7 +125,10 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
 
         attachPoint = 0;
+
         base.OnNodeDetatch(pointDetachedFrom);
+        StopAllCoroutines();
+        DeactivateCooldownMaterials();
     }
 
     public void RefreshTriggers()

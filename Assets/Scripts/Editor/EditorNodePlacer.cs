@@ -65,7 +65,7 @@ public class EditorNodePlacer : EditorWindow
         Transform targetTransform = _dummyPlayer.GetComponentInChildren<AttachNodeManager>().attackAttachPoints[(int)_currentAttachPreview];
 
         NodeOffsetData offsetData = baseNode.GetNodeOffsetData((AttachNodeManager.AttachPoint)_currentAttachPreview);
-        baseNode.transform.position = targetTransform.position + offsetData.position_offset;
+        baseNode.transform.position = targetTransform.TransformPoint(offsetData.position_offset);
         baseNode.transform.rotation = targetTransform.rotation * Quaternion.Euler(offsetData.rotation_offset);
     }
 

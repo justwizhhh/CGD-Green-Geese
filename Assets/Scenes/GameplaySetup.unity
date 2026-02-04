@@ -233,6 +233,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2681573843459482630, guid: 496825fe958eca74f9310c99311738e7, type: 3}
+      propertyPath: Search_MaxTime
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 2681573843459482630, guid: 496825fe958eca74f9310c99311738e7, type: 3}
+      propertyPath: Destroy_MaxTime
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 4013564187693750334, guid: 496825fe958eca74f9310c99311738e7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -276,6 +284,26 @@ PrefabInstance:
     - target: {fileID: 8700644511243814246, guid: 496825fe958eca74f9310c99311738e7, type: 3}
       propertyPath: m_Name
       value: GameController
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833111837790975483, guid: 496825fe958eca74f9310c99311738e7, type: 3}
+      propertyPath: DestroyMusicEvent.Path
+      value: event:/Music/Destroy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833111837790975483, guid: 496825fe958eca74f9310c99311738e7, type: 3}
+      propertyPath: DestroyMusicEvent.Guid.Data1
+      value: 922250156
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833111837790975483, guid: 496825fe958eca74f9310c99311738e7, type: 3}
+      propertyPath: DestroyMusicEvent.Guid.Data2
+      value: 1151773344
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833111837790975483, guid: 496825fe958eca74f9310c99311738e7, type: 3}
+      propertyPath: DestroyMusicEvent.Guid.Data3
+      value: -657706619
+      objectReference: {fileID: 0}
+    - target: {fileID: 8833111837790975483, guid: 496825fe958eca74f9310c99311738e7, type: 3}
+      propertyPath: DestroyMusicEvent.Guid.Data4
+      value: -2112584925
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

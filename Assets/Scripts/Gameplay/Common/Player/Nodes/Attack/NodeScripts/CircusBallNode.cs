@@ -27,12 +27,13 @@ public class CircusBallNode : BasePlayerAttackNode
         ui_arrow_size = ui_sprite.rect;
     }
 
-    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
-        AttachNodeManager nodeManager = GetComponentInParent<AttachNodeManager>();
-        transform.LookAt(transform.position + nodeManager.transform.forward);
+        throw_activated = false;
+        current_throw_timer = 0;
+        ui_mask.sizeDelta = new Vector2(0, 0);
 
-        base.OnNodeActive(pointAttachedTo);
+        base.OnNodeDetatch(pointDetachedFrom);
     }
 
     public override void OnAttack(bool input)
@@ -42,6 +43,8 @@ public class CircusBallNode : BasePlayerAttackNode
 
         if (input)
             enabled = true;
+            AttachNodeManager nodeManager = GetComponentInParent<AttachNodeManager>();
+            transform.LookAt(transform.position + nodeManager.transform.forward);
     }
 
     private void Update()
@@ -82,7 +85,8 @@ public class CircusBallNode : BasePlayerAttackNode
     {
         AttachNodeManager nodeManager = GetComponentInParent<AttachNodeManager>();
         nodeManager.DetachNode(this);
+
         GetComponentInParent<Rigidbody>().AddForce(nodeManager.transform.forward * throwForce, ForceMode.VelocityChange);
-        enabled = false;
+        this.enabled = false;
     }
 }

@@ -19,7 +19,8 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     {
         if (GetComponent<Rigidbody>().linearVelocity.sqrMagnitude >= minimumDamageVelocity)
         {
-            if (collision.gameObject.CompareTag("Player") && team_owner == Owner.None)
+            if ((collision.gameObject.CompareTag("Player") || collision.gameObject.GetComponentInParent<PlayerController>()) 
+                && team_owner == Owner.None)
             {
                 CheckCollision(collision);
             }

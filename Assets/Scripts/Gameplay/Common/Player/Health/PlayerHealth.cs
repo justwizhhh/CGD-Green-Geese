@@ -91,7 +91,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         if (CanReceiveDamage)
         {
-            Debug.Log(attack.damage);
+            // Damage logging temporarily disables for audio logging purposes
+            //Debug.Log(attack.damage);
             current_health -= attack.damage;
 
             HealthThresholds();
@@ -100,7 +101,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         }
 
         m_PlayerAttacked.Invoke(attack.owner);
-        damage_event.InvokeSafe(attack.position, attack.direction);
+        damage_event.Invoke(attack.position, attack.direction);
     }
 
     public void TakeKnockback(Attack attack, bool is_damage_dependent = true)
@@ -132,7 +133,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 // Don't force the opponent player downwards if you're already on the ground 
                 if (controller._nodeManager._movement_node.IsGrounded)
                 {
-                    rb.AddForce(new Vector3(force.x, force.y, force.z), ForceMode.Impulse);
+                    rb.AddForce(new Vector3(force.x, Mathf.Max(0, force.y), force.z), ForceMode.Impulse);
                 }
                 else
                 {
@@ -140,9 +141,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 }
             }
         }
-
-        // Separate VFX event could also be triggered here maybe?
-        damage_event.InvokeSafe(attack.position, attack.direction);
     }
 
     public void ResetHealth()
@@ -150,12 +148,18 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         current_health = max_health;
         reset_VFX_event.InvokeSafe();
 
+        // Stop the player from being invisible and turn all player-related meshes back on again
         var meshes = GetComponentsInChildren<MeshRenderer>(true);
         foreach (var mesh in meshes)
         {
             if (mesh.GetComponent<BaseMovementAction>() == null)
                 mesh.enabled = true;
         }
+
+        // Re-enable all VFX-related trigger logic
+        major_damage_event_triggered = false;
+        minor_damage_event_triggered = false;
+        signs_of_damage_event_triggered = false;
     }
 
     // ------------------------------------

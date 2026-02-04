@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
@@ -17,6 +16,7 @@ public class GameplayController : MonoBehaviour
 
     public enum GameplayStates
     {
+        None,
         Search,
         Destroy,
         Inactive // This state is enabled during UI transitions, or when the game is over
@@ -85,10 +85,12 @@ public class GameplayController : MonoBehaviour
     [HideInInspector] public UnityEvent<int> m_DestroyPhaseEnded 
         = new UnityEvent<int>();
 
-    [HideInInspector]public UnityEvent<List<int>> m_RoundStarted
+    [HideInInspector] public UnityEvent<List<int>> m_RoundStarted
         = new UnityEvent<List<int>>();
     [HideInInspector] public UnityEvent<int, List<int>> m_RoundCompleted
         = new UnityEvent<int, List<int>>();
+    [HideInInspector] public UnityEvent m_ResultsScreenLoaded
+        = new UnityEvent();
 
     private UnityAction TransitionComplete;
 
@@ -106,6 +108,7 @@ public class GameplayController : MonoBehaviour
     private bool is_phase_transitioning;
     private bool sudden_death_called;
 
+    // Object references
     private SearchLevelInfo search_level_info;
     private DestroyLevelInfo destroy_level_info;
 
@@ -113,6 +116,7 @@ public class GameplayController : MonoBehaviour
     private List<PlayerController> players = new List<PlayerController>();
     private GameplaySettings settings;
 
+    private GameplayMusicManager music_manager;
     private Animator anim;
 
     private void Awake()
@@ -142,6 +146,7 @@ public class GameplayController : MonoBehaviour
                 }
             }
         }
+        music_manager = GetComponent<GameplayMusicManager>();
         anim = GetComponentInChildren<Animator>();
         settings = FindFirstObjectByType<GameplaySettings>();
     }
@@ -312,6 +317,8 @@ public class GameplayController : MonoBehaviour
     // Start of the Search phase
     public void Search_IntroTransition()
     {
+        if (CurrentGameplayState == GameplayStates.Search)
+            return;
         Debug.Log("Search phase STARTED");
 
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(SearchPhaseScene, LoadSceneMode.Additive);
@@ -396,6 +403,8 @@ public class GameplayController : MonoBehaviour
     // Start of the Destroy phase
     public void Destroy_IntroTransition()
     {
+        if (CurrentGameplayState == GameplayStates.Destroy)
+            return;
         Debug.Log("Destroy phase STARTED");
 
         AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
@@ -481,7 +490,7 @@ public class GameplayController : MonoBehaviour
         unloadOp.completed += Results_OnPrevSceneUnload;
     }
 
-    private void Results_OnPrevSceneUnload(AsyncOperation opration)
+    private void Results_OnPrevSceneUnload(AsyncOperation operation)
     {
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
         loadOp.completed += Results_OnSceneLoad;
@@ -510,6 +519,8 @@ public class GameplayController : MonoBehaviour
         Results_UI.gameObject.SetActive(true);
         Results_UI.InitialiseUI(winning_player_id + 1);
 
+        m_ResultsScreenLoaded.Invoke();
+
         anim.SetTrigger("Results");
     }
 
@@ -530,6 +541,7 @@ public class GameplayController : MonoBehaviour
             player._nodeManager.RefreshNodes();
             player.health.enabled = true;
             player.health.ResetHealth();
+            player.RemoveAllPlayerStates();
         }
     }
 
@@ -543,6 +555,8 @@ public class GameplayController : MonoBehaviour
 
             if (refresh_nodes)
                 player._nodeManager.RefreshNodes();
+
+            player.RemoveAllPlayerStates();
         }
     }
 

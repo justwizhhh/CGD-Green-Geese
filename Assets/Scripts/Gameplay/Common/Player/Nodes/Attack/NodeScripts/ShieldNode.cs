@@ -11,18 +11,9 @@ public class ShieldNode : BasePlayerAttackNode
 
     public bool IsPopped = false;
 
-    [Space(10)]
-    public Material CooldownMaterial;
-
-    private Material material_cache;
-    private MeshRenderer mesh;
-
     public override void Awake()
     {
         base.Awake();
-        
-        mesh = GetComponentInChildren<MeshRenderer>();
-        material_cache = mesh.material;
     }
 
     //Begin inflation of airbag
@@ -42,15 +33,13 @@ public class ShieldNode : BasePlayerAttackNode
 
         //Deflate Sound
         anim.SetBool("Attack", false);
-        mesh.material = CooldownMaterial;
         yield return new WaitForSeconds(coolDownDuration);
 
         IsAttacking = false;
         if (!IsPopped)
         {
-            mesh.material = material_cache;
+            DeactivateCooldownMaterials();
         }
-        
     }
 
     public void Burst()
@@ -71,11 +60,11 @@ public class ShieldNode : BasePlayerAttackNode
 
         knockbackArea.canAttack = false;
         knockbackArea.gameObject.SetActive(false);
-        mesh.material = CooldownMaterial;
+        ActivateCooldownMaterials();
         anim.SetBool("Pop", false);
         yield return new WaitForSeconds(poppedDuration);
 
         IsPopped = false;
-        mesh.material = material_cache;
+        DeactivateCooldownMaterials();
     }
 }

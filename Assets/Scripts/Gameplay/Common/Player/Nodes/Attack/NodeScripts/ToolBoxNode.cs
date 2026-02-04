@@ -56,7 +56,9 @@ public class ToolBoxNode : BasePlayerAttackNode
 
         //spawn new cog
         SpawnDroppable();
+        ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+        DeactivateCooldownMaterials();
         IsAttacking = false;
     }
 

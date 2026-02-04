@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class AttachNodeManager : MonoBehaviour
@@ -8,7 +9,6 @@ public class AttachNodeManager : MonoBehaviour
 
     public GameObject owningPlayer;
 
-    public int test1;
     public enum AttachPoint
     {
         Movement = 4,       // Movement node (at the bottom of the player)
@@ -56,6 +56,7 @@ public class AttachNodeManager : MonoBehaviour
     [SerializeField] private float attachTime = 3;
     [SerializeField] private float fadeTime = 3;
     [SerializeField] private float attachDelayTime;
+    public Material nodeCooldownMaterial;
 
     [Space]
 
@@ -132,19 +133,19 @@ public class AttachNodeManager : MonoBehaviour
         if (node != null)
         {
             _attachedNodes.Add(point, node);
-            AttachNode(point, node);
+            AttachNode(point, node, false);
         }
     }
 
-    public void AttachNode(AttachPoint point, BasePlayerNode node)
+    public void AttachNode(AttachPoint point, BasePlayerNode node, bool disable_old = true)
     {
         if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
-            SwitchMovementNode((BasePlayerMovementNode)node);
+            SwitchMovementNode((BasePlayerMovementNode)node, disable_old);
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
         {
-            SwitchAttackNode((BasePlayerAttackNode)node, (int)point);
+            SwitchAttackNode((BasePlayerAttackNode)node, (int)point, disable_old);
         }
         else
         {
@@ -182,12 +183,13 @@ public class AttachNodeManager : MonoBehaviour
         }
     }
 
-    public void SwitchMovementNode(BasePlayerMovementNode new_node)
+    public void SwitchMovementNode(BasePlayerMovementNode new_node, bool disable_old = true)
     {
         BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
         oldNode.enabled = false;
         oldNode.transform.position = discardPoint.position;
-        oldNode.OnNodeDetatch(AttachPoint.Movement);
+        if (disable_old)
+            oldNode.OnNodeDetatch(AttachPoint.Movement);
         _attachedNodes.Remove(AttachPoint.Movement);
 
         new_node.transform.parent = movementAttachPoint;
@@ -202,7 +204,7 @@ public class AttachNodeManager : MonoBehaviour
     }
 
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
-    public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0)
+    public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0, bool disable_old = true)
     {
         //DETACH EXISTING!
         BasePlayerAttackNode oldNode = GetWeaponNodes(number);
@@ -211,7 +213,8 @@ public class AttachNodeManager : MonoBehaviour
             oldNode.transform.parent = null;
             oldNode.transform.position = discardPoint.position;
             oldNode.AssignOwner(Owner.None);
-            oldNode.OnNodeDetatch((AttachPoint)number);
+            if (disable_old)
+                oldNode.OnNodeDetatch((AttachPoint)number);
             _attachedNodes.Remove((AttachPoint)number);
         }
 
@@ -220,9 +223,6 @@ public class AttachNodeManager : MonoBehaviour
 
         new_node.AssignOwner(playerController._owner);
         new_node.OnNodeActive((AttachPoint)number);
-
-
-        Transform targetTransform = attackAttachPoints[number];
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
         new_node.transform.localPosition = offsetData.position_offset;
@@ -271,14 +271,20 @@ public class AttachNodeManager : MonoBehaviour
 
     public void OnInputWeapon(int button, bool value)
     {
-        if (!weaponUI.gameObject.activeInHierarchy)
+        if (GameplayController.instance != null)
         {
-            if (GetWeaponNodes(button) != null)
+            if (GameplayController.instance.CurrentGameplayState == GameplayController.GameplayStates.Search
+            && weaponUI.gameObject.activeInHierarchy)
             {
-                if (button != delayedButton)
-                {
-                    GetWeaponNodes(button).OnAttack(value);
-                }
+                return;
+            }
+        }
+
+        if (GetWeaponNodes(button) != null)
+        {
+            if (button != delayedButton)
+            {
+                GetWeaponNodes(button).OnAttack(value);
             }
         }
     }

@@ -14,11 +14,22 @@ public class GameplayMusicManager : MonoBehaviour
     private bool search_first_trigger = true;
     private bool destroy_first_trigger = true;
 
+    [Space(10)]
+    [Header("Music Events")]
+    [SerializeField] FMODUnity.EventReference DestroyMusicEvent;
+
+    FMOD.Studio.EventInstance DestroyMusic;
+
+
+
+
     private GameplayController gameplay;
 
     private void OnEnable()
     {
         gameplay = GetComponent<GameplayController>();
+
+        DestroyMusic = FMODUnity.RuntimeManager.CreateInstance(DestroyMusicEvent);
 
         gameplay.m_SearchPhaseStarted.AddListener(LoadSearchPhaseMusic);
         gameplay.m_SearchPhaseEnded.AddListener(UnloadSearchPhaseMusic);
@@ -66,11 +77,16 @@ public class GameplayMusicManager : MonoBehaviour
         if (destroy_first_trigger)
         {
             Debug.Log("MUSIC TRIGGER - Destroy Phase Start (first time)");
+            DestroyMusic.start();
+            DestroyMusic.setParameterByName("Destroy Music - Loop", 1.0f);
+
             destroy_first_trigger = false;
         }
         else
         {
             Debug.Log("MUSIC TRIGGER - Destroy Phase Start");
+            DestroyMusic.start();
+            DestroyMusic.setParameterByName("Round 2", 1.0f);
         }
         // Start playing destroy phase music here
     }
@@ -84,6 +100,7 @@ public class GameplayMusicManager : MonoBehaviour
     private void UnloadDestroyPhaseMusic(int winning_player, List<int> player_score)
     {
         Debug.Log("MUSIC TRIGGER - Destroy Phase End");
+        DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         // Start fade-out for destroy phase music here - function parameters can be ignored here
     }
 

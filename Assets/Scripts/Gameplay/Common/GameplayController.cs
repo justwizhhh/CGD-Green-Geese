@@ -85,10 +85,12 @@ public class GameplayController : MonoBehaviour
     [HideInInspector] public UnityEvent<int> m_DestroyPhaseEnded 
         = new UnityEvent<int>();
 
-    [HideInInspector]public UnityEvent<List<int>> m_RoundStarted
+    [HideInInspector] public UnityEvent<List<int>> m_RoundStarted
         = new UnityEvent<List<int>>();
     [HideInInspector] public UnityEvent<int, List<int>> m_RoundCompleted
         = new UnityEvent<int, List<int>>();
+    [HideInInspector] public UnityEvent m_ResultsScreenLoaded
+        = new UnityEvent();
 
     private UnityAction TransitionComplete;
 
@@ -106,6 +108,7 @@ public class GameplayController : MonoBehaviour
     private bool is_phase_transitioning;
     private bool sudden_death_called;
 
+    // Object references
     private SearchLevelInfo search_level_info;
     private DestroyLevelInfo destroy_level_info;
 
@@ -113,6 +116,7 @@ public class GameplayController : MonoBehaviour
     private List<PlayerController> players = new List<PlayerController>();
     private GameplaySettings settings;
 
+    private GameplayMusicManager music_manager;
     private Animator anim;
 
     private void Awake()
@@ -142,6 +146,7 @@ public class GameplayController : MonoBehaviour
                 }
             }
         }
+        music_manager = GetComponent<GameplayMusicManager>();
         anim = GetComponentInChildren<Animator>();
         settings = FindFirstObjectByType<GameplaySettings>();
     }
@@ -485,7 +490,7 @@ public class GameplayController : MonoBehaviour
         unloadOp.completed += Results_OnPrevSceneUnload;
     }
 
-    private void Results_OnPrevSceneUnload(AsyncOperation opration)
+    private void Results_OnPrevSceneUnload(AsyncOperation operation)
     {
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
         loadOp.completed += Results_OnSceneLoad;
@@ -513,6 +518,8 @@ public class GameplayController : MonoBehaviour
         Destroy_UI.gameObject.SetActive(false);
         Results_UI.gameObject.SetActive(true);
         Results_UI.InitialiseUI(winning_player_id + 1);
+
+        m_ResultsScreenLoaded.Invoke();
 
         anim.SetTrigger("Results");
     }

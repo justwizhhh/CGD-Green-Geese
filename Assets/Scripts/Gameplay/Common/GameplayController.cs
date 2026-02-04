@@ -534,6 +534,7 @@ public class GameplayController : MonoBehaviour
             player._nodeManager.RefreshNodes();
             player.health.enabled = true;
             player.health.ResetHealth();
+            player.RemoveAllPlayerStates();
         }
     }
 
@@ -547,6 +548,8 @@ public class GameplayController : MonoBehaviour
 
             if (refresh_nodes)
                 player._nodeManager.RefreshNodes();
+
+            player.RemoveAllPlayerStates();
         }
     }
 

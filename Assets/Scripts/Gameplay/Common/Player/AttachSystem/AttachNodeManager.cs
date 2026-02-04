@@ -208,12 +208,15 @@ public class AttachNodeManager : MonoBehaviour
     {
         //DETACH EXISTING!
         BasePlayerAttackNode oldNode = GetWeaponNodes(number);
-        oldNode.transform.parent = null;
-        oldNode.transform.position = discardPoint.position;
-        oldNode.AssignOwner(Owner.None);
-        if (disable_old)
-            oldNode.OnNodeDetatch((AttachPoint)number);
-        _attachedNodes.Remove((AttachPoint)number);
+        if (oldNode != null)
+        {
+            oldNode.transform.parent = null;
+            oldNode.transform.position = discardPoint.position;
+            oldNode.AssignOwner(Owner.None);
+            if (disable_old)
+                oldNode.OnNodeDetatch((AttachPoint)number);
+            _attachedNodes.Remove((AttachPoint)number);
+        }
 
         // Attach new node
         new_node.transform.SetParent(attackAttachPoints[number].transform, false);
@@ -222,7 +225,6 @@ public class AttachNodeManager : MonoBehaviour
         new_node.OnNodeActive((AttachPoint)number);
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
-        new_node.transform.localPosition = Vector3.zero;
         new_node.transform.SetLocalPositionAndRotation(
             offsetData.position_offset, 
             Quaternion.Euler(offsetData.rotation_offset));

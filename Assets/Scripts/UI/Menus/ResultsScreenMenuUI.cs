@@ -10,23 +10,11 @@ public class ResultsScreenMenuUI : BaseMenuUI
     //
     // -----------------------------
 
-    [Space(10)]
-    public List<Button> MenuButtons = new List<Button>();
-
-    private int current_selection;
-
     private ResultsScreenUI main_ui;
 
     private void Awake()
     {
         main_ui = GetComponentInParent<ResultsScreenUI>();
-    }
-
-    public override void OnEnable()
-    {
-        base.OnEnable();
-        current_selection = 0;
-        MenuButtons[0].Select();
     }
 
     public override void OnDisable()

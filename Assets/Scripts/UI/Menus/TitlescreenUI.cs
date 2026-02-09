@@ -9,29 +9,7 @@ public class TitlescreenUI : BaseMenuUI
     // -----------------------------
 
     [Space(10)]
-    public GameObject MenuCamera;
     public GameObject MainMenuUI;
-
-    public override void OnEnable()
-    {
-        base.OnEnable();
-        MenuCamera.SetActive(true);
-    }
-
-    public override void OnDisable()
-    {
-        base.OnDisable();
-
-#if UNITY_EDITOR
-        if (!Application.isPlaying)
-            return;
-#endif
-
-        if (MenuCamera != null)
-        {
-            MenuCamera.SetActive(false);
-        }
-    }
 
     public override void MenuAny(int user_id)
     {

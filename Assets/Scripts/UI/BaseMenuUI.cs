@@ -91,7 +91,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
+                //Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
             }
         }
     }
@@ -102,7 +102,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
+                //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
             }
         }
     }
@@ -113,7 +113,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
+                //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
             }
         }
     }

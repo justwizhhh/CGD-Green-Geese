@@ -18,8 +18,10 @@ public class DestroyPhaseUI : MonoBehaviour
     public TMP_Text EndOfRoundPlayerUI;
 
     [Space(10)]
-    public TMP_Text Player1ScoreUI;
-    public TMP_Text Player2ScoreUI;
+    public RectTransform Player1ScoreUI;
+    public RectTransform Player2ScoreUI;
+
+    private float player_score_width;
 
     private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
     private GameplayController gameplay;
@@ -29,6 +31,11 @@ public class DestroyPhaseUI : MonoBehaviour
     {
         gameplay = transform.parent.GetComponentInParent<GameplayController>();
         gameplay_anim = gameplay.GetComponent<Animator>();
+
+        player_score_width = Player1ScoreUI.sizeDelta.x;
+
+        Player1ScoreUI.sizeDelta = new Vector2(0, Player1ScoreUI.sizeDelta.y);
+        Player2ScoreUI.sizeDelta = new Vector2(0, Player2ScoreUI.sizeDelta.y);
     }
 
     private void OnEnable()
@@ -102,8 +109,11 @@ public class DestroyPhaseUI : MonoBehaviour
         else
         {
             EndOfRoundPlayerUI.text = "Player " + winning_player.ToString() + " wins!";
-            Player1ScoreUI.text = player_scores[0].ToString();
-            Player2ScoreUI.text = player_scores[1].ToString();
+
+            float width_chunk = player_score_width / gameplay.MaxPlayerPoints;
+
+            Player1ScoreUI.sizeDelta = new Vector2(player_scores[0] * width_chunk, Player1ScoreUI.sizeDelta.y);
+            Player2ScoreUI.sizeDelta = new Vector2(player_scores[1] * width_chunk, Player2ScoreUI.sizeDelta.y);
         }
     }
 

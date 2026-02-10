@@ -53,12 +53,13 @@ public class DebugGameplayController : MonoBehaviour
 
             PlayerController new_player = Instantiate(PlayerPrefab, users[i].transform).GetComponent<PlayerController>();
             new_player.GetComponent<PlayerHealth>().CanReceiveDamage = true;
-            new_player.AssignCamera(cam);
 
             if (i <= 2)
             {
                 new_player._owner = (Owner)(i + 1);
             }
+
+            new_player.AssignCamera(cam);
 
             if (PlayerSpawnPoints.Length <= i)
             {

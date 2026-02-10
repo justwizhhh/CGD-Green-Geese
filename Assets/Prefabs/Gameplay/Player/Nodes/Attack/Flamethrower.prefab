@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 7246957653198823801}
   - component: {fileID: 7258061453083301429}
   - component: {fileID: 1169622197543150938}
-  - component: {fileID: 607735166818539030}
-  - component: {fileID: 5035895252811098014}
+  - component: {fileID: 7667054999368044352}
+  - component: {fileID: 8912109251455590123}
   m_Layer: 0
   m_Name: FlamesParticles
   m_TagString: Untagged
@@ -4869,8 +4869,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 199c93b94e5bbf4429e2f90b8f6ca5cf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!65 &607735166818539030
-BoxCollider:
+--- !u!135 &7667054999368044352
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -4888,9 +4888,9 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2, y: 1, z: 8.9}
-  m_Center: {x: 0, y: 0, z: 3.8}
---- !u!114 &5035895252811098014
+  m_Radius: 0.1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8912109251455590123
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4905,24 +4905,24 @@ MonoBehaviour:
   IsDirectionalKnockback: 0
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
-  OnStay: 1
+  OnStay: 0
   canAttack: 0
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
-  damage: 2
+  damage: 0
   minDamage: 0
-  knockback: 0.5
+  knockback: 0
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
   impactEvent:
     Guid:
-      Data1: 767430544
-      Data2: 1289690056
-      Data3: 545561218
-      Data4: 1134503838
-    Path: event:/Player/Impact/Saw Impact
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &3728462284545981073
 GameObject:
   m_ObjectHideFlags: 0
@@ -5243,12 +5243,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Flamethrower
+  NodeIconUI: {fileID: 0}
   IsAttacking: 0
   attackDuration: 2.5
   coolDownDuration: 5
   damage_triggers:
-  - {fileID: 5035895252811098014}
-  main_damage_trigger: {fileID: 5035895252811098014}
+  - {fileID: 8912109251455590123}
+  main_damage_trigger: {fileID: 8912109251455590123}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}

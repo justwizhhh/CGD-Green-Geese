@@ -312,6 +312,9 @@ public class GameplayController : MonoBehaviour
         {
             current_player_score[i] = 0;
         }
+
+        m_RoundStarted.Invoke(current_player_score);
+        m_UpdateRoundUI.Invoke(current_game_round);
     }
 
     // Start of the Search phase
@@ -439,6 +442,7 @@ public class GameplayController : MonoBehaviour
         m_UpdateRoundUI.Invoke(current_game_round);
         Destroy_UI.EnablePlayerIcons();
         Destroy_UI.GetNewCameras(destroy_level_info.GameplayCameraBrains);
+        Destroy_UI.UpdatePlayerScoreUI(current_player_score);
 
         TransitionComplete = EnableAllPlayers;
 
@@ -509,6 +513,10 @@ public class GameplayController : MonoBehaviour
         // Object updates
         EnableAllPlayers();
         PlayerInvincibilityOn();
+        foreach (var player in players)
+        {
+            player.nodeManager.DisableUI();
+        }
 
         ResultsScreenManager results = FindFirstObjectByType<ResultsScreenManager>();
         results.Initialise(players);
@@ -539,6 +547,7 @@ public class GameplayController : MonoBehaviour
             player.IsMovementActive = true;
             player.EnableCollision(true);
             player._nodeManager.RefreshNodes();
+            player._nodeManager.EnableUI();
             player.health.enabled = true;
             player.health.ResetHealth();
             player.RemoveAllPlayerStates();
@@ -556,6 +565,7 @@ public class GameplayController : MonoBehaviour
             if (refresh_nodes)
                 player._nodeManager.RefreshNodes();
 
+            player._nodeManager.DisableUI();
             player.RemoveAllPlayerStates();
         }
     }

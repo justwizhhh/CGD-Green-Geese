@@ -100,6 +100,14 @@ public class DestroyPhaseUI : MonoBehaviour
         RoundUI.text = new_round.ToString();
     }
 
+    public void UpdatePlayerScoreUI(List<int> player_scores)
+    {
+        float width_chunk = player_score_width / gameplay.MaxPlayerPoints;
+
+        Player1ScoreUI.sizeDelta = new Vector2(player_scores[0] * width_chunk, Player1ScoreUI.sizeDelta.y);
+        Player2ScoreUI.sizeDelta = new Vector2(player_scores[1] * width_chunk, Player2ScoreUI.sizeDelta.y);
+    }
+
     private void UpdateRoundCompletedUI(int winning_player, List<int> player_scores)
     {
         if (winning_player == -1)

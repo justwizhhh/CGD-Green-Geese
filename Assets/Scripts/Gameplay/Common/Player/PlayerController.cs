@@ -269,9 +269,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     public void RemoveAllPlayerStates()
     {
-        foreach (var state in states)
+        for (int i = states.Count - 1; i >= 0; i--)
         {
-            RemovePlayerState(state);
+            RemovePlayerState(states[i]);
         }
     }
 }

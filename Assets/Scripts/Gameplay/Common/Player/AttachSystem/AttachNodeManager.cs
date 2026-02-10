@@ -145,6 +145,8 @@ public class AttachNodeManager : MonoBehaviour
         CheckForStartingParts(attackAttachPoints[1], AttachPoint.Weapon1);
         CheckForStartingParts(attackAttachPoints[2], AttachPoint.Weapon2);
         CheckForStartingParts(attackAttachPoints[3], AttachPoint.Weapon3);
+
+        isInPickUpRange = false;
     }
 
     private void CheckForStartingParts(Transform part, AttachPoint point)
@@ -437,7 +439,6 @@ public class AttachNodeManager : MonoBehaviour
         {
             DisplayDescriptionUI(nodes[0].Item1);
         }*/
-
     }
 
     private void RefreshUI(bool node_attached)
@@ -445,6 +446,9 @@ public class AttachNodeManager : MonoBehaviour
         if (node_attached)
         {
             isInPickUpRange = false;
+            currentAttackNode = null;
+            currentMovementNode = null;
+            
             CheckInputFaceButtons();
             CheckInputMovementButtons();
         }
@@ -462,6 +466,8 @@ public class AttachNodeManager : MonoBehaviour
             {
                 weaponUI.SetPopupButtonColor(i, unequippedNodeColor);
             }
+
+            weaponUI.boundNameObject = null;
         }
 
         if (_movement_node != null)
@@ -473,6 +479,20 @@ public class AttachNodeManager : MonoBehaviour
         {
             movementUI.SetPopupButtonColor(0, unequippedNodeColor);
         }
+
+        movementUI.boundNameObject = null;
+    }
+
+    public void EnableUI()
+    {
+        weaponUI.gameObject.SetActive(true);
+        movementUI.gameObject.SetActive(true);
+    }
+
+    public void DisableUI()
+    {
+        weaponUI.gameObject.SetActive(false);
+        movementUI.gameObject.SetActive(false);
     }
 
     public void UpdateCameraRef()

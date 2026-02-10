@@ -121,9 +121,9 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 direction = (other.transform.position - transform.position).normalized;
             }
 
-                // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based
-                // on how far away the opponent player is
-                float final_damage = damage;
+            // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based
+            // on how far away the opponent player is
+            float final_damage = damage;
             float final_knockback = knockback;
             if (hitMinDistance != 0 && hitMaxDistance != 0)
             {
@@ -146,6 +146,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             };
             attackReciever.TakeDamage(attack);
             attackReciever.TakeKnockback(attack, false);
+            Debug.Log("attack");
 
             // Apply status effect on opponent player if any has been assigned
             if (appliedStatusEffect != null)

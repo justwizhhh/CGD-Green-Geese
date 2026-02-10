@@ -11,6 +11,7 @@ public class BasePlayerNode : MonoBehaviour
     // -----------------------------
 
     public string NodeName;
+    public Sprite NodeIconUI;
 
     [Space(10)]
     //public DescriptionData nodeData;

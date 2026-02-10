@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: NewNodeName
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b97734b2ce8ce0944aca4c6dc4411239, type: 2}
+  m_sharedMaterial: {fileID: 1051804578169945719, guid: b97734b2ce8ce0944aca4c6dc4411239, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -92,7 +92,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24.45
+  m_fontSize: 24.85
   m_fontSizeBase: 22
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -171,7 +171,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.22686, y: -5.44333}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5798425213437159492
@@ -186,11 +186,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4de789ca9115fc743b78fea72954dcd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boundObject: {fileID: 0}
+  boundUIObject: {fileID: 0}
+  boundNameObject: {fileID: 0}
   sliders:
   - {fileID: 2707349263969355558}
-  popupText:
-  - {fileID: 3437366334253061082}
+  currentNodeIcons:
+  - {fileID: 5352910737465924702}
   newNodeName: {fileID: 1756990463561938231}
   positionOffset: {x: 0, y: 1, z: 0}
 --- !u!1001 &6483751816653004470
@@ -279,7 +280,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 305719489634083490, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 60
+      value: -25
       objectReference: {fileID: 0}
     - target: {fileID: 305719489634083490, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -411,7 +412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8964562545220934032, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
       propertyPath: m_Value
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8964562545220934032, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
       propertyPath: m_TargetGraphic
@@ -433,15 +434,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &3437366334253061082 stripped
+--- !u!114 &5352910737465924702 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8523365299765841260, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1419674126626489064, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
   m_PrefabInstance: {fileID: 6483751816653004470}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!224 &6756749286193036308 stripped

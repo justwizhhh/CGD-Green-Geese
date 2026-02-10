@@ -148,6 +148,7 @@ public class PlayerController : MonoBehaviour
     public void AssignCamera(CinemachineBrain new_camera)
     {
         cam = new_camera;
+        nodeManager.UpdateCameraRef();
     }
 
     public void AssignMaterial(Material new_material)

@@ -5,13 +5,22 @@ using UnityEngine.UI;
 
 public class UIControllerAttachPopup : MonoBehaviour
 {
-    [HideInInspector] public Transform boundObject;
+    [HideInInspector] public Transform boundUIObject;
+    [HideInInspector] public Transform boundNameObject;
     public Slider[] sliders;
-    public TMP_Text[] popupText;
+    public Image[] currentNodeIcons;
     public TMP_Text newNodeName;
     [SerializeField] private Vector3 positionOffset = new Vector3(0,1,0);
 
     private CinemachineBrain target_camera;
+
+    private void Awake()
+    {
+        if (boundNameObject != null)
+        {
+            boundNameObject.gameObject.SetActive(false);
+        }
+    }
 
     public void AssignCamera(CinemachineBrain target)
     {
@@ -20,9 +29,20 @@ public class UIControllerAttachPopup : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (boundObject != null && target_camera != null)
+        if (boundUIObject != null
+            && target_camera != null)
         {
-            transform.position = target_camera.OutputCamera.WorldToScreenPoint(boundObject.position + positionOffset);
+            transform.position = boundUIObject.position;
+
+            if (boundNameObject != null)
+            {
+                newNodeName.gameObject.SetActive(true);
+                newNodeName.transform.position = target_camera.OutputCamera.WorldToScreenPoint(boundNameObject.position + positionOffset);
+            }
+            else
+            {
+                newNodeName.gameObject.SetActive(false);
+            }
         }
     }
 
@@ -31,16 +51,11 @@ public class UIControllerAttachPopup : MonoBehaviour
         sliders[index].GetComponentInChildren<Image>().color = newColor;
     }
 
-    public void SetPopupText(int index, string newText)
+    public void SetPopupIcon(int index, Sprite newIcon)
     {
-        if (newText == "")
+        if (newIcon != null)
         {
-            // Do not display any text for this node attach point
-            popupText[index].SetText("Nothing\nattached!");
-        }
-        else
-        {
-            popupText[index].SetText("Attached: \n" + newText);
+            currentNodeIcons[index].sprite = newIcon;
         }
     }
 
@@ -57,10 +72,5 @@ public class UIControllerAttachPopup : MonoBehaviour
             return;
         }
         sliders[sliderNum].value = val;
-    }
-
-    public void SetTransparency(float distance) 
-    {
-        
     }
 }

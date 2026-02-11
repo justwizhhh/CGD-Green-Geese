@@ -154,7 +154,6 @@ public class AttachNodeManager : MonoBehaviour
         BasePlayerNode node = part.GetComponentInChildren<BasePlayerNode>();
         if (node != null)
         {
-            _attachedNodes.Add(point, node);
             AttachNode(point, node, false);
         }
     }
@@ -207,12 +206,20 @@ public class AttachNodeManager : MonoBehaviour
 
     public void SwitchMovementNode(BasePlayerMovementNode new_node, bool disable_old = true)
     {
-        BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
-        oldNode.enabled = false;
-        oldNode.transform.position = discardPoint.position;
-        if (disable_old)
-            oldNode.OnNodeDetatch(AttachPoint.Movement);
-        _attachedNodes.Remove(AttachPoint.Movement);
+        if (_attachedNodes.ContainsKey(AttachPoint.Movement))
+        {
+            BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
+            if (oldNode != null)
+            {
+                oldNode.enabled = false;
+                oldNode.transform.position = discardPoint.position;
+                if (disable_old)
+                    oldNode.OnNodeDetatch(AttachPoint.Movement);
+                _attachedNodes.Remove(AttachPoint.Movement);
+            }
+            else
+                _attachedNodes.Remove(AttachPoint.Movement);
+        }
 
         new_node.transform.parent = movementAttachPoint;
 

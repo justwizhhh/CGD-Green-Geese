@@ -540,17 +540,25 @@ public class GameplayController : MonoBehaviour
 
     public void EnableAllPlayers()
     {
+
         is_phase_transitioning = false;
         foreach (PlayerController player in players)
         {
-            player.IsActive = true;
-            player.IsMovementActive = true;
-            player.EnableCollision(true);
-            player._nodeManager.RefreshNodes();
-            player._nodeManager.EnableUI();
-            player.health.enabled = true;
-            player.health.ResetHealth();
-            player.RemoveAllPlayerStates();
+            try
+            {
+                player.IsActive = true;
+                player.IsMovementActive = true;
+                player.EnableCollision(true);
+                player._nodeManager.RefreshNodes();
+                player._nodeManager.EnableUI();
+                player.health.enabled = true;
+                player.health.ResetHealth();
+                player.RemoveAllPlayerStates();
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogError(ex.ToString());
+            }
         }
     }
 

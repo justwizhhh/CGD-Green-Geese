@@ -146,6 +146,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public void ResetHealth()
     {
         current_health = max_health;
+
         reset_VFX_event.InvokeSafe();
 
         // Stop the player from being invisible and turn all player-related meshes back on again

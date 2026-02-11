@@ -62,13 +62,16 @@ public class MovementAction_Stun : BaseMovementAction
 
     public void EndAttack()
     {
-        is_attack_active = false;
-        player.IsMovementActive = true;
+        if (player != null)
+        {
+            is_attack_active = false;
+            player.IsMovementActive = true;
 
-        stun_collider.enabled = false;
-        mesh.enabled = false;
+            stun_collider.enabled = false;
+            mesh.enabled = false;
 
-        StartCoroutine(CooldownTimer());
+            StartCoroutine(CooldownTimer());
+        }
     }
 
     private void Update()

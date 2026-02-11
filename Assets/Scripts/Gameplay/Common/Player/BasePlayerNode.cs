@@ -85,7 +85,8 @@ public class BasePlayerNode : MonoBehaviour
             }
             else
             {
-                SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
+                if (GameplayController.GetCurrentScene().isLoaded)
+                    SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
             }
         }
 

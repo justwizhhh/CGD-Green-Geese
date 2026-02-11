@@ -7,7 +7,8 @@ public class ToolBoxNode : BasePlayerAttackNode
 {
     [Space(10)]
     public int DroppablePoolSize;
-    public SimpleCogScript Droppable;
+    public List<SimpleCogScript> Droppable = new List<SimpleCogScript>();
+    public List<RandomSpawnerEntry> Spawnables = new List<RandomSpawnerEntry>();
     public Transform DroppableSpawnPosition;
 
     private List<SimpleCogScript> PooledDroppables = new List<SimpleCogScript>();
@@ -28,7 +29,7 @@ public class ToolBoxNode : BasePlayerAttackNode
             for (int i = 0; i < DroppablePoolSize; i++)
             {
                 //makes new droppable, instantiates it, sets active to false, then adds to pooled dropopables
-                SimpleCogScript new_droppable = Instantiate(Droppable);
+                SimpleCogScript new_droppable = Instantiate(Droppable[Random.Range(0,(Droppable.Count))]);
                 if (GameplayController.instance != null)
                 {
                     SceneManager.MoveGameObjectToScene(new_droppable.gameObject, GameplayController.instance.GetActiveScene);

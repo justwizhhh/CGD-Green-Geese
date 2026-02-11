@@ -125,8 +125,8 @@ public class AttachNodeManager : MonoBehaviour
         }
 
         // Position is set early to make sure they don't flash on the first frame of loading the game
-        movementUI = Instantiate(movementPickupUIPrefab, nodeUIAnchor.position, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
-        weaponUI = Instantiate(weaponPickupUIPrefab, nodeUIAnchor.position, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        movementUI = Instantiate(movementPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        weaponUI = Instantiate(weaponPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
 
         weaponUI.boundUIObject = nodeUIAnchor;
         for (int i = 0; i < attackAttachPoints.Length; i++)
@@ -429,9 +429,13 @@ public class AttachNodeManager : MonoBehaviour
     {
         System.Tuple<BasePlayerNode, float>[] nodes = CastForClosestNodes();
 
+        isInPickUpRange = false;
+        weaponUI.boundNameObject = null;
+        movementUI.boundNameObject = null;
+
         foreach (var item in nodes)
         {
-            DisplayControllerUI(item.Item1, item.Item2);
+            DisplayControllerUI(item.Item1);
         }
 
         /*
@@ -525,36 +529,29 @@ public class AttachNodeManager : MonoBehaviour
         descriptionUI.PopulateUI(nodeData);
     }*/
 
-    private void DisplayControllerUI(BasePlayerNode node, float distance)
+    private void DisplayControllerUI(BasePlayerNode node)
     {
-        if (distance <= pickupRadius && distance != 0)
+
+        RefreshUI(false);
+        isInPickUpRange = true;
+
+        if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
         {
-            RefreshUI(false);
-            isInPickUpRange = true;
+            weaponUI.boundNameObject = node.transform;
+            currentAttackNode = (BasePlayerAttackNode)node;
+            // Show the name of the node that is about to be attached
+            weaponUI.SetNewNodeText(currentAttackNode.GetNodeName());
+        }
+        else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
+        {
+            movementUI.boundNameObject = node.transform;
+            currentMovementNode = (BasePlayerMovementNode)node;
 
-            if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
-            {
-                weaponUI.boundNameObject = node.transform;
-                currentAttackNode = (BasePlayerAttackNode)node;
-                // Show the name of the node that is about to be attached
-                weaponUI.SetNewNodeText(currentAttackNode.GetNodeName());
-            }
-            else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
-            {
-                movementUI.boundNameObject = node.transform;
-                currentMovementNode = (BasePlayerMovementNode)node;
-
-                movementUI.SetNewNodeText(currentMovementNode.GetNodeName());
-            }
-            else
-                Debug.Log($"Couldn't find node type: {node.gameObject.ToString()}");
+            movementUI.SetNewNodeText(currentMovementNode.GetNodeName());
         }
         else
-        {
-            isInPickUpRange = false;
-            weaponUI.boundNameObject = null;
-            movementUI.boundNameObject = null;
-        }
+            Debug.Log($"Couldn't find node type: {node.gameObject.ToString()}");
+
     }
 
     /// <summary>
@@ -566,7 +563,6 @@ public class AttachNodeManager : MonoBehaviour
         Ray ray = new Ray(transform.position, transform.forward);
         RaycastHit[] hitObjects = Physics.SphereCastAll(ray, pickupRadius, pickupRadius, pickupMask);
 
-        //DebugDrawExtensions.DrawWireSphere(ray.origin, pickupRadius, Color.red, 0.01f);
 
         List<System.Tuple<BasePlayerNode, float>> nearbyPlayerNodes = new List<System.Tuple<BasePlayerNode, float>>();
 
@@ -575,6 +571,9 @@ public class AttachNodeManager : MonoBehaviour
             BasePlayerNode playerNode = hitObject.transform.GetComponentInParent<BasePlayerNode>();
             if (playerNode == null)
                 continue;
+
+
+            float distance = Vector3.SqrMagnitude(transform.position - hitObject.point);
 
             if (playerNode.GetComponentInParent<PlayerController>() == null)
                 nearbyPlayerNodes.Add(new System.Tuple<BasePlayerNode, float>(playerNode, hitObject.distance));

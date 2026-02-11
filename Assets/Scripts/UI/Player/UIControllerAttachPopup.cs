@@ -56,6 +56,11 @@ public class UIControllerAttachPopup : MonoBehaviour
         if (newIcon != null)
         {
             currentNodeIcons[index].sprite = newIcon;
+            currentNodeIcons[index].color = Color.white;
+        }
+        else
+        {
+            currentNodeIcons[index].color = new Color(1, 1, 1, 0);
         }
     }
 

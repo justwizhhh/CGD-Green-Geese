@@ -59,8 +59,6 @@ public class DebugGameplayController : MonoBehaviour
                 new_player._owner = (Owner)(i + 1);
             }
 
-            new_player.AssignCamera(cam);
-
             if (PlayerSpawnPoints.Length <= i)
             {
                 //panic and use 000
@@ -70,6 +68,7 @@ public class DebugGameplayController : MonoBehaviour
                 new_player.transform.position = PlayerSpawnPoints[i].position;
             players.Add(new_player);
 
+            new_player.AssignCamera(cam);
             CameraTargets.AddMember(new_player.transform, 1, 1);
         }
 

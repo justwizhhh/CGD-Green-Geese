@@ -148,6 +148,12 @@ public class PlayerController : MonoBehaviour
     public void AssignCamera(CinemachineBrain new_camera)
     {
         cam = new_camera;
+        StartCoroutine(UpdateNodeManagerUICamera());
+    }
+
+    private IEnumerator UpdateNodeManagerUICamera()
+    {
+        yield return new WaitForEndOfFrame();
         nodeManager.UpdateCameraRef();
     }
 

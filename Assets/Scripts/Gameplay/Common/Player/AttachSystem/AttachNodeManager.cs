@@ -125,8 +125,8 @@ public class AttachNodeManager : MonoBehaviour
         }
 
         // Position is set early to make sure they don't flash on the first frame of loading the game
-        movementUI = Instantiate(movementPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
-        weaponUI = Instantiate(weaponPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        movementUI = Instantiate(movementPickupUIPrefab, nodeUIAnchor.position, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        weaponUI = Instantiate(weaponPickupUIPrefab, nodeUIAnchor.position, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
 
         weaponUI.boundUIObject = nodeUIAnchor;
         for (int i = 0; i < attackAttachPoints.Length; i++)

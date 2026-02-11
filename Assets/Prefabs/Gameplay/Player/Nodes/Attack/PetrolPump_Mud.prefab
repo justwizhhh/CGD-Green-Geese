@@ -51,6 +51,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Mud Cannon
+  NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
   IsAttacking: 0
   attackDuration: 0.5
   coolDownDuration: 5
@@ -163,6 +164,8 @@ MonoBehaviour:
   minDamage: 0
   knockback: 0
   minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
   impactEvent:
     Guid:
       Data1: 0

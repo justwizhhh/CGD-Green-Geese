@@ -44,6 +44,11 @@ public class GameplayController : MonoBehaviour
         }
     }
 
+    public PlayerController[] GetPlayers()
+    { 
+            return players.ToArray();  
+    }
+
 
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;

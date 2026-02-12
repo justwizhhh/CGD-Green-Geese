@@ -22,6 +22,7 @@ public class MovementAction_Stun : BaseMovementAction
     [Space(10)]
     public float StunKnockbackForce;
 
+    [SerializeField]
     private bool is_attack_active;
     private bool is_on_cooldown;
 
@@ -45,13 +46,13 @@ public class MovementAction_Stun : BaseMovementAction
 
     public void PerformAttack()
     {
-        if (!is_on_cooldown)
+        if (!is_on_cooldown && !is_attack_active)
         {
             if (IsInputDisabled)
             {
                 player.IsMovementActive = false;
             }
-
+            is_attack_active = true;
             stun_collider.enabled = true;
             mesh.enabled = true;
 

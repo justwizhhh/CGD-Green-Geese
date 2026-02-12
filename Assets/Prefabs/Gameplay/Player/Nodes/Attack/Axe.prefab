@@ -507,8 +507,7 @@ MonoBehaviour:
   coolDownDuration: 1
   damage_triggers:
   - {fileID: 7389174139445139656}
-  - {fileID: 6836036686668577943}
-  main_damage_trigger: {fileID: 6836036686668577943}
+  main_damage_trigger: {fileID: 7389174139445139656}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
@@ -839,94 +838,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5745008381483764710}
-  - {fileID: 2272982881916327117}
   - {fileID: 4308026893433259042}
   m_Father: {fileID: 7203920451490144471}
   m_LocalEulerAnglesHint: {x: -89.98, y: 180, z: 0}
---- !u!1 &9088424428392165879
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2272982881916327117}
-  - component: {fileID: 6256636315718910307}
-  - component: {fileID: 6836036686668577943}
-  m_Layer: 7
-  m_Name: AxeHead
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2272982881916327117
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9088424428392165879}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.00000020861623, y: 0.00000004121102, z: 0.0038586492, w: 0.9999926}
-  m_LocalPosition: {x: -0.041, y: 0.965, z: 0.329}
-  m_LocalScale: {x: 0.9747829, y: 0.7840536, z: 0.10699071}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1621143452484347125}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!65 &6256636315718910307
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9088424428392165879}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 1
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.48, y: 1.76, z: 6}
-  m_Center: {x: 0.0075995014, y: 1.7587825, z: 0}
---- !u!114 &6836036686668577943
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9088424428392165879}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsDirectionalKnockback: 0
-  DirectionalKnockback: 0
-  owningPlayer: {fileID: 0}
-  OnStay: 0
-  canAttack: 0
-  doOnce: 1
-  hitMinDistance: 0
-  hitMaxDistance: 0
-  damage: 12
-  minDamage: 0
-  knockback: 30
-  minKnockback: 0
-  appliedStatusEffect: {fileID: 0}
-  statusEffectTime: 0
-  impactEvent:
-    Guid:
-      Data1: 767430544
-      Data2: 1289690056
-      Data3: 545561218
-      Data4: 1134503838
-    Path: event:/Player/Impact/Saw Impact

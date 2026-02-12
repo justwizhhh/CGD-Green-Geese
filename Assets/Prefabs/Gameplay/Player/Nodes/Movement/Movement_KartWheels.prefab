@@ -131,9 +131,9 @@ MonoBehaviour:
   ActionEventAwake:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8376772264524050280}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MovementAction_Stun, Assembly-CSharp
-        m_MethodName: SetUp
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -146,9 +146,9 @@ MonoBehaviour:
   ActionEventStart:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8376772264524050280}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MovementAction_Stun, Assembly-CSharp
-        m_MethodName: PerformAttack
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -299,12 +299,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AppliedState: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
-  StunStateTime: 3.5
+  StunStateTime: 1
   IsLungeStationary: 0
   IsInputDisabled: 1
   StunLungeForce: 10
   StunLungeDuration: 0.7
-  StunCooldownTime: 1.5
+  StunCooldownTime: 4
   StunKnockbackForce: 55
 --- !u!33 &4125844064361749100
 MeshFilter:

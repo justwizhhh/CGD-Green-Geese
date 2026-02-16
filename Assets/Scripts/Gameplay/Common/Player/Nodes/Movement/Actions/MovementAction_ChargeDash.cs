@@ -92,6 +92,15 @@ public class MovementAction_ChargeDash : BaseMovementAction
 
     private void OnDisable()
     {
-        EndCharge();
+       //Debug.Log("Mannequin Legs Detached");
+        //EndCharge();
+    }
+
+    public void DetachNode()
+    {
+        is_holding_input = false;
+        movement_node.MaxMoveSpeed = max_speed_cache;
+        is_charging = false;
+        input_time = 0;
     }
 }

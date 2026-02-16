@@ -171,6 +171,7 @@ public class PlayerController : MonoBehaviour
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
         _nodeManager.SwitchMovementNode(new_node);
+        health.CacheMeshMaterials();
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
@@ -179,6 +180,7 @@ public class PlayerController : MonoBehaviour
     {
         _nodeManager.owningPlayer = gameObject;
         _nodeManager.SwitchAttackNode(new_node, number);
+        health.CacheMeshMaterials();
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 

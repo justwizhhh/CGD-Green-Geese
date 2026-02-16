@@ -155,6 +155,8 @@ public class AttachNodeManager : MonoBehaviour
 
         isInPickUpRange = false;
         DisableNodeUI();
+
+        playerController.health.CacheMeshMaterials();
     }
 
     private void CheckForStartingParts(Transform part, AttachPoint point)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class GameplayMusicManager : MonoBehaviour
 {
@@ -17,8 +18,11 @@ public class GameplayMusicManager : MonoBehaviour
     [Space(10)]
     [Header("Music Events")]
     [SerializeField] FMODUnity.EventReference DestroyMusicEvent;
-
     FMOD.Studio.EventInstance DestroyMusic;
+
+    [SerializeField] FMODUnity.EventReference SearchMusicEvent;
+
+    FMOD.Studio.EventInstance SearchMusic;
 
 
 
@@ -30,6 +34,7 @@ public class GameplayMusicManager : MonoBehaviour
         gameplay = GetComponent<GameplayController>();
 
         DestroyMusic = FMODUnity.RuntimeManager.CreateInstance(DestroyMusicEvent);
+        SearchMusic = FMODUnity.RuntimeManager.CreateInstance(SearchMusicEvent);
 
         gameplay.m_SearchPhaseStarted.AddListener(LoadSearchPhaseMusic);
         gameplay.m_SearchPhaseEnded.AddListener(UnloadSearchPhaseMusic);
@@ -53,14 +58,38 @@ public class GameplayMusicManager : MonoBehaviour
 
     private void LoadSearchPhaseMusic(List<PlayerController> players, List<CinemachineCamera> cameras)
     {
+        SearchMusic.setParameterByName("Search Music - Loop", 1.0f);
         if (search_first_trigger)
         {
             Debug.Log("MUSIC TRIGGER - Search Phase Start (first time)");
+
+            //SearchMusic.start();
+            
+
             search_first_trigger = false;
         }
         else
         {
             Debug.Log("MUSIC TRIGGER - Search Phase Start");
+            int startpoint = Random.Range(1, 4);
+            //SearchMusic.start();
+            SearchMusic.setParameterByName("Search Music - To B", 0.0f);
+            SearchMusic.setParameterByName("Search Music - To C", 0.0f);
+
+            switch (startpoint)
+            {
+                case 1:
+                    break;
+                case 2:
+                    SearchMusic.setParameterByName("Search Music - To B", 1.0f);
+                    break;
+                case 3:
+                    SearchMusic.setParameterByName("Search Music - To C", 1.0f);
+                    break;
+                default:
+                    break;
+
+            }
         }
 
         // Start playing search phase music here - function parameters can be ignored here
@@ -69,11 +98,14 @@ public class GameplayMusicManager : MonoBehaviour
     private void UnloadSearchPhaseMusic()
     {
         Debug.Log("MUSIC TRIGGER - Search Phase End");
+        //DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         // Start fade-out for search phase music here
     }
 
     private void LoadDestroyPhaseMusic()
     {
+        DestroyMusic.setParameterByName("Destroy Music - Loop", 1.0f);
+
         if (destroy_first_trigger)
         {
             Debug.Log("MUSIC TRIGGER - Destroy Phase Start (first time)");

@@ -520,7 +520,8 @@ public class GameplayController : MonoBehaviour
         PlayerInvincibilityOn();
         foreach (var player in players)
         {
-            player.nodeManager.DisableUI();
+            player.nodeManager.DisableCornerUI();
+            player.nodeManager.DisableNodeUI();
         }
 
         ResultsScreenManager results = FindFirstObjectByType<ResultsScreenManager>();
@@ -555,7 +556,7 @@ public class GameplayController : MonoBehaviour
                 player.IsMovementActive = true;
                 player.EnableCollision(true);
                 player._nodeManager.RefreshNodes();
-                player._nodeManager.EnableUI();
+                player._nodeManager.EnableCornerUI();
                 player.health.enabled = true;
                 player.health.ResetHealth();
                 player.RemoveAllPlayerStates();
@@ -578,7 +579,8 @@ public class GameplayController : MonoBehaviour
             if (refresh_nodes)
                 player._nodeManager.RefreshNodes();
 
-            player._nodeManager.DisableUI();
+            player._nodeManager.DisableCornerUI();
+            player._nodeManager.DisableNodeUI();
             player.RemoveAllPlayerStates();
         }
     }

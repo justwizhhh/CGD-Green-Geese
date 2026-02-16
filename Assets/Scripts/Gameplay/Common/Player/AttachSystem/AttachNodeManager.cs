@@ -61,8 +61,10 @@ public class AttachNodeManager : MonoBehaviour
 
     [Header("UI Prefabs")]
     [SerializeField] private GameObject pickUIParentPrefab;
-    [SerializeField] private GameObject weaponPickupUIPrefab;
-    [SerializeField] private GameObject movementPickupUIPrefab;
+    [SerializeField] private GameObject weaponPickup_NodeUIPrefab;
+    [SerializeField] private GameObject weaponPickup_CornerUIPrefab;
+    [SerializeField] private GameObject movementPickup_NodeUIPrefab;
+    [SerializeField] private GameObject movementPickup_CornerUIPrefab;
     [SerializeField] private GameObject bodyUIPrefab;
     //[SerializeField] private GameObject descriptionUIPrefab;
 
@@ -77,8 +79,10 @@ public class AttachNodeManager : MonoBehaviour
     private BasePlayerMovementNode currentMovementNode;
 
     //Individual UIs for each implementation
-    private UIControllerAttachPopup movementUI;
-    private UIControllerAttachPopup weaponUI;
+    private UIControllerAttachPopup movementPickupUI;
+    private UIControllerAttachPopup weaponPickupUI;
+    private UIControllerAttachPopup movementCornerUI;
+    private UIControllerAttachPopup weaponCornerUI;
     //private UINodeDescriptionPopup descriptionUI;
 
     //Counters for attaching each attachment
@@ -113,7 +117,7 @@ public class AttachNodeManager : MonoBehaviour
         parent.transform.SetParent(canvas.transform, false);
         Canvas.ForceUpdateCanvases();
 
-        // Find the correct position for player 1/2's node pick-up UI to be positioned
+        // Find the correct position for player 1/2's corner node pick-up UI to be positioned
         var nodeAnchors = FindObjectsByType<UINodePickupAnchor>(FindObjectsSortMode.None);
         foreach (var nodeAnchor in nodeAnchors)
         {
@@ -124,21 +128,24 @@ public class AttachNodeManager : MonoBehaviour
             }
         }
 
+        // Create corner node pick-up UI
         // Position is set early to make sure they don't flash on the first frame of loading the game
-        movementUI = Instantiate(movementPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
-        weaponUI = Instantiate(weaponPickupUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        movementCornerUI = Instantiate(movementPickup_CornerUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        weaponCornerUI = Instantiate(weaponPickup_CornerUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
 
-        weaponUI.boundUIObject = nodeUIAnchor;
+        weaponCornerUI.boundUIObject = nodeUIAnchor;
         for (int i = 0; i < attackAttachPoints.Length; i++)
         {
-            weaponUI.SetPopupButtonColor(i, unequippedNodeColor);
+            weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
         }
-        movementUI.boundUIObject = nodeUIAnchor;
-        movementUI.SetPopupButtonColor(0, unequippedNodeColor);
+        movementCornerUI.boundUIObject = nodeUIAnchor;
+        movementCornerUI.SetPopupButtonColor(0, unequippedNodeColor);
 
-        //descriptionUI = Instantiate(descriptionUIPrefab, parent.transform).GetComponent<UINodeDescriptionPopup>();
-
-        //DisableAllUI();
+        // Create node-position-specific pick-up UI
+        movementPickupUI = Instantiate(movementPickup_NodeUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        weaponPickupUI = Instantiate(weaponPickup_NodeUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        movementPickupUI.followNodePosition = true;
+        weaponPickupUI.followNodePosition = true;
 
         CheckForStartingParts(movementAttachPoint, AttachPoint.Movement);
         CheckForStartingParts(attackAttachPoints[0], AttachPoint.Weapon0);
@@ -147,6 +154,7 @@ public class AttachNodeManager : MonoBehaviour
         CheckForStartingParts(attackAttachPoints[3], AttachPoint.Weapon3);
 
         isInPickUpRange = false;
+        DisableNodeUI();
     }
 
     private void CheckForStartingParts(Transform part, AttachPoint point)
@@ -342,8 +350,12 @@ public class AttachNodeManager : MonoBehaviour
     {
         if (playerController.IsActive)
         {
-            DisplayUI();
+            UpdateUI();
             CheckInputs();
+        }
+        else
+        {
+            DisableNodeUI();
         }
     }
 
@@ -361,7 +373,7 @@ public class AttachNodeManager : MonoBehaviour
             for (int i = 0; i < 4; i++)
             {
                 faceButtonAttachValues[i] = 0;
-                weaponUI.PopulateSliderValue(i, faceButtonAttachValues[i]);
+                weaponPickupUI.PopulateSliderValue(i, faceButtonAttachValues[i]);
             }
         }
         else
@@ -383,7 +395,7 @@ public class AttachNodeManager : MonoBehaviour
                 }
 
                 faceButtonAttachValues[i] = Mathf.Clamp01(faceButtonAttachValues[i]);
-                weaponUI.PopulateSliderValue(i, faceButtonAttachValues[i]);
+                weaponPickupUI.PopulateSliderValue(i, faceButtonAttachValues[i]);
 
                 if (faceButtonAttachValues[i] >= 1)
                 {
@@ -403,7 +415,7 @@ public class AttachNodeManager : MonoBehaviour
         if (!isInPickUpRange)
         {
             movementAttachValue = 0;
-            movementUI.PopulateSliderValue(0, movementAttachValue);
+            movementPickupUI.PopulateSliderValue(0, movementAttachValue);
         }
 
         if (playerController.user.GameplayInput_movementDown)
@@ -416,7 +428,7 @@ public class AttachNodeManager : MonoBehaviour
         }
 
         movementAttachValue = Mathf.Clamp01(movementAttachValue);
-        movementUI.PopulateSliderValue(0, movementAttachValue);
+        movementPickupUI.PopulateSliderValue(0, movementAttachValue);
 
         if (movementAttachValue >= 1)
         {
@@ -432,24 +444,18 @@ public class AttachNodeManager : MonoBehaviour
     //
     // ------------------------------------
 
-    private void DisplayUI()
+    private void UpdateUI()
     {
+        DisableNodeUI();
+
         System.Tuple<BasePlayerNode, float>[] nodes = CastForClosestNodes();
 
         isInPickUpRange = false;
-        weaponUI.boundNameObject = null;
-        movementUI.boundNameObject = null;
 
         foreach (var item in nodes)
         {
             DisplayControllerUI(item.Item1);
         }
-
-        /*
-        if (nodes.Length > 0)
-        {
-            DisplayDescriptionUI(nodes[0].Item1);
-        }*/
     }
 
     private void RefreshUI(bool node_attached)
@@ -470,91 +476,117 @@ public class AttachNodeManager : MonoBehaviour
             var currentNode = GetWeaponNodes(i);
             if (currentNode != null && currentNode.GetType() != typeof(DudArmNode))
             {
-                weaponUI.SetPopupButtonColor(i, equippedNodeColor);
-                weaponUI.SetPopupIcon(i, currentNode.NodeIconUI);
+                weaponCornerUI.SetPopupButtonColor(i, equippedNodeColor);
+                weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI);
+
+                weaponPickupUI.SetPopupButtonColor(i, equippedNodeColor);
             }
             else
             {
-                weaponUI.SetPopupButtonColor(i, unequippedNodeColor);
-            }
+                weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
 
-            weaponUI.boundNameObject = null;
+                weaponPickupUI.SetPopupButtonColor(i, unequippedNodeColor);
+            }
         }
 
         if (_movement_node != null)
         {
-            movementUI.SetPopupButtonColor(0, equippedNodeColor);
-            movementUI.SetPopupIcon(0, _movement_node.NodeIconUI);
+            movementCornerUI.SetPopupButtonColor(0, equippedNodeColor);
+            movementCornerUI.SetPopupIcon(0, _movement_node.NodeIconUI);
+
+            movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
         }
         else
         {
-            movementUI.SetPopupButtonColor(0, unequippedNodeColor);
+            movementCornerUI.SetPopupButtonColor(0, unequippedNodeColor);
+
+            movementPickupUI.SetPopupButtonColor(0, unequippedNodeColor);
         }
 
-        movementUI.boundNameObject = null;
+        if (currentAttackNode != null)
+        {
+            weaponPickupUI.SetNewNodeText(currentAttackNode.GetNodeName());
+        }
+        if (currentMovementNode != null)
+        {
+            movementPickupUI.SetNewNodeText(currentMovementNode.GetNodeName());
+        }
     }
 
-    public void EnableUI()
+    public void EnableCornerUI()
     {
-        weaponUI.gameObject.SetActive(true);
-        movementUI.gameObject.SetActive(true);
+        weaponCornerUI.gameObject.SetActive(true);
+        movementCornerUI.gameObject.SetActive(true);
     }
 
-    public void DisableUI()
+    public void DisableCornerUI()
     {
-        weaponUI.gameObject.SetActive(false);
-        movementUI.gameObject.SetActive(false);
+        weaponCornerUI.gameObject.SetActive(false);
+        movementCornerUI.gameObject.SetActive(false);
+    }
+
+    public void DisableNodeUI()
+    {
+        weaponPickupUI.gameObject.SetActive(false);
+        movementPickupUI.gameObject.SetActive(false);
     }
 
     public void UpdateCameraRef()
     {
-        weaponUI.AssignCamera(playerController.cam);
-        movementUI.AssignCamera(playerController.cam);
+        weaponCornerUI.AssignCamera(playerController.cam);
+        movementCornerUI.AssignCamera(playerController.cam);
     }
-
-
-    /*
-    private void DisplayDescriptionUI(BasePlayerNode node)
-    {
-        //Debug.Log($"Closest Node is: {node.gameObject.ToString()}");
-        //DescriptionData nodeData = node.nodeData; // un used
-
-        if (nodeData == null)
-        {
-            //panic! use fake data
-            nodeData = new DescriptionData
-            {
-                node_name = "ERROR",
-                node_description = "THIS IS A BUG. PLEASE REPORT",
-                node_stat = 99,
-                node_type = DescriptionData.NodeType.Weapon
-            };
-        }
-        descriptionUI.gameObject.SetActive(true);
-        descriptionUI.boundObject = node.transform;
-
-        descriptionUI.PopulateUI(nodeData);
-    }*/
 
     private void DisplayControllerUI(BasePlayerNode node)
     {
-
         RefreshUI(false);
         isInPickUpRange = true;
 
         if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
         {
-            weaponUI.boundNameObject = node.transform;
+            weaponPickupUI.gameObject.SetActive(true);
+            weaponPickupUI.AssignCamera(playerController.cam);
+            weaponPickupUI.boundUIObject = node.transform;
             currentAttackNode = (BasePlayerAttackNode)node;
+
+            // Update the names and colors of the player's currently-attached weapons for node hover-over UI
+            for (int i = 0; i < attackAttachPoints.Length; i++)
+            {
+                var currentNode = GetWeaponNodes(i);
+                if (currentNode != null)
+                {
+                    weaponPickupUI.SetPopupButtonColor(i, equippedNodeColor);
+                    //weaponPickupUI.SetPopupText(i, currentNode.GetNodeName());
+                }
+                else
+                {
+                    weaponPickupUI.SetPopupButtonColor(i, unequippedNodeColor);
+                    //weaponPickupUI.SetPopupText(i, "");
+                }
+            }
+
             // Show the name of the node that is about to be attached
-            weaponUI.SetNewNodeText(currentAttackNode.GetNodeName());
+            weaponCornerUI.SetNewNodeText(currentAttackNode.GetNodeName());
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
-            movementUI.boundNameObject = node.transform;
+            movementPickupUI.gameObject.SetActive(true);
+            movementPickupUI.AssignCamera(playerController.cam);
+            movementPickupUI.boundUIObject = node.transform;
             currentMovementNode = (BasePlayerMovementNode)node;
 
-            movementUI.SetNewNodeText(currentMovementNode.GetNodeName());
+            if (_movement_node != null)
+            {
+                movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
+                //movementPickupUI.SetPopupText(0, _movement_node.GetNodeName());
+            }
+            else
+            {
+                movementPickupUI.SetPopupButtonColor(0, unequippedNodeColor);
+                //movementPickupUI.SetPopupText(0, "");
+            }
+
+            movementCornerUI.SetNewNodeText(currentMovementNode.GetNodeName());
         }
         else
             Debug.Log($"Couldn't find node type: {node.gameObject.ToString()}");

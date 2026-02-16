@@ -147,7 +147,7 @@ GameObject:
   - component: {fileID: 5956334392434174910}
   - component: {fileID: 5798425213437159492}
   m_Layer: 0
-  m_Name: MovementPickupUI
+  m_Name: MovementPickup_CornerUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -187,12 +187,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   boundUIObject: {fileID: 0}
-  boundNameObject: {fileID: 0}
+  followNodePosition: 0
   sliders:
   - {fileID: 2707349263969355558}
   currentNodeIcons:
-  - {fileID: 5352910737465924702}
-  newNodeName: {fileID: 1756990463561938231}
+  - {fileID: 9025001799693875243}
+  newNodeName: {fileID: 0}
   positionOffset: {x: 0, y: 1, z: 0}
 --- !u!1001 &6483751816653004470
 PrefabInstance:
@@ -334,6 +334,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2649760070587836061, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
+      propertyPath: m_Color.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3051351929805256502, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
       propertyPath: m_SizeDelta.x
       value: 112.8
@@ -362,6 +366,14 @@ PrefabInstance:
       propertyPath: m_Texture
       value: 
       objectReference: {fileID: 2800000, guid: 5986c51d9f9967246b99118a985c848d, type: 3}
+    - target: {fileID: 7747837299362510939, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7747837299362510939, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 50
+      objectReference: {fileID: 0}
     - target: {fileID: 8183076465582101690, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
       propertyPath: m_Name
       value: CircularSlider (W)
@@ -434,9 +446,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &5352910737465924702 stripped
+--- !u!224 &6756749286193036308 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 305719489634083490, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
+  m_PrefabInstance: {fileID: 6483751816653004470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9025001799693875243 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1419674126626489064, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
+  m_CorrespondingSourceObject: {fileID: 2649760070587836061, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
   m_PrefabInstance: {fileID: 6483751816653004470}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -445,8 +462,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!224 &6756749286193036308 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 305719489634083490, guid: b147de4f9d20a1d4b8cf6e85c6abbf2f, type: 3}
-  m_PrefabInstance: {fileID: 6483751816653004470}
-  m_PrefabAsset: {fileID: 0}

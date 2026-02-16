@@ -63,7 +63,7 @@ public class GameplayMusicManager : MonoBehaviour
         {
             Debug.Log("MUSIC TRIGGER - Search Phase Start (first time)");
 
-            //SearchMusic.start();
+            SearchMusic.start();
             
 
             search_first_trigger = false;
@@ -72,7 +72,7 @@ public class GameplayMusicManager : MonoBehaviour
         {
             Debug.Log("MUSIC TRIGGER - Search Phase Start");
             int startpoint = Random.Range(1, 4);
-            //SearchMusic.start();
+            SearchMusic.start();
             SearchMusic.setParameterByName("Search Music - To B", 0.0f);
             SearchMusic.setParameterByName("Search Music - To C", 0.0f);
 
@@ -98,7 +98,7 @@ public class GameplayMusicManager : MonoBehaviour
     private void UnloadSearchPhaseMusic()
     {
         Debug.Log("MUSIC TRIGGER - Search Phase End");
-        //DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        SearchMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         // Start fade-out for search phase music here
     }
 

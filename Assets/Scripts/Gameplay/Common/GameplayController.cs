@@ -624,4 +624,32 @@ public class GameplayController : MonoBehaviour
     {
         GetComponentInChildren<ResultsScreenUI>().enabled = false;
     }
+
+    // ---------------------------
+    //
+    // Debug Keys functions
+    //
+    // ---------------------------
+
+    public void ForceCompleteRound()
+    {
+        m_RoundCompleted.Invoke(winning_player_id + 1, current_player_score);
+    }
+
+    public void ForceCompleteGame()
+    {
+        DisableAllPlayers();
+        if (Search_UI != null)
+        {
+            Search_UI.gameObject.SetActive(false);
+            Search_UI.DisablePlayerIcons();
+        }
+        if (Destroy_UI != null)
+        {
+            Destroy_UI.gameObject.SetActive(false);
+            Destroy_UI.DisablePlayerIcons();
+        }
+
+        m_DestroyPhaseEnded.Invoke(winning_player_id + 1);
+    }
 }

@@ -22,24 +22,35 @@ public class DebugKey : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        var controller = GameplayController.instance;
+        
         if (Input.GetKeyDown(restartGame))
         {
             SceneManager.LoadScene(0);
         }
         else if (Input.GetKeyDown(startFight))
         {
-            if (GameplayController.instance != null)
-                GameplayController.instance.Destroy_IntroTransition();
+            if (controller != null)
+            {
+                controller.m_SearchPhaseEnded.Invoke();
+                controller.Destroy_IntroTransition();
+            }  
         }
         else if (Input.GetKeyDown(startSearch))
         {
-            if (GameplayController.instance != null)
-                GameplayController.instance.Search_IntroTransition();
+            if (controller != null)
+            {
+                controller.ForceCompleteRound();
+                controller.Search_IntroTransition();
+            }
         }
         else if (Input.GetKeyDown(loadResultsScreen))
         {
-            if (GameplayController.instance != null)
-                GameplayController.instance.Results_IntroTransition();
+            if (controller != null)
+            {
+                controller.ForceCompleteGame();
+                controller.Results_IntroTransition();
+            }
         }
     }
 }

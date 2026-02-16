@@ -137,12 +137,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Mannequin Legs
-  NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: 7eaae6641dab59d49ba0bfa6870b84a0, type: 3}
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
   MoveForce: 100
-  MaxMoveSpeed: 70
+  MaxMoveSpeed: 100
   DecelerationTime: 600
   MidairMoveForce: 30
   PlayerKnockbackForce: 5
@@ -232,9 +232,9 @@ MonoBehaviour:
   ChargeMinTime: 0.4
   ChargeMaxTime: 2.5
   CappedMaxSpeed: 2
-  ChargeImpulseForce: 15
-  ChargeMinForce: 5
-  ChargeMaxForce: 14
+  ChargeImpulseForce: 5
+  ChargeMinForce: 2
+  ChargeMaxForce: 6
   ChargeMinDuration: 0.5
   ChargeMaxDuration: 1
 --- !u!135 &8327399612276094162

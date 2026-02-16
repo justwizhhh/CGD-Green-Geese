@@ -175,7 +175,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   MoveForce: 120
-  MaxMoveSpeed: 30
+  MaxMoveSpeed: 55
   DecelerationTime: 600
   MidairMoveForce: 30
   PlayerKnockbackForce: 5
@@ -224,6 +224,9 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   ActionEventEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  ActionEventDetach:
     m_PersistentCalls:
       m_Calls: []
   MovementSoundEvent:
@@ -393,6 +396,7 @@ MonoBehaviour:
   StunLungeDuration: 0.55
   StunCooldownTime: 2
   StunKnockbackForce: 30
+  is_attack_active: 0
 --- !u!33 &9162836708067641168
 MeshFilter:
   m_ObjectHideFlags: 0

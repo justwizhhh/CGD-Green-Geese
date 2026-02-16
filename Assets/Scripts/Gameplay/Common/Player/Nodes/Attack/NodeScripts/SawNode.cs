@@ -20,6 +20,7 @@ public class SawNode : BasePlayerAttackNode
         anim.SetInteger("AttackSide", Side);
         anim.SetTrigger("Attack");
         IsAttacking = true;
+        main_damage_trigger.doOnce = true;
         main_damage_trigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
         main_damage_trigger.canAttack = false;

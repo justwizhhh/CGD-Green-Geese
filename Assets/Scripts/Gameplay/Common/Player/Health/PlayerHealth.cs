@@ -142,7 +142,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 }
                 
                 // Don't force the opponent player downwards if you're already on the ground 
-                if (controller._nodeManager._movement_node.IsGrounded)
+                if (controller != null && controller._nodeManager._movement_node.IsGrounded)
                 {
                     rb.AddForce(new Vector3(force.x, Mathf.Max(0, force.y), force.z), ForceMode.Impulse);
                 }

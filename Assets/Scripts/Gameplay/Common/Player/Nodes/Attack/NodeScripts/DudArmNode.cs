@@ -19,7 +19,8 @@ public class DudArmNode : BasePlayerAttackNode
         base.OnNodeDetatch(pointDetachedFrom);
         if (attachPoint == AttachNodeManager.AttachPoint.Weapon0)
         {
-            gameObject.SetActive(false);
+            //gameObject.SetActive(false);
+            Destroy(gameObject);
         }
     }
     

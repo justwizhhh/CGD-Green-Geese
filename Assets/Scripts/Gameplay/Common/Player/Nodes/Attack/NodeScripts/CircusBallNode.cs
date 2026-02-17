@@ -15,6 +15,10 @@ public class CircusBallNode : BasePlayerAttackNode
     private Canvas ui;
     private RectTransform ui_sprite;
     private RectTransform ui_mask;
+    private AttachNodeManager nodeManager;
+
+    [SerializeField]
+    private BasePlayerAttackNode dudArm;
 
     public override void Awake()
     {
@@ -34,6 +38,8 @@ public class CircusBallNode : BasePlayerAttackNode
         ui_mask.sizeDelta = new Vector2(0, 0);
 
         base.OnNodeDetatch(pointDetachedFrom);
+        
+        
     }
 
     public override void OnAttack(bool input)
@@ -43,7 +49,7 @@ public class CircusBallNode : BasePlayerAttackNode
 
         if (input)
             enabled = true;
-            AttachNodeManager nodeManager = GetComponentInParent<AttachNodeManager>();
+            nodeManager = GetComponentInParent<AttachNodeManager>();
             transform.LookAt(transform.position + nodeManager.transform.forward);
     }
 
@@ -83,8 +89,9 @@ public class CircusBallNode : BasePlayerAttackNode
 
     private void ThrowBall()
     {
-        AttachNodeManager nodeManager = GetComponentInParent<AttachNodeManager>();
+        nodeManager = GetComponentInParent<AttachNodeManager>();
         nodeManager.DetachNode(this);
+        //nodeManager.AttachNode(, Instantiate(dudArm), false);
 
         GetComponentInParent<Rigidbody>().AddForce(nodeManager.transform.forward * throwForce, ForceMode.VelocityChange);
         this.enabled = false;

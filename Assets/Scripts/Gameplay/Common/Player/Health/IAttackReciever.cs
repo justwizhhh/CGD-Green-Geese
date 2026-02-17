@@ -25,6 +25,7 @@ public struct Attack
     public float damage;
     public float knockback;
     public Owner owner;
+    public BasePlayerAttackNode node;
     public ReactionType reaction;
     public UnityEngine.Vector3 direction;
     public UnityEngine.Vector3 position;

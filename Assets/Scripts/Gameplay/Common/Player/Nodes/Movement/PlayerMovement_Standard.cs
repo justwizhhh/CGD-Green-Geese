@@ -16,6 +16,7 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
     {
         base.OnNodeActive(pointAttachedTo);
         player.rb.linearDamping = 1;
+        player.rb.angularVelocity = Vector3.zero;
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

@@ -308,15 +308,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.868008
+      value: -28.477448
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.305
+      value: -6.9300003
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.557
+      value: 12.692697
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -448,7 +448,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dc68b6446b0d334fbaa96c5fc99a868, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  NodeName: Loosey  Goosey
+  NodeName: Loosey Goosey
+  NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
   IsAttacking: 0
   attackDuration: 1
   coolDownDuration: 2
@@ -458,10 +459,10 @@ MonoBehaviour:
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
-  - position_offset: {x: 0.7, y: 0.7, z: 0}
-    rotation_offset: {x: 0, y: -25, z: 0}
-  - position_offset: {x: -0.7, y: 0.7, z: 0}
-    rotation_offset: {x: 0, y: 25, z: 0}
+  - position_offset: {x: 0.8, y: 0.8, z: 0}
+    rotation_offset: {x: 0, y: -20, z: 0}
+  - position_offset: {x: -0.8, y: 0.8, z: 0}
+    rotation_offset: {x: 0, y: 20, z: 0}
   - position_offset: {x: 0, y: 0.7, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
   PaintProjectile: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}

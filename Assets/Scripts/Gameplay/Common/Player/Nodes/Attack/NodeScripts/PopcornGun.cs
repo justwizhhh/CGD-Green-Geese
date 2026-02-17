@@ -8,17 +8,10 @@ public class PopcornGun : BasePlayerAttackNode
 
     [Space(10)]
     [SerializeField] private GameObject shootMesh;
-    [SerializeField] Material cooldownMaterial;
-
-    private Material material_cache;
-    private MeshRenderer mesh;
 
     public override void Awake()
     {
         base.Awake();
-
-        mesh = GetComponentInChildren<MeshRenderer>();
-        material_cache = mesh.material;
     }
 
     public override void OnAttack(bool input)
@@ -37,12 +30,12 @@ public class PopcornGun : BasePlayerAttackNode
         player.rb.AddForce(-transform.forward * shootKickbackForce, ForceMode.Impulse);
 
         yield return new WaitForSeconds(attackDuration);
-        mesh.material = cooldownMaterial;
+        ActivateCooldownMaterials();
         shootMesh.SetActive(false);
         main_damage_trigger.canAttack = false;
 
         yield return new WaitForSeconds(coolDownDuration);
-        mesh.material = material_cache;
+        DeactivateCooldownMaterials();
         IsAttacking = false;
     }
 }

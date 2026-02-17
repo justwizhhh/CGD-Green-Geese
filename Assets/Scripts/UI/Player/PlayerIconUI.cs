@@ -33,19 +33,19 @@ public class PlayerIconUI : MonoBehaviour
         switch (player_id)
         {
             case Owner.Player1:
-                text.text = "Player 1";
+                text.text = "P1";
                 break;
 
             case Owner.Player2:
-                text.text = "Player 2";
+                text.text = "P2";
                 break;
 
             case Owner.CPU:
-                text.text = "CPU Player";
+                text.text = "CPU";
                 break;
 
             case Owner.None:
-                text.text = "Error";
+                text.text = "ERROR";
                 break;
         }
         

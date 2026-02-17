@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class FlipperNode : BasePlayerAttackNode
 {
+    [SerializeField] private float chargeUpDuration;
+    
     public override void OnAttack(bool input)
     {
         if (input && !IsAttacking)
@@ -16,11 +18,13 @@ public class FlipperNode : BasePlayerAttackNode
         IsAttacking = true;
         main_damage_trigger.doOnce = true;
         anim.SetTrigger("Attack");
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(chargeUpDuration);
         main_damage_trigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
         main_damage_trigger.canAttack = false;
+        ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+        DeactivateCooldownMaterials();
         IsAttacking = false;
         main_damage_trigger.doOnce = true;
     }

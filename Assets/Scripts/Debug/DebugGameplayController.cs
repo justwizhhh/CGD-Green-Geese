@@ -53,7 +53,6 @@ public class DebugGameplayController : MonoBehaviour
 
             PlayerController new_player = Instantiate(PlayerPrefab, users[i].transform).GetComponent<PlayerController>();
             new_player.GetComponent<PlayerHealth>().CanReceiveDamage = true;
-            new_player.AssignCamera(cam);
 
             if (i <= 2)
             {
@@ -69,6 +68,7 @@ public class DebugGameplayController : MonoBehaviour
                 new_player.transform.position = PlayerSpawnPoints[i].position;
             players.Add(new_player);
 
+            new_player.AssignCamera(cam);
             CameraTargets.AddMember(new_player.transform, 1, 1);
         }
 

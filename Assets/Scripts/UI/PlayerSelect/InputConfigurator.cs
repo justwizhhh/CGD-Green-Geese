@@ -93,6 +93,8 @@ public class InputConfigurator : MonoBehaviour
                 }
             }
         }
+
+        UpdateUISlots();
     }
 
     public void GetDisconnectedPlayer(PlayerInput new_input)
@@ -113,6 +115,8 @@ public class InputConfigurator : MonoBehaviour
 
             Destroy(new_input.gameObject);
         }
+
+        UpdateUISlots();
     }
 
     private IEnumerator DelayUserInput()
@@ -120,6 +124,15 @@ public class InputConfigurator : MonoBehaviour
         is_input_allowed = false;
         yield return new WaitForSeconds(UserInputDelay);
         is_input_allowed = true;
+    }
+
+    private void UpdateUISlots()
+    {
+        // Update all player slots on the screen to reflect the currently-active devices/users
+        foreach (var ui in UserSlotsUI)
+        {
+            ui.UpdateSlotInfo();
+        }
     }
 
     private void Update()

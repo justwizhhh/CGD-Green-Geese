@@ -3,9 +3,10 @@ using UnityEngine;
 public class PlayerMovement_Hovercraft : BasePlayerMovementNode
 {
     public float newLinearDamping = 0.0f;
+    public float hoverHeight = 0.15f;        //how many units above a surface the hovercraft will attempt to hover
 
     private float cacheLinearDamping = 1.0f;
-
+    public bool testBool = true;
     private Quaternion RotationFromInput(Vector2 input)
     {
         Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
@@ -26,19 +27,8 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
                 //Calculate rotation direction god I hate quaternions so much
                 Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
 
-                // Increase damping when approaching target angle
-                float targetSlowDown = 1;
-                if (targetAngleDifference < 10f)
-                {
-                    targetSlowDown = Mathf.Lerp(0, 1, targetAngleDifference / 20);
-                }
-
                 //Add turn speed
-                player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * TurnSpeed * targetSlowDown);
-
-
-                //Add damping to avoid overshooting end target
-                player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
+                player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * TurnSpeed);
 
             }
 
@@ -66,11 +56,45 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
 
     }
 
+    public override void UpdateGroundCheck()
+    {
+        base.UpdateGroundCheck();
+
+        Ray ground_ray = new Ray(player.rb.position, -Vector3.up);
+        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.main_col.size.x);
+        float ground_dist = 255f;
+
+        foreach (RaycastHit hit in ground_check)
+        {
+            //find the closest raycast (distance to ground)
+            
+            if (hit.distance < ground_dist && hit.transform.gameObject.layer == LayerMask.NameToLayer("Foreground"))    
+            {
+                ground_dist = hit.distance;
+                break;
+            }
+        }
+        //Debug.Log(ground_dist);
+
+        float grav_mod = Physics.gravity.y;
+
+        //in theory, this applies a force pushing away from the ground that becomes equal to the effects of gravity at the specified hoverHeight
+        Vector3 hoverForce = new Vector3(0, Mathf.Max((0.1f * grav_mod / Mathf.Pow(hoverHeight, 2)) * Mathf.Pow(ground_dist, 2) - 1.1f * grav_mod, 0.1f * grav_mod), 0);
+        player.rb.AddForce(hoverForce, ForceMode.Acceleration);
+
+        //when the player is near the ground, dampen vertical velocity a LOT so you don't bounce up and down a bunch
+        if (ground_dist < 3 * hoverHeight)
+        {
+            player.rb.AddForce(new Vector3 (0, player.rb.linearVelocity.y * -0.9f, 0), ForceMode.Acceleration);
+        }
+    }
+
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
         cacheLinearDamping = player.rb.linearDamping;
         player.rb.linearDamping = 0.1f;
+        player.rb.transform.position += new Vector3(0, hoverHeight, 0);
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

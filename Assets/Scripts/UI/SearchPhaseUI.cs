@@ -16,11 +16,13 @@ public class SearchPhaseUI : MonoBehaviour
     public TMP_Text RoundUI;
 
     [Space(10)]
-    public TMP_Text Player1ScoreUI;
-    public TMP_Text Player2ScoreUI;
+    public RectTransform Player1ScoreUI;
+    public RectTransform Player2ScoreUI;
 
     [Space(10)]
     public PlayerIconUI PlayerIconUIPrefab;
+
+    private float player_score_width;
 
     private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
     private GameplayController gameplay;
@@ -28,6 +30,11 @@ public class SearchPhaseUI : MonoBehaviour
     private void Awake()
     {
         gameplay = transform.parent.GetComponentInParent<GameplayController>();
+
+        player_score_width = Player1ScoreUI.sizeDelta.x;
+
+        Player1ScoreUI.sizeDelta = new Vector2(0, Player1ScoreUI.sizeDelta.y);
+        Player2ScoreUI.sizeDelta = new Vector2(0, Player2ScoreUI.sizeDelta.y);
     }
 
     private void OnEnable()
@@ -94,8 +101,10 @@ public class SearchPhaseUI : MonoBehaviour
 
     private void UpdatePlayerScoreUI(List<int> player_scores)
     {
-        Player1ScoreUI.text = player_scores[0].ToString();
-        Player2ScoreUI.text = player_scores[1].ToString();
+        float width_chunk = player_score_width / gameplay.MaxPlayerPoints;
+        
+        Player1ScoreUI.sizeDelta = new Vector2(player_scores[0] * width_chunk, Player1ScoreUI.sizeDelta.y);
+        Player2ScoreUI.sizeDelta = new Vector2(player_scores[1] * width_chunk, Player2ScoreUI.sizeDelta.y);
     }
 
     private void CreatePlayerIconUI(List<PlayerController> players, List<CinemachineCamera> player_cameras)

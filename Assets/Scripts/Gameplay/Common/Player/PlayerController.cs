@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerController : MonoBehaviour
@@ -31,6 +30,7 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public CinemachineBrain cam;
     [HideInInspector] public PlayerHealth health;
+    [HideInInspector] public AttachNodeManager nodeManager;
 
     [HideInInspector] public BoxCollider main_col;
     [HideInInspector] public List<Collider> child_cols = new List<Collider>();
@@ -45,6 +45,7 @@ public class PlayerController : MonoBehaviour
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
         health = GetComponentInParent<PlayerHealth>();
+        nodeManager = GetComponentInChildren<AttachNodeManager>();
         main_col = GetComponent<BoxCollider>();
 
         foreach (Collider col in GetComponentsInChildren<Collider>())
@@ -147,6 +148,13 @@ public class PlayerController : MonoBehaviour
     public void AssignCamera(CinemachineBrain new_camera)
     {
         cam = new_camera;
+        StartCoroutine(UpdateNodeManagerUICamera());
+    }
+
+    private IEnumerator UpdateNodeManagerUICamera()
+    {
+        yield return new WaitForEndOfFrame();
+        nodeManager.UpdateCameraRef();
     }
 
     public void AssignMaterial(Material new_material)
@@ -163,6 +171,7 @@ public class PlayerController : MonoBehaviour
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
         _nodeManager.SwitchMovementNode(new_node);
+        health.CacheMeshMaterials();
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
@@ -171,6 +180,7 @@ public class PlayerController : MonoBehaviour
     {
         _nodeManager.owningPlayer = gameObject;
         _nodeManager.SwitchAttackNode(new_node, number);
+        health.CacheMeshMaterials();
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
@@ -267,9 +277,9 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     public void RemoveAllPlayerStates()
     {
-        foreach (var state in states)
+        for (int i = states.Count - 1; i >= 0; i--)
         {
-            RemovePlayerState(state);
+            RemovePlayerState(states[i]);
         }
     }
 }

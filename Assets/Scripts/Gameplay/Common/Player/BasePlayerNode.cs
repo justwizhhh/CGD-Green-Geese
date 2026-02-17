@@ -11,6 +11,7 @@ public class BasePlayerNode : MonoBehaviour
     // -----------------------------
 
     public string NodeName;
+    public Sprite NodeIconUI;
 
     [Space(10)]
     //public DescriptionData nodeData;
@@ -84,7 +85,8 @@ public class BasePlayerNode : MonoBehaviour
             }
             else
             {
-                SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
+                if (GameplayController.GetCurrentScene().isLoaded)
+                    SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
             }
         }
 

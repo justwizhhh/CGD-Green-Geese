@@ -55,10 +55,11 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
 
     private void OnDisable()
     {
-#if !UNITY_EDITOR
-        StopAllCoroutines();
-        is_on_cooldown = false;
-        DisableShield();
-#endif
+        if (player != null)
+        {
+            StopAllCoroutines();
+            is_on_cooldown = false;
+            DisableShield();
+        }
     }
 }

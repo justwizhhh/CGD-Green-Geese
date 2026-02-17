@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BaseMenuUI : MonoBehaviour
 {
@@ -16,9 +17,14 @@ public class BaseMenuUI : MonoBehaviour
     [Header("Generic Menu Settings")]
     public UIInputController InputPrefab;
     public bool IsUsedByAllUsers;
+    public bool PersistentButtonSelection;
     public float InputDelayTime;
 
+    [Space(10)]
+    public List<Button> MenuButtons = new List<Button>();
+
     protected bool is_input_allowed = false;
+    protected int current_selection;
 
     private List<UIInputController> user_inputs = new List<UIInputController>();
     
@@ -43,6 +49,17 @@ public class BaseMenuUI : MonoBehaviour
             user.OnConfirmEvent.AddListener(MenuConfirm);
             user.OnCancelEvent.AddListener(MenuCancel);
             user.OnAnyEvent.AddListener(MenuAny);
+        }
+
+        // Mark specific buttons as already selected upon load
+        if (!PersistentButtonSelection)
+        {
+            current_selection = 0;
+        }
+
+        if (MenuButtons.Count > 0)
+        {
+            MenuButtons[current_selection].Select();
         }
 
         // Wait a short bit of time before allowing the player to interact with the menu
@@ -74,7 +91,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
+                //Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
             }
         }
     }
@@ -85,7 +102,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
+                //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
             }
         }
     }
@@ -96,7 +113,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
+                //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
             }
         }
     }
@@ -110,5 +127,10 @@ public class BaseMenuUI : MonoBehaviour
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Any.");
             }
         }
+    }
+
+    public void SetButtonSelection(int i)
+    {
+        current_selection = i;
     }
 }

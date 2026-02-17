@@ -12,18 +12,9 @@ public class Flamethrower : BasePlayerAttackNode
     [Space(10)]
     public float attackDelayTime;
 
-    [Space(10)]
-    [SerializeField] Material cooldownMaterial;
-
-    private Material material_cache;
-    private MeshRenderer mesh;
-
     public override void Awake()
     {
         base.Awake();
-
-        mesh = GetComponentInChildren<MeshRenderer>();
-        material_cache = mesh.material;
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -36,7 +27,6 @@ public class Flamethrower : BasePlayerAttackNode
     {
         base.OnNodeDetatch(pointDetachedFrom);
 
-        mesh.material = material_cache;
         DisableAttack();
         IsAttacking = false;
     }
@@ -50,24 +40,25 @@ public class Flamethrower : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        main_damage_trigger.canAttack = true;
+        //main_damage_trigger.doOnce = true;
+        //main_damage_trigger.canAttack = true;
         triggerObject.enabled = true;
         particles.Play();
         anim.SetBool("Attack", true);
 
         yield return new WaitForSeconds(attackDuration);
-        mesh.material = cooldownMaterial;
+        ActivateCooldownMaterials();
         DisableAttack();
 
         yield return new WaitForSeconds(coolDownDuration);
-        mesh.material = material_cache;
+        DeactivateCooldownMaterials();
         IsAttacking = false;
     }
 
     private void DisableAttack()
     {
         Debug.Log("Attack over");
-        main_damage_trigger.canAttack = false;
+        //main_damage_trigger.canAttack = false;
         triggerObject.enabled = false;
         anim.SetBool("Attack", false);
     }

@@ -5,9 +5,10 @@ using UnityEngine.UI;
 
 public class UIControllerAttachPopup : MonoBehaviour
 {
-    [HideInInspector] public Transform boundObject;
+    [HideInInspector] public Transform boundUIObject;
+    public bool followNodePosition;
     public Slider[] sliders;
-    public TMP_Text[] popupText;
+    public Image[] currentNodeIcons;
     public TMP_Text newNodeName;
     [SerializeField] private Vector3 positionOffset = new Vector3(0,1,0);
 
@@ -20,9 +21,17 @@ public class UIControllerAttachPopup : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (boundObject != null && target_camera != null)
+        if (boundUIObject != null
+            && target_camera != null)
         {
-            transform.position = target_camera.OutputCamera.WorldToScreenPoint(boundObject.position + positionOffset);
+            if (followNodePosition)
+            {
+                transform.position = target_camera.OutputCamera.WorldToScreenPoint(boundUIObject.position + positionOffset);
+            }
+            else
+            {
+                transform.position = boundUIObject.position;
+            }
         }
     }
 
@@ -31,22 +40,25 @@ public class UIControllerAttachPopup : MonoBehaviour
         sliders[index].GetComponentInChildren<Image>().color = newColor;
     }
 
-    public void SetPopupText(int index, string newText)
+    public void SetPopupIcon(int index, Sprite newIcon)
     {
-        if (newText == "")
+        if (newIcon != null)
         {
-            // Do not display any text for this node attach point
-            popupText[index].SetText("Nothing\nattached!");
+            currentNodeIcons[index].sprite = newIcon;
+            currentNodeIcons[index].color = Color.white;
         }
         else
         {
-            popupText[index].SetText("Attached: \n" + newText);
+            currentNodeIcons[index].color = new Color(1, 1, 1, 0);
         }
     }
 
     public void SetNewNodeText(string newText)
     {
-        newNodeName.SetText(newText);
+        if (newNodeName != null)
+        {
+            newNodeName.SetText(newText);
+        }
     }
 
     public void PopulateSliderValue(int sliderNum, float val)
@@ -57,10 +69,5 @@ public class UIControllerAttachPopup : MonoBehaviour
             return;
         }
         sliders[sliderNum].value = val;
-    }
-
-    public void SetTransparency(float distance) 
-    {
-        
     }
 }

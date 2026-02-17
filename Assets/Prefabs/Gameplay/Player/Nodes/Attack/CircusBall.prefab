@@ -122,8 +122,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1338017057013938776}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
+  m_Mass: 2
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -154,6 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Circus Ball
+  NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
   IsAttacking: 0
   attackDuration: 0
   coolDownDuration: 0
@@ -217,6 +218,8 @@ MonoBehaviour:
   minDamage: 0
   knockback: 0
   minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
   impactEvent:
     Guid:
       Data1: 0
@@ -440,7 +443,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5373975019256412720}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 9d74f4db35f90cf45b985e8ff561966a, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

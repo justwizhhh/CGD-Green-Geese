@@ -44,13 +44,14 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference impactEvent;
 
-    
 
+    private BasePlayerAttackNode _AttackNode;
     private Collider thisCollider; // for Editor stuff
     private Owner currentTeam;
 
     private void Awake()
     {
+        _AttackNode = GetComponentInParent<BasePlayerAttackNode>(true);
         canAttack = false;
 
         FindTriggerCollider();
@@ -113,7 +114,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 float verticalComp = Mathf.Sin(DirectionalKnockback * Mathf.Deg2Rad);
                 float horizontalComp = Mathf.Cos(DirectionalKnockback * Mathf.Deg2Rad);
 
-                Vector3 knockbackDirection = (horizontalDirection * horizontalComp + Vector3.up * verticalComp).normalized;
+                Vector3 knockbackDirection = ((horizontalDirection * horizontalComp) + (Vector3.up * verticalComp)).normalized;
                 direction = knockbackDirection;
             }
             else
@@ -121,9 +122,9 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 direction = (other.transform.position - transform.position).normalized;
             }
 
-                // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based
-                // on how far away the opponent player is
-                float final_damage = damage;
+            // If a minimum/maximum hit distance was specified, multiply damage and knockback to scale based
+            // on how far away the opponent player is
+            float final_damage = damage;
             float final_knockback = knockback;
             if (hitMinDistance != 0 && hitMaxDistance != 0)
             {
@@ -142,10 +143,12 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 position = other.transform.position,
                 reaction = ReactionType.Knockback,
                 owner = _Owner,
-                soundPath = impactEvent.Guid
+                soundPath = impactEvent.Guid,
+                node = _AttackNode
             };
             attackReciever.TakeDamage(attack);
             attackReciever.TakeKnockback(attack, false);
+            Debug.Log("attack");
 
             // Apply status effect on opponent player if any has been assigned
             if (appliedStatusEffect != null)

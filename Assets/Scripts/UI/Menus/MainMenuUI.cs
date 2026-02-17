@@ -12,37 +12,9 @@ public class MainMenuUI : BaseMenuUI
     // -----------------------------
 
     [Space(10)]
-    public List<Button> MenuButtons = new List<Button>();
-
-    [Space(10)]
-    public GameObject MenuCamera;
     public GameObject TitlescreenUI;
-
-    private int current_selection;
-
-    public override void OnEnable()
-    {
-        base.OnEnable();
-        current_selection = 0;
-        MenuButtons[0].Select();
-
-        MenuCamera.SetActive(true);
-    }
-
-    public override void OnDisable()
-    {
-        base.OnDisable();
-
-#if UNITY_EDITOR
-        if (!Application.isPlaying)
-            return;
-#endif
-
-        if (MenuCamera != null)
-        {
-            MenuCamera.SetActive(false);
-        }
-    }
+    public GameObject OptionsScreenUI;
+    public GameObject CreditsScreenUI;
 
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
@@ -81,21 +53,27 @@ public class MainMenuUI : BaseMenuUI
         }
     }
 
-    public void TestButton()
-    {
-        Debug.Log("Button selected!");
-    }
-
     public void LoadPlayerSelect()
     {
         SceneManager.LoadScene("PlayerSelect");
+    }
+
+    public void LoadOptionsScreen()
+    {
+        gameObject.SetActive(false);
+        OptionsScreenUI.SetActive(true);
+    }
+
+    public void LoadCreditsScreen()
+    {
+        gameObject.SetActive(false);
+        CreditsScreenUI.SetActive(true);
     }
 
     public void BackToTitlescreen()
     {
         gameObject.SetActive(false);
         TitlescreenUI.SetActive(true);
-        Debug.Log("Back to title");
     }
 
     public void CloseGame()

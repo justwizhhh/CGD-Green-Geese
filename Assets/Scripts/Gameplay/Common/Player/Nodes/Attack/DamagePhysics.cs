@@ -15,11 +15,19 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
 
     public Owner _Owner { get => team_owner; set => team_owner = value; }
 
+    private BasePlayerAttackNode _AttackNode;
+
+    private void Awake()
+    {
+        _AttackNode = GetComponentInParent<BasePlayerAttackNode>(true);
+    }
+
     private void OnCollisionEnter(Collision collision)
     {
         if (GetComponent<Rigidbody>().linearVelocity.sqrMagnitude >= minimumDamageVelocity)
         {
-            if (collision.gameObject.CompareTag("Player") && team_owner == Owner.None)
+            if ((collision.gameObject.CompareTag("Player") || collision.gameObject.GetComponentInParent<PlayerController>()) 
+                && team_owner == Owner.None)
             {
                 CheckCollision(collision);
             }
@@ -45,13 +53,15 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
             direction = normal,
             owner = team_owner,
             position = contactPosition,
-            soundPath = BallSound.Guid
+            soundPath = BallSound.Guid,
+            node = _AttackNode
         };
 
         foreach (IAttackReciever reciever in recievers) 
         {
             reciever.TakeDamage(attack);
-            reciever.TakeKnockback(attack);
+            if (knockback != 0)
+                reciever.TakeKnockback(attack);
         }
     }
 }

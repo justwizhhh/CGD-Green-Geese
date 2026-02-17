@@ -44,13 +44,14 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference impactEvent;
 
-    
 
+    private BasePlayerAttackNode _AttackNode;
     private Collider thisCollider; // for Editor stuff
     private Owner currentTeam;
 
     private void Awake()
     {
+        _AttackNode = GetComponentInParent<BasePlayerAttackNode>(true);
         canAttack = false;
 
         FindTriggerCollider();
@@ -142,7 +143,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 position = other.transform.position,
                 reaction = ReactionType.Knockback,
                 owner = _Owner,
-                soundPath = impactEvent.Guid
+                soundPath = impactEvent.Guid,
+                node = _AttackNode
             };
             attackReciever.TakeDamage(attack);
             attackReciever.TakeKnockback(attack, false);

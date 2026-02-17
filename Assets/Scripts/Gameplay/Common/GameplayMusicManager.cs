@@ -16,7 +16,7 @@ public class GameplayMusicManager : MonoBehaviour
     private bool destroy_first_trigger = true;
 
     [Space(10)]
-    [Header("Music Events")]
+    [Header("Music")]
     [SerializeField] FMODUnity.EventReference DestroyMusicEvent;
     FMOD.Studio.EventInstance DestroyMusic;
 
@@ -24,14 +24,26 @@ public class GameplayMusicManager : MonoBehaviour
 
     FMOD.Studio.EventInstance SearchMusic;
 
+    [SerializeField] string musicBusString;
+    FMOD.Studio.Bus musicBus;
 
+    [Range(0f, 1f)] public float musicVolume;
 
 
     private GameplayController gameplay;
 
+    private void Update()
+    {
+        musicBus.setVolume(musicVolume);
+    }
+
+
+
     private void OnEnable()
     {
         gameplay = GetComponent<GameplayController>();
+
+        musicBus = FMODUnity.RuntimeManager.GetBus(musicBusString);
 
         DestroyMusic = FMODUnity.RuntimeManager.CreateInstance(DestroyMusicEvent);
         SearchMusic = FMODUnity.RuntimeManager.CreateInstance(SearchMusicEvent);
@@ -75,7 +87,7 @@ public class GameplayMusicManager : MonoBehaviour
             SearchMusic.start();
             SearchMusic.setParameterByName("Search Music - To B", 0.0f);
             SearchMusic.setParameterByName("Search Music - To C", 0.0f);
-
+            Debug.Log(startpoint);
             switch (startpoint)
             {
                 case 1:

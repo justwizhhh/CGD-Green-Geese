@@ -86,6 +86,7 @@ public class AttachNodeManager : MonoBehaviour
     //private UINodeDescriptionPopup descriptionUI;
 
     //Counters for attaching each attachment
+    private bool[] faceStartPressInRange = new bool[4];
     private float[] faceButtonAttachValues = new float[4];
     private float movementAttachValue = 0;
 
@@ -368,8 +369,25 @@ public class AttachNodeManager : MonoBehaviour
         CheckInputMovementButtons();
     }
 
+    // My god this code is full of so many for loops this is awful
     private void CheckInputFaceButtons()
     {
+        bool[] faceButtons = playerController.user.GameplayInput_FaceButtons;
+        for (int i = 0; i < 4; i++)
+        {
+            if  (faceButtons[i] == false)
+            {
+                faceStartPressInRange[i] = true;
+            }    
+            if (!isInPickUpRange) 
+            {
+                faceStartPressInRange[i] = false;
+            }
+
+
+            faceButtons[i] = faceButtons[i] && faceStartPressInRange[i];
+        }
+
         if (!isInPickUpRange)
         {
             for (int i = 0; i < 4; i++)
@@ -380,8 +398,6 @@ public class AttachNodeManager : MonoBehaviour
         }
         else
         {
-            bool[] faceButtons = playerController.user.GameplayInput_FaceButtons;
-
             for (int i = 0; i < faceButtons.Length; i++)
             {
                 if (!attackAttachPoints[i].gameObject.activeInHierarchy)

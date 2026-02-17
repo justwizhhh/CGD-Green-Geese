@@ -38,14 +38,15 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public Animator anim;
 
-    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>(); 
+    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>();
 
     private void Awake()
     {
-        user = GetComponentInParent<LocalUser>();
-        user.OnFaceButtonPressed += OnFaceButtonPress;
+        rb = GetComponent<Rigidbody>();
         health = GetComponentInParent<PlayerHealth>();
         main_col = GetComponent<BoxCollider>();
+        anim = GetComponentInChildren<Animator>();
+
 
         foreach (Collider col in GetComponentsInChildren<Collider>())
         {
@@ -55,8 +56,31 @@ public class PlayerController : MonoBehaviour
             }
         }
 
-        rb = GetComponent<Rigidbody>();
-        anim = GetComponentInChildren<Animator>();
+    }
+
+    private void Start()
+    {
+        user = GetComponentInParent<LocalUser>(true);
+        if (user == null)
+        {
+            StartCoroutine(JankToGetUserToWorkSecondFrame());
+            return;
+        }
+        user.OnFaceButtonPressed += OnFaceButtonPress;
+    }
+
+    IEnumerator JankToGetUserToWorkSecondFrame()
+    {
+        yield return new WaitForFixedUpdate();
+
+        user = GetComponentInParent<LocalUser>(true);
+        if (user == null)
+        {
+            this.enabled = false;
+            Debug.LogError("Local user was STILL not found a frame later!");
+        }
+        user.OnFaceButtonPressed += OnFaceButtonPress;
+
     }
 
     private void OnFaceButtonPress(int button, bool pressed)

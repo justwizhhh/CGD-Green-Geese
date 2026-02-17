@@ -13,7 +13,17 @@ public class BasePlayerAttackNode : BasePlayerNode
 
     [HideInInspector]
     public DamageTrigger[] damage_triggers;
-    public DamageTrigger main_damage_trigger;
+
+    public DamageTrigger main_damage_trigger
+    {
+        get
+        {
+            if (damage_triggers.Length == 0)
+                return null;
+
+            return damage_triggers[0];
+        }
+    }
 
     [HideInInspector]
     public NodeOffsetData[] internalNodeOffsets = new NodeOffsetData[4];

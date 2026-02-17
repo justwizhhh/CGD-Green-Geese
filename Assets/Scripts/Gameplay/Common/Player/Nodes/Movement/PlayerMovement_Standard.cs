@@ -15,7 +15,8 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
-        player.rb.linearDamping = 1;
+        if (player.rb = null)
+            player.rb.linearDamping = 1;
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

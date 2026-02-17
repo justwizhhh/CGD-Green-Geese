@@ -207,6 +207,8 @@ public class BasePlayerMovementNode : BasePlayerNode
     public virtual void UpdateGroundCheck()
     {
         // Maybe we change this back to vector3.up? Might be buggy? idk
+        if (player.rb == null)
+            return;
         Ray ground_ray = new Ray(player.rb.position, -transform.up);
         RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.main_col.size.x);
 

@@ -78,7 +78,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private List<Material> materials_cache = new List<Material>();
 
     private float current_health;
-    private float last_hit = 0;
+    private Dictionary<BasePlayerAttackNode, float> node_last_hit = new Dictionary<BasePlayerAttackNode, float>();
     private float last_slowMo = -100; // allow first slowmo frame 1
 
     void Start()
@@ -95,12 +95,32 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     // These will either be called by the player or other objects
     // ------------------------------------
 
+    private bool InvincibilityFrames(Attack attack) 
+    {
+        if (attack.node == null)
+            return false;
+        if (!node_last_hit.ContainsKey(attack.node)) // If node never hit player
+            return false;
+        else if (node_last_hit[attack.node] + invincibility_time > Time.time) // Check node last hit time
+            return true;
+
+        return false;
+    }
+
     public void TakeDamage(Attack attack)
     {
-        if (last_hit + invincibility_time > Time.time) 
+        if (InvincibilityFrames(attack))
             return;
 
-        last_hit = Time.time;
+        if (attack.node != null)
+        {
+            if (node_last_hit.ContainsKey(attack.node))
+            {
+                node_last_hit[attack.node] = Time.time;
+            }
+            else
+                node_last_hit.Add(attack.node, Time.time);
+        }
 
         // Check for SFX
         FMOD.Studio.EventDescription event_description;

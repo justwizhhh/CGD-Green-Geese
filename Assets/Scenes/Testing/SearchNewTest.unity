@@ -4603,6 +4603,8 @@ MonoBehaviour:
   minDamage: 0
   knockback: 0
   minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
   impactEvent:
     Guid:
       Data1: 0
@@ -10893,6 +10895,75 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bbf5e1dc76d03eb4a99c4e6491a1dd67, type: 3}
+--- !u!1001 &9151325912653373100
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.3977
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.3977
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.3977
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -178.07663
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -567.1138
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7230329576561136937, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8311846403630129178, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
+      propertyPath: m_Name
+      value: FightArena
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 90a7f086c9b6c9a48813a499cff085ee, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -10915,3 +10986,4 @@ SceneRoots:
   - {fileID: 2004256229170227775}
   - {fileID: 1738120283}
   - {fileID: 303696266}
+  - {fileID: 9151325912653373100}

@@ -67,6 +67,7 @@ GameObject:
   - component: {fileID: 6608899585440208082}
   - component: {fileID: 7640423469272697535}
   - component: {fileID: 4965156061036043819}
+  - component: {fileID: -3878119348906257938}
   m_Layer: 7
   m_Name: Movement_KartWheels
   m_TagString: Untagged
@@ -161,6 +162,9 @@ MonoBehaviour:
   ActionEventEnd:
     m_PersistentCalls:
       m_Calls: []
+  ActionEventDetach:
+    m_PersistentCalls:
+      m_Calls: []
   MovementSoundEvent:
     Guid:
       Data1: -1839748830
@@ -218,6 +222,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
+--- !u!114 &-3878119348906257938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2420689239226567945}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &2569531052978893656
 GameObject:
   m_ObjectHideFlags: 0
@@ -306,6 +328,7 @@ MonoBehaviour:
   StunLungeDuration: 0.7
   StunCooldownTime: 4
   StunKnockbackForce: 55
+  is_attack_active: 0
 --- !u!33 &4125844064361749100
 MeshFilter:
   m_ObjectHideFlags: 0

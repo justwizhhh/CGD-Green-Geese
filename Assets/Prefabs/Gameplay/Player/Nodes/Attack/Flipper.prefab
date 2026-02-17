@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5537599039914684018}
   - component: {fileID: 4472972847799119935}
   - component: {fileID: 7219934399415840140}
+  - component: {fileID: 4142883371037600459}
   m_Layer: 7
   m_Name: Flipper
   m_TagString: Untagged
@@ -113,6 +114,24 @@ MonoBehaviour:
   - position_offset: {x: 0, y: 0, z: 0.25}
     rotation_offset: {x: 25, y: 0, z: 0}
   chargeUpDuration: 0.05
+--- !u!114 &4142883371037600459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7135233052627284173}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &2939808340073950782
 PrefabInstance:
   m_ObjectHideFlags: 0

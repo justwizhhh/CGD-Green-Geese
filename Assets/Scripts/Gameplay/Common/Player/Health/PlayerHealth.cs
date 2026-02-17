@@ -7,7 +7,6 @@ using UnityEngine.Events;
 public class PlayerHealth : MonoBehaviour, IAttackReciever
 {
     [Header("Health Parameters")]
-    [Range(0, 200)]
     public bool CanReceiveDamage;
     public bool CanReceiveKnockback;
     [SerializeField] private float max_health = 100;
@@ -21,6 +20,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private float knockback_per_velocity = 2;
     [SerializeField] private float invincibility_time = 0.2f;
     [SerializeField] private Material InvincibilityMaterial;
+
+    [Header("Slow Motion Parameters")]
+    [SerializeField] private float slowMotionCooldown = 10;
+    [SerializeField] private float slowMotionMinimumDamageStateChange = 5;
+    [SerializeField] private float slowMotionDamageThreshold = 33;
 
     [Space]
     [Header("Hit Flash Parameters")]
@@ -71,6 +75,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private float current_health;
     private float last_hit = 0;
+    private float last_slowMo;
 
     void Start()
     {
@@ -106,9 +111,15 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             //Debug.Log(attack.damage);
             current_health -= attack.damage;
 
-            UpdateHealthVisuals();
+            if (attack.damage > slowMotionDamageThreshold) 
+            {
+                DramaticSlowMotion(attack); 
+            }
 
-            controller.anim.SetTrigger("Damage");
+            UpdateHealthVisuals(attack);
+
+            if (controller != null) 
+                controller.anim.SetTrigger("Damage");
         }
 
         m_PlayerAttacked.Invoke(attack.owner);
@@ -192,7 +203,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     // Private player-specific logic
     // ------------------------------------
 
-    private void UpdateHealthVisuals()
+    private void UpdateHealthVisuals(Attack attack)
     {
         if (current_health < 0)
         {
@@ -209,6 +220,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             {
                 if (!major_damage_event_triggered)
                 {
+                    if (IsStateChangeIsDramaticEnough(attack)) 
+                    {
+                        DramaticSlowMotion(attack);
+                    }
                     major_damage_event.Invoke();
                     major_damage_event_triggered = true;
                 }
@@ -217,6 +232,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             {
                 if (!minor_damage_event_triggered)
                 {
+                    if (IsStateChangeIsDramaticEnough(attack))
+                    {
+                        DramaticSlowMotion(attack);
+                    }
                     minor_damage_event.Invoke();
                     minor_damage_event_triggered = true;
                 }
@@ -225,11 +244,36 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             {
                 if (!signs_of_damage_event_triggered)
                 {
+                    if (IsStateChangeIsDramaticEnough(attack))
+                    {
+                        DramaticSlowMotion(attack);
+                    }
                     signs_of_damage_event.Invoke();
                     signs_of_damage_event_triggered = true;
                 }
             }
         }
+    }
+
+    private bool IsStateChangeIsDramaticEnough(Attack attack) 
+    {
+        return attack.damage > slowMotionMinimumDamageStateChange;
+    }
+
+    public void DramaticSlowMotion(Attack attack) 
+    {
+        DramaticSlowMotion(attack.position);
+    }
+
+    public void DramaticSlowMotion(Vector3 dramaticPoint, float slowMoTimeModifier = 1) 
+    {
+        if (Time.time < last_slowMo + slowMotionCooldown) 
+        {
+            Debug.Log("Slow Motion On Cooldown");
+            return;
+        }
+
+        Debug.Log("Starting Slow Motion");
     }
 
     private IEnumerator HitFlashTimer()
@@ -262,7 +306,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         FMODUnity.RuntimeManager.PlayOneShot(DeathSound);
 
         if (destroy_on_death)
+        {
             Destroy(gameObject);
+            return;
+        }
         this.enabled = false;
 
         controller.DisableCollision();

@@ -340,7 +340,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: e18ded4b611aa8f4a9f0f261d2f29537, type: 2}
   Search_MaxTime: 30
   Search_UI: {fileID: 762197341497585138}
-  Destroy_MaxTime: 120
+  Destroy_MaxTime: 5
   Destroy_UI: {fileID: 2360709510433614280}
   Results_UI: {fileID: 2350298145041960118}
   m_SearchPhaseStarted:
@@ -392,6 +392,13 @@ MonoBehaviour:
       Data3: -657706619
       Data4: -2112584925
     Path: event:/Music/Destroy
+  SearchMusicEvent:
+    Guid:
+      Data1: 1073628274
+      Data2: 1332756878
+      Data3: 1613522084
+      Data4: -699341942
+    Path: event:/Music/Search
 --- !u!95 &6136068682197181830
 Animator:
   serializedVersion: 7
@@ -507,7 +514,8 @@ PrefabInstance:
       value: DestroyPhaseUI
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8756440795903653298, guid: cfb4686073bdaf94f9049d31b8a4182f, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cfb4686073bdaf94f9049d31b8a4182f, type: 3}

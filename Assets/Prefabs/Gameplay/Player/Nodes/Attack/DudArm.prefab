@@ -76,7 +76,7 @@ MonoBehaviour:
   hitMaxDistance: 0
   damage: 3
   minDamage: 0
-  knockback: 11
+  knockback: 12.5
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
@@ -388,12 +388,12 @@ MonoBehaviour:
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
-  - position_offset: {x: -0.25, y: 0, z: 0}
+  - position_offset: {x: -0.25, y: 0, z: 0.1}
     rotation_offset: {x: 0, y: 0, z: 0}
-  - position_offset: {x: 0.25, y: 0, z: 0}
+  - position_offset: {x: 0.25, y: 0, z: 0.1}
     rotation_offset: {x: 0, y: 0, z: 180}
-  - position_offset: {x: 0, y: 0, z: 0}
-    rotation_offset: {x: 12.96, y: 0, z: 0}
+  - position_offset: {x: 0, y: 0, z: 0.15}
+    rotation_offset: {x: 13.5, y: 0, z: 0}
   chargeUpDuration: 0.25
 --- !u!1 &3828279892723942634
 GameObject:

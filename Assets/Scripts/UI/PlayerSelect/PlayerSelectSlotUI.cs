@@ -13,6 +13,7 @@ public class PlayerSelectSlotUI : MonoBehaviour
     [Space(10)]
     public TMP_Text DisconnectedMainText;
     public TMP_Text ConnectedMainText;
+    public GameObject ConnectedPlayerPreview;
 
     [Space(10)]
     public GameObject[] RobotBodyTypes;
@@ -35,6 +36,7 @@ public class PlayerSelectSlotUI : MonoBehaviour
             ConnectedUI.SetActive(true);
 
             ConnectedMainText.SetText("Player " + (AssignedUser.input.user.index + 1) + " has connected!");
+            ConnectedPlayerPreview.transform.eulerAngles = new Vector3(0, Random.Range(0, 360), 0);
         }
         else
         {

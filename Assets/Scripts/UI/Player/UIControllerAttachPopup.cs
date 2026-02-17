@@ -6,21 +6,13 @@ using UnityEngine.UI;
 public class UIControllerAttachPopup : MonoBehaviour
 {
     [HideInInspector] public Transform boundUIObject;
-    [HideInInspector] public Transform boundNameObject;
+    public bool followNodePosition;
     public Slider[] sliders;
     public Image[] currentNodeIcons;
     public TMP_Text newNodeName;
     [SerializeField] private Vector3 positionOffset = new Vector3(0,1,0);
 
     private CinemachineBrain target_camera;
-
-    private void Awake()
-    {
-        if (boundNameObject != null)
-        {
-            boundNameObject.gameObject.SetActive(false);
-        }
-    }
 
     public void AssignCamera(CinemachineBrain target)
     {
@@ -32,16 +24,13 @@ public class UIControllerAttachPopup : MonoBehaviour
         if (boundUIObject != null
             && target_camera != null)
         {
-            transform.position = boundUIObject.position;
-
-            if (boundNameObject != null)
+            if (followNodePosition)
             {
-                newNodeName.gameObject.SetActive(true);
-                newNodeName.transform.position = target_camera.OutputCamera.WorldToScreenPoint(boundNameObject.position + positionOffset);
+                transform.position = target_camera.OutputCamera.WorldToScreenPoint(boundUIObject.position + positionOffset);
             }
             else
             {
-                newNodeName.gameObject.SetActive(false);
+                transform.position = boundUIObject.position;
             }
         }
     }
@@ -66,7 +55,10 @@ public class UIControllerAttachPopup : MonoBehaviour
 
     public void SetNewNodeText(string newText)
     {
-        newNodeName.SetText(newText);
+        if (newNodeName != null)
+        {
+            newNodeName.SetText(newText);
+        }
     }
 
     public void PopulateSliderValue(int sliderNum, float val)

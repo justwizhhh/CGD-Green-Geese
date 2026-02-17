@@ -1,4 +1,6 @@
 using FMODUnity;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -18,6 +20,12 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public float KnockbackResistance;
     [SerializeField] private float knockback_per_velocity = 2;
     [SerializeField] private float invincibility_time = 0.2f;
+    [SerializeField] private Material InvincibilityMaterial;
+
+    [Space]
+    [Header("Hit Flash Parameters")]
+    [SerializeField] private Material HitFlashMaterial;
+    [SerializeField] private float HitFlashTime;
 
     [Space]
 
@@ -58,6 +66,9 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private PlayerController controller;
     private Rigidbody rb;
+    private List<MeshRenderer> meshes_cache = new List<MeshRenderer>();
+    private List<Material> materials_cache = new List<Material>();
+
     private float current_health;
     private float last_hit = 0;
 
@@ -95,7 +106,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             //Debug.Log(attack.damage);
             current_health -= attack.damage;
 
-            HealthThresholds();
+            UpdateHealthVisuals();
 
             controller.anim.SetTrigger("Damage");
         }
@@ -131,7 +142,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 }
                 
                 // Don't force the opponent player downwards if you're already on the ground 
-                if (controller._nodeManager._movement_node.IsGrounded)
+                if (controller != null && controller._nodeManager._movement_node.IsGrounded)
                 {
                     rb.AddForce(new Vector3(force.x, Mathf.Max(0, force.y), force.z), ForceMode.Impulse);
                 }
@@ -163,40 +174,85 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         signs_of_damage_event_triggered = false;
     }
 
+    public void CacheMeshMaterials()
+    {
+        meshes_cache.Clear();
+        materials_cache.Clear();
+
+        foreach (var mesh in GetComponentsInChildren<MeshRenderer>(true))
+        {
+            meshes_cache.Add(mesh);
+            materials_cache.Add(mesh.material);
+        }
+
+        Debug.Log("Materials reloaded");
+    }
+
     // ------------------------------------
     // Private player-specific logic
     // ------------------------------------
 
-    private void HealthThresholds()
+    private void UpdateHealthVisuals()
     {
         if (current_health < 0)
         {
             //die
             Die();
         }
-        else if (current_health <= major_damage_threshold)
+        else
         {
-            if (!major_damage_event_triggered)
+            // Apply hit flash effect to the player
+            StartCoroutine(HitFlashTimer());
+
+            // Apply VFX particles to indicate different health amounts
+            if (current_health <= major_damage_threshold)
             {
-                major_damage_event.Invoke();
-                major_damage_event_triggered = true;
+                if (!major_damage_event_triggered)
+                {
+                    major_damage_event.Invoke();
+                    major_damage_event_triggered = true;
+                }
+            }
+            else if (current_health <= minor_damage_threshold)
+            {
+                if (!minor_damage_event_triggered)
+                {
+                    minor_damage_event.Invoke();
+                    minor_damage_event_triggered = true;
+                }
+            }
+            else if (current_health <= signs_of_damage_threshold)
+            {
+                if (!signs_of_damage_event_triggered)
+                {
+                    signs_of_damage_event.Invoke();
+                    signs_of_damage_event_triggered = true;
+                }
             }
         }
-        else if (current_health <= minor_damage_threshold)
-        {
-            if (!minor_damage_event_triggered)
-            {
-                minor_damage_event.Invoke();
-                minor_damage_event_triggered = true;
-            }
+    }
+
+    private IEnumerator HitFlashTimer()
+    {
+        // Apply a white flashing material to it for a short burst of time
+        foreach (var mesh in meshes_cache)
+        { 
+            mesh.material = HitFlashMaterial;
         }
-        else if (current_health <= signs_of_damage_threshold)
+
+        yield return new WaitForSeconds(HitFlashTime);
+
+        // Make the player semi-transparent while they're invincibile
+        foreach (var mesh in meshes_cache)
         {
-            if (!signs_of_damage_event_triggered)
-            {
-                signs_of_damage_event.Invoke();
-                signs_of_damage_event_triggered = true;
-            }
+            mesh.material = InvincibilityMaterial;
+        }
+
+        yield return new WaitForSeconds(invincibility_time);
+
+        for (int i = 0; i < meshes_cache.Count; i++)
+        {
+            meshes_cache[i].material = materials_cache[i];
         }
     }
 

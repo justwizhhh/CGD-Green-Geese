@@ -4,6 +4,8 @@ using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class SuddenDeathManager : MonoBehaviour
 {
@@ -26,7 +28,18 @@ public class SuddenDeathManager : MonoBehaviour
     public float BombForce;
     public float BombVerticalDistance;
     public float BombRandomPosOffset;
-    
+
+    [Space(10)]
+    [Header("Flash Settings")]
+    public Volume Volume;
+    public Color FlashColor;
+    public float FlashSinLength;
+    public float FlashSinAmplitude;
+
+    private ColorAdjustments color_adjustments;
+
+    private bool is_active;
+    private float flash_timer;
     private List<SuddenDeathBomb> pooled_bomb_list = new List<SuddenDeathBomb>();
 
     private GameplayController gameplay;
@@ -52,6 +65,8 @@ public class SuddenDeathManager : MonoBehaviour
         {
             gameplay.m_DestroyPhaseSuddenDeath.AddListener(Activate);
         }
+
+        Volume.profile.TryGet<ColorAdjustments>(out color_adjustments);
     }
 
     private void OnDisable()
@@ -67,6 +82,7 @@ public class SuddenDeathManager : MonoBehaviour
     {
         ZoomedInCamera.gameObject.SetActive(true);
         StartCoroutine(BombSpawnTimer());
+        is_active = true;
     }
 
     private IEnumerator BombSpawnTimer()
@@ -100,6 +116,17 @@ public class SuddenDeathManager : MonoBehaviour
             }
 
             yield return new WaitForSeconds(Random.Range(BombMinSpawnTime, BombMaxSpawnTime));
+        }
+    }
+
+    private void Update()
+    {
+        if (is_active)
+        {
+            flash_timer += Time.deltaTime;
+
+            color_adjustments.colorFilter.value = Color.Lerp(Color.white, FlashColor,
+                ((Mathf.Sin(flash_timer * FlashSinLength) * FlashSinAmplitude) + 1) / 2);
         }
     }
 

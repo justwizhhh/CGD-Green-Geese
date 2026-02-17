@@ -1,6 +1,7 @@
 using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -22,9 +23,12 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private Material InvincibilityMaterial;
 
     [Header("Slow Motion Parameters")]
+    [SerializeField] private CinemachineCamera _slowMotionCamera;
     [SerializeField] private float slowMotionCooldown = 10;
     [SerializeField] private float slowMotionMinimumDamageStateChange = 5;
     [SerializeField] private float slowMotionDamageThreshold = 33;
+    [SerializeField] private float slowMotionAmount = 0.5f;
+    [SerializeField] private float slowMotionRealtime = 1f;
 
     [Space]
     [Header("Hit Flash Parameters")]
@@ -75,10 +79,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private float current_health;
     private float last_hit = 0;
-    private float last_slowMo;
+    private float last_slowMo = -100; // allow first slowmo frame 1
 
     void Start()
     {
+        _slowMotionCamera.enabled = false;
         current_health = max_health;
         controller = GetComponent<PlayerController>();
         rb = GetComponentInParent<Rigidbody>();
@@ -195,8 +200,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             meshes_cache.Add(mesh);
             materials_cache.Add(mesh.material);
         }
-
-        Debug.Log("Materials reloaded");
     }
 
     // ------------------------------------
@@ -273,7 +276,21 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             return;
         }
 
+        last_slowMo = Time.time;
         Debug.Log("Starting Slow Motion");
+        StartCoroutine(SlowMotionRoutine());
+    }
+
+    private IEnumerator SlowMotionRoutine() 
+    {
+        _slowMotionCamera.enabled = true;
+        Time.timeScale = slowMotionAmount;
+        float fixedDeltaTime = Time.fixedDeltaTime;
+        Time.fixedDeltaTime = Time.fixedDeltaTime * slowMotionAmount;
+        yield return new WaitForSecondsRealtime(slowMotionRealtime);
+        _slowMotionCamera.enabled = false;  
+        Time.fixedDeltaTime = fixedDeltaTime;
+        Time.timeScale = 1;
     }
 
     private IEnumerator HitFlashTimer()

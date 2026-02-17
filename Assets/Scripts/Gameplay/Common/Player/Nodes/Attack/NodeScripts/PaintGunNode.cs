@@ -72,9 +72,9 @@ public class PaintGunNode : BasePlayerAttackNode
         gameObject.SetActive(false);
         IsAttacking = false;
         is_in_cool_down = true;
-        ActivateCooldownMaterials();
+        //ActivateCooldownMaterials(); Commented out because gameObject is now not active
         yield return new WaitForSeconds(coolDownDuration);
-        DeactivateCooldownMaterials();
+        //DeactivateCooldownMaterials();
         is_in_cool_down = false;
     }
 

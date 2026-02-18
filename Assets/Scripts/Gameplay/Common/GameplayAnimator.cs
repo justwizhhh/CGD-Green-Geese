@@ -2,14 +2,26 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class GameplayAnimator : MonoBehaviour
 {
     [Header("Search Phase Assets")]
     public SceneTransitionMagnet Search_OutroMagnetPrefab;
 
+    [Header("Destroy Phase Assets")]
+    public Color Destroy_SuddenDeathFlashColor;
+    public bool Destroy_SuddenDeathActive;
+    public float Destroy_SuddenDeathFadeState;
+
     // Object/component references
     private List<SceneTransitionMagnet> outro_magnets = new List<SceneTransitionMagnet>();
+
+    private Volume pp_volume;
+    private ColorAdjustments color_adjustments;
+
+    private Animator animator;
     private GameplayController gameplay;
 
     private IEnumerator Start()
@@ -25,6 +37,9 @@ public class GameplayAnimator : MonoBehaviour
             gameplay.m_SearchPhaseEnded.AddListener(Search_PlayOutro);
 
             gameplay.m_DestroyPhaseStarted.AddListener(Destroy_DestroyOutroMagnets);
+            gameplay.m_DestroyPhaseSuddenDeath.AddListener(Destroy_SuddenDeathFlashing);
+
+            animator = GetComponent<Animator>();
         }
     }
 
@@ -36,6 +51,7 @@ public class GameplayAnimator : MonoBehaviour
             gameplay.m_SearchPhaseEnded.RemoveListener(Search_PlayOutro);
 
             gameplay.m_DestroyPhaseStarted.RemoveListener(Destroy_DestroyOutroMagnets);
+            gameplay.m_DestroyPhaseSuddenDeath.RemoveListener(Destroy_SuddenDeathFlashing);
         }
     }
 
@@ -78,6 +94,29 @@ public class GameplayAnimator : MonoBehaviour
         foreach (SceneTransitionMagnet magnet in outro_magnets)
         {
             magnet.DisablePull();
+        }
+    }
+
+    [ContextMenu("DEBUG - Trigger Sudden Death Flashing")]
+    public void Destroy_SuddenDeathFlashing()
+    {
+        animator.SetTrigger("SuddenDeath");
+    }
+
+    public void Update()
+    {
+        if (Destroy_SuddenDeathActive)
+        {
+            pp_volume = GetComponentInChildren<Volume>();
+            pp_volume.profile.TryGet<ColorAdjustments>(out color_adjustments);
+
+            pp_volume.enabled = false;
+            pp_volume.enabled = true;
+
+            color_adjustments.colorFilter.value = Color.Lerp(
+                Color.white, 
+                Destroy_SuddenDeathFlashColor,
+                Destroy_SuddenDeathFadeState);
         }
     }
 }

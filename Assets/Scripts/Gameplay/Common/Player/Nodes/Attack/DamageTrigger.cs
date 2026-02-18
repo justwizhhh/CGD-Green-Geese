@@ -148,7 +148,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             };
             attackReciever.TakeDamage(attack);
             attackReciever.TakeKnockback(attack, false);
-            Debug.Log("attack");
+            Debug.Log(final_damage);
 
             // Apply status effect on opponent player if any has been assigned
             if (appliedStatusEffect != null)

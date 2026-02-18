@@ -67,6 +67,7 @@ GameObject:
   - component: {fileID: 6608899585440208082}
   - component: {fileID: 7640423469272697535}
   - component: {fileID: 4965156061036043819}
+  - component: {fileID: -3878119348906257938}
   m_Layer: 7
   m_Name: Movement_KartWheels
   m_TagString: Untagged
@@ -105,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Kart Wheels
-  NodeIconUI: {fileID: 21300000, guid: 79e9ca732bb024145822045d604e0828, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: addc16418f4591f49a45dd40f8ba27ae, type: 3}
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -131,9 +132,9 @@ MonoBehaviour:
   ActionEventAwake:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8376772264524050280}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MovementAction_Stun, Assembly-CSharp
-        m_MethodName: SetUp
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -146,9 +147,9 @@ MonoBehaviour:
   ActionEventStart:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8376772264524050280}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: MovementAction_Stun, Assembly-CSharp
-        m_MethodName: PerformAttack
+        m_MethodName: 
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -159,6 +160,9 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   ActionEventEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  ActionEventDetach:
     m_PersistentCalls:
       m_Calls: []
   MovementSoundEvent:
@@ -218,6 +222,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
+--- !u!114 &-3878119348906257938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2420689239226567945}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &2569531052978893656
 GameObject:
   m_ObjectHideFlags: 0
@@ -299,13 +321,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   AppliedState: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
-  StunStateTime: 3.5
+  StunStateTime: 1
   IsLungeStationary: 0
   IsInputDisabled: 1
   StunLungeForce: 10
   StunLungeDuration: 0.7
-  StunCooldownTime: 1.5
+  StunCooldownTime: 4
   StunKnockbackForce: 55
+  is_attack_active: 0
 --- !u!33 &4125844064361749100
 MeshFilter:
   m_ObjectHideFlags: 0

@@ -465,6 +465,8 @@ public class AttachNodeManager : MonoBehaviour
     private void UpdateUI()
     {
         DisableNodeUI();
+        DisplayOutline(currentAttackNode, false);
+        DisplayOutline(currentMovementNode, false);
 
         System.Tuple<BasePlayerNode, float>[] nodes = CastForClosestNodes();
 
@@ -481,6 +483,8 @@ public class AttachNodeManager : MonoBehaviour
         if (node_attached)
         {
             isInPickUpRange = false;
+            DisplayOutline(currentAttackNode, false);
+            DisplayOutline(currentMovementNode, false);
             currentAttackNode = null;
             currentMovementNode = null;
             
@@ -565,8 +569,9 @@ public class AttachNodeManager : MonoBehaviour
             weaponPickupUI.gameObject.SetActive(true);
             weaponPickupUI.AssignCamera(playerController.cam);
             weaponPickupUI.boundUIObject = node.transform;
+            DisplayOutline(currentAttackNode, false);
             currentAttackNode = (BasePlayerAttackNode)node;
-
+            DisplayOutline(currentAttackNode, true);
             // Update the names and colors of the player's currently-attached weapons for node hover-over UI
             for (int i = 0; i < attackAttachPoints.Length; i++)
             {
@@ -591,8 +596,9 @@ public class AttachNodeManager : MonoBehaviour
             movementPickupUI.gameObject.SetActive(true);
             movementPickupUI.AssignCamera(playerController.cam);
             movementPickupUI.boundUIObject = node.transform;
+            DisplayOutline(currentMovementNode, false);
             currentMovementNode = (BasePlayerMovementNode)node;
-
+            DisplayOutline(currentMovementNode, true);
             if (_movement_node != null)
             {
                 movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
@@ -609,6 +615,23 @@ public class AttachNodeManager : MonoBehaviour
         else
             Debug.Log($"Couldn't find node type: {node.gameObject.ToString()}");
 
+    }
+
+    private void DisplayOutline(BasePlayerNode node, bool Display)
+    {
+        if (node != null)
+        {
+            if (Display)
+            {
+                node.GetComponent<Outline>().enabled = true;
+            }
+            else
+            {
+                node.GetComponent<Outline>().enabled = false;
+            }
+        }
+
+        
     }
 
     /// <summary>

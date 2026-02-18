@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 6300628346282438719}
   - component: {fileID: 8327399612276094162}
   - component: {fileID: 8299847722669286096}
+  - component: {fileID: -6328090759900901513}
   m_Layer: 7
   m_Name: Movement_MannequinLegs
   m_TagString: Untagged
@@ -137,12 +138,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Mannequin Legs
-  NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: 7eaae6641dab59d49ba0bfa6870b84a0, type: 3}
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
   MoveForce: 100
-  MaxMoveSpeed: 70
+  MaxMoveSpeed: 100
   DecelerationTime: 600
   MidairMoveForce: 30
   PlayerKnockbackForce: 5
@@ -193,6 +194,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  ActionEventDetach:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6300628346282438719}
+        m_TargetAssemblyTypeName: MovementAction_ChargeDash, Assembly-CSharp
+        m_MethodName: DetachNode
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   MovementSoundEvent:
     Guid:
       Data1: -1839748830
@@ -217,9 +233,9 @@ MonoBehaviour:
   ChargeMinTime: 0.4
   ChargeMaxTime: 2.5
   CappedMaxSpeed: 2
-  ChargeImpulseForce: 15
-  ChargeMinForce: 5
-  ChargeMaxForce: 14
+  ChargeImpulseForce: 5
+  ChargeMinForce: 2
+  ChargeMaxForce: 6
   ChargeMinDuration: 0.5
   ChargeMaxDuration: 1
 --- !u!135 &8327399612276094162
@@ -270,6 +286,24 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 80
   m_CollisionDetection: 0
+--- !u!114 &-6328090759900901513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6346779324676909660}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &6155087235683516120
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5505580558993346503}
   - component: {fileID: 801197869882264073}
   - component: {fileID: 5707944174933751978}
+  - component: {fileID: 5628797040996448634}
   m_Layer: 7
   m_Name: ProderWeapon
   m_TagString: Untagged
@@ -28,8 +29,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2696424281837657626}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.37012783, z: 0, w: 0.9289808}
-  m_LocalPosition: {x: -5.346, y: 0.076, z: -0.28}
+  m_LocalRotation: {x: -0.023076933, y: 0.9961543, z: -0.027847415, w: 0.079803474}
+  m_LocalPosition: {x: -4.025769, y: -5.4774637, z: -0.73926777}
   m_LocalScale: {x: 1, y: 1, z: 0.65}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -107,10 +108,10 @@ MonoBehaviour:
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
-  - position_offset: {x: 0, y: 0, z: 1.25}
-    rotation_offset: {x: 0, y: 180, z: 0}
-  - position_offset: {x: 0, y: 0, z: 1.25}
-    rotation_offset: {x: 0, y: 180, z: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 135, z: 0}
+  - position_offset: {x: 0, y: 0, z: 0}
+    rotation_offset: {x: 0, y: 225, z: 0}
   - position_offset: {x: 0, y: 0, z: 1.25}
     rotation_offset: {x: 0, y: 180, z: 0}
 --- !u!95 &5707944174933751978
@@ -135,6 +136,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5628797040996448634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2696424281837657626}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 1
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidth: 2
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &382692837166347230
 PrefabInstance:
   m_ObjectHideFlags: 0

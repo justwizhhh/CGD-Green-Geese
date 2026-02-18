@@ -61,6 +61,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public UnityEvent ActionEventAwake = new UnityEvent();
     public UnityEvent ActionEventStart = new UnityEvent();
     public UnityEvent ActionEventEnd = new UnityEvent();
+    public UnityEvent ActionEventDetach = new UnityEvent();
 
     [Space(10)]
     [Header("Audio Toggles")]
@@ -192,6 +193,7 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
+        ActionEventDetach.Invoke();
         base.OnNodeDetatch(pointDetachedFrom);
     }
 

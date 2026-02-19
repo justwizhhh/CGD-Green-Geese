@@ -16,7 +16,7 @@ public class GameplayMusicManager : MonoBehaviour
     private bool destroy_first_trigger = true;
 
     [Space(10)]
-    [Header("Music Events")]
+    [Header("Music")]
     [SerializeField] FMODUnity.EventReference DestroyMusicEvent;
     FMOD.Studio.EventInstance DestroyMusic;
 
@@ -24,14 +24,26 @@ public class GameplayMusicManager : MonoBehaviour
 
     FMOD.Studio.EventInstance SearchMusic;
 
+    [SerializeField] string musicBusString;
+    FMOD.Studio.Bus musicBus;
 
+    [Range(0f, 1f)] public float musicVolume;
 
 
     private GameplayController gameplay;
 
+    private void Update()
+    {
+        musicBus.setVolume(musicVolume);
+    }
+
+
+
     private void OnEnable()
     {
         gameplay = GetComponent<GameplayController>();
+
+        musicBus = FMODUnity.RuntimeManager.GetBus(musicBusString);
 
         DestroyMusic = FMODUnity.RuntimeManager.CreateInstance(DestroyMusicEvent);
         SearchMusic = FMODUnity.RuntimeManager.CreateInstance(SearchMusicEvent);
@@ -63,7 +75,7 @@ public class GameplayMusicManager : MonoBehaviour
         {
             Debug.Log("MUSIC TRIGGER - Search Phase Start (first time)");
 
-            //SearchMusic.start();
+            SearchMusic.start();
             
 
             search_first_trigger = false;
@@ -72,10 +84,10 @@ public class GameplayMusicManager : MonoBehaviour
         {
             Debug.Log("MUSIC TRIGGER - Search Phase Start");
             int startpoint = Random.Range(1, 4);
-            //SearchMusic.start();
+            SearchMusic.start();
             SearchMusic.setParameterByName("Search Music - To B", 0.0f);
             SearchMusic.setParameterByName("Search Music - To C", 0.0f);
-
+            Debug.Log(startpoint);
             switch (startpoint)
             {
                 case 1:
@@ -98,7 +110,7 @@ public class GameplayMusicManager : MonoBehaviour
     private void UnloadSearchPhaseMusic()
     {
         Debug.Log("MUSIC TRIGGER - Search Phase End");
-        //DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        SearchMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         // Start fade-out for search phase music here
     }
 

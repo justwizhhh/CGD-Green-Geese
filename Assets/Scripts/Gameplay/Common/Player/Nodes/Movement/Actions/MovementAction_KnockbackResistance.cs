@@ -11,10 +11,8 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
 
     public float ShieldResistance;
     public float DurationTime;
-    public float CooldownTime;
 
     private float resistance_cache;
-    private bool is_on_cooldown;
 
     private GameObject shield_mesh;
 
@@ -47,12 +45,6 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
         shield_mesh.SetActive(false);
     }
 
-    private IEnumerator CooldownTimer()
-    {
-        yield return new WaitForSeconds(CooldownTime);
-        is_on_cooldown = false;
-    }
-
     private void OnDisable()
     {
         if (player != null)
@@ -60,6 +52,8 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
             StopAllCoroutines();
             is_on_cooldown = false;
             DisableShield();
+
+            is_on_cooldown = false;
         }
     }
 }

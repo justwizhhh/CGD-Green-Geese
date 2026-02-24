@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -12,11 +13,20 @@ public class UIControllerAttachPopup : MonoBehaviour
     public TMP_Text newNodeName;
     [SerializeField] private Vector3 positionOffset = new Vector3(0,1,0);
 
+    private List<Animator> sliderAnimators = new List<Animator>();
     private CinemachineBrain target_camera;
 
     public void AssignCamera(CinemachineBrain target)
     {
         target_camera = target;
+    }
+
+    private void Awake()
+    {
+        foreach (Slider slider in sliders)
+        {
+            sliderAnimators.Add(slider.GetComponent<Animator>());
+        }
     }
 
     private void LateUpdate()
@@ -69,5 +79,15 @@ public class UIControllerAttachPopup : MonoBehaviour
             return;
         }
         sliders[sliderNum].value = val;
+    }
+
+    public void PlayAnimationTrigger(int sliderNum, string animTrigger)
+    {
+        sliderAnimators[sliderNum].SetTrigger(animTrigger);
+    }
+
+    public void PlayAnimationBool(int sliderNum, string animTrigger, bool boolValue)
+    {
+        sliderAnimators[sliderNum].SetBool(animTrigger, boolValue);
     }
 }

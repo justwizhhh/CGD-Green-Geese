@@ -172,6 +172,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Spider Legs
   NodeIconUI: {fileID: 21300000, guid: 29a4a30e4903099459446196fe62facf, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -194,6 +196,7 @@ MonoBehaviour:
   SlopeCheckOffset: 0.25
   AdditionalGravityScale: 1
   IsGrounded: 0
+  ActionCooldownTime: 2
   ActionEventAwake:
     m_PersistentCalls:
       m_Calls:

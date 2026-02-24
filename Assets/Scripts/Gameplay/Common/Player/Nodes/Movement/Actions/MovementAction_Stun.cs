@@ -17,14 +17,12 @@ public class MovementAction_Stun : BaseMovementAction
     public bool IsInputDisabled;
     public float StunLungeForce;
     public float StunLungeDuration;
-    public float StunCooldownTime;
 
     [Space(10)]
     public float StunKnockbackForce;
 
     [SerializeField]
     private bool is_attack_active;
-    private bool is_on_cooldown;
 
     private Collider stun_collider;
     private MeshRenderer mesh;
@@ -116,17 +114,11 @@ public class MovementAction_Stun : BaseMovementAction
         EndAttack();
     }
 
-    private IEnumerator CooldownTimer()
-    {
-        is_on_cooldown = true;
-        yield return new WaitForSeconds(StunCooldownTime);
-        is_on_cooldown = false;
-    }
-
     private void OnDisable()
     {
 #if !UNITY_EDITOR
         EndAttack();
+        is_on_cooldown = false;
 #endif
     }
 }

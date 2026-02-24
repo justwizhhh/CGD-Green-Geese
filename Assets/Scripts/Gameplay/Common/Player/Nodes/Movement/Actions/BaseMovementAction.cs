@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class BaseMovementAction : MonoBehaviour
@@ -11,6 +12,8 @@ public class BaseMovementAction : MonoBehaviour
 
     protected bool is_holding_input;
     protected float input_time;
+
+    protected bool is_on_cooldown;
 
     protected PlayerController player;
     protected BasePlayerMovementNode movement_node;
@@ -31,5 +34,13 @@ public class BaseMovementAction : MonoBehaviour
         movement_node = GetComponent<BasePlayerMovementNode>();
         if (movement_node == null)
             movement_node = GetComponentInParent<BasePlayerMovementNode>();
+    }
+
+    protected IEnumerator CooldownTimer()
+    {
+        is_on_cooldown = true;
+        movement_node.cooldownStartTime = Time.timeSinceLevelLoad;
+        yield return new WaitForSeconds(movement_node.ActionCooldownTime);
+        is_on_cooldown = false;
     }
 }

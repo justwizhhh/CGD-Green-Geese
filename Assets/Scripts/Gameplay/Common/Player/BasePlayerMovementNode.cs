@@ -46,6 +46,10 @@ public class BasePlayerMovementNode : BasePlayerNode
     [Header("Current Physics Info")]
     public bool IsGrounded;
 
+    [Space(10)]
+    [Header("Ability Settings")]
+    public float ActionCooldownTime;
+
     // Private variables
     protected Vector3 prev_move_input;
     protected Collider current_ground;

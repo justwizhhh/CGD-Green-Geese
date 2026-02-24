@@ -70,6 +70,8 @@ public class BasePlayerAttackNode : BasePlayerNode
         {
             meshes[i].material = player.nodeManager.nodeCooldownMaterial;
         }
+
+        cooldownStartTime = Time.timeSinceLevelLoad;
     }
 
     protected void DeactivateCooldownMaterials()
@@ -78,6 +80,8 @@ public class BasePlayerAttackNode : BasePlayerNode
         {
             meshes[i].material = mesh_materials[i];
         }
+
+        cooldownStartTime = 0;
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)

@@ -30,7 +30,7 @@ public class MovementAction_ChargeDash : BaseMovementAction
     {
         GetPlayerRefs();
         
-        if (movement_node.IsGrounded)
+        if (movement_node.IsGrounded && !is_on_cooldown)
         {
             max_speed_cache = movement_node.MaxMoveSpeed;
             movement_node.MaxMoveSpeed = CappedMaxSpeed;
@@ -88,6 +88,8 @@ public class MovementAction_ChargeDash : BaseMovementAction
         yield return new WaitForSeconds(final_charge_duration);
         is_charging = false;
         input_time = 0;
+
+        StartCoroutine(CooldownTimer());
     }
 
     private void OnDisable()
@@ -99,8 +101,11 @@ public class MovementAction_ChargeDash : BaseMovementAction
     public void DetachNode()
     {
         is_holding_input = false;
-        movement_node.MaxMoveSpeed = max_speed_cache;
+        if (movement_node != null)
+            movement_node.MaxMoveSpeed = max_speed_cache;
         is_charging = false;
         input_time = 0;
+
+        is_on_cooldown = false;
     }
 }

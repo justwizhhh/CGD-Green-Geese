@@ -139,6 +139,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Mannequin Legs
   NodeIconUI: {fileID: 21300000, guid: 7eaae6641dab59d49ba0bfa6870b84a0, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -161,6 +163,7 @@ MonoBehaviour:
   SlopeCheckOffset: 0.25
   AdditionalGravityScale: 1
   IsGrounded: 0
+  ActionCooldownTime: 2
   ActionEventAwake:
     m_PersistentCalls:
       m_Calls: []

@@ -14,7 +14,9 @@ public class BasePlayerNode : MonoBehaviour
     public Sprite NodeIconUI;
 
     [Space(10)]
-    //public DescriptionData nodeData;
+    [HideInInspector] public float chargeStartTime;
+    [HideInInspector] public float cooldownStartTime;
+
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
 

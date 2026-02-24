@@ -25,7 +25,8 @@ public class MovementAction_Stun : BaseMovementAction
     private bool is_attack_active;
 
     private Collider stun_collider;
-    private MeshRenderer mesh;
+    private Renderer mesh;
+    private Animation anim;
 
     public override void SetUp()
     {
@@ -33,7 +34,8 @@ public class MovementAction_Stun : BaseMovementAction
 
         StopAllCoroutines();
         stun_collider = GetComponent<Collider>();
-        mesh = GetComponent<MeshRenderer>();
+        mesh = GetComponentInChildren<Renderer>();
+        anim = GetComponent<Animation>();
 
         is_attack_active = false;
         is_on_cooldown = false;
@@ -53,6 +55,7 @@ public class MovementAction_Stun : BaseMovementAction
             is_attack_active = true;
             stun_collider.enabled = true;
             mesh.enabled = true;
+            anim.Play();
 
             StopAllCoroutines();
             StartCoroutine(StunTimer());

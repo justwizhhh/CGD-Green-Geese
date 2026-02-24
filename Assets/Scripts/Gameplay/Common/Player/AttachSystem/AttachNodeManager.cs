@@ -707,26 +707,29 @@ public class AttachNodeManager : MonoBehaviour
         {
             var outline = node.GetComponent<Outline>();
 
-            if (Display)
+            if (outline != null)
             {
-                if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
+                if (Display)
                 {
-                    outline.OutlineColor = MovementOutlineColour;
-                }
-                else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
-                {
-                    outline.OutlineColor = WeaponOutlineColour;
+                    if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
+                    {
+                        outline.OutlineColor = MovementOutlineColour;
+                    }
+                    else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
+                    {
+                        outline.OutlineColor = WeaponOutlineColour;
+                    }
+                    else
+                    {
+                        outline.OutlineColor = Color.white;
+                    }
+
+                    outline.enabled = true;
                 }
                 else
                 {
-                    outline.OutlineColor = Color.white;
+                    outline.enabled = false;
                 }
-
-                outline.enabled = true;
-            }
-            else
-            {
-                outline.enabled = false;
             }
         }
     }

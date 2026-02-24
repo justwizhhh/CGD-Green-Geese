@@ -19,6 +19,9 @@ public class MovementAction_ChargeDash : BaseMovementAction
     public float ChargeMinDuration;
     public float ChargeMaxDuration;
 
+    [Space(10)]
+    public Animation ChargeAnim;
+
     private bool is_charging;
     private float max_speed_cache;
 
@@ -38,6 +41,9 @@ public class MovementAction_ChargeDash : BaseMovementAction
             movement_node.charge_activated = true;
             movement_node.chargeStartTime = Time.timeSinceLevelLoad;
 
+            ChargeAnim.gameObject.SetActive(true);
+            ChargeAnim.Play();
+
             is_holding_input = true;
         }
     }
@@ -49,6 +55,8 @@ public class MovementAction_ChargeDash : BaseMovementAction
             is_holding_input = false;
             movement_node.charge_activated = false;
             movement_node.MaxMoveSpeed = max_speed_cache;
+
+            ChargeAnim.gameObject.SetActive(false);
 
             if (input_time >= ChargeMinTime)
             {
@@ -111,5 +119,7 @@ public class MovementAction_ChargeDash : BaseMovementAction
         input_time = 0;
 
         is_on_cooldown = false;
+
+        ChargeAnim.gameObject.SetActive(false);
     }
 }

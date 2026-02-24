@@ -66,6 +66,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public UnityEvent ActionEventStart = new UnityEvent();
     public UnityEvent ActionEventEnd = new UnityEvent();
     public UnityEvent ActionEventDetach = new UnityEvent();
+    private BaseMovementAction action;
 
     [Space(10)]
     [Header("Audio Toggles")]
@@ -87,6 +88,8 @@ public class BasePlayerMovementNode : BasePlayerNode
                 solid_colliders.Add(collider);
             }
         }
+
+        action = GetComponentInChildren<BaseMovementAction>();
     }
 
     protected override void OnEnable()

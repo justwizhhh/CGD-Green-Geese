@@ -14,7 +14,6 @@ public class MovementAction_Jump : BaseMovementAction
     public bool IsMovementDisabled;
     // TO-DO: add forward force variable for later use on the spring node
 
-    private bool is_on_cooldown;
     private bool check_for_ground;
 
     public void Jump()
@@ -43,12 +42,5 @@ public class MovementAction_Jump : BaseMovementAction
                 player.IsMovementActive = true;
             }
         }
-    }
-
-    private IEnumerator CooldownTimer()
-    {
-        is_on_cooldown = true;
-        yield return new WaitForSeconds(JumpCooldownTime);
-        is_on_cooldown = false;
     }
 }

@@ -135,7 +135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ChargeMaxTime: 0
   AppliedState: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
-  StunStateTime: 1
+  StunStateTime: 1.5
   IsLungeStationary: 0
   IsInputDisabled: 1
   StunLungeForce: 10
@@ -161,8 +161,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 0
   serializedVersion: 3
-  m_Size: {x: 5, y: 1, z: 8}
-  m_Center: {x: 0, y: 0, z: 6}
+  m_Size: {x: 7, y: 4.94, z: 9}
+  m_Center: {x: 0, y: 1.03, z: 2.14}
 --- !u!111 &2142106218065162041
 Animation:
   m_ObjectHideFlags: 0
@@ -591,6 +591,7 @@ MonoBehaviour:
   ChargeMaxTime: 0
   ShieldResistance: 100
   DurationTime: 3
+  AnimSpinSpeed: 0
 --- !u!1 &7815900902845501333
 GameObject:
   m_ObjectHideFlags: 0

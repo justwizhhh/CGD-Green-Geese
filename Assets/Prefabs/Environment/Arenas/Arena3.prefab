@@ -14,7 +14,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6753976323196176177
 Transform:
@@ -31,6 +31,71 @@ Transform:
   m_Children: []
   m_Father: {fileID: 354294825590919829}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1276496237931830907
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6322656766498619419}
+  - component: {fileID: 2482842899828209925}
+  m_Layer: 6
+  m_Name: Cubemap (8)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &6322656766498619419
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276496237931830907}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 150.9, y: 3.77, z: -240.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!215 &2482842899828209925
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276496237931830907}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 0
+  m_RefreshMode: 0
+  m_TimeSlicingMode: 0
+  m_Resolution: 128
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 51.52, y: 4.4, z: 52.7}
+  m_BoxOffset: {x: 0, y: 0, z: 0}
+  m_NearClip: 0.3
+  m_FarClip: 1000
+  m_ShadowDistance: 100
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IntensityMultiplier: 1
+  m_BlendDistance: 1
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 0
+  m_UseOcclusionCulling: 1
+  m_Importance: 1
+  m_CustomBakedTexture: {fileID: 0}
 --- !u!1 &1575751993279871744
 GameObject:
   m_ObjectHideFlags: 0
@@ -43,12 +108,13 @@ GameObject:
   - component: {fileID: 8154435595671924134}
   - component: {fileID: 3359526478004917622}
   - component: {fileID: 4503884180376209955}
+  - component: {fileID: 8616081554264432856}
   m_Layer: 6
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &296872952362729932
 Transform:
@@ -139,6 +205,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10, y: 5, z: 10}
   m_Center: {x: 0.00000059604645, y: -2.5, z: 0.0000038146973}
+--- !u!65 &8616081554264432856
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1575751993279871744}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 2.220446e-16, z: 10}
+  m_Center: {x: 0.00000059604645, y: 0, z: 0.0000038146973}
 --- !u!1 &1857918829057377985
 GameObject:
   m_ObjectHideFlags: 0
@@ -157,7 +244,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2583892780452679975
 Transform:
@@ -275,6 +362,120 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &2248754406793620563
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6971263759755842281}
+  - component: {fileID: 8448691539698714481}
+  m_Layer: 6
+  m_Name: LightProbes (6)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &6971263759755842281
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2248754406793620563}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 173.9, y: 11.91, z: -285.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &8448691539698714481
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2248754406793620563}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -4, y: -2.5, z: -17}
+  - {x: -4, y: -2.5, z: -14}
+  - {x: -4, y: -2.5, z: -11}
+  - {x: -4, y: -2.5, z: -8}
+  - {x: -4, y: -2.5, z: -5}
+  - {x: -4, y: -2.5, z: -2}
+  - {x: -4, y: -2.5, z: 1}
+  - {x: -4, y: -2.5, z: 4}
+  - {x: -4, y: -2.5, z: 7}
+  - {x: -4, y: -2.5, z: 10}
+  - {x: -4, y: -2.5, z: 13}
+  - {x: -4, y: -2.5, z: 16}
+  - {x: -4, y: 0.5, z: -17}
+  - {x: -4, y: 0.5, z: -14}
+  - {x: -4, y: 0.5, z: -11}
+  - {x: -4, y: 0.5, z: -8}
+  - {x: -4, y: 0.5, z: -5}
+  - {x: -4, y: 0.5, z: -2}
+  - {x: -4, y: 0.5, z: 1}
+  - {x: -4, y: 0.5, z: 4}
+  - {x: -4, y: 0.5, z: 7}
+  - {x: -4, y: 0.5, z: 10}
+  - {x: -4, y: 0.5, z: 13}
+  - {x: -4, y: 0.5, z: 16}
+  - {x: -1, y: -2.5, z: -17}
+  - {x: -1, y: -2.5, z: -14}
+  - {x: -1, y: -2.5, z: -11}
+  - {x: -1, y: -2.5, z: -8}
+  - {x: -1, y: -2.5, z: -5}
+  - {x: -1, y: -2.5, z: -2}
+  - {x: -1, y: -2.5, z: 1}
+  - {x: -1, y: -2.5, z: 4}
+  - {x: -1, y: -2.5, z: 7}
+  - {x: -1, y: -2.5, z: 10}
+  - {x: -1, y: -2.5, z: 13}
+  - {x: -1, y: -2.5, z: 16}
+  - {x: -1, y: 0.5, z: -17}
+  - {x: -1, y: 0.5, z: -14}
+  - {x: -1, y: 0.5, z: -11}
+  - {x: -1, y: 0.5, z: -8}
+  - {x: -1, y: 0.5, z: -5}
+  - {x: -1, y: 0.5, z: -2}
+  - {x: -1, y: 0.5, z: 1}
+  - {x: -1, y: 0.5, z: 4}
+  - {x: -1, y: 0.5, z: 7}
+  - {x: -1, y: 0.5, z: 10}
+  - {x: -1, y: 0.5, z: 13}
+  - {x: -1, y: 0.5, z: 16}
+  - {x: 2, y: -2.5, z: -17}
+  - {x: 2, y: -2.5, z: -14}
+  - {x: 2, y: -2.5, z: -11}
+  - {x: 2, y: -2.5, z: -8}
+  - {x: 2, y: -2.5, z: -5}
+  - {x: 2, y: -2.5, z: -2}
+  - {x: 2, y: -2.5, z: 1}
+  - {x: 2, y: -2.5, z: 4}
+  - {x: 2, y: -2.5, z: 7}
+  - {x: 2, y: -2.5, z: 10}
+  - {x: 2, y: -2.5, z: 13}
+  - {x: 2, y: -2.5, z: 16}
+  - {x: 2, y: 0.5, z: -17}
+  - {x: 2, y: 0.5, z: -14}
+  - {x: 2, y: 0.5, z: -11}
+  - {x: 2, y: 0.5, z: -8}
+  - {x: 2, y: 0.5, z: -5}
+  - {x: 2, y: 0.5, z: -2}
+  - {x: 2, y: 0.5, z: 1}
+  - {x: 2, y: 0.5, z: 4}
+  - {x: 2, y: 0.5, z: 7}
+  - {x: 2, y: 0.5, z: 10}
+  - {x: 2, y: 0.5, z: 13}
+  - {x: 2, y: 0.5, z: 16}
+  m_Dering: 1
 --- !u!1 &2660332658566245644
 GameObject:
   m_ObjectHideFlags: 0
@@ -293,7 +494,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2627643493009095750
 Transform:
@@ -411,6 +612,486 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &3178221791127069643
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1989780523951610312}
+  - component: {fileID: 7616283557260839372}
+  m_Layer: 6
+  m_Name: LightProbes (2)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &1989780523951610312
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3178221791127069643}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 202.01, y: 11.91, z: -238.01}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &7616283557260839372
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3178221791127069643}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -50, y: -2.5, z: -4}
+  - {x: -50, y: -2.5, z: -1}
+  - {x: -50, y: -2.5, z: 2}
+  - {x: -50, y: 0.5, z: -4}
+  - {x: -50, y: 0.5, z: -1}
+  - {x: -50, y: 0.5, z: 2}
+  - {x: -47, y: -2.5, z: -4}
+  - {x: -47, y: -2.5, z: -1}
+  - {x: -47, y: -2.5, z: 2}
+  - {x: -47, y: 0.5, z: -4}
+  - {x: -47, y: 0.5, z: -1}
+  - {x: -47, y: 0.5, z: 2}
+  - {x: -44, y: -2.5, z: -4}
+  - {x: -44, y: -2.5, z: -1}
+  - {x: -44, y: -2.5, z: 2}
+  - {x: -44, y: 0.5, z: -4}
+  - {x: -44, y: 0.5, z: -1}
+  - {x: -44, y: 0.5, z: 2}
+  - {x: -41, y: -2.5, z: -4}
+  - {x: -41, y: -2.5, z: -1}
+  - {x: -41, y: -2.5, z: 2}
+  - {x: -41, y: 0.5, z: -4}
+  - {x: -41, y: 0.5, z: -1}
+  - {x: -41, y: 0.5, z: 2}
+  - {x: -38, y: -2.5, z: -4}
+  - {x: -38, y: -2.5, z: -1}
+  - {x: -38, y: -2.5, z: 2}
+  - {x: -38, y: 0.5, z: -4}
+  - {x: -38, y: 0.5, z: -1}
+  - {x: -38, y: 0.5, z: 2}
+  - {x: -35, y: -2.5, z: -4}
+  - {x: -35, y: -2.5, z: -1}
+  - {x: -35, y: -2.5, z: 2}
+  - {x: -35, y: 0.5, z: -4}
+  - {x: -35, y: 0.5, z: -1}
+  - {x: -35, y: 0.5, z: 2}
+  - {x: -32, y: -2.5, z: -4}
+  - {x: -32, y: -2.5, z: -1}
+  - {x: -32, y: -2.5, z: 2}
+  - {x: -32, y: 0.5, z: -4}
+  - {x: -32, y: 0.5, z: -1}
+  - {x: -32, y: 0.5, z: 2}
+  - {x: -29, y: -2.5, z: -4}
+  - {x: -29, y: -2.5, z: -1}
+  - {x: -29, y: -2.5, z: 2}
+  - {x: -29, y: 0.5, z: -4}
+  - {x: -29, y: 0.5, z: -1}
+  - {x: -29, y: 0.5, z: 2}
+  - {x: -26, y: -2.5, z: -4}
+  - {x: -26, y: -2.5, z: -1}
+  - {x: -26, y: -2.5, z: 2}
+  - {x: -26, y: 0.5, z: -4}
+  - {x: -26, y: 0.5, z: -1}
+  - {x: -26, y: 0.5, z: 2}
+  - {x: -23, y: -2.5, z: -4}
+  - {x: -23, y: -2.5, z: -1}
+  - {x: -23, y: -2.5, z: 2}
+  - {x: -23, y: 0.5, z: -4}
+  - {x: -23, y: 0.5, z: -1}
+  - {x: -23, y: 0.5, z: 2}
+  - {x: -20, y: -2.5, z: -4}
+  - {x: -20, y: -2.5, z: -1}
+  - {x: -20, y: -2.5, z: 2}
+  - {x: -20, y: 0.5, z: -4}
+  - {x: -20, y: 0.5, z: -1}
+  - {x: -20, y: 0.5, z: 2}
+  - {x: -17, y: -2.5, z: -4}
+  - {x: -17, y: -2.5, z: -1}
+  - {x: -17, y: -2.5, z: 2}
+  - {x: -17, y: 0.5, z: -4}
+  - {x: -17, y: 0.5, z: -1}
+  - {x: -17, y: 0.5, z: 2}
+  - {x: -14, y: -2.5, z: -4}
+  - {x: -14, y: -2.5, z: -1}
+  - {x: -14, y: -2.5, z: 2}
+  - {x: -14, y: 0.5, z: -4}
+  - {x: -14, y: 0.5, z: -1}
+  - {x: -14, y: 0.5, z: 2}
+  - {x: -11, y: -2.5, z: -4}
+  - {x: -11, y: -2.5, z: -1}
+  - {x: -11, y: -2.5, z: 2}
+  - {x: -11, y: 0.5, z: -4}
+  - {x: -11, y: 0.5, z: -1}
+  - {x: -11, y: 0.5, z: 2}
+  - {x: -8, y: -2.5, z: -4}
+  - {x: -8, y: -2.5, z: -1}
+  - {x: -8, y: -2.5, z: 2}
+  - {x: -8, y: 0.5, z: -4}
+  - {x: -8, y: 0.5, z: -1}
+  - {x: -8, y: 0.5, z: 2}
+  - {x: -5, y: -2.5, z: -4}
+  - {x: -5, y: -2.5, z: -1}
+  - {x: -5, y: -2.5, z: 2}
+  - {x: -5, y: 0.5, z: -4}
+  - {x: -5, y: 0.5, z: -1}
+  - {x: -5, y: 0.5, z: 2}
+  - {x: -2, y: -2.5, z: -4}
+  - {x: -2, y: -2.5, z: -1}
+  - {x: -2, y: -2.5, z: 2}
+  - {x: -2, y: 0.5, z: -4}
+  - {x: -2, y: 0.5, z: -1}
+  - {x: -2, y: 0.5, z: 2}
+  - {x: 1, y: -2.5, z: -4}
+  - {x: 1, y: -2.5, z: -1}
+  - {x: 1, y: -2.5, z: 2}
+  - {x: 1, y: 0.5, z: -4}
+  - {x: 1, y: 0.5, z: -1}
+  - {x: 1, y: 0.5, z: 2}
+  - {x: 4, y: -2.5, z: -4}
+  - {x: 4, y: -2.5, z: -1}
+  - {x: 4, y: -2.5, z: 2}
+  - {x: 4, y: 0.5, z: -4}
+  - {x: 4, y: 0.5, z: -1}
+  - {x: 4, y: 0.5, z: 2}
+  - {x: 7, y: -2.5, z: -4}
+  - {x: 7, y: -2.5, z: -1}
+  - {x: 7, y: -2.5, z: 2}
+  - {x: 7, y: 0.5, z: -4}
+  - {x: 7, y: 0.5, z: -1}
+  - {x: 7, y: 0.5, z: 2}
+  - {x: 10, y: -2.5, z: -4}
+  - {x: 10, y: -2.5, z: -1}
+  - {x: 10, y: -2.5, z: 2}
+  - {x: 10, y: 0.5, z: -4}
+  - {x: 10, y: 0.5, z: -1}
+  - {x: 10, y: 0.5, z: 2}
+  - {x: 13, y: -2.5, z: -4}
+  - {x: 13, y: -2.5, z: -1}
+  - {x: 13, y: -2.5, z: 2}
+  - {x: 13, y: 0.5, z: -4}
+  - {x: 13, y: 0.5, z: -1}
+  - {x: 13, y: 0.5, z: 2}
+  - {x: 16, y: -2.5, z: -4}
+  - {x: 16, y: -2.5, z: -1}
+  - {x: 16, y: -2.5, z: 2}
+  - {x: 16, y: 0.5, z: -4}
+  - {x: 16, y: 0.5, z: -1}
+  - {x: 16, y: 0.5, z: 2}
+  - {x: 19, y: -2.5, z: -4}
+  - {x: 19, y: -2.5, z: -1}
+  - {x: 19, y: -2.5, z: 2}
+  - {x: 19, y: 0.5, z: -4}
+  - {x: 19, y: 0.5, z: -1}
+  - {x: 19, y: 0.5, z: 2}
+  - {x: 22, y: -2.5, z: -4}
+  - {x: 22, y: -2.5, z: -1}
+  - {x: 22, y: -2.5, z: 2}
+  - {x: 22, y: 0.5, z: -4}
+  - {x: 22, y: 0.5, z: -1}
+  - {x: 22, y: 0.5, z: 2}
+  - {x: 25, y: -2.5, z: -4}
+  - {x: 25, y: -2.5, z: -1}
+  - {x: 25, y: -2.5, z: 2}
+  - {x: 25, y: 0.5, z: -4}
+  - {x: 25, y: 0.5, z: -1}
+  - {x: 25, y: 0.5, z: 2}
+  - {x: 28, y: -2.5, z: -4}
+  - {x: 28, y: -2.5, z: -1}
+  - {x: 28, y: -2.5, z: 2}
+  - {x: 28, y: 0.5, z: -4}
+  - {x: 28, y: 0.5, z: -1}
+  - {x: 28, y: 0.5, z: 2}
+  - {x: 31, y: -2.5, z: -4}
+  - {x: 31, y: -2.5, z: -1}
+  - {x: 31, y: -2.5, z: 2}
+  - {x: 31, y: 0.5, z: -4}
+  - {x: 31, y: 0.5, z: -1}
+  - {x: 31, y: 0.5, z: 2}
+  - {x: 34, y: -2.5, z: -4}
+  - {x: 34, y: -2.5, z: -1}
+  - {x: 34, y: -2.5, z: 2}
+  - {x: 34, y: 0.5, z: -4}
+  - {x: 34, y: 0.5, z: -1}
+  - {x: 34, y: 0.5, z: 2}
+  - {x: 37, y: -2.5, z: -4}
+  - {x: 37, y: -2.5, z: -1}
+  - {x: 37, y: -2.5, z: 2}
+  - {x: 37, y: 0.5, z: -4}
+  - {x: 37, y: 0.5, z: -1}
+  - {x: 37, y: 0.5, z: 2}
+  - {x: 40, y: -2.5, z: -4}
+  - {x: 40, y: -2.5, z: -1}
+  - {x: 40, y: -2.5, z: 2}
+  - {x: 40, y: 0.5, z: -4}
+  - {x: 40, y: 0.5, z: -1}
+  - {x: 40, y: 0.5, z: 2}
+  - {x: 43, y: -2.5, z: -4}
+  - {x: 43, y: -2.5, z: -1}
+  - {x: 43, y: -2.5, z: 2}
+  - {x: 43, y: 0.5, z: -4}
+  - {x: 43, y: 0.5, z: -1}
+  - {x: 43, y: 0.5, z: 2}
+  - {x: 46, y: -2.5, z: -4}
+  - {x: 46, y: -2.5, z: -1}
+  - {x: 46, y: -2.5, z: 2}
+  - {x: 46, y: 0.5, z: -4}
+  - {x: 46, y: 0.5, z: -1}
+  - {x: 46, y: 0.5, z: 2}
+  - {x: 49, y: -2.5, z: -4}
+  - {x: 49, y: -2.5, z: -1}
+  - {x: 49, y: -2.5, z: 2}
+  - {x: 49, y: 0.5, z: -4}
+  - {x: 49, y: 0.5, z: -1}
+  - {x: 49, y: 0.5, z: 2}
+  - {x: 52, y: -2.5, z: -4}
+  - {x: 52, y: -2.5, z: -1}
+  - {x: 52, y: -2.5, z: 2}
+  - {x: 52, y: 0.5, z: -4}
+  - {x: 52, y: 0.5, z: -1}
+  - {x: 52, y: 0.5, z: 2}
+  m_Dering: 1
+--- !u!1 &3211982189450950233
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 200527749765142501}
+  - component: {fileID: 4215232529500930702}
+  m_Layer: 6
+  m_Name: LightProbes (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &200527749765142501
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211982189450950233}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 122.81, y: 11.91, z: -191.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &4215232529500930702
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3211982189450950233}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -4, y: -2.5, z: -17}
+  - {x: -4, y: -2.5, z: -14}
+  - {x: -4, y: -2.5, z: -11}
+  - {x: -4, y: -2.5, z: -8}
+  - {x: -4, y: -2.5, z: -5}
+  - {x: -4, y: -2.5, z: -2}
+  - {x: -4, y: -2.5, z: 1}
+  - {x: -4, y: -2.5, z: 4}
+  - {x: -4, y: -2.5, z: 7}
+  - {x: -4, y: -2.5, z: 10}
+  - {x: -4, y: -2.5, z: 13}
+  - {x: -4, y: -2.5, z: 16}
+  - {x: -4, y: 0.5, z: -17}
+  - {x: -4, y: 0.5, z: -14}
+  - {x: -4, y: 0.5, z: -11}
+  - {x: -4, y: 0.5, z: -8}
+  - {x: -4, y: 0.5, z: -5}
+  - {x: -4, y: 0.5, z: -2}
+  - {x: -4, y: 0.5, z: 1}
+  - {x: -4, y: 0.5, z: 4}
+  - {x: -4, y: 0.5, z: 7}
+  - {x: -4, y: 0.5, z: 10}
+  - {x: -4, y: 0.5, z: 13}
+  - {x: -4, y: 0.5, z: 16}
+  - {x: -1, y: -2.5, z: -17}
+  - {x: -1, y: -2.5, z: -14}
+  - {x: -1, y: -2.5, z: -11}
+  - {x: -1, y: -2.5, z: -8}
+  - {x: -1, y: -2.5, z: -5}
+  - {x: -1, y: -2.5, z: -2}
+  - {x: -1, y: -2.5, z: 1}
+  - {x: -1, y: -2.5, z: 4}
+  - {x: -1, y: -2.5, z: 7}
+  - {x: -1, y: -2.5, z: 10}
+  - {x: -1, y: -2.5, z: 13}
+  - {x: -1, y: -2.5, z: 16}
+  - {x: -1, y: 0.5, z: -17}
+  - {x: -1, y: 0.5, z: -14}
+  - {x: -1, y: 0.5, z: -11}
+  - {x: -1, y: 0.5, z: -8}
+  - {x: -1, y: 0.5, z: -5}
+  - {x: -1, y: 0.5, z: -2}
+  - {x: -1, y: 0.5, z: 1}
+  - {x: -1, y: 0.5, z: 4}
+  - {x: -1, y: 0.5, z: 7}
+  - {x: -1, y: 0.5, z: 10}
+  - {x: -1, y: 0.5, z: 13}
+  - {x: -1, y: 0.5, z: 16}
+  - {x: 2, y: -2.5, z: -17}
+  - {x: 2, y: -2.5, z: -14}
+  - {x: 2, y: -2.5, z: -11}
+  - {x: 2, y: -2.5, z: -8}
+  - {x: 2, y: -2.5, z: -5}
+  - {x: 2, y: -2.5, z: -2}
+  - {x: 2, y: -2.5, z: 1}
+  - {x: 2, y: -2.5, z: 4}
+  - {x: 2, y: -2.5, z: 7}
+  - {x: 2, y: -2.5, z: 10}
+  - {x: 2, y: -2.5, z: 13}
+  - {x: 2, y: -2.5, z: 16}
+  - {x: 2, y: 0.5, z: -17}
+  - {x: 2, y: 0.5, z: -14}
+  - {x: 2, y: 0.5, z: -11}
+  - {x: 2, y: 0.5, z: -8}
+  - {x: 2, y: 0.5, z: -5}
+  - {x: 2, y: 0.5, z: -2}
+  - {x: 2, y: 0.5, z: 1}
+  - {x: 2, y: 0.5, z: 4}
+  - {x: 2, y: 0.5, z: 7}
+  - {x: 2, y: 0.5, z: 10}
+  - {x: 2, y: 0.5, z: 13}
+  - {x: 2, y: 0.5, z: 16}
+  m_Dering: 1
+--- !u!1 &3424356742768940819
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1117449043554716658}
+  - component: {fileID: 1061476315130301854}
+  m_Layer: 6
+  m_Name: LightProbes (7)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &1117449043554716658
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3424356742768940819}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 127.6, y: 11.91, z: -285.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &1061476315130301854
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3424356742768940819}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -4, y: -2.5, z: -17}
+  - {x: -4, y: -2.5, z: -14}
+  - {x: -4, y: -2.5, z: -11}
+  - {x: -4, y: -2.5, z: -8}
+  - {x: -4, y: -2.5, z: -5}
+  - {x: -4, y: -2.5, z: -2}
+  - {x: -4, y: -2.5, z: 1}
+  - {x: -4, y: -2.5, z: 4}
+  - {x: -4, y: -2.5, z: 7}
+  - {x: -4, y: -2.5, z: 10}
+  - {x: -4, y: -2.5, z: 13}
+  - {x: -4, y: -2.5, z: 16}
+  - {x: -4, y: 0.5, z: -17}
+  - {x: -4, y: 0.5, z: -14}
+  - {x: -4, y: 0.5, z: -11}
+  - {x: -4, y: 0.5, z: -8}
+  - {x: -4, y: 0.5, z: -5}
+  - {x: -4, y: 0.5, z: -2}
+  - {x: -4, y: 0.5, z: 1}
+  - {x: -4, y: 0.5, z: 4}
+  - {x: -4, y: 0.5, z: 7}
+  - {x: -4, y: 0.5, z: 10}
+  - {x: -4, y: 0.5, z: 13}
+  - {x: -4, y: 0.5, z: 16}
+  - {x: -1, y: -2.5, z: -17}
+  - {x: -1, y: -2.5, z: -14}
+  - {x: -1, y: -2.5, z: -11}
+  - {x: -1, y: -2.5, z: -8}
+  - {x: -1, y: -2.5, z: -5}
+  - {x: -1, y: -2.5, z: -2}
+  - {x: -1, y: -2.5, z: 1}
+  - {x: -1, y: -2.5, z: 4}
+  - {x: -1, y: -2.5, z: 7}
+  - {x: -1, y: -2.5, z: 10}
+  - {x: -1, y: -2.5, z: 13}
+  - {x: -1, y: -2.5, z: 16}
+  - {x: -1, y: 0.5, z: -17}
+  - {x: -1, y: 0.5, z: -14}
+  - {x: -1, y: 0.5, z: -11}
+  - {x: -1, y: 0.5, z: -8}
+  - {x: -1, y: 0.5, z: -5}
+  - {x: -1, y: 0.5, z: -2}
+  - {x: -1, y: 0.5, z: 1}
+  - {x: -1, y: 0.5, z: 4}
+  - {x: -1, y: 0.5, z: 7}
+  - {x: -1, y: 0.5, z: 10}
+  - {x: -1, y: 0.5, z: 13}
+  - {x: -1, y: 0.5, z: 16}
+  - {x: 2, y: -2.5, z: -17}
+  - {x: 2, y: -2.5, z: -14}
+  - {x: 2, y: -2.5, z: -11}
+  - {x: 2, y: -2.5, z: -8}
+  - {x: 2, y: -2.5, z: -5}
+  - {x: 2, y: -2.5, z: -2}
+  - {x: 2, y: -2.5, z: 1}
+  - {x: 2, y: -2.5, z: 4}
+  - {x: 2, y: -2.5, z: 7}
+  - {x: 2, y: -2.5, z: 10}
+  - {x: 2, y: -2.5, z: 13}
+  - {x: 2, y: -2.5, z: 16}
+  - {x: 2, y: 0.5, z: -17}
+  - {x: 2, y: 0.5, z: -14}
+  - {x: 2, y: 0.5, z: -11}
+  - {x: 2, y: 0.5, z: -8}
+  - {x: 2, y: 0.5, z: -5}
+  - {x: 2, y: 0.5, z: -2}
+  - {x: 2, y: 0.5, z: 1}
+  - {x: 2, y: 0.5, z: 4}
+  - {x: 2, y: 0.5, z: 7}
+  - {x: 2, y: 0.5, z: 10}
+  - {x: 2, y: 0.5, z: 13}
+  - {x: 2, y: 0.5, z: 16}
+  m_Dering: 1
 --- !u!1 &3575207813662012135
 GameObject:
   m_ObjectHideFlags: 0
@@ -426,7 +1107,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &354294825590919829
 Transform:
@@ -438,7 +1119,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 231.2, y: 0, z: -262.7}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 296872952362729932}
@@ -453,6 +1134,15 @@ Transform:
   - {fileID: 1324037197470865203}
   - {fileID: 6753976323196176177}
   - {fileID: 8637993043771865154}
+  - {fileID: 6322656766498619419}
+  - {fileID: 3424763118424023885}
+  - {fileID: 3208398326325753222}
+  - {fileID: 200527749765142501}
+  - {fileID: 1542079340660352941}
+  - {fileID: 5325259513712543834}
+  - {fileID: 6971263759755842281}
+  - {fileID: 1117449043554716658}
+  - {fileID: 1989780523951610312}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5882049227918244971
@@ -471,6 +1161,2106 @@ MonoBehaviour:
   - {fileID: 7259104337620099483}
   - {fileID: 1324037197470865203}
   end_phase_camera: {fileID: 6753976323196176177}
+--- !u!1 &4561443505280535424
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1542079340660352941}
+  - component: {fileID: 2313787491309811902}
+  m_Layer: 6
+  m_Name: LightProbes (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &1542079340660352941
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4561443505280535424}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 173.9, y: 11.91, z: -191.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &2313787491309811902
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4561443505280535424}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -4, y: -2.5, z: -17}
+  - {x: -4, y: -2.5, z: -14}
+  - {x: -4, y: -2.5, z: -11}
+  - {x: -4, y: -2.5, z: -8}
+  - {x: -4, y: -2.5, z: -5}
+  - {x: -4, y: -2.5, z: -2}
+  - {x: -4, y: -2.5, z: 1}
+  - {x: -4, y: -2.5, z: 4}
+  - {x: -4, y: -2.5, z: 7}
+  - {x: -4, y: -2.5, z: 10}
+  - {x: -4, y: -2.5, z: 13}
+  - {x: -4, y: -2.5, z: 16}
+  - {x: -4, y: 0.5, z: -17}
+  - {x: -4, y: 0.5, z: -14}
+  - {x: -4, y: 0.5, z: -11}
+  - {x: -4, y: 0.5, z: -8}
+  - {x: -4, y: 0.5, z: -5}
+  - {x: -4, y: 0.5, z: -2}
+  - {x: -4, y: 0.5, z: 1}
+  - {x: -4, y: 0.5, z: 4}
+  - {x: -4, y: 0.5, z: 7}
+  - {x: -4, y: 0.5, z: 10}
+  - {x: -4, y: 0.5, z: 13}
+  - {x: -4, y: 0.5, z: 16}
+  - {x: -1, y: -2.5, z: -17}
+  - {x: -1, y: -2.5, z: -14}
+  - {x: -1, y: -2.5, z: -11}
+  - {x: -1, y: -2.5, z: -8}
+  - {x: -1, y: -2.5, z: -5}
+  - {x: -1, y: -2.5, z: -2}
+  - {x: -1, y: -2.5, z: 1}
+  - {x: -1, y: -2.5, z: 4}
+  - {x: -1, y: -2.5, z: 7}
+  - {x: -1, y: -2.5, z: 10}
+  - {x: -1, y: -2.5, z: 13}
+  - {x: -1, y: -2.5, z: 16}
+  - {x: -1, y: 0.5, z: -17}
+  - {x: -1, y: 0.5, z: -14}
+  - {x: -1, y: 0.5, z: -11}
+  - {x: -1, y: 0.5, z: -8}
+  - {x: -1, y: 0.5, z: -5}
+  - {x: -1, y: 0.5, z: -2}
+  - {x: -1, y: 0.5, z: 1}
+  - {x: -1, y: 0.5, z: 4}
+  - {x: -1, y: 0.5, z: 7}
+  - {x: -1, y: 0.5, z: 10}
+  - {x: -1, y: 0.5, z: 13}
+  - {x: -1, y: 0.5, z: 16}
+  - {x: 2, y: -2.5, z: -17}
+  - {x: 2, y: -2.5, z: -14}
+  - {x: 2, y: -2.5, z: -11}
+  - {x: 2, y: -2.5, z: -8}
+  - {x: 2, y: -2.5, z: -5}
+  - {x: 2, y: -2.5, z: -2}
+  - {x: 2, y: -2.5, z: 1}
+  - {x: 2, y: -2.5, z: 4}
+  - {x: 2, y: -2.5, z: 7}
+  - {x: 2, y: -2.5, z: 10}
+  - {x: 2, y: -2.5, z: 13}
+  - {x: 2, y: -2.5, z: 16}
+  - {x: 2, y: 0.5, z: -17}
+  - {x: 2, y: 0.5, z: -14}
+  - {x: 2, y: 0.5, z: -11}
+  - {x: 2, y: 0.5, z: -8}
+  - {x: 2, y: 0.5, z: -5}
+  - {x: 2, y: 0.5, z: -2}
+  - {x: 2, y: 0.5, z: 1}
+  - {x: 2, y: 0.5, z: 4}
+  - {x: 2, y: 0.5, z: 7}
+  - {x: 2, y: 0.5, z: 10}
+  - {x: 2, y: 0.5, z: 13}
+  - {x: 2, y: 0.5, z: 16}
+  m_Dering: 1
+--- !u!1 &4648837500711817377
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5325259513712543834}
+  - component: {fileID: 7795449892030755107}
+  m_Layer: 6
+  m_Name: LightProbes (5)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &5325259513712543834
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4648837500711817377}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 173.9, y: 11.91, z: -191.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &7795449892030755107
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4648837500711817377}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -4, y: -2.5, z: -17}
+  - {x: -4, y: -2.5, z: -14}
+  - {x: -4, y: -2.5, z: -11}
+  - {x: -4, y: -2.5, z: -8}
+  - {x: -4, y: -2.5, z: -5}
+  - {x: -4, y: -2.5, z: -2}
+  - {x: -4, y: -2.5, z: 1}
+  - {x: -4, y: -2.5, z: 4}
+  - {x: -4, y: -2.5, z: 7}
+  - {x: -4, y: -2.5, z: 10}
+  - {x: -4, y: -2.5, z: 13}
+  - {x: -4, y: -2.5, z: 16}
+  - {x: -4, y: 0.5, z: -17}
+  - {x: -4, y: 0.5, z: -14}
+  - {x: -4, y: 0.5, z: -11}
+  - {x: -4, y: 0.5, z: -8}
+  - {x: -4, y: 0.5, z: -5}
+  - {x: -4, y: 0.5, z: -2}
+  - {x: -4, y: 0.5, z: 1}
+  - {x: -4, y: 0.5, z: 4}
+  - {x: -4, y: 0.5, z: 7}
+  - {x: -4, y: 0.5, z: 10}
+  - {x: -4, y: 0.5, z: 13}
+  - {x: -4, y: 0.5, z: 16}
+  - {x: -1, y: -2.5, z: -17}
+  - {x: -1, y: -2.5, z: -14}
+  - {x: -1, y: -2.5, z: -11}
+  - {x: -1, y: -2.5, z: -8}
+  - {x: -1, y: -2.5, z: -5}
+  - {x: -1, y: -2.5, z: -2}
+  - {x: -1, y: -2.5, z: 1}
+  - {x: -1, y: -2.5, z: 4}
+  - {x: -1, y: -2.5, z: 7}
+  - {x: -1, y: -2.5, z: 10}
+  - {x: -1, y: -2.5, z: 13}
+  - {x: -1, y: -2.5, z: 16}
+  - {x: -1, y: 0.5, z: -17}
+  - {x: -1, y: 0.5, z: -14}
+  - {x: -1, y: 0.5, z: -11}
+  - {x: -1, y: 0.5, z: -8}
+  - {x: -1, y: 0.5, z: -5}
+  - {x: -1, y: 0.5, z: -2}
+  - {x: -1, y: 0.5, z: 1}
+  - {x: -1, y: 0.5, z: 4}
+  - {x: -1, y: 0.5, z: 7}
+  - {x: -1, y: 0.5, z: 10}
+  - {x: -1, y: 0.5, z: 13}
+  - {x: -1, y: 0.5, z: 16}
+  - {x: 2, y: -2.5, z: -17}
+  - {x: 2, y: -2.5, z: -14}
+  - {x: 2, y: -2.5, z: -11}
+  - {x: 2, y: -2.5, z: -8}
+  - {x: 2, y: -2.5, z: -5}
+  - {x: 2, y: -2.5, z: -2}
+  - {x: 2, y: -2.5, z: 1}
+  - {x: 2, y: -2.5, z: 4}
+  - {x: 2, y: -2.5, z: 7}
+  - {x: 2, y: -2.5, z: 10}
+  - {x: 2, y: -2.5, z: 13}
+  - {x: 2, y: -2.5, z: 16}
+  - {x: 2, y: 0.5, z: -17}
+  - {x: 2, y: 0.5, z: -14}
+  - {x: 2, y: 0.5, z: -11}
+  - {x: 2, y: 0.5, z: -8}
+  - {x: 2, y: 0.5, z: -5}
+  - {x: 2, y: 0.5, z: -2}
+  - {x: 2, y: 0.5, z: 1}
+  - {x: 2, y: 0.5, z: 4}
+  - {x: 2, y: 0.5, z: 7}
+  - {x: 2, y: 0.5, z: 10}
+  - {x: 2, y: 0.5, z: 13}
+  - {x: 2, y: 0.5, z: 16}
+  m_Dering: 1
+--- !u!1 &5489316169026697915
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3208398326325753222}
+  - component: {fileID: 5308368584167610294}
+  m_Layer: 6
+  m_Name: LightProbes (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &3208398326325753222
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5489316169026697915}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 96.37, y: 11.91, z: -238.01}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &5308368584167610294
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5489316169026697915}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -52, y: -0.5, z: -2}
+  - {x: -52, y: -0.5, z: 1}
+  - {x: -52, y: -0.5, z: 4}
+  - {x: -52, y: 2.5, z: -2}
+  - {x: -52, y: 2.5, z: 1}
+  - {x: -52, y: 2.5, z: 4}
+  - {x: -49, y: -0.5, z: -2}
+  - {x: -49, y: -0.5, z: 1}
+  - {x: -49, y: -0.5, z: 4}
+  - {x: -49, y: 2.5, z: -2}
+  - {x: -49, y: 2.5, z: 1}
+  - {x: -49, y: 2.5, z: 4}
+  - {x: -46, y: -0.5, z: -2}
+  - {x: -46, y: -0.5, z: 1}
+  - {x: -46, y: -0.5, z: 4}
+  - {x: -46, y: 2.5, z: -2}
+  - {x: -46, y: 2.5, z: 1}
+  - {x: -46, y: 2.5, z: 4}
+  - {x: -43, y: -0.5, z: -2}
+  - {x: -43, y: -0.5, z: 1}
+  - {x: -43, y: -0.5, z: 4}
+  - {x: -43, y: 2.5, z: -2}
+  - {x: -43, y: 2.5, z: 1}
+  - {x: -43, y: 2.5, z: 4}
+  - {x: -40, y: -0.5, z: -2}
+  - {x: -40, y: -0.5, z: 1}
+  - {x: -40, y: -0.5, z: 4}
+  - {x: -40, y: 2.5, z: -2}
+  - {x: -40, y: 2.5, z: 1}
+  - {x: -40, y: 2.5, z: 4}
+  - {x: -37, y: -0.5, z: -2}
+  - {x: -37, y: -0.5, z: 1}
+  - {x: -37, y: -0.5, z: 4}
+  - {x: -37, y: 2.5, z: -2}
+  - {x: -37, y: 2.5, z: 1}
+  - {x: -37, y: 2.5, z: 4}
+  - {x: -34, y: -0.5, z: -2}
+  - {x: -34, y: -0.5, z: 1}
+  - {x: -34, y: -0.5, z: 4}
+  - {x: -34, y: 2.5, z: -2}
+  - {x: -34, y: 2.5, z: 1}
+  - {x: -34, y: 2.5, z: 4}
+  - {x: -31, y: -0.5, z: -2}
+  - {x: -31, y: -0.5, z: 1}
+  - {x: -31, y: -0.5, z: 4}
+  - {x: -31, y: 2.5, z: -2}
+  - {x: -31, y: 2.5, z: 1}
+  - {x: -31, y: 2.5, z: 4}
+  - {x: -28, y: -0.5, z: -2}
+  - {x: -28, y: -0.5, z: 1}
+  - {x: -28, y: -0.5, z: 4}
+  - {x: -28, y: 2.5, z: -2}
+  - {x: -28, y: 2.5, z: 1}
+  - {x: -28, y: 2.5, z: 4}
+  - {x: -25, y: -0.5, z: -2}
+  - {x: -25, y: -0.5, z: 1}
+  - {x: -25, y: -0.5, z: 4}
+  - {x: -25, y: 2.5, z: -2}
+  - {x: -25, y: 2.5, z: 1}
+  - {x: -25, y: 2.5, z: 4}
+  - {x: -22, y: -0.5, z: -2}
+  - {x: -22, y: -0.5, z: 1}
+  - {x: -22, y: -0.5, z: 4}
+  - {x: -22, y: 2.5, z: -2}
+  - {x: -22, y: 2.5, z: 1}
+  - {x: -22, y: 2.5, z: 4}
+  - {x: -19, y: -0.5, z: -2}
+  - {x: -19, y: -0.5, z: 1}
+  - {x: -19, y: -0.5, z: 4}
+  - {x: -19, y: 2.5, z: -2}
+  - {x: -19, y: 2.5, z: 1}
+  - {x: -19, y: 2.5, z: 4}
+  - {x: -16, y: -0.5, z: -2}
+  - {x: -16, y: -0.5, z: 1}
+  - {x: -16, y: -0.5, z: 4}
+  - {x: -16, y: 2.5, z: -2}
+  - {x: -16, y: 2.5, z: 1}
+  - {x: -16, y: 2.5, z: 4}
+  - {x: -13, y: -0.5, z: -2}
+  - {x: -13, y: -0.5, z: 1}
+  - {x: -13, y: -0.5, z: 4}
+  - {x: -13, y: 2.5, z: -2}
+  - {x: -13, y: 2.5, z: 1}
+  - {x: -13, y: 2.5, z: 4}
+  - {x: -10, y: -0.5, z: -2}
+  - {x: -10, y: -0.5, z: 1}
+  - {x: -10, y: -0.5, z: 4}
+  - {x: -10, y: 2.5, z: -2}
+  - {x: -10, y: 2.5, z: 1}
+  - {x: -10, y: 2.5, z: 4}
+  - {x: -7, y: -0.5, z: -2}
+  - {x: -7, y: -0.5, z: 1}
+  - {x: -7, y: -0.5, z: 4}
+  - {x: -7, y: 2.5, z: -2}
+  - {x: -7, y: 2.5, z: 1}
+  - {x: -7, y: 2.5, z: 4}
+  - {x: -4, y: -0.5, z: -2}
+  - {x: -4, y: -0.5, z: 1}
+  - {x: -4, y: -0.5, z: 4}
+  - {x: -4, y: 2.5, z: -2}
+  - {x: -4, y: 2.5, z: 1}
+  - {x: -4, y: 2.5, z: 4}
+  - {x: -1, y: -0.5, z: -2}
+  - {x: -1, y: -0.5, z: 1}
+  - {x: -1, y: -0.5, z: 4}
+  - {x: -1, y: 2.5, z: -2}
+  - {x: -1, y: 2.5, z: 1}
+  - {x: -1, y: 2.5, z: 4}
+  - {x: 2, y: -0.5, z: -2}
+  - {x: 2, y: -0.5, z: 1}
+  - {x: 2, y: -0.5, z: 4}
+  - {x: 2, y: 2.5, z: -2}
+  - {x: 2, y: 2.5, z: 1}
+  - {x: 2, y: 2.5, z: 4}
+  - {x: 5, y: -0.5, z: -2}
+  - {x: 5, y: -0.5, z: 1}
+  - {x: 5, y: -0.5, z: 4}
+  - {x: 5, y: 2.5, z: -2}
+  - {x: 5, y: 2.5, z: 1}
+  - {x: 5, y: 2.5, z: 4}
+  - {x: 8, y: -0.5, z: -2}
+  - {x: 8, y: -0.5, z: 1}
+  - {x: 8, y: -0.5, z: 4}
+  - {x: 8, y: 2.5, z: -2}
+  - {x: 8, y: 2.5, z: 1}
+  - {x: 8, y: 2.5, z: 4}
+  - {x: 11, y: -0.5, z: -2}
+  - {x: 11, y: -0.5, z: 1}
+  - {x: 11, y: -0.5, z: 4}
+  - {x: 11, y: 2.5, z: -2}
+  - {x: 11, y: 2.5, z: 1}
+  - {x: 11, y: 2.5, z: 4}
+  - {x: 14, y: -0.5, z: -2}
+  - {x: 14, y: -0.5, z: 1}
+  - {x: 14, y: -0.5, z: 4}
+  - {x: 14, y: 2.5, z: -2}
+  - {x: 14, y: 2.5, z: 1}
+  - {x: 14, y: 2.5, z: 4}
+  - {x: 17, y: -0.5, z: -2}
+  - {x: 17, y: -0.5, z: 1}
+  - {x: 17, y: -0.5, z: 4}
+  - {x: 17, y: 2.5, z: -2}
+  - {x: 17, y: 2.5, z: 1}
+  - {x: 17, y: 2.5, z: 4}
+  - {x: 20, y: -0.5, z: -2}
+  - {x: 20, y: -0.5, z: 1}
+  - {x: 20, y: -0.5, z: 4}
+  - {x: 20, y: 2.5, z: -2}
+  - {x: 20, y: 2.5, z: 1}
+  - {x: 20, y: 2.5, z: 4}
+  - {x: 23, y: -0.5, z: -2}
+  - {x: 23, y: -0.5, z: 1}
+  - {x: 23, y: -0.5, z: 4}
+  - {x: 23, y: 2.5, z: -2}
+  - {x: 23, y: 2.5, z: 1}
+  - {x: 23, y: 2.5, z: 4}
+  - {x: 26, y: -0.5, z: -2}
+  - {x: 26, y: -0.5, z: 1}
+  - {x: 26, y: -0.5, z: 4}
+  - {x: 26, y: 2.5, z: -2}
+  - {x: 26, y: 2.5, z: 1}
+  - {x: 26, y: 2.5, z: 4}
+  - {x: 29, y: -0.5, z: -2}
+  - {x: 29, y: -0.5, z: 1}
+  - {x: 29, y: -0.5, z: 4}
+  - {x: 29, y: 2.5, z: -2}
+  - {x: 29, y: 2.5, z: 1}
+  - {x: 29, y: 2.5, z: 4}
+  - {x: 32, y: -0.5, z: -2}
+  - {x: 32, y: -0.5, z: 1}
+  - {x: 32, y: -0.5, z: 4}
+  - {x: 32, y: 2.5, z: -2}
+  - {x: 32, y: 2.5, z: 1}
+  - {x: 32, y: 2.5, z: 4}
+  - {x: 35, y: -0.5, z: -2}
+  - {x: 35, y: -0.5, z: 1}
+  - {x: 35, y: -0.5, z: 4}
+  - {x: 35, y: 2.5, z: -2}
+  - {x: 35, y: 2.5, z: 1}
+  - {x: 35, y: 2.5, z: 4}
+  - {x: 38, y: -0.5, z: -2}
+  - {x: 38, y: -0.5, z: 1}
+  - {x: 38, y: -0.5, z: 4}
+  - {x: 38, y: 2.5, z: -2}
+  - {x: 38, y: 2.5, z: 1}
+  - {x: 38, y: 2.5, z: 4}
+  - {x: 41, y: -0.5, z: -2}
+  - {x: 41, y: -0.5, z: 1}
+  - {x: 41, y: -0.5, z: 4}
+  - {x: 41, y: 2.5, z: -2}
+  - {x: 41, y: 2.5, z: 1}
+  - {x: 41, y: 2.5, z: 4}
+  - {x: 44, y: -0.5, z: -2}
+  - {x: 44, y: -0.5, z: 1}
+  - {x: 44, y: -0.5, z: 4}
+  - {x: 44, y: 2.5, z: -2}
+  - {x: 44, y: 2.5, z: 1}
+  - {x: 44, y: 2.5, z: 4}
+  - {x: 47, y: -0.5, z: -2}
+  - {x: 47, y: -0.5, z: 1}
+  - {x: 47, y: -0.5, z: 4}
+  - {x: 47, y: 2.5, z: -2}
+  - {x: 47, y: 2.5, z: 1}
+  - {x: 47, y: 2.5, z: 4}
+  - {x: 50, y: -0.5, z: -2}
+  - {x: 50, y: -0.5, z: 1}
+  - {x: 50, y: -0.5, z: 4}
+  - {x: 50, y: 2.5, z: -2}
+  - {x: 50, y: 2.5, z: 1}
+  - {x: 50, y: 2.5, z: 4}
+  - {x: 53, y: -0.5, z: -2}
+  - {x: 53, y: -0.5, z: 1}
+  - {x: 53, y: -0.5, z: 4}
+  - {x: 53, y: 2.5, z: -2}
+  - {x: 53, y: 2.5, z: 1}
+  - {x: 53, y: 2.5, z: 4}
+  m_Dering: 1
+--- !u!1 &6266558000150123921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3424763118424023885}
+  - component: {fileID: 6148662641169768254}
+  m_Layer: 6
+  m_Name: LightProbes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!4 &3424763118424023885
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6266558000150123921}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.70710677, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: 148.3, y: 2.52, z: -240.28}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 354294825590919829}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!220 &6148662641169768254
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6266558000150123921}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -50, y: -0.5, z: -2}
+  - {x: -50, y: -0.5, z: 1}
+  - {x: -50, y: -0.5, z: 4}
+  - {x: -50, y: 2.5, z: -2}
+  - {x: -50, y: 2.5, z: 1}
+  - {x: -50, y: 2.5, z: 4}
+  - {x: -47, y: -0.5, z: -2}
+  - {x: -47, y: -0.5, z: 1}
+  - {x: -47, y: -0.5, z: 4}
+  - {x: -47, y: 2.5, z: -2}
+  - {x: -47, y: 2.5, z: 1}
+  - {x: -47, y: 2.5, z: 4}
+  - {x: -44, y: -0.5, z: -2}
+  - {x: -44, y: -0.5, z: 1}
+  - {x: -44, y: -0.5, z: 4}
+  - {x: -44, y: -0.5, z: 7}
+  - {x: -44, y: -0.5, z: 10}
+  - {x: -44, y: -0.5, z: 13}
+  - {x: -44, y: -0.5, z: 16}
+  - {x: -44, y: -0.5, z: 19}
+  - {x: -44, y: -0.5, z: 22}
+  - {x: -44, y: -0.5, z: 25}
+  - {x: -44, y: -0.5, z: 28}
+  - {x: -44, y: -0.5, z: 31}
+  - {x: -44, y: -0.5, z: 34}
+  - {x: -44, y: -0.5, z: 37}
+  - {x: -44, y: 2.5, z: -2}
+  - {x: -44, y: 2.5, z: 1}
+  - {x: -44, y: 2.5, z: 4}
+  - {x: -44, y: 2.5, z: 7}
+  - {x: -44, y: 2.5, z: 10}
+  - {x: -44, y: 2.5, z: 13}
+  - {x: -44, y: 2.5, z: 16}
+  - {x: -44, y: 2.5, z: 19}
+  - {x: -44, y: 2.5, z: 22}
+  - {x: -44, y: 2.5, z: 25}
+  - {x: -44, y: 2.5, z: 28}
+  - {x: -44, y: 2.5, z: 31}
+  - {x: -44, y: 2.5, z: 34}
+  - {x: -44, y: 2.5, z: 37}
+  - {x: -41, y: -0.5, z: -32}
+  - {x: -41, y: -0.5, z: -29}
+  - {x: -41, y: -0.5, z: -26}
+  - {x: -41, y: -0.5, z: -23}
+  - {x: -41, y: -0.5, z: -20}
+  - {x: -41, y: -0.5, z: -17}
+  - {x: -41, y: -0.5, z: -14}
+  - {x: -41, y: -0.5, z: -11}
+  - {x: -41, y: -0.5, z: -8}
+  - {x: -41, y: -0.5, z: -5}
+  - {x: -41, y: -0.5, z: -2}
+  - {x: -41, y: -0.5, z: 1}
+  - {x: -41, y: -0.5, z: 4}
+  - {x: -41, y: -0.5, z: 7}
+  - {x: -41, y: -0.5, z: 10}
+  - {x: -41, y: -0.5, z: 13}
+  - {x: -41, y: -0.5, z: 16}
+  - {x: -41, y: -0.5, z: 19}
+  - {x: -41, y: -0.5, z: 22}
+  - {x: -41, y: -0.5, z: 25}
+  - {x: -41, y: -0.5, z: 28}
+  - {x: -41, y: -0.5, z: 31}
+  - {x: -41, y: -0.5, z: 34}
+  - {x: -41, y: 2.5, z: -32}
+  - {x: -41, y: 2.5, z: -29}
+  - {x: -41, y: 2.5, z: -26}
+  - {x: -41, y: 2.5, z: -23}
+  - {x: -41, y: 2.5, z: -20}
+  - {x: -41, y: 2.5, z: -17}
+  - {x: -41, y: 2.5, z: -14}
+  - {x: -41, y: 2.5, z: -11}
+  - {x: -41, y: 2.5, z: -8}
+  - {x: -41, y: 2.5, z: -5}
+  - {x: -41, y: 2.5, z: -2}
+  - {x: -41, y: 2.5, z: 1}
+  - {x: -41, y: 2.5, z: 4}
+  - {x: -41, y: 2.5, z: 7}
+  - {x: -41, y: 2.5, z: 10}
+  - {x: -41, y: 2.5, z: 13}
+  - {x: -41, y: 2.5, z: 16}
+  - {x: -41, y: 2.5, z: 19}
+  - {x: -41, y: 2.5, z: 22}
+  - {x: -41, y: 2.5, z: 25}
+  - {x: -41, y: 2.5, z: 28}
+  - {x: -41, y: 2.5, z: 31}
+  - {x: -41, y: 2.5, z: 34}
+  - {x: -38, y: -0.5, z: -29}
+  - {x: -38, y: -0.5, z: -26}
+  - {x: -38, y: -0.5, z: -23}
+  - {x: -38, y: -0.5, z: -20}
+  - {x: -38, y: -0.5, z: -17}
+  - {x: -38, y: -0.5, z: -14}
+  - {x: -38, y: -0.5, z: -11}
+  - {x: -38, y: -0.5, z: -8}
+  - {x: -38, y: -0.5, z: -5}
+  - {x: -38, y: -0.5, z: -2}
+  - {x: -38, y: -0.5, z: 1}
+  - {x: -38, y: -0.5, z: 4}
+  - {x: -38, y: -0.5, z: 7}
+  - {x: -38, y: -0.5, z: 10}
+  - {x: -38, y: -0.5, z: 13}
+  - {x: -38, y: -0.5, z: 16}
+  - {x: -38, y: -0.5, z: 19}
+  - {x: -38, y: -0.5, z: 22}
+  - {x: -38, y: -0.5, z: 25}
+  - {x: -38, y: -0.5, z: 28}
+  - {x: -38, y: -0.5, z: 31}
+  - {x: -38, y: 2.5, z: -29}
+  - {x: -38, y: 2.5, z: -26}
+  - {x: -38, y: 2.5, z: -23}
+  - {x: -38, y: 2.5, z: -20}
+  - {x: -38, y: 2.5, z: -17}
+  - {x: -38, y: 2.5, z: -14}
+  - {x: -38, y: 2.5, z: -11}
+  - {x: -38, y: 2.5, z: -8}
+  - {x: -38, y: 2.5, z: -5}
+  - {x: -38, y: 2.5, z: -2}
+  - {x: -38, y: 2.5, z: 1}
+  - {x: -38, y: 2.5, z: 4}
+  - {x: -38, y: 2.5, z: 7}
+  - {x: -38, y: 2.5, z: 10}
+  - {x: -38, y: 2.5, z: 13}
+  - {x: -38, y: 2.5, z: 16}
+  - {x: -38, y: 2.5, z: 19}
+  - {x: -38, y: 2.5, z: 22}
+  - {x: -38, y: 2.5, z: 25}
+  - {x: -38, y: 2.5, z: 28}
+  - {x: -38, y: 2.5, z: 31}
+  - {x: -35, y: -0.5, z: -26}
+  - {x: -35, y: -0.5, z: -23}
+  - {x: -35, y: -0.5, z: -20}
+  - {x: -35, y: -0.5, z: -17}
+  - {x: -35, y: -0.5, z: -14}
+  - {x: -35, y: -0.5, z: -11}
+  - {x: -35, y: -0.5, z: -8}
+  - {x: -35, y: -0.5, z: -5}
+  - {x: -35, y: -0.5, z: -2}
+  - {x: -35, y: -0.5, z: 1}
+  - {x: -35, y: -0.5, z: 4}
+  - {x: -35, y: -0.5, z: 7}
+  - {x: -35, y: -0.5, z: 10}
+  - {x: -35, y: -0.5, z: 13}
+  - {x: -35, y: -0.5, z: 16}
+  - {x: -35, y: -0.5, z: 19}
+  - {x: -35, y: -0.5, z: 22}
+  - {x: -35, y: -0.5, z: 25}
+  - {x: -35, y: -0.5, z: 28}
+  - {x: -35, y: 2.5, z: -29}
+  - {x: -35, y: 2.5, z: -26}
+  - {x: -35, y: 2.5, z: -23}
+  - {x: -35, y: 2.5, z: -20}
+  - {x: -35, y: 2.5, z: -17}
+  - {x: -35, y: 2.5, z: -14}
+  - {x: -35, y: 2.5, z: -11}
+  - {x: -35, y: 2.5, z: -8}
+  - {x: -35, y: 2.5, z: -5}
+  - {x: -35, y: 2.5, z: -2}
+  - {x: -35, y: 2.5, z: 1}
+  - {x: -35, y: 2.5, z: 4}
+  - {x: -35, y: 2.5, z: 7}
+  - {x: -35, y: 2.5, z: 10}
+  - {x: -35, y: 2.5, z: 13}
+  - {x: -35, y: 2.5, z: 16}
+  - {x: -35, y: 2.5, z: 19}
+  - {x: -35, y: 2.5, z: 22}
+  - {x: -35, y: 2.5, z: 25}
+  - {x: -35, y: 2.5, z: 28}
+  - {x: -35, y: 2.5, z: 31}
+  - {x: -32, y: -0.5, z: -23}
+  - {x: -32, y: -0.5, z: -20}
+  - {x: -32, y: -0.5, z: -17}
+  - {x: -32, y: -0.5, z: -14}
+  - {x: -32, y: -0.5, z: -11}
+  - {x: -32, y: -0.5, z: -8}
+  - {x: -32, y: -0.5, z: -5}
+  - {x: -32, y: -0.5, z: -2}
+  - {x: -32, y: -0.5, z: 1}
+  - {x: -32, y: -0.5, z: 4}
+  - {x: -32, y: -0.5, z: 7}
+  - {x: -32, y: -0.5, z: 10}
+  - {x: -32, y: -0.5, z: 13}
+  - {x: -32, y: -0.5, z: 16}
+  - {x: -32, y: -0.5, z: 19}
+  - {x: -32, y: -0.5, z: 22}
+  - {x: -32, y: -0.5, z: 25}
+  - {x: -32, y: -0.5, z: 28}
+  - {x: -32, y: -0.5, z: 49}
+  - {x: -32, y: 2.5, z: -32}
+  - {x: -32, y: 2.5, z: -29}
+  - {x: -32, y: 2.5, z: -26}
+  - {x: -32, y: 2.5, z: -23}
+  - {x: -32, y: 2.5, z: -20}
+  - {x: -32, y: 2.5, z: -17}
+  - {x: -32, y: 2.5, z: -14}
+  - {x: -32, y: 2.5, z: -11}
+  - {x: -32, y: 2.5, z: -8}
+  - {x: -32, y: 2.5, z: -5}
+  - {x: -32, y: 2.5, z: -2}
+  - {x: -32, y: 2.5, z: 1}
+  - {x: -32, y: 2.5, z: 4}
+  - {x: -32, y: 2.5, z: 7}
+  - {x: -32, y: 2.5, z: 10}
+  - {x: -32, y: 2.5, z: 13}
+  - {x: -32, y: 2.5, z: 16}
+  - {x: -32, y: 2.5, z: 19}
+  - {x: -32, y: 2.5, z: 22}
+  - {x: -32, y: 2.5, z: 25}
+  - {x: -32, y: 2.5, z: 28}
+  - {x: -32, y: 2.5, z: 31}
+  - {x: -32, y: 2.5, z: 34}
+  - {x: -32, y: 2.5, z: 49}
+  - {x: -29, y: -0.5, z: -44}
+  - {x: -29, y: -0.5, z: -26}
+  - {x: -29, y: -0.5, z: -23}
+  - {x: -29, y: -0.5, z: -20}
+  - {x: -29, y: -0.5, z: -17}
+  - {x: -29, y: -0.5, z: -14}
+  - {x: -29, y: -0.5, z: -11}
+  - {x: -29, y: -0.5, z: -8}
+  - {x: -29, y: -0.5, z: -5}
+  - {x: -29, y: -0.5, z: -2}
+  - {x: -29, y: -0.5, z: 1}
+  - {x: -29, y: -0.5, z: 4}
+  - {x: -29, y: -0.5, z: 7}
+  - {x: -29, y: -0.5, z: 10}
+  - {x: -29, y: -0.5, z: 13}
+  - {x: -29, y: -0.5, z: 16}
+  - {x: -29, y: -0.5, z: 19}
+  - {x: -29, y: -0.5, z: 22}
+  - {x: -29, y: -0.5, z: 25}
+  - {x: -29, y: -0.5, z: 28}
+  - {x: -29, y: -0.5, z: 31}
+  - {x: -29, y: -0.5, z: 46}
+  - {x: -29, y: -0.5, z: 49}
+  - {x: -29, y: 2.5, z: -44}
+  - {x: -29, y: 2.5, z: -35}
+  - {x: -29, y: 2.5, z: -32}
+  - {x: -29, y: 2.5, z: -29}
+  - {x: -29, y: 2.5, z: -26}
+  - {x: -29, y: 2.5, z: -23}
+  - {x: -29, y: 2.5, z: -20}
+  - {x: -29, y: 2.5, z: -17}
+  - {x: -29, y: 2.5, z: -14}
+  - {x: -29, y: 2.5, z: -11}
+  - {x: -29, y: 2.5, z: -8}
+  - {x: -29, y: 2.5, z: -5}
+  - {x: -29, y: 2.5, z: -2}
+  - {x: -29, y: 2.5, z: 1}
+  - {x: -29, y: 2.5, z: 4}
+  - {x: -29, y: 2.5, z: 7}
+  - {x: -29, y: 2.5, z: 10}
+  - {x: -29, y: 2.5, z: 13}
+  - {x: -29, y: 2.5, z: 16}
+  - {x: -29, y: 2.5, z: 19}
+  - {x: -29, y: 2.5, z: 22}
+  - {x: -29, y: 2.5, z: 25}
+  - {x: -29, y: 2.5, z: 28}
+  - {x: -29, y: 2.5, z: 31}
+  - {x: -29, y: 2.5, z: 34}
+  - {x: -29, y: 2.5, z: 37}
+  - {x: -29, y: 2.5, z: 46}
+  - {x: -29, y: 2.5, z: 49}
+  - {x: -26, y: -0.5, z: -44}
+  - {x: -26, y: -0.5, z: -41}
+  - {x: -26, y: -0.5, z: -29}
+  - {x: -26, y: -0.5, z: -26}
+  - {x: -26, y: -0.5, z: -23}
+  - {x: -26, y: -0.5, z: -20}
+  - {x: -26, y: -0.5, z: -17}
+  - {x: -26, y: -0.5, z: -14}
+  - {x: -26, y: -0.5, z: -11}
+  - {x: -26, y: -0.5, z: -8}
+  - {x: -26, y: -0.5, z: -5}
+  - {x: -26, y: -0.5, z: -2}
+  - {x: -26, y: -0.5, z: 1}
+  - {x: -26, y: -0.5, z: 4}
+  - {x: -26, y: -0.5, z: 7}
+  - {x: -26, y: -0.5, z: 10}
+  - {x: -26, y: -0.5, z: 13}
+  - {x: -26, y: -0.5, z: 16}
+  - {x: -26, y: -0.5, z: 19}
+  - {x: -26, y: -0.5, z: 22}
+  - {x: -26, y: -0.5, z: 25}
+  - {x: -26, y: -0.5, z: 28}
+  - {x: -26, y: -0.5, z: 31}
+  - {x: -26, y: -0.5, z: 34}
+  - {x: -26, y: -0.5, z: 43}
+  - {x: -26, y: -0.5, z: 46}
+  - {x: -26, y: -0.5, z: 49}
+  - {x: -26, y: 2.5, z: -44}
+  - {x: -26, y: 2.5, z: -41}
+  - {x: -26, y: 2.5, z: -38}
+  - {x: -26, y: 2.5, z: -35}
+  - {x: -26, y: 2.5, z: -32}
+  - {x: -26, y: 2.5, z: -29}
+  - {x: -26, y: 2.5, z: -26}
+  - {x: -26, y: 2.5, z: -23}
+  - {x: -26, y: 2.5, z: -20}
+  - {x: -26, y: 2.5, z: -17}
+  - {x: -26, y: 2.5, z: -14}
+  - {x: -26, y: 2.5, z: -11}
+  - {x: -26, y: 2.5, z: -8}
+  - {x: -26, y: 2.5, z: -5}
+  - {x: -26, y: 2.5, z: -2}
+  - {x: -26, y: 2.5, z: 1}
+  - {x: -26, y: 2.5, z: 4}
+  - {x: -26, y: 2.5, z: 7}
+  - {x: -26, y: 2.5, z: 10}
+  - {x: -26, y: 2.5, z: 13}
+  - {x: -26, y: 2.5, z: 16}
+  - {x: -26, y: 2.5, z: 19}
+  - {x: -26, y: 2.5, z: 22}
+  - {x: -26, y: 2.5, z: 25}
+  - {x: -26, y: 2.5, z: 28}
+  - {x: -26, y: 2.5, z: 31}
+  - {x: -26, y: 2.5, z: 34}
+  - {x: -26, y: 2.5, z: 37}
+  - {x: -26, y: 2.5, z: 40}
+  - {x: -26, y: 2.5, z: 43}
+  - {x: -26, y: 2.5, z: 46}
+  - {x: -26, y: 2.5, z: 49}
+  - {x: -23, y: -0.5, z: -44}
+  - {x: -23, y: -0.5, z: -41}
+  - {x: -23, y: -0.5, z: -38}
+  - {x: -23, y: -0.5, z: -32}
+  - {x: -23, y: -0.5, z: -29}
+  - {x: -23, y: -0.5, z: -26}
+  - {x: -23, y: -0.5, z: -23}
+  - {x: -23, y: -0.5, z: -20}
+  - {x: -23, y: -0.5, z: -17}
+  - {x: -23, y: -0.5, z: -14}
+  - {x: -23, y: -0.5, z: -11}
+  - {x: -23, y: -0.5, z: -8}
+  - {x: -23, y: -0.5, z: -5}
+  - {x: -23, y: -0.5, z: -2}
+  - {x: -23, y: -0.5, z: 1}
+  - {x: -23, y: -0.5, z: 4}
+  - {x: -23, y: -0.5, z: 7}
+  - {x: -23, y: -0.5, z: 10}
+  - {x: -23, y: -0.5, z: 13}
+  - {x: -23, y: -0.5, z: 16}
+  - {x: -23, y: -0.5, z: 19}
+  - {x: -23, y: -0.5, z: 22}
+  - {x: -23, y: -0.5, z: 25}
+  - {x: -23, y: -0.5, z: 28}
+  - {x: -23, y: -0.5, z: 31}
+  - {x: -23, y: -0.5, z: 34}
+  - {x: -23, y: -0.5, z: 37}
+  - {x: -23, y: -0.5, z: 40}
+  - {x: -23, y: -0.5, z: 43}
+  - {x: -23, y: -0.5, z: 46}
+  - {x: -23, y: -0.5, z: 49}
+  - {x: -23, y: 2.5, z: -44}
+  - {x: -23, y: 2.5, z: -41}
+  - {x: -23, y: 2.5, z: -38}
+  - {x: -23, y: 2.5, z: -35}
+  - {x: -23, y: 2.5, z: -32}
+  - {x: -23, y: 2.5, z: -29}
+  - {x: -23, y: 2.5, z: -26}
+  - {x: -23, y: 2.5, z: -23}
+  - {x: -23, y: 2.5, z: -20}
+  - {x: -23, y: 2.5, z: -17}
+  - {x: -23, y: 2.5, z: -14}
+  - {x: -23, y: 2.5, z: -11}
+  - {x: -23, y: 2.5, z: -8}
+  - {x: -23, y: 2.5, z: -5}
+  - {x: -23, y: 2.5, z: -2}
+  - {x: -23, y: 2.5, z: 1}
+  - {x: -23, y: 2.5, z: 4}
+  - {x: -23, y: 2.5, z: 7}
+  - {x: -23, y: 2.5, z: 10}
+  - {x: -23, y: 2.5, z: 13}
+  - {x: -23, y: 2.5, z: 16}
+  - {x: -23, y: 2.5, z: 19}
+  - {x: -23, y: 2.5, z: 22}
+  - {x: -23, y: 2.5, z: 25}
+  - {x: -23, y: 2.5, z: 28}
+  - {x: -23, y: 2.5, z: 31}
+  - {x: -23, y: 2.5, z: 34}
+  - {x: -23, y: 2.5, z: 37}
+  - {x: -23, y: 2.5, z: 40}
+  - {x: -23, y: 2.5, z: 43}
+  - {x: -23, y: 2.5, z: 46}
+  - {x: -23, y: 2.5, z: 49}
+  - {x: -20, y: -0.5, z: -44}
+  - {x: -20, y: -0.5, z: -41}
+  - {x: -20, y: -0.5, z: -38}
+  - {x: -20, y: -0.5, z: -35}
+  - {x: -20, y: -0.5, z: -32}
+  - {x: -20, y: -0.5, z: -29}
+  - {x: -20, y: -0.5, z: -26}
+  - {x: -20, y: -0.5, z: -23}
+  - {x: -20, y: -0.5, z: -20}
+  - {x: -20, y: -0.5, z: -17}
+  - {x: -20, y: -0.5, z: -14}
+  - {x: -20, y: -0.5, z: -11}
+  - {x: -20, y: -0.5, z: -8}
+  - {x: -20, y: -0.5, z: -5}
+  - {x: -20, y: -0.5, z: -2}
+  - {x: -20, y: -0.5, z: 1}
+  - {x: -20, y: -0.5, z: 4}
+  - {x: -20, y: -0.5, z: 7}
+  - {x: -20, y: -0.5, z: 10}
+  - {x: -20, y: -0.5, z: 13}
+  - {x: -20, y: -0.5, z: 16}
+  - {x: -20, y: -0.5, z: 19}
+  - {x: -20, y: -0.5, z: 22}
+  - {x: -20, y: -0.5, z: 25}
+  - {x: -20, y: -0.5, z: 28}
+  - {x: -20, y: -0.5, z: 31}
+  - {x: -20, y: -0.5, z: 34}
+  - {x: -20, y: -0.5, z: 37}
+  - {x: -20, y: -0.5, z: 40}
+  - {x: -20, y: -0.5, z: 43}
+  - {x: -20, y: -0.5, z: 46}
+  - {x: -20, y: -0.5, z: 49}
+  - {x: -20, y: 2.5, z: -44}
+  - {x: -20, y: 2.5, z: -41}
+  - {x: -20, y: 2.5, z: -38}
+  - {x: -20, y: 2.5, z: -35}
+  - {x: -20, y: 2.5, z: -32}
+  - {x: -20, y: 2.5, z: -29}
+  - {x: -20, y: 2.5, z: -26}
+  - {x: -20, y: 2.5, z: -23}
+  - {x: -20, y: 2.5, z: -20}
+  - {x: -20, y: 2.5, z: -17}
+  - {x: -20, y: 2.5, z: -14}
+  - {x: -20, y: 2.5, z: -11}
+  - {x: -20, y: 2.5, z: -8}
+  - {x: -20, y: 2.5, z: -5}
+  - {x: -20, y: 2.5, z: -2}
+  - {x: -20, y: 2.5, z: 1}
+  - {x: -20, y: 2.5, z: 4}
+  - {x: -20, y: 2.5, z: 7}
+  - {x: -20, y: 2.5, z: 10}
+  - {x: -20, y: 2.5, z: 13}
+  - {x: -20, y: 2.5, z: 16}
+  - {x: -20, y: 2.5, z: 19}
+  - {x: -20, y: 2.5, z: 22}
+  - {x: -20, y: 2.5, z: 25}
+  - {x: -20, y: 2.5, z: 28}
+  - {x: -20, y: 2.5, z: 31}
+  - {x: -20, y: 2.5, z: 34}
+  - {x: -20, y: 2.5, z: 37}
+  - {x: -20, y: 2.5, z: 40}
+  - {x: -20, y: 2.5, z: 43}
+  - {x: -20, y: 2.5, z: 46}
+  - {x: -20, y: 2.5, z: 49}
+  - {x: -17, y: -0.5, z: -44}
+  - {x: -17, y: -0.5, z: -41}
+  - {x: -17, y: -0.5, z: -38}
+  - {x: -17, y: -0.5, z: -35}
+  - {x: -17, y: -0.5, z: -32}
+  - {x: -17, y: -0.5, z: -29}
+  - {x: -17, y: -0.5, z: -26}
+  - {x: -17, y: -0.5, z: -23}
+  - {x: -17, y: -0.5, z: -20}
+  - {x: -17, y: -0.5, z: -17}
+  - {x: -17, y: -0.5, z: -14}
+  - {x: -17, y: -0.5, z: -11}
+  - {x: -17, y: -0.5, z: -8}
+  - {x: -17, y: -0.5, z: -5}
+  - {x: -17, y: -0.5, z: -2}
+  - {x: -17, y: -0.5, z: 1}
+  - {x: -17, y: -0.5, z: 4}
+  - {x: -17, y: -0.5, z: 7}
+  - {x: -17, y: -0.5, z: 10}
+  - {x: -17, y: -0.5, z: 13}
+  - {x: -17, y: -0.5, z: 16}
+  - {x: -17, y: -0.5, z: 19}
+  - {x: -17, y: -0.5, z: 22}
+  - {x: -17, y: -0.5, z: 25}
+  - {x: -17, y: -0.5, z: 28}
+  - {x: -17, y: -0.5, z: 31}
+  - {x: -17, y: -0.5, z: 34}
+  - {x: -17, y: -0.5, z: 37}
+  - {x: -17, y: -0.5, z: 40}
+  - {x: -17, y: -0.5, z: 43}
+  - {x: -17, y: -0.5, z: 46}
+  - {x: -17, y: -0.5, z: 49}
+  - {x: -17, y: 2.5, z: -44}
+  - {x: -17, y: 2.5, z: -41}
+  - {x: -17, y: 2.5, z: -38}
+  - {x: -17, y: 2.5, z: -35}
+  - {x: -17, y: 2.5, z: -32}
+  - {x: -17, y: 2.5, z: -29}
+  - {x: -17, y: 2.5, z: -26}
+  - {x: -17, y: 2.5, z: -23}
+  - {x: -17, y: 2.5, z: -20}
+  - {x: -17, y: 2.5, z: -17}
+  - {x: -17, y: 2.5, z: -14}
+  - {x: -17, y: 2.5, z: -11}
+  - {x: -17, y: 2.5, z: -8}
+  - {x: -17, y: 2.5, z: -5}
+  - {x: -17, y: 2.5, z: -2}
+  - {x: -17, y: 2.5, z: 1}
+  - {x: -17, y: 2.5, z: 4}
+  - {x: -17, y: 2.5, z: 7}
+  - {x: -17, y: 2.5, z: 10}
+  - {x: -17, y: 2.5, z: 13}
+  - {x: -17, y: 2.5, z: 16}
+  - {x: -17, y: 2.5, z: 19}
+  - {x: -17, y: 2.5, z: 22}
+  - {x: -17, y: 2.5, z: 25}
+  - {x: -17, y: 2.5, z: 28}
+  - {x: -17, y: 2.5, z: 31}
+  - {x: -17, y: 2.5, z: 34}
+  - {x: -17, y: 2.5, z: 37}
+  - {x: -17, y: 2.5, z: 40}
+  - {x: -17, y: 2.5, z: 43}
+  - {x: -17, y: 2.5, z: 46}
+  - {x: -17, y: 2.5, z: 49}
+  - {x: -14, y: -0.5, z: -44}
+  - {x: -14, y: -0.5, z: -41}
+  - {x: -14, y: -0.5, z: -38}
+  - {x: -14, y: -0.5, z: -35}
+  - {x: -14, y: -0.5, z: -32}
+  - {x: -14, y: -0.5, z: -29}
+  - {x: -14, y: -0.5, z: -26}
+  - {x: -14, y: -0.5, z: -23}
+  - {x: -14, y: -0.5, z: -20}
+  - {x: -14, y: -0.5, z: -17}
+  - {x: -14, y: -0.5, z: -14}
+  - {x: -14, y: -0.5, z: -11}
+  - {x: -14, y: -0.5, z: -8}
+  - {x: -14, y: -0.5, z: -5}
+  - {x: -14, y: -0.5, z: -2}
+  - {x: -14, y: -0.5, z: 1}
+  - {x: -14, y: -0.5, z: 4}
+  - {x: -14, y: -0.5, z: 7}
+  - {x: -14, y: -0.5, z: 10}
+  - {x: -14, y: -0.5, z: 13}
+  - {x: -14, y: -0.5, z: 16}
+  - {x: -14, y: -0.5, z: 19}
+  - {x: -14, y: -0.5, z: 22}
+  - {x: -14, y: -0.5, z: 25}
+  - {x: -14, y: -0.5, z: 28}
+  - {x: -14, y: -0.5, z: 31}
+  - {x: -14, y: -0.5, z: 34}
+  - {x: -14, y: -0.5, z: 37}
+  - {x: -14, y: -0.5, z: 40}
+  - {x: -14, y: -0.5, z: 43}
+  - {x: -14, y: -0.5, z: 46}
+  - {x: -14, y: -0.5, z: 49}
+  - {x: -14, y: 2.5, z: -44}
+  - {x: -14, y: 2.5, z: -41}
+  - {x: -14, y: 2.5, z: -38}
+  - {x: -14, y: 2.5, z: -35}
+  - {x: -14, y: 2.5, z: -32}
+  - {x: -14, y: 2.5, z: -29}
+  - {x: -14, y: 2.5, z: -26}
+  - {x: -14, y: 2.5, z: -23}
+  - {x: -14, y: 2.5, z: -20}
+  - {x: -14, y: 2.5, z: -17}
+  - {x: -14, y: 2.5, z: -14}
+  - {x: -14, y: 2.5, z: -11}
+  - {x: -14, y: 2.5, z: -8}
+  - {x: -14, y: 2.5, z: -5}
+  - {x: -14, y: 2.5, z: -2}
+  - {x: -14, y: 2.5, z: 1}
+  - {x: -14, y: 2.5, z: 4}
+  - {x: -14, y: 2.5, z: 7}
+  - {x: -14, y: 2.5, z: 10}
+  - {x: -14, y: 2.5, z: 13}
+  - {x: -14, y: 2.5, z: 16}
+  - {x: -14, y: 2.5, z: 19}
+  - {x: -14, y: 2.5, z: 22}
+  - {x: -14, y: 2.5, z: 25}
+  - {x: -14, y: 2.5, z: 28}
+  - {x: -14, y: 2.5, z: 31}
+  - {x: -14, y: 2.5, z: 34}
+  - {x: -14, y: 2.5, z: 37}
+  - {x: -14, y: 2.5, z: 40}
+  - {x: -14, y: 2.5, z: 43}
+  - {x: -14, y: 2.5, z: 46}
+  - {x: -14, y: 2.5, z: 49}
+  - {x: -11, y: -0.5, z: -44}
+  - {x: -11, y: -0.5, z: -41}
+  - {x: -11, y: -0.5, z: -38}
+  - {x: -11, y: -0.5, z: -35}
+  - {x: -11, y: -0.5, z: -32}
+  - {x: -11, y: -0.5, z: -29}
+  - {x: -11, y: -0.5, z: -26}
+  - {x: -11, y: -0.5, z: -23}
+  - {x: -11, y: -0.5, z: -20}
+  - {x: -11, y: -0.5, z: -17}
+  - {x: -11, y: -0.5, z: -14}
+  - {x: -11, y: -0.5, z: -11}
+  - {x: -11, y: -0.5, z: -8}
+  - {x: -11, y: -0.5, z: -5}
+  - {x: -11, y: -0.5, z: -2}
+  - {x: -11, y: -0.5, z: 1}
+  - {x: -11, y: -0.5, z: 7}
+  - {x: -11, y: -0.5, z: 10}
+  - {x: -11, y: -0.5, z: 13}
+  - {x: -11, y: -0.5, z: 16}
+  - {x: -11, y: -0.5, z: 19}
+  - {x: -11, y: -0.5, z: 22}
+  - {x: -11, y: -0.5, z: 25}
+  - {x: -11, y: -0.5, z: 28}
+  - {x: -11, y: -0.5, z: 31}
+  - {x: -11, y: -0.5, z: 34}
+  - {x: -11, y: -0.5, z: 37}
+  - {x: -11, y: -0.5, z: 40}
+  - {x: -11, y: -0.5, z: 43}
+  - {x: -11, y: -0.5, z: 46}
+  - {x: -11, y: -0.5, z: 49}
+  - {x: -11, y: 2.5, z: -44}
+  - {x: -11, y: 2.5, z: -41}
+  - {x: -11, y: 2.5, z: -38}
+  - {x: -11, y: 2.5, z: -35}
+  - {x: -11, y: 2.5, z: -32}
+  - {x: -11, y: 2.5, z: -29}
+  - {x: -11, y: 2.5, z: -26}
+  - {x: -11, y: 2.5, z: -23}
+  - {x: -11, y: 2.5, z: -20}
+  - {x: -11, y: 2.5, z: -17}
+  - {x: -11, y: 2.5, z: -14}
+  - {x: -11, y: 2.5, z: -11}
+  - {x: -11, y: 2.5, z: -8}
+  - {x: -11, y: 2.5, z: -5}
+  - {x: -11, y: 2.5, z: -2}
+  - {x: -11, y: 2.5, z: 1}
+  - {x: -11, y: 2.5, z: 7}
+  - {x: -11, y: 2.5, z: 10}
+  - {x: -11, y: 2.5, z: 13}
+  - {x: -11, y: 2.5, z: 16}
+  - {x: -11, y: 2.5, z: 19}
+  - {x: -11, y: 2.5, z: 22}
+  - {x: -11, y: 2.5, z: 25}
+  - {x: -11, y: 2.5, z: 28}
+  - {x: -11, y: 2.5, z: 31}
+  - {x: -11, y: 2.5, z: 34}
+  - {x: -11, y: 2.5, z: 37}
+  - {x: -11, y: 2.5, z: 40}
+  - {x: -11, y: 2.5, z: 43}
+  - {x: -11, y: 2.5, z: 46}
+  - {x: -11, y: 2.5, z: 49}
+  - {x: -8, y: -0.5, z: -44}
+  - {x: -8, y: -0.5, z: -41}
+  - {x: -8, y: -0.5, z: -38}
+  - {x: -8, y: -0.5, z: -35}
+  - {x: -8, y: -0.5, z: -32}
+  - {x: -8, y: -0.5, z: -29}
+  - {x: -8, y: -0.5, z: -26}
+  - {x: -8, y: -0.5, z: -23}
+  - {x: -8, y: -0.5, z: -20}
+  - {x: -8, y: -0.5, z: -17}
+  - {x: -8, y: -0.5, z: -14}
+  - {x: -8, y: -0.5, z: -11}
+  - {x: -8, y: -0.5, z: -8}
+  - {x: -8, y: -0.5, z: -5}
+  - {x: -8, y: -0.5, z: 13}
+  - {x: -8, y: -0.5, z: 16}
+  - {x: -8, y: -0.5, z: 19}
+  - {x: -8, y: -0.5, z: 22}
+  - {x: -8, y: -0.5, z: 25}
+  - {x: -8, y: -0.5, z: 28}
+  - {x: -8, y: -0.5, z: 31}
+  - {x: -8, y: -0.5, z: 34}
+  - {x: -8, y: -0.5, z: 37}
+  - {x: -8, y: -0.5, z: 40}
+  - {x: -8, y: -0.5, z: 43}
+  - {x: -8, y: -0.5, z: 46}
+  - {x: -8, y: -0.5, z: 49}
+  - {x: -8, y: 2.5, z: -44}
+  - {x: -8, y: 2.5, z: -41}
+  - {x: -8, y: 2.5, z: -38}
+  - {x: -8, y: 2.5, z: -35}
+  - {x: -8, y: 2.5, z: -32}
+  - {x: -8, y: 2.5, z: -29}
+  - {x: -8, y: 2.5, z: -26}
+  - {x: -8, y: 2.5, z: -23}
+  - {x: -8, y: 2.5, z: -20}
+  - {x: -8, y: 2.5, z: -17}
+  - {x: -8, y: 2.5, z: -14}
+  - {x: -8, y: 2.5, z: -11}
+  - {x: -8, y: 2.5, z: -8}
+  - {x: -8, y: 2.5, z: -5}
+  - {x: -8, y: 2.5, z: 13}
+  - {x: -8, y: 2.5, z: 16}
+  - {x: -8, y: 2.5, z: 19}
+  - {x: -8, y: 2.5, z: 22}
+  - {x: -8, y: 2.5, z: 25}
+  - {x: -8, y: 2.5, z: 28}
+  - {x: -8, y: 2.5, z: 31}
+  - {x: -8, y: 2.5, z: 34}
+  - {x: -8, y: 2.5, z: 37}
+  - {x: -8, y: 2.5, z: 40}
+  - {x: -8, y: 2.5, z: 43}
+  - {x: -8, y: 2.5, z: 46}
+  - {x: -8, y: 2.5, z: 49}
+  - {x: -5, y: -0.5, z: -44}
+  - {x: -5, y: -0.5, z: -41}
+  - {x: -5, y: -0.5, z: -38}
+  - {x: -5, y: -0.5, z: -35}
+  - {x: -5, y: -0.5, z: -32}
+  - {x: -5, y: -0.5, z: -29}
+  - {x: -5, y: -0.5, z: -26}
+  - {x: -5, y: -0.5, z: -23}
+  - {x: -5, y: -0.5, z: -20}
+  - {x: -5, y: -0.5, z: -17}
+  - {x: -5, y: -0.5, z: -14}
+  - {x: -5, y: -0.5, z: -11}
+  - {x: -5, y: -0.5, z: -8}
+  - {x: -5, y: -0.5, z: -5}
+  - {x: -5, y: -0.5, z: 13}
+  - {x: -5, y: -0.5, z: 16}
+  - {x: -5, y: -0.5, z: 19}
+  - {x: -5, y: -0.5, z: 22}
+  - {x: -5, y: -0.5, z: 25}
+  - {x: -5, y: -0.5, z: 28}
+  - {x: -5, y: -0.5, z: 31}
+  - {x: -5, y: -0.5, z: 34}
+  - {x: -5, y: -0.5, z: 37}
+  - {x: -5, y: -0.5, z: 40}
+  - {x: -5, y: -0.5, z: 43}
+  - {x: -5, y: -0.5, z: 46}
+  - {x: -5, y: -0.5, z: 49}
+  - {x: -5, y: 2.5, z: -44}
+  - {x: -5, y: 2.5, z: -41}
+  - {x: -5, y: 2.5, z: -38}
+  - {x: -5, y: 2.5, z: -35}
+  - {x: -5, y: 2.5, z: -32}
+  - {x: -5, y: 2.5, z: -29}
+  - {x: -5, y: 2.5, z: -26}
+  - {x: -5, y: 2.5, z: -23}
+  - {x: -5, y: 2.5, z: -20}
+  - {x: -5, y: 2.5, z: -17}
+  - {x: -5, y: 2.5, z: -14}
+  - {x: -5, y: 2.5, z: -11}
+  - {x: -5, y: 2.5, z: -8}
+  - {x: -5, y: 2.5, z: -5}
+  - {x: -5, y: 2.5, z: 13}
+  - {x: -5, y: 2.5, z: 16}
+  - {x: -5, y: 2.5, z: 19}
+  - {x: -5, y: 2.5, z: 22}
+  - {x: -5, y: 2.5, z: 25}
+  - {x: -5, y: 2.5, z: 28}
+  - {x: -5, y: 2.5, z: 31}
+  - {x: -5, y: 2.5, z: 34}
+  - {x: -5, y: 2.5, z: 37}
+  - {x: -5, y: 2.5, z: 40}
+  - {x: -5, y: 2.5, z: 43}
+  - {x: -5, y: 2.5, z: 46}
+  - {x: -5, y: 2.5, z: 49}
+  - {x: -2, y: -0.5, z: -44}
+  - {x: -2, y: -0.5, z: -41}
+  - {x: -2, y: -0.5, z: -38}
+  - {x: -2, y: -0.5, z: -35}
+  - {x: -2, y: -0.5, z: -32}
+  - {x: -2, y: -0.5, z: -29}
+  - {x: -2, y: -0.5, z: -26}
+  - {x: -2, y: -0.5, z: -23}
+  - {x: -2, y: -0.5, z: -20}
+  - {x: -2, y: -0.5, z: -17}
+  - {x: -2, y: -0.5, z: -14}
+  - {x: -2, y: -0.5, z: -11}
+  - {x: -2, y: -0.5, z: -8}
+  - {x: -2, y: -0.5, z: 13}
+  - {x: -2, y: -0.5, z: 16}
+  - {x: -2, y: -0.5, z: 19}
+  - {x: -2, y: -0.5, z: 22}
+  - {x: -2, y: -0.5, z: 25}
+  - {x: -2, y: -0.5, z: 28}
+  - {x: -2, y: -0.5, z: 31}
+  - {x: -2, y: -0.5, z: 34}
+  - {x: -2, y: -0.5, z: 37}
+  - {x: -2, y: -0.5, z: 40}
+  - {x: -2, y: -0.5, z: 43}
+  - {x: -2, y: -0.5, z: 46}
+  - {x: -2, y: -0.5, z: 49}
+  - {x: -2, y: 2.5, z: -44}
+  - {x: -2, y: 2.5, z: -41}
+  - {x: -2, y: 2.5, z: -38}
+  - {x: -2, y: 2.5, z: -35}
+  - {x: -2, y: 2.5, z: -32}
+  - {x: -2, y: 2.5, z: -29}
+  - {x: -2, y: 2.5, z: -26}
+  - {x: -2, y: 2.5, z: -23}
+  - {x: -2, y: 2.5, z: -20}
+  - {x: -2, y: 2.5, z: -17}
+  - {x: -2, y: 2.5, z: -14}
+  - {x: -2, y: 2.5, z: -11}
+  - {x: -2, y: 2.5, z: -8}
+  - {x: -2, y: 2.5, z: 13}
+  - {x: -2, y: 2.5, z: 16}
+  - {x: -2, y: 2.5, z: 19}
+  - {x: -2, y: 2.5, z: 22}
+  - {x: -2, y: 2.5, z: 25}
+  - {x: -2, y: 2.5, z: 28}
+  - {x: -2, y: 2.5, z: 31}
+  - {x: -2, y: 2.5, z: 34}
+  - {x: -2, y: 2.5, z: 37}
+  - {x: -2, y: 2.5, z: 40}
+  - {x: -2, y: 2.5, z: 43}
+  - {x: -2, y: 2.5, z: 46}
+  - {x: -2, y: 2.5, z: 49}
+  - {x: 1, y: -0.5, z: -44}
+  - {x: 1, y: -0.5, z: -41}
+  - {x: 1, y: -0.5, z: -38}
+  - {x: 1, y: -0.5, z: -35}
+  - {x: 1, y: -0.5, z: -32}
+  - {x: 1, y: -0.5, z: -29}
+  - {x: 1, y: -0.5, z: -26}
+  - {x: 1, y: -0.5, z: -23}
+  - {x: 1, y: -0.5, z: -20}
+  - {x: 1, y: -0.5, z: -17}
+  - {x: 1, y: -0.5, z: -14}
+  - {x: 1, y: -0.5, z: -11}
+  - {x: 1, y: -0.5, z: -8}
+  - {x: 1, y: -0.5, z: -5}
+  - {x: 1, y: -0.5, z: 13}
+  - {x: 1, y: -0.5, z: 16}
+  - {x: 1, y: -0.5, z: 19}
+  - {x: 1, y: -0.5, z: 22}
+  - {x: 1, y: -0.5, z: 25}
+  - {x: 1, y: -0.5, z: 28}
+  - {x: 1, y: -0.5, z: 31}
+  - {x: 1, y: -0.5, z: 34}
+  - {x: 1, y: -0.5, z: 37}
+  - {x: 1, y: -0.5, z: 40}
+  - {x: 1, y: -0.5, z: 43}
+  - {x: 1, y: -0.5, z: 46}
+  - {x: 1, y: -0.5, z: 49}
+  - {x: 1, y: 2.5, z: -44}
+  - {x: 1, y: 2.5, z: -41}
+  - {x: 1, y: 2.5, z: -38}
+  - {x: 1, y: 2.5, z: -35}
+  - {x: 1, y: 2.5, z: -32}
+  - {x: 1, y: 2.5, z: -29}
+  - {x: 1, y: 2.5, z: -26}
+  - {x: 1, y: 2.5, z: -23}
+  - {x: 1, y: 2.5, z: -20}
+  - {x: 1, y: 2.5, z: -17}
+  - {x: 1, y: 2.5, z: -14}
+  - {x: 1, y: 2.5, z: -11}
+  - {x: 1, y: 2.5, z: -8}
+  - {x: 1, y: 2.5, z: -5}
+  - {x: 1, y: 2.5, z: 13}
+  - {x: 1, y: 2.5, z: 16}
+  - {x: 1, y: 2.5, z: 19}
+  - {x: 1, y: 2.5, z: 22}
+  - {x: 1, y: 2.5, z: 25}
+  - {x: 1, y: 2.5, z: 28}
+  - {x: 1, y: 2.5, z: 31}
+  - {x: 1, y: 2.5, z: 34}
+  - {x: 1, y: 2.5, z: 37}
+  - {x: 1, y: 2.5, z: 40}
+  - {x: 1, y: 2.5, z: 43}
+  - {x: 1, y: 2.5, z: 46}
+  - {x: 1, y: 2.5, z: 49}
+  - {x: 4, y: -0.5, z: -44}
+  - {x: 4, y: -0.5, z: -41}
+  - {x: 4, y: -0.5, z: -38}
+  - {x: 4, y: -0.5, z: -35}
+  - {x: 4, y: -0.5, z: -32}
+  - {x: 4, y: -0.5, z: -29}
+  - {x: 4, y: -0.5, z: -26}
+  - {x: 4, y: -0.5, z: -23}
+  - {x: 4, y: -0.5, z: -20}
+  - {x: 4, y: -0.5, z: -17}
+  - {x: 4, y: -0.5, z: -14}
+  - {x: 4, y: -0.5, z: -11}
+  - {x: 4, y: -0.5, z: -8}
+  - {x: 4, y: -0.5, z: -5}
+  - {x: 4, y: -0.5, z: 13}
+  - {x: 4, y: -0.5, z: 16}
+  - {x: 4, y: -0.5, z: 19}
+  - {x: 4, y: -0.5, z: 22}
+  - {x: 4, y: -0.5, z: 25}
+  - {x: 4, y: -0.5, z: 28}
+  - {x: 4, y: -0.5, z: 31}
+  - {x: 4, y: -0.5, z: 34}
+  - {x: 4, y: -0.5, z: 37}
+  - {x: 4, y: -0.5, z: 40}
+  - {x: 4, y: -0.5, z: 43}
+  - {x: 4, y: -0.5, z: 46}
+  - {x: 4, y: -0.5, z: 49}
+  - {x: 4, y: 2.5, z: -44}
+  - {x: 4, y: 2.5, z: -41}
+  - {x: 4, y: 2.5, z: -38}
+  - {x: 4, y: 2.5, z: -35}
+  - {x: 4, y: 2.5, z: -32}
+  - {x: 4, y: 2.5, z: -29}
+  - {x: 4, y: 2.5, z: -26}
+  - {x: 4, y: 2.5, z: -23}
+  - {x: 4, y: 2.5, z: -20}
+  - {x: 4, y: 2.5, z: -17}
+  - {x: 4, y: 2.5, z: -14}
+  - {x: 4, y: 2.5, z: -11}
+  - {x: 4, y: 2.5, z: -8}
+  - {x: 4, y: 2.5, z: -5}
+  - {x: 4, y: 2.5, z: 13}
+  - {x: 4, y: 2.5, z: 16}
+  - {x: 4, y: 2.5, z: 19}
+  - {x: 4, y: 2.5, z: 22}
+  - {x: 4, y: 2.5, z: 25}
+  - {x: 4, y: 2.5, z: 28}
+  - {x: 4, y: 2.5, z: 31}
+  - {x: 4, y: 2.5, z: 34}
+  - {x: 4, y: 2.5, z: 37}
+  - {x: 4, y: 2.5, z: 40}
+  - {x: 4, y: 2.5, z: 43}
+  - {x: 4, y: 2.5, z: 46}
+  - {x: 4, y: 2.5, z: 49}
+  - {x: 7, y: -0.5, z: -44}
+  - {x: 7, y: -0.5, z: -41}
+  - {x: 7, y: -0.5, z: -38}
+  - {x: 7, y: -0.5, z: -35}
+  - {x: 7, y: -0.5, z: -32}
+  - {x: 7, y: -0.5, z: -29}
+  - {x: 7, y: -0.5, z: -26}
+  - {x: 7, y: -0.5, z: -23}
+  - {x: 7, y: -0.5, z: -20}
+  - {x: 7, y: -0.5, z: -17}
+  - {x: 7, y: -0.5, z: -14}
+  - {x: 7, y: -0.5, z: -11}
+  - {x: 7, y: -0.5, z: -8}
+  - {x: 7, y: -0.5, z: -5}
+  - {x: 7, y: -0.5, z: -2}
+  - {x: 7, y: -0.5, z: 1}
+  - {x: 7, y: -0.5, z: 4}
+  - {x: 7, y: -0.5, z: 7}
+  - {x: 7, y: -0.5, z: 10}
+  - {x: 7, y: -0.5, z: 13}
+  - {x: 7, y: -0.5, z: 16}
+  - {x: 7, y: -0.5, z: 19}
+  - {x: 7, y: -0.5, z: 22}
+  - {x: 7, y: -0.5, z: 25}
+  - {x: 7, y: -0.5, z: 28}
+  - {x: 7, y: -0.5, z: 31}
+  - {x: 7, y: -0.5, z: 34}
+  - {x: 7, y: -0.5, z: 37}
+  - {x: 7, y: -0.5, z: 40}
+  - {x: 7, y: -0.5, z: 43}
+  - {x: 7, y: -0.5, z: 46}
+  - {x: 7, y: -0.5, z: 49}
+  - {x: 7, y: 2.5, z: -44}
+  - {x: 7, y: 2.5, z: -41}
+  - {x: 7, y: 2.5, z: -38}
+  - {x: 7, y: 2.5, z: -35}
+  - {x: 7, y: 2.5, z: -32}
+  - {x: 7, y: 2.5, z: -29}
+  - {x: 7, y: 2.5, z: -26}
+  - {x: 7, y: 2.5, z: -23}
+  - {x: 7, y: 2.5, z: -20}
+  - {x: 7, y: 2.5, z: -17}
+  - {x: 7, y: 2.5, z: -14}
+  - {x: 7, y: 2.5, z: -11}
+  - {x: 7, y: 2.5, z: -8}
+  - {x: 7, y: 2.5, z: -5}
+  - {x: 7, y: 2.5, z: -2}
+  - {x: 7, y: 2.5, z: 1}
+  - {x: 7, y: 2.5, z: 4}
+  - {x: 7, y: 2.5, z: 7}
+  - {x: 7, y: 2.5, z: 10}
+  - {x: 7, y: 2.5, z: 13}
+  - {x: 7, y: 2.5, z: 16}
+  - {x: 7, y: 2.5, z: 19}
+  - {x: 7, y: 2.5, z: 22}
+  - {x: 7, y: 2.5, z: 25}
+  - {x: 7, y: 2.5, z: 28}
+  - {x: 7, y: 2.5, z: 31}
+  - {x: 7, y: 2.5, z: 34}
+  - {x: 7, y: 2.5, z: 37}
+  - {x: 7, y: 2.5, z: 40}
+  - {x: 7, y: 2.5, z: 43}
+  - {x: 7, y: 2.5, z: 46}
+  - {x: 7, y: 2.5, z: 49}
+  - {x: 10, y: -0.5, z: -44}
+  - {x: 10, y: -0.5, z: -41}
+  - {x: 10, y: -0.5, z: -38}
+  - {x: 10, y: -0.5, z: -35}
+  - {x: 10, y: -0.5, z: -32}
+  - {x: 10, y: -0.5, z: -29}
+  - {x: 10, y: -0.5, z: -26}
+  - {x: 10, y: -0.5, z: -23}
+  - {x: 10, y: -0.5, z: -20}
+  - {x: 10, y: -0.5, z: -17}
+  - {x: 10, y: -0.5, z: -14}
+  - {x: 10, y: -0.5, z: -11}
+  - {x: 10, y: -0.5, z: -8}
+  - {x: 10, y: -0.5, z: -5}
+  - {x: 10, y: -0.5, z: -2}
+  - {x: 10, y: -0.5, z: 1}
+  - {x: 10, y: -0.5, z: 4}
+  - {x: 10, y: -0.5, z: 7}
+  - {x: 10, y: -0.5, z: 10}
+  - {x: 10, y: -0.5, z: 13}
+  - {x: 10, y: -0.5, z: 16}
+  - {x: 10, y: -0.5, z: 19}
+  - {x: 10, y: -0.5, z: 22}
+  - {x: 10, y: -0.5, z: 25}
+  - {x: 10, y: -0.5, z: 28}
+  - {x: 10, y: -0.5, z: 31}
+  - {x: 10, y: -0.5, z: 34}
+  - {x: 10, y: -0.5, z: 37}
+  - {x: 10, y: -0.5, z: 40}
+  - {x: 10, y: -0.5, z: 43}
+  - {x: 10, y: -0.5, z: 46}
+  - {x: 10, y: -0.5, z: 49}
+  - {x: 10, y: 2.5, z: -44}
+  - {x: 10, y: 2.5, z: -41}
+  - {x: 10, y: 2.5, z: -38}
+  - {x: 10, y: 2.5, z: -35}
+  - {x: 10, y: 2.5, z: -32}
+  - {x: 10, y: 2.5, z: -29}
+  - {x: 10, y: 2.5, z: -26}
+  - {x: 10, y: 2.5, z: -23}
+  - {x: 10, y: 2.5, z: -20}
+  - {x: 10, y: 2.5, z: -17}
+  - {x: 10, y: 2.5, z: -14}
+  - {x: 10, y: 2.5, z: -11}
+  - {x: 10, y: 2.5, z: -8}
+  - {x: 10, y: 2.5, z: -5}
+  - {x: 10, y: 2.5, z: -2}
+  - {x: 10, y: 2.5, z: 1}
+  - {x: 10, y: 2.5, z: 4}
+  - {x: 10, y: 2.5, z: 7}
+  - {x: 10, y: 2.5, z: 10}
+  - {x: 10, y: 2.5, z: 13}
+  - {x: 10, y: 2.5, z: 16}
+  - {x: 10, y: 2.5, z: 19}
+  - {x: 10, y: 2.5, z: 22}
+  - {x: 10, y: 2.5, z: 25}
+  - {x: 10, y: 2.5, z: 28}
+  - {x: 10, y: 2.5, z: 31}
+  - {x: 10, y: 2.5, z: 34}
+  - {x: 10, y: 2.5, z: 37}
+  - {x: 10, y: 2.5, z: 40}
+  - {x: 10, y: 2.5, z: 43}
+  - {x: 10, y: 2.5, z: 46}
+  - {x: 10, y: 2.5, z: 49}
+  - {x: 13, y: -0.5, z: -44}
+  - {x: 13, y: -0.5, z: -41}
+  - {x: 13, y: -0.5, z: -38}
+  - {x: 13, y: -0.5, z: -35}
+  - {x: 13, y: -0.5, z: -32}
+  - {x: 13, y: -0.5, z: -29}
+  - {x: 13, y: -0.5, z: -26}
+  - {x: 13, y: -0.5, z: -23}
+  - {x: 13, y: -0.5, z: -20}
+  - {x: 13, y: -0.5, z: -17}
+  - {x: 13, y: -0.5, z: -14}
+  - {x: 13, y: -0.5, z: -11}
+  - {x: 13, y: -0.5, z: -8}
+  - {x: 13, y: -0.5, z: -5}
+  - {x: 13, y: -0.5, z: -2}
+  - {x: 13, y: -0.5, z: 1}
+  - {x: 13, y: -0.5, z: 4}
+  - {x: 13, y: -0.5, z: 7}
+  - {x: 13, y: -0.5, z: 10}
+  - {x: 13, y: -0.5, z: 13}
+  - {x: 13, y: -0.5, z: 16}
+  - {x: 13, y: -0.5, z: 19}
+  - {x: 13, y: -0.5, z: 22}
+  - {x: 13, y: -0.5, z: 25}
+  - {x: 13, y: -0.5, z: 28}
+  - {x: 13, y: -0.5, z: 31}
+  - {x: 13, y: -0.5, z: 34}
+  - {x: 13, y: -0.5, z: 37}
+  - {x: 13, y: -0.5, z: 40}
+  - {x: 13, y: -0.5, z: 43}
+  - {x: 13, y: -0.5, z: 46}
+  - {x: 13, y: -0.5, z: 49}
+  - {x: 13, y: 2.5, z: -44}
+  - {x: 13, y: 2.5, z: -41}
+  - {x: 13, y: 2.5, z: -38}
+  - {x: 13, y: 2.5, z: -35}
+  - {x: 13, y: 2.5, z: -32}
+  - {x: 13, y: 2.5, z: -29}
+  - {x: 13, y: 2.5, z: -26}
+  - {x: 13, y: 2.5, z: -23}
+  - {x: 13, y: 2.5, z: -20}
+  - {x: 13, y: 2.5, z: -17}
+  - {x: 13, y: 2.5, z: -14}
+  - {x: 13, y: 2.5, z: -11}
+  - {x: 13, y: 2.5, z: -8}
+  - {x: 13, y: 2.5, z: -5}
+  - {x: 13, y: 2.5, z: -2}
+  - {x: 13, y: 2.5, z: 1}
+  - {x: 13, y: 2.5, z: 4}
+  - {x: 13, y: 2.5, z: 7}
+  - {x: 13, y: 2.5, z: 10}
+  - {x: 13, y: 2.5, z: 13}
+  - {x: 13, y: 2.5, z: 16}
+  - {x: 13, y: 2.5, z: 19}
+  - {x: 13, y: 2.5, z: 22}
+  - {x: 13, y: 2.5, z: 25}
+  - {x: 13, y: 2.5, z: 28}
+  - {x: 13, y: 2.5, z: 31}
+  - {x: 13, y: 2.5, z: 34}
+  - {x: 13, y: 2.5, z: 37}
+  - {x: 13, y: 2.5, z: 40}
+  - {x: 13, y: 2.5, z: 43}
+  - {x: 13, y: 2.5, z: 46}
+  - {x: 13, y: 2.5, z: 49}
+  - {x: 16, y: -0.5, z: -44}
+  - {x: 16, y: -0.5, z: -41}
+  - {x: 16, y: -0.5, z: -38}
+  - {x: 16, y: -0.5, z: -35}
+  - {x: 16, y: -0.5, z: -32}
+  - {x: 16, y: -0.5, z: -29}
+  - {x: 16, y: -0.5, z: -26}
+  - {x: 16, y: -0.5, z: -23}
+  - {x: 16, y: -0.5, z: -20}
+  - {x: 16, y: -0.5, z: -17}
+  - {x: 16, y: -0.5, z: -14}
+  - {x: 16, y: -0.5, z: -11}
+  - {x: 16, y: -0.5, z: -8}
+  - {x: 16, y: -0.5, z: -5}
+  - {x: 16, y: -0.5, z: -2}
+  - {x: 16, y: -0.5, z: 1}
+  - {x: 16, y: -0.5, z: 4}
+  - {x: 16, y: -0.5, z: 7}
+  - {x: 16, y: -0.5, z: 10}
+  - {x: 16, y: -0.5, z: 13}
+  - {x: 16, y: -0.5, z: 16}
+  - {x: 16, y: -0.5, z: 19}
+  - {x: 16, y: -0.5, z: 22}
+  - {x: 16, y: -0.5, z: 25}
+  - {x: 16, y: -0.5, z: 28}
+  - {x: 16, y: -0.5, z: 31}
+  - {x: 16, y: -0.5, z: 34}
+  - {x: 16, y: -0.5, z: 37}
+  - {x: 16, y: -0.5, z: 40}
+  - {x: 16, y: -0.5, z: 43}
+  - {x: 16, y: -0.5, z: 46}
+  - {x: 16, y: -0.5, z: 49}
+  - {x: 16, y: 2.5, z: -44}
+  - {x: 16, y: 2.5, z: -41}
+  - {x: 16, y: 2.5, z: -38}
+  - {x: 16, y: 2.5, z: -35}
+  - {x: 16, y: 2.5, z: -32}
+  - {x: 16, y: 2.5, z: -29}
+  - {x: 16, y: 2.5, z: -26}
+  - {x: 16, y: 2.5, z: -23}
+  - {x: 16, y: 2.5, z: -20}
+  - {x: 16, y: 2.5, z: -17}
+  - {x: 16, y: 2.5, z: -14}
+  - {x: 16, y: 2.5, z: -11}
+  - {x: 16, y: 2.5, z: -8}
+  - {x: 16, y: 2.5, z: -5}
+  - {x: 16, y: 2.5, z: -2}
+  - {x: 16, y: 2.5, z: 1}
+  - {x: 16, y: 2.5, z: 4}
+  - {x: 16, y: 2.5, z: 7}
+  - {x: 16, y: 2.5, z: 10}
+  - {x: 16, y: 2.5, z: 13}
+  - {x: 16, y: 2.5, z: 16}
+  - {x: 16, y: 2.5, z: 19}
+  - {x: 16, y: 2.5, z: 22}
+  - {x: 16, y: 2.5, z: 25}
+  - {x: 16, y: 2.5, z: 28}
+  - {x: 16, y: 2.5, z: 31}
+  - {x: 16, y: 2.5, z: 34}
+  - {x: 16, y: 2.5, z: 37}
+  - {x: 16, y: 2.5, z: 40}
+  - {x: 16, y: 2.5, z: 43}
+  - {x: 16, y: 2.5, z: 46}
+  - {x: 16, y: 2.5, z: 49}
+  - {x: 19, y: -0.5, z: -44}
+  - {x: 19, y: -0.5, z: -41}
+  - {x: 19, y: -0.5, z: -38}
+  - {x: 19, y: -0.5, z: -35}
+  - {x: 19, y: -0.5, z: -32}
+  - {x: 19, y: -0.5, z: -29}
+  - {x: 19, y: -0.5, z: -26}
+  - {x: 19, y: -0.5, z: -23}
+  - {x: 19, y: -0.5, z: -20}
+  - {x: 19, y: -0.5, z: -17}
+  - {x: 19, y: -0.5, z: -14}
+  - {x: 19, y: -0.5, z: -11}
+  - {x: 19, y: -0.5, z: -8}
+  - {x: 19, y: -0.5, z: -5}
+  - {x: 19, y: -0.5, z: -2}
+  - {x: 19, y: -0.5, z: 1}
+  - {x: 19, y: -0.5, z: 4}
+  - {x: 19, y: -0.5, z: 7}
+  - {x: 19, y: -0.5, z: 10}
+  - {x: 19, y: -0.5, z: 13}
+  - {x: 19, y: -0.5, z: 16}
+  - {x: 19, y: -0.5, z: 19}
+  - {x: 19, y: -0.5, z: 22}
+  - {x: 19, y: -0.5, z: 25}
+  - {x: 19, y: -0.5, z: 28}
+  - {x: 19, y: -0.5, z: 31}
+  - {x: 19, y: -0.5, z: 34}
+  - {x: 19, y: -0.5, z: 37}
+  - {x: 19, y: -0.5, z: 40}
+  - {x: 19, y: -0.5, z: 43}
+  - {x: 19, y: -0.5, z: 46}
+  - {x: 19, y: -0.5, z: 49}
+  - {x: 19, y: 2.5, z: -44}
+  - {x: 19, y: 2.5, z: -41}
+  - {x: 19, y: 2.5, z: -38}
+  - {x: 19, y: 2.5, z: -35}
+  - {x: 19, y: 2.5, z: -32}
+  - {x: 19, y: 2.5, z: -29}
+  - {x: 19, y: 2.5, z: -26}
+  - {x: 19, y: 2.5, z: -23}
+  - {x: 19, y: 2.5, z: -20}
+  - {x: 19, y: 2.5, z: -17}
+  - {x: 19, y: 2.5, z: -14}
+  - {x: 19, y: 2.5, z: -11}
+  - {x: 19, y: 2.5, z: -8}
+  - {x: 19, y: 2.5, z: -5}
+  - {x: 19, y: 2.5, z: -2}
+  - {x: 19, y: 2.5, z: 1}
+  - {x: 19, y: 2.5, z: 4}
+  - {x: 19, y: 2.5, z: 7}
+  - {x: 19, y: 2.5, z: 10}
+  - {x: 19, y: 2.5, z: 13}
+  - {x: 19, y: 2.5, z: 16}
+  - {x: 19, y: 2.5, z: 19}
+  - {x: 19, y: 2.5, z: 22}
+  - {x: 19, y: 2.5, z: 25}
+  - {x: 19, y: 2.5, z: 28}
+  - {x: 19, y: 2.5, z: 31}
+  - {x: 19, y: 2.5, z: 34}
+  - {x: 19, y: 2.5, z: 37}
+  - {x: 19, y: 2.5, z: 40}
+  - {x: 19, y: 2.5, z: 43}
+  - {x: 19, y: 2.5, z: 46}
+  - {x: 19, y: 2.5, z: 49}
+  - {x: 22, y: -0.5, z: -44}
+  - {x: 22, y: -0.5, z: -41}
+  - {x: 22, y: -0.5, z: -32}
+  - {x: 22, y: -0.5, z: -29}
+  - {x: 22, y: -0.5, z: -26}
+  - {x: 22, y: -0.5, z: -23}
+  - {x: 22, y: -0.5, z: -20}
+  - {x: 22, y: -0.5, z: -17}
+  - {x: 22, y: -0.5, z: -14}
+  - {x: 22, y: -0.5, z: -11}
+  - {x: 22, y: -0.5, z: -8}
+  - {x: 22, y: -0.5, z: -5}
+  - {x: 22, y: -0.5, z: -2}
+  - {x: 22, y: -0.5, z: 1}
+  - {x: 22, y: -0.5, z: 4}
+  - {x: 22, y: -0.5, z: 7}
+  - {x: 22, y: -0.5, z: 10}
+  - {x: 22, y: -0.5, z: 13}
+  - {x: 22, y: -0.5, z: 16}
+  - {x: 22, y: -0.5, z: 19}
+  - {x: 22, y: -0.5, z: 22}
+  - {x: 22, y: -0.5, z: 25}
+  - {x: 22, y: -0.5, z: 28}
+  - {x: 22, y: -0.5, z: 31}
+  - {x: 22, y: -0.5, z: 34}
+  - {x: 22, y: -0.5, z: 43}
+  - {x: 22, y: -0.5, z: 46}
+  - {x: 22, y: -0.5, z: 49}
+  - {x: 22, y: 2.5, z: -44}
+  - {x: 22, y: 2.5, z: -41}
+  - {x: 22, y: 2.5, z: -38}
+  - {x: 22, y: 2.5, z: -35}
+  - {x: 22, y: 2.5, z: -32}
+  - {x: 22, y: 2.5, z: -29}
+  - {x: 22, y: 2.5, z: -26}
+  - {x: 22, y: 2.5, z: -23}
+  - {x: 22, y: 2.5, z: -20}
+  - {x: 22, y: 2.5, z: -17}
+  - {x: 22, y: 2.5, z: -14}
+  - {x: 22, y: 2.5, z: -11}
+  - {x: 22, y: 2.5, z: -8}
+  - {x: 22, y: 2.5, z: -5}
+  - {x: 22, y: 2.5, z: -2}
+  - {x: 22, y: 2.5, z: 1}
+  - {x: 22, y: 2.5, z: 4}
+  - {x: 22, y: 2.5, z: 7}
+  - {x: 22, y: 2.5, z: 10}
+  - {x: 22, y: 2.5, z: 13}
+  - {x: 22, y: 2.5, z: 16}
+  - {x: 22, y: 2.5, z: 19}
+  - {x: 22, y: 2.5, z: 22}
+  - {x: 22, y: 2.5, z: 25}
+  - {x: 22, y: 2.5, z: 28}
+  - {x: 22, y: 2.5, z: 31}
+  - {x: 22, y: 2.5, z: 34}
+  - {x: 22, y: 2.5, z: 37}
+  - {x: 22, y: 2.5, z: 40}
+  - {x: 22, y: 2.5, z: 43}
+  - {x: 22, y: 2.5, z: 46}
+  - {x: 22, y: 2.5, z: 49}
+  - {x: 25, y: -0.5, z: -44}
+  - {x: 25, y: -0.5, z: -29}
+  - {x: 25, y: -0.5, z: -26}
+  - {x: 25, y: -0.5, z: -23}
+  - {x: 25, y: -0.5, z: -20}
+  - {x: 25, y: -0.5, z: -17}
+  - {x: 25, y: -0.5, z: -14}
+  - {x: 25, y: -0.5, z: -11}
+  - {x: 25, y: -0.5, z: -8}
+  - {x: 25, y: -0.5, z: -5}
+  - {x: 25, y: -0.5, z: -2}
+  - {x: 25, y: -0.5, z: 1}
+  - {x: 25, y: -0.5, z: 4}
+  - {x: 25, y: -0.5, z: 7}
+  - {x: 25, y: -0.5, z: 10}
+  - {x: 25, y: -0.5, z: 13}
+  - {x: 25, y: -0.5, z: 16}
+  - {x: 25, y: -0.5, z: 19}
+  - {x: 25, y: -0.5, z: 22}
+  - {x: 25, y: -0.5, z: 25}
+  - {x: 25, y: -0.5, z: 28}
+  - {x: 25, y: -0.5, z: 31}
+  - {x: 25, y: -0.5, z: 46}
+  - {x: 25, y: -0.5, z: 49}
+  - {x: 25, y: 2.5, z: -44}
+  - {x: 25, y: 2.5, z: -38}
+  - {x: 25, y: 2.5, z: -35}
+  - {x: 25, y: 2.5, z: -32}
+  - {x: 25, y: 2.5, z: -29}
+  - {x: 25, y: 2.5, z: -26}
+  - {x: 25, y: 2.5, z: -23}
+  - {x: 25, y: 2.5, z: -20}
+  - {x: 25, y: 2.5, z: -17}
+  - {x: 25, y: 2.5, z: -14}
+  - {x: 25, y: 2.5, z: -11}
+  - {x: 25, y: 2.5, z: -8}
+  - {x: 25, y: 2.5, z: -5}
+  - {x: 25, y: 2.5, z: -2}
+  - {x: 25, y: 2.5, z: 1}
+  - {x: 25, y: 2.5, z: 4}
+  - {x: 25, y: 2.5, z: 7}
+  - {x: 25, y: 2.5, z: 10}
+  - {x: 25, y: 2.5, z: 13}
+  - {x: 25, y: 2.5, z: 16}
+  - {x: 25, y: 2.5, z: 19}
+  - {x: 25, y: 2.5, z: 22}
+  - {x: 25, y: 2.5, z: 25}
+  - {x: 25, y: 2.5, z: 28}
+  - {x: 25, y: 2.5, z: 31}
+  - {x: 25, y: 2.5, z: 34}
+  - {x: 25, y: 2.5, z: 37}
+  - {x: 25, y: 2.5, z: 40}
+  - {x: 25, y: 2.5, z: 46}
+  - {x: 25, y: 2.5, z: 49}
+  - {x: 28, y: -0.5, z: -26}
+  - {x: 28, y: -0.5, z: -23}
+  - {x: 28, y: -0.5, z: -20}
+  - {x: 28, y: -0.5, z: -17}
+  - {x: 28, y: -0.5, z: -14}
+  - {x: 28, y: -0.5, z: -11}
+  - {x: 28, y: -0.5, z: -8}
+  - {x: 28, y: -0.5, z: -5}
+  - {x: 28, y: -0.5, z: -2}
+  - {x: 28, y: -0.5, z: 1}
+  - {x: 28, y: -0.5, z: 4}
+  - {x: 28, y: -0.5, z: 7}
+  - {x: 28, y: -0.5, z: 10}
+  - {x: 28, y: -0.5, z: 13}
+  - {x: 28, y: -0.5, z: 16}
+  - {x: 28, y: -0.5, z: 19}
+  - {x: 28, y: -0.5, z: 22}
+  - {x: 28, y: -0.5, z: 25}
+  - {x: 28, y: -0.5, z: 28}
+  - {x: 28, y: -0.5, z: 49}
+  - {x: 28, y: 2.5, z: -35}
+  - {x: 28, y: 2.5, z: -32}
+  - {x: 28, y: 2.5, z: -29}
+  - {x: 28, y: 2.5, z: -26}
+  - {x: 28, y: 2.5, z: -23}
+  - {x: 28, y: 2.5, z: -20}
+  - {x: 28, y: 2.5, z: -17}
+  - {x: 28, y: 2.5, z: -14}
+  - {x: 28, y: 2.5, z: -11}
+  - {x: 28, y: 2.5, z: -8}
+  - {x: 28, y: 2.5, z: -5}
+  - {x: 28, y: 2.5, z: -2}
+  - {x: 28, y: 2.5, z: 1}
+  - {x: 28, y: 2.5, z: 4}
+  - {x: 28, y: 2.5, z: 7}
+  - {x: 28, y: 2.5, z: 10}
+  - {x: 28, y: 2.5, z: 13}
+  - {x: 28, y: 2.5, z: 16}
+  - {x: 28, y: 2.5, z: 19}
+  - {x: 28, y: 2.5, z: 22}
+  - {x: 28, y: 2.5, z: 25}
+  - {x: 28, y: 2.5, z: 28}
+  - {x: 28, y: 2.5, z: 31}
+  - {x: 28, y: 2.5, z: 34}
+  - {x: 28, y: 2.5, z: 37}
+  - {x: 28, y: 2.5, z: 49}
+  - {x: 31, y: -0.5, z: -23}
+  - {x: 31, y: -0.5, z: -20}
+  - {x: 31, y: -0.5, z: -17}
+  - {x: 31, y: -0.5, z: -14}
+  - {x: 31, y: -0.5, z: -11}
+  - {x: 31, y: -0.5, z: -8}
+  - {x: 31, y: -0.5, z: -5}
+  - {x: 31, y: -0.5, z: -2}
+  - {x: 31, y: -0.5, z: 1}
+  - {x: 31, y: -0.5, z: 4}
+  - {x: 31, y: -0.5, z: 7}
+  - {x: 31, y: -0.5, z: 10}
+  - {x: 31, y: -0.5, z: 13}
+  - {x: 31, y: -0.5, z: 16}
+  - {x: 31, y: -0.5, z: 19}
+  - {x: 31, y: -0.5, z: 22}
+  - {x: 31, y: -0.5, z: 25}
+  - {x: 31, y: 2.5, z: -32}
+  - {x: 31, y: 2.5, z: -29}
+  - {x: 31, y: 2.5, z: -26}
+  - {x: 31, y: 2.5, z: -23}
+  - {x: 31, y: 2.5, z: -20}
+  - {x: 31, y: 2.5, z: -17}
+  - {x: 31, y: 2.5, z: -14}
+  - {x: 31, y: 2.5, z: -11}
+  - {x: 31, y: 2.5, z: -8}
+  - {x: 31, y: 2.5, z: -5}
+  - {x: 31, y: 2.5, z: -2}
+  - {x: 31, y: 2.5, z: 1}
+  - {x: 31, y: 2.5, z: 4}
+  - {x: 31, y: 2.5, z: 7}
+  - {x: 31, y: 2.5, z: 10}
+  - {x: 31, y: 2.5, z: 13}
+  - {x: 31, y: 2.5, z: 16}
+  - {x: 31, y: 2.5, z: 19}
+  - {x: 31, y: 2.5, z: 22}
+  - {x: 31, y: 2.5, z: 25}
+  - {x: 31, y: 2.5, z: 28}
+  - {x: 31, y: 2.5, z: 31}
+  - {x: 31, y: 2.5, z: 34}
+  - {x: 34, y: -0.5, z: -26}
+  - {x: 34, y: -0.5, z: -23}
+  - {x: 34, y: -0.5, z: -20}
+  - {x: 34, y: -0.5, z: -17}
+  - {x: 34, y: -0.5, z: -14}
+  - {x: 34, y: -0.5, z: -11}
+  - {x: 34, y: -0.5, z: -8}
+  - {x: 34, y: -0.5, z: -5}
+  - {x: 34, y: -0.5, z: -2}
+  - {x: 34, y: -0.5, z: 1}
+  - {x: 34, y: -0.5, z: 4}
+  - {x: 34, y: -0.5, z: 7}
+  - {x: 34, y: -0.5, z: 10}
+  - {x: 34, y: -0.5, z: 13}
+  - {x: 34, y: -0.5, z: 16}
+  - {x: 34, y: -0.5, z: 19}
+  - {x: 34, y: -0.5, z: 22}
+  - {x: 34, y: -0.5, z: 25}
+  - {x: 34, y: -0.5, z: 28}
+  - {x: 34, y: 2.5, z: -29}
+  - {x: 34, y: 2.5, z: -26}
+  - {x: 34, y: 2.5, z: -23}
+  - {x: 34, y: 2.5, z: -20}
+  - {x: 34, y: 2.5, z: -17}
+  - {x: 34, y: 2.5, z: -14}
+  - {x: 34, y: 2.5, z: -11}
+  - {x: 34, y: 2.5, z: -8}
+  - {x: 34, y: 2.5, z: -5}
+  - {x: 34, y: 2.5, z: -2}
+  - {x: 34, y: 2.5, z: 1}
+  - {x: 34, y: 2.5, z: 4}
+  - {x: 34, y: 2.5, z: 7}
+  - {x: 34, y: 2.5, z: 10}
+  - {x: 34, y: 2.5, z: 13}
+  - {x: 34, y: 2.5, z: 16}
+  - {x: 34, y: 2.5, z: 19}
+  - {x: 34, y: 2.5, z: 22}
+  - {x: 34, y: 2.5, z: 25}
+  - {x: 34, y: 2.5, z: 28}
+  - {x: 34, y: 2.5, z: 31}
+  - {x: 37, y: -0.5, z: -29}
+  - {x: 37, y: -0.5, z: -26}
+  - {x: 37, y: -0.5, z: -23}
+  - {x: 37, y: -0.5, z: -20}
+  - {x: 37, y: -0.5, z: -17}
+  - {x: 37, y: -0.5, z: -14}
+  - {x: 37, y: -0.5, z: -11}
+  - {x: 37, y: -0.5, z: -8}
+  - {x: 37, y: -0.5, z: -5}
+  - {x: 37, y: -0.5, z: -2}
+  - {x: 37, y: -0.5, z: 1}
+  - {x: 37, y: -0.5, z: 4}
+  - {x: 37, y: -0.5, z: 7}
+  - {x: 37, y: -0.5, z: 10}
+  - {x: 37, y: -0.5, z: 13}
+  - {x: 37, y: -0.5, z: 16}
+  - {x: 37, y: -0.5, z: 19}
+  - {x: 37, y: -0.5, z: 22}
+  - {x: 37, y: -0.5, z: 25}
+  - {x: 37, y: -0.5, z: 28}
+  - {x: 37, y: -0.5, z: 31}
+  - {x: 37, y: 2.5, z: -29}
+  - {x: 37, y: 2.5, z: -26}
+  - {x: 37, y: 2.5, z: -23}
+  - {x: 37, y: 2.5, z: -20}
+  - {x: 37, y: 2.5, z: -17}
+  - {x: 37, y: 2.5, z: -14}
+  - {x: 37, y: 2.5, z: -11}
+  - {x: 37, y: 2.5, z: -8}
+  - {x: 37, y: 2.5, z: -5}
+  - {x: 37, y: 2.5, z: -2}
+  - {x: 37, y: 2.5, z: 1}
+  - {x: 37, y: 2.5, z: 4}
+  - {x: 37, y: 2.5, z: 7}
+  - {x: 37, y: 2.5, z: 10}
+  - {x: 37, y: 2.5, z: 13}
+  - {x: 37, y: 2.5, z: 16}
+  - {x: 37, y: 2.5, z: 19}
+  - {x: 37, y: 2.5, z: 22}
+  - {x: 37, y: 2.5, z: 25}
+  - {x: 37, y: 2.5, z: 28}
+  - {x: 37, y: 2.5, z: 31}
+  - {x: 40, y: -0.5, z: -32}
+  - {x: 40, y: -0.5, z: -29}
+  - {x: 40, y: -0.5, z: -26}
+  - {x: 40, y: -0.5, z: -23}
+  - {x: 40, y: -0.5, z: -20}
+  - {x: 40, y: -0.5, z: -17}
+  - {x: 40, y: -0.5, z: -14}
+  - {x: 40, y: -0.5, z: -11}
+  - {x: 40, y: -0.5, z: -8}
+  - {x: 40, y: -0.5, z: -5}
+  - {x: 40, y: -0.5, z: -2}
+  - {x: 40, y: -0.5, z: 1}
+  - {x: 40, y: -0.5, z: 4}
+  - {x: 40, y: -0.5, z: 7}
+  - {x: 40, y: -0.5, z: 10}
+  - {x: 40, y: -0.5, z: 13}
+  - {x: 40, y: -0.5, z: 16}
+  - {x: 40, y: -0.5, z: 19}
+  - {x: 40, y: -0.5, z: 22}
+  - {x: 40, y: -0.5, z: 25}
+  - {x: 40, y: -0.5, z: 28}
+  - {x: 40, y: -0.5, z: 31}
+  - {x: 40, y: -0.5, z: 34}
+  - {x: 40, y: 2.5, z: -32}
+  - {x: 40, y: 2.5, z: -29}
+  - {x: 40, y: 2.5, z: -26}
+  - {x: 40, y: 2.5, z: -23}
+  - {x: 40, y: 2.5, z: -20}
+  - {x: 40, y: 2.5, z: -17}
+  - {x: 40, y: 2.5, z: -14}
+  - {x: 40, y: 2.5, z: -11}
+  - {x: 40, y: 2.5, z: -8}
+  - {x: 40, y: 2.5, z: -5}
+  - {x: 40, y: 2.5, z: -2}
+  - {x: 40, y: 2.5, z: 1}
+  - {x: 40, y: 2.5, z: 4}
+  - {x: 40, y: 2.5, z: 7}
+  - {x: 40, y: 2.5, z: 10}
+  - {x: 40, y: 2.5, z: 13}
+  - {x: 40, y: 2.5, z: 16}
+  - {x: 40, y: 2.5, z: 19}
+  - {x: 40, y: 2.5, z: 22}
+  - {x: 40, y: 2.5, z: 25}
+  - {x: 40, y: 2.5, z: 28}
+  - {x: 40, y: 2.5, z: 31}
+  - {x: 40, y: 2.5, z: 34}
+  - {x: 43, y: -0.5, z: -2}
+  - {x: 43, y: -0.5, z: 1}
+  - {x: 43, y: -0.5, z: 4}
+  - {x: 43, y: 2.5, z: -2}
+  - {x: 43, y: 2.5, z: 1}
+  - {x: 43, y: 2.5, z: 4}
+  - {x: 46, y: -0.5, z: -2}
+  - {x: 46, y: -0.5, z: 1}
+  - {x: 46, y: -0.5, z: 4}
+  - {x: 46, y: 2.5, z: -2}
+  - {x: 46, y: 2.5, z: 1}
+  - {x: 46, y: 2.5, z: 4}
+  - {x: 49, y: -0.5, z: -2}
+  - {x: 49, y: -0.5, z: 1}
+  - {x: 49, y: -0.5, z: 4}
+  - {x: 49, y: 2.5, z: -2}
+  - {x: 49, y: 2.5, z: 1}
+  - {x: 49, y: 2.5, z: 4}
+  m_Dering: 1
 --- !u!1 &6670158429692473178
 GameObject:
   m_ObjectHideFlags: 0
@@ -483,12 +3273,12 @@ GameObject:
   - component: {fileID: 6478465696504170786}
   - component: {fileID: 1779897461115027755}
   - component: {fileID: 1568317574352541532}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &5519904488856671583
 Transform:
@@ -598,7 +3388,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6016911874537236918
 Transform:
@@ -734,7 +3524,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &6891011292744330038
 Transform:
@@ -864,6 +3654,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerSpawnPoint
       objectReference: {fileID: 0}
+    - target: {fileID: 77979774353656468, guid: ff4771f64fd80ed45ae5dc8b504d5999, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6801871746769946293, guid: ff4771f64fd80ed45ae5dc8b504d5999, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 7407710614220549303, guid: ff4771f64fd80ed45ae5dc8b504d5999, type: 3}
       propertyPath: m_LocalPosition.x
       value: 149.60489
@@ -922,21 +3720,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 354294825590919829}
     m_Modifications:
+    - target: {fileID: 1930517722242545956, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
+      propertyPath: Spawnables.Array.data[15].Object
+      value: 
+      objectReference: {fileID: 6346779324676909660, guid: 264d03e2436575c42ae309f75bf6d3fe, type: 3}
     - target: {fileID: 2411131832523166358, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 51.971
       objectReference: {fileID: 0}
     - target: {fileID: 2411131832523166358, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 12.299999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2411131832523166358, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
       propertyPath: m_LocalPosition.z
       value: 44.198
+      objectReference: {fileID: 0}
+    - target: {fileID: 2417636949114713704, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3332649613202762110, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 3475024708862064481, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
       propertyPath: m_Name
       value: ObjectSpawner
       objectReference: {fileID: 0}
+    - target: {fileID: 3475024708862064481, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 5607796480098840680, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
       propertyPath: m_LocalPosition.x
       value: -50.489998
+      objectReference: {fileID: 0}
+    - target: {fileID: 5607796480098840680, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 12.3
       objectReference: {fileID: 0}
     - target: {fileID: 5607796480098840680, guid: d7f37336fa6b18244b84b5cc6a2e0ddb, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1002,12 +3824,28 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 335675384261006645, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: m_VersionIndex
-      value: 2200
+      value: 2236
+      objectReference: {fileID: 0}
+    - target: {fileID: 449670845103636881, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1906204427658876903, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0e787edb56998934c9f5c82d5c164d83, type: 2}
+    - target: {fileID: 1977904655849468175, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2124069505217503504, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3064089120852808937, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 3093709747925999952, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: m_Name
       value: RaisedArenaOuter
@@ -1015,6 +3853,26 @@ PrefabInstance:
     - target: {fileID: 3093709747925999952, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3093709747925999952, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4342441200045773888, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7169928235618713774, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8252433509297119200, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8290636523937748410, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 9001591304673894723, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: m_LocalScale.x
@@ -1088,15 +3946,51 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 335675384261006645, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: m_VersionIndex
-      value: 2197
+      value: 2233
+      objectReference: {fileID: 0}
+    - target: {fileID: 449670845103636881, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1906204427658876903, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0e787edb56998934c9f5c82d5c164d83, type: 2}
+    - target: {fileID: 1977904655849468175, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2124069505217503504, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3064089120852808937, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 3093709747925999952, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: m_Name
       value: RaisedArenaOuter (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3093709747925999952, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4342441200045773888, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7169928235618713774, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8252433509297119200, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8290636523937748410, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 9001591304673894723, guid: 6b8be3d288d9e3942827222807749aef, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1159,6 +4053,14 @@ PrefabInstance:
     - target: {fileID: 77979774353656468, guid: ff4771f64fd80ed45ae5dc8b504d5999, type: 3}
       propertyPath: m_Name
       value: PlayerSpawnPoint (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 77979774353656468, guid: ff4771f64fd80ed45ae5dc8b504d5999, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6801871746769946293, guid: ff4771f64fd80ed45ae5dc8b504d5999, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7407710614220549303, guid: ff4771f64fd80ed45ae5dc8b504d5999, type: 3}
       propertyPath: m_LocalPosition.x

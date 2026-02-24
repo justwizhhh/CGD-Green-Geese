@@ -125,6 +125,7 @@ MonoBehaviour:
   DirectionalKnockback: 90
   owningPlayer: {fileID: 0}
   OnStay: 1
+  Parryable: 1
   canAttack: 1
   doOnce: 1
   hitMinDistance: 0
@@ -240,7 +241,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Prodder
   NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
+  charge_activated: 0
   IsAttacking: 0
+  chargeDuration: 0
   attackDuration: 0.25
   coolDownDuration: 2
   damage_triggers:
@@ -250,11 +255,11 @@ MonoBehaviour:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 1.25}
-    rotation_offset: {x: 0, y: 180, z: 0}
+    rotation_offset: {x: 90, y: 180, z: -135}
   - position_offset: {x: 0, y: 0, z: 1.25}
-    rotation_offset: {x: 0, y: 180, z: 0}
+    rotation_offset: {x: 90, y: 180, z: 135}
   - position_offset: {x: 0, y: 0, z: 1.25}
-    rotation_offset: {x: 0, y: 180, z: 0}
+    rotation_offset: {x: 0, y: 90, z: 90}
 --- !u!95 &5707944174933751978
 Animator:
   serializedVersion: 7

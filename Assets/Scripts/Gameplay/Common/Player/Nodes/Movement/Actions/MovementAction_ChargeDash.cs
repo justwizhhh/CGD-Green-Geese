@@ -104,6 +104,11 @@ public class MovementAction_ChargeDash : BaseMovementAction
         StartCoroutine(CooldownTimer());
     }
 
+    private void OnEnable()
+    {
+        DetachNode();
+    }
+
     private void OnDisable()
     {
        //Debug.Log("Mannequin Legs Detached");

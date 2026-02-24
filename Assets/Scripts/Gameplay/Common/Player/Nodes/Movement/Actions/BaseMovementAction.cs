@@ -10,6 +10,8 @@ public class BaseMovementAction : MonoBehaviour
     //
     // ------------------------------------
 
+    public float ChargeMaxTime;
+
     protected bool is_holding_input;
     protected float input_time;
 

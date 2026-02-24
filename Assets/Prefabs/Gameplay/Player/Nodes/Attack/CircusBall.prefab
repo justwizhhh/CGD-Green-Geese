@@ -156,7 +156,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Circus Ball
   NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
+  charge_activated: 0
   IsAttacking: 0
+  chargeDuration: 0.7
   attackDuration: 0
   coolDownDuration: 0
   damage_triggers:
@@ -172,7 +176,6 @@ MonoBehaviour:
   - position_offset: {x: 0, y: 0.3, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
   throwForce: 30
-  throwTime: 0.7
   dudArm: {fileID: 2730007258979753105, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
 --- !u!114 &5319009829009737887
 MonoBehaviour:
@@ -212,6 +215,7 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 0
+  Parryable: 0
   canAttack: 0
   doOnce: 1
   hitMinDistance: 0

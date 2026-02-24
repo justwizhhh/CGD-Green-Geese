@@ -10,6 +10,7 @@ public class BasePlayerAttackNode : BasePlayerNode
     //
     // -----------------------------
     public bool IsAttacking = false;
+    public float chargeDuration;
     public float attackDuration;
     public float coolDownDuration;
 
@@ -150,7 +151,13 @@ public class BasePlayerAttackNode : BasePlayerNode
     /// Called whenever the player presses the face button associated to that weapon node
     /// </summary>
     /// <param name="input"> Current input state </param>
-    public virtual void OnAttack(bool input) { }
+    public virtual void OnAttack(bool input) 
+    {
+        if (charge_activated)
+        {
+            chargeStartTime = Time.timeSinceLevelLoad;
+        }
+    }
 
     public virtual void UpdateInput(bool input) { }
 }

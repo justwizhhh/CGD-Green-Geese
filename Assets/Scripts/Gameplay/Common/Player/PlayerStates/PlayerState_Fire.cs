@@ -20,7 +20,8 @@ public class PlayerState_Fire : BasePlayerState
         damage_tick_attack = new Attack
         {
             damage = DamageTickAmount,
-            knockback = 0
+            knockback = 0,
+            owner = Owner.None
         };
         StartCoroutine(DamageTickTimer());
 

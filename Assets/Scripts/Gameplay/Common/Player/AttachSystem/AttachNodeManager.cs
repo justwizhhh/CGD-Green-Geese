@@ -138,14 +138,6 @@ public class AttachNodeManager : MonoBehaviour
         movementCornerUI = Instantiate(movementPickup_CornerUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
         weaponCornerUI = Instantiate(weaponPickup_CornerUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
 
-        weaponCornerUI.boundUIObject = nodeUIAnchor;
-        for (int i = 0; i < attackAttachPoints.Length; i++)
-        {
-            weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
-        }
-        movementCornerUI.boundUIObject = nodeUIAnchor;
-        movementCornerUI.SetPopupButtonColor(0, unequippedNodeColor);
-
         // Create node-position-specific pick-up UI
         movementPickupUI = Instantiate(movementPickup_NodeUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
         weaponPickupUI = Instantiate(weaponPickup_NodeUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
@@ -160,6 +152,15 @@ public class AttachNodeManager : MonoBehaviour
 
         isInPickUpRange = false;
         DisableNodeUI();
+
+        // Colours for corner node UI are set early, since we know there is already a movement node attached
+        weaponCornerUI.boundUIObject = nodeUIAnchor;
+        for (int i = 0; i < attackAttachPoints.Length; i++)
+        {
+            weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
+        }
+        movementCornerUI.boundUIObject = nodeUIAnchor;
+        movementCornerUI.SetPopupButtonColor(0, equippedNodeColor);
 
         playerController.health.CacheMeshMaterials();
     }
@@ -246,7 +247,7 @@ public class AttachNodeManager : MonoBehaviour
         _attachedNodes.Add(AttachPoint.Movement, new_node);
         new_node.OnNodeActive(AttachPoint.Movement);
 
-        RefreshUI(true);
+        RefreshUI(true, new_node);
     }
 
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
@@ -281,7 +282,7 @@ public class AttachNodeManager : MonoBehaviour
 
         StartCoroutine(DelayAttackNodeInput(number));
 
-        RefreshUI(true);
+        RefreshUI(true, new_node);
     }
 
     private IEnumerator DelayAttackNodeInput(int button)
@@ -500,9 +501,21 @@ public class AttachNodeManager : MonoBehaviour
                 }
                 else
                 {
-                    weaponCornerUI.PopulateSliderValue(i, 0);
-
                     weaponCornerUI.PlayAnimationBool(i, "Enabled", true);
+
+                    float chargeFullTime = currentNode.chargeStartTime + currentNode.chargeDuration;
+                    if (currentNode.charge_activated && currentNode.chargeStartTime != 0)
+                    {
+                        weaponCornerUI.PopulateSliderValue(i,
+                            Mathf.InverseLerp(
+                                currentNode.chargeStartTime,
+                                chargeFullTime,
+                                Time.timeSinceLevelLoad));
+                    }
+                    else
+                    {
+                        weaponCornerUI.PopulateSliderValue(i, 0);
+                    }
                 }
             }
         }
@@ -522,14 +535,26 @@ public class AttachNodeManager : MonoBehaviour
             }
             else
             {
-                movementCornerUI.PopulateSliderValue(0, 0);
-
                 movementCornerUI.PlayAnimationBool(0, "Enabled", true);
+
+                float chargeFullTime = _movement_node.chargeStartTime + _movement_node.GetComponentInChildren<BaseMovementAction>().ChargeMaxTime;
+                if (_movement_node.charge_activated && _movement_node.chargeStartTime != 0)
+                {
+                    movementCornerUI.PopulateSliderValue(0,
+                        Mathf.InverseLerp(
+                            _movement_node.chargeStartTime,
+                            chargeFullTime,
+                            Time.timeSinceLevelLoad));
+                }
+                else
+                {
+                    movementCornerUI.PopulateSliderValue(0, 0);
+                }
             }
         }
     }
 
-    private void RefreshUI(bool node_attached)
+    private void RefreshUI(bool node_attached, BasePlayerNode new_node)
     {
         if (node_attached)
         {
@@ -549,7 +574,8 @@ public class AttachNodeManager : MonoBehaviour
             for (int i = 0; i < attackAttachPoints.Length; i++)
             {
                 var currentNode = GetWeaponNodes(i);
-                if (currentNode != null && currentNode.GetType() != typeof(DudArmNode))
+                if (currentNode != null && currentNode.GetType() != typeof(DudArmNode)
+                    && currentNode == new_node)
                 {
                     weaponCornerUI.SetPopupButtonColor(i, equippedNodeColor);
                     weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI);
@@ -566,7 +592,7 @@ public class AttachNodeManager : MonoBehaviour
                 }
             }
 
-            if (_movement_node != null)
+            if (_movement_node != null && _movement_node == new_node)
             {
                 movementCornerUI.SetPopupButtonColor(0, equippedNodeColor);
                 movementCornerUI.SetPopupIcon(0, _movement_node.NodeIconUI);
@@ -619,7 +645,7 @@ public class AttachNodeManager : MonoBehaviour
 
     private void DisplayControllerUI(BasePlayerNode node)
     {
-        RefreshUI(false);
+        RefreshUI(false, null);
         isInPickUpRange = true;
 
         if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))

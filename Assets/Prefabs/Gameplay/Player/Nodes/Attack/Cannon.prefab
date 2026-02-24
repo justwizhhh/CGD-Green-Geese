@@ -453,7 +453,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Loosey Goosey
   NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
+  charge_activated: 0
   IsAttacking: 0
+  chargeDuration: 1
   attackDuration: 1
   coolDownDuration: 2
   damage_triggers:
@@ -471,7 +475,6 @@ MonoBehaviour:
   PaintProjectile: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}
   ProjectileSpawnPosition: {fileID: 3180325815881280175}
   ProjectilePoolSize: 2
-  throwTime: 1
   current_throw_timer: 0
 --- !u!114 &8650546999946159759
 MonoBehaviour:
@@ -489,6 +492,7 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 0
+  Parryable: 0
   canAttack: 0
   doOnce: 1
   hitMinDistance: 0

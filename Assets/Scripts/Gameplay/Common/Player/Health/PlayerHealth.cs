@@ -280,7 +280,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private bool IsStateChangeIsDramaticEnough(Attack attack) 
     {
-        return attack.damage > slowMotionMinimumDamageStateChange;
+        return attack.damage > slowMotionMinimumDamageStateChange && attack.owner != Owner.None;
     }
 
     public void DramaticSlowMotion(Attack attack) 

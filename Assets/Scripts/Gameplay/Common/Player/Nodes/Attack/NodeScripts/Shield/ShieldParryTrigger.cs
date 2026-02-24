@@ -21,7 +21,7 @@ public class ShieldParryTrigger : MonoBehaviour
                 other.TryGetComponent(out weapon);
                 if (weapon != null)
                 {
-                    if (weapon.IsAttacking)
+                    if (weapon.IsAttacking && weapon.main_damage_trigger.Parryable)
                     {
                         // Enable knockback area
                         shield.IsPopped = true;

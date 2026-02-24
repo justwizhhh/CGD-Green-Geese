@@ -4,10 +4,6 @@ using UnityEngine.UI;
 
 public class AxeNode : BasePlayerAttackNode
 {
-    [Space(10)]
-    public float ChargeTime;
-
-    private bool charge_activated;
     private float current_charge_timer;
     private bool swing_start_activated;
 
@@ -66,15 +62,15 @@ public class AxeNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
-        base.OnAttack(input);
         charge_activated = input;
+        base.OnAttack(input);
     }
 
     private void Update()
     {
         if (!charge_activated)
         {
-            if (current_charge_timer >= ChargeTime)
+            if (current_charge_timer >= chargeDuration)
             {
                 StartCoroutine("AttackAction");
                 charge_activated = false;
@@ -106,7 +102,7 @@ public class AxeNode : BasePlayerAttackNode
                 Mathf.Lerp(
                 0,
                 ui_arrow_size.height,
-                current_charge_timer / ChargeTime));
+                current_charge_timer / chargeDuration));
         }
         else
         {

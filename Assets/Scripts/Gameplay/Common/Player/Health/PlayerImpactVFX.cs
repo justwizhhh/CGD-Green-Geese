@@ -9,7 +9,9 @@ public class PlayerImpactVFX : MonoBehaviour
     {
         ParticleSystem.EmitParams emitParams = new ParticleSystem.EmitParams
         {
-            position = damageParticle.transform.InverseTransformPoint(position),
+            position = position == Vector3.zero ?
+                Vector3.zero :
+                damageParticle.transform.InverseTransformPoint(position),
             velocity = direction * damageParticleVelocity
         };
         damageParticle.Emit(emitParams, damageParticleAmount);

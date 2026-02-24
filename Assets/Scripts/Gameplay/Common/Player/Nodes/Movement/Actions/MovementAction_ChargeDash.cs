@@ -10,7 +10,6 @@ public class MovementAction_ChargeDash : BaseMovementAction
     // ------------------------------------
 
     public float ChargeMinTime;
-    public float ChargeMaxTime;
 
     [Space(10)]
     public float CappedMaxSpeed;
@@ -30,10 +29,14 @@ public class MovementAction_ChargeDash : BaseMovementAction
     {
         GetPlayerRefs();
         
-        if (movement_node.IsGrounded && !is_on_cooldown)
+        if (!is_holding_input && !is_on_cooldown 
+            && player.user.GameplayInput_Movement != Vector2.zero && movement_node.IsGrounded)
         {
             max_speed_cache = movement_node.MaxMoveSpeed;
             movement_node.MaxMoveSpeed = CappedMaxSpeed;
+
+            movement_node.charge_activated = true;
+            movement_node.chargeStartTime = Time.timeSinceLevelLoad;
 
             is_holding_input = true;
         }
@@ -41,9 +44,10 @@ public class MovementAction_ChargeDash : BaseMovementAction
 
     public void EndCharge()
     {
-        if (player != null)
+        if (player != null && is_holding_input)
         {
             is_holding_input = false;
+            movement_node.charge_activated = false;
             movement_node.MaxMoveSpeed = max_speed_cache;
 
             if (input_time >= ChargeMinTime)

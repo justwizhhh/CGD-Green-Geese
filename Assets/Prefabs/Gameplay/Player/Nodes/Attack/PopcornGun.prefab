@@ -191,7 +191,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Popcorn Cannon
   NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
+  charge_activated: 0
   IsAttacking: 0
+  chargeDuration: 0
   attackDuration: 0.4
   coolDownDuration: 7
   damage_triggers:
@@ -495,6 +499,7 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 1
+  Parryable: 0
   canAttack: 1
   doOnce: 1
   hitMinDistance: 2.25

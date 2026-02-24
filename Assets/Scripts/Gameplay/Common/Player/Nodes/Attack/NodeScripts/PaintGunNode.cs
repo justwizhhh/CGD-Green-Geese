@@ -1,16 +1,12 @@
-using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.Windows;
 
 public class PaintGunNode : BasePlayerAttackNode
 {
     /*Idea for paint cannon, does 25 initial damage, and then applies painted affect, which deals  25 damage which heals over time
      means player has to run away to get the health back otherwise they die*/
-
 
     public GameObject PaintProjectile;
     public Transform ProjectileSpawnPosition;
@@ -20,9 +16,6 @@ public class PaintGunNode : BasePlayerAttackNode
 
     private List<GameObject> pooled_projectiles = new List<GameObject>();
 
-    [SerializeField] private float throwTime;
-
-    private bool throw_activated = false;
     [SerializeField] private float current_throw_timer;
 
     private Rect ui_arrow_size;
@@ -51,14 +44,13 @@ public class PaintGunNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
-        base.OnAttack(input);
         if (!is_in_cool_down && !IsAttacking)
-            throw_activated = input;
+            charge_activated = input;
+        base.OnAttack(input);
 
         //what is enabled, and why does setting it false make me drop the weapon???
-         if (input)
+        if (input)
             enabled = true;
-
     }
 
     IEnumerator AttackAction()
@@ -96,18 +88,18 @@ public class PaintGunNode : BasePlayerAttackNode
     {
         // If the player's attack input is held down, start a timer for throwing the ball
         // Do not detach the ball from the player until their throw is fully charged
-        if (!throw_activated)
+        if (!charge_activated)
         {
             if (current_throw_timer > 0)
                 current_throw_timer -= Time.deltaTime;
 
-            if (current_throw_timer >= throwTime)
+            if (current_throw_timer >= chargeDuration)
             {
                 if (!IsAttacking && !is_in_cool_down)
                 {
                     StartCoroutine(AttackAction());
                     current_throw_timer = 0;
-                    throw_activated = false;
+                    charge_activated = false;
                 }
             }
         }
@@ -123,7 +115,7 @@ public class PaintGunNode : BasePlayerAttackNode
                 Mathf.Lerp(
                 0,
                 ui_arrow_size.height,
-                current_throw_timer / throwTime));
+                current_throw_timer / chargeDuration));
         }
         else
             ui_mask.sizeDelta = new Vector2(0, 0);

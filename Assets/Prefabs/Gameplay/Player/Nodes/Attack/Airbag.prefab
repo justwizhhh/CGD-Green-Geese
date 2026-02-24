@@ -216,7 +216,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Airbag
   NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
+  charge_activated: 0
   IsAttacking: 0
+  chargeDuration: 0
   attackDuration: 0
   coolDownDuration: 5
   damage_triggers:
@@ -299,6 +303,7 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 0
+  Parryable: 1
   canAttack: 0
   doOnce: 1
   hitMinDistance: 0
@@ -404,6 +409,7 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 0
+  Parryable: 0
   canAttack: 0
   doOnce: 1
   hitMinDistance: 0

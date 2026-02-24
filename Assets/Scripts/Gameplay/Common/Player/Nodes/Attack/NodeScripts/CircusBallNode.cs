@@ -5,9 +5,6 @@ public class CircusBallNode : BasePlayerAttackNode
 {
     [SerializeField] private float throwForce;
 
-    [SerializeField] private float throwTime;
-
-    private bool throw_activated;
     private float current_throw_timer;
 
     private Rect ui_arrow_size;
@@ -33,7 +30,7 @@ public class CircusBallNode : BasePlayerAttackNode
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
-        throw_activated = false;
+        charge_activated = false;
         current_throw_timer = 0;
         ui_mask.sizeDelta = new Vector2(0, 0);
 
@@ -44,8 +41,8 @@ public class CircusBallNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
+        charge_activated = input;
         base.OnAttack(input);
-        throw_activated = input;
 
         if (input)
             enabled = true;
@@ -57,15 +54,15 @@ public class CircusBallNode : BasePlayerAttackNode
     {
         // If the player's attack input is held down, start a timer for throwing the ball
         // Do not detach the ball from the player until their throw is fully charged
-        if (!throw_activated)
+        if (!charge_activated)
         {
             if (current_throw_timer > 0)
                 current_throw_timer -= Time.deltaTime;
 
-            if (current_throw_timer >= throwTime)
+            if (current_throw_timer >= chargeDuration)
             {
                 ThrowBall();
-                throw_activated = false;
+                charge_activated = false;
                 current_throw_timer = 0;
             }
         }
@@ -81,7 +78,7 @@ public class CircusBallNode : BasePlayerAttackNode
                 Mathf.Lerp(
                 0,
                 ui_arrow_size.height,
-                current_throw_timer / throwTime));
+                current_throw_timer / chargeDuration));
         }
         else
             ui_mask.sizeDelta = new Vector2(0, 0);

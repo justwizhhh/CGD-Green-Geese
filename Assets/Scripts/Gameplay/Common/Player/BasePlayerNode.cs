@@ -17,6 +17,8 @@ public class BasePlayerNode : MonoBehaviour
     [HideInInspector] public float chargeStartTime;
     [HideInInspector] public float cooldownStartTime;
 
+    [HideInInspector] public bool charge_activated;
+
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
 

@@ -134,7 +134,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Hoverboard
-  NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: 379c8e2fe2711ec47a02b5e8e9d74aaa, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
+  charge_activated: 0
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -157,6 +160,7 @@ MonoBehaviour:
   SlopeCheckOffset: 0.25
   AdditionalGravityScale: 0
   IsGrounded: 0
+  ActionCooldownTime: 0
   ActionEventAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -164,6 +168,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   ActionEventEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  ActionEventDetach:
     m_PersistentCalls:
       m_Calls: []
   MovementSoundEvent:

@@ -537,18 +537,25 @@ public class AttachNodeManager : MonoBehaviour
             {
                 movementCornerUI.PlayAnimationBool(0, "Enabled", true);
 
-                float chargeFullTime = _movement_node.chargeStartTime + _movement_node.GetComponentInChildren<BaseMovementAction>().ChargeMaxTime;
-                if (_movement_node.charge_activated && _movement_node.chargeStartTime != 0)
+                BaseMovementAction movementAction = _movement_node.GetComponent<BaseMovementAction>();
+                if (movementAction == null)
+                    movementAction = _movement_node.GetComponentInChildren<BaseMovementAction>();
+
+                if (movementAction != null)
                 {
-                    movementCornerUI.PopulateSliderValue(0,
-                        Mathf.InverseLerp(
-                            _movement_node.chargeStartTime,
-                            chargeFullTime,
-                            Time.timeSinceLevelLoad));
-                }
-                else
-                {
-                    movementCornerUI.PopulateSliderValue(0, 0);
+                    float chargeFullTime = _movement_node.chargeStartTime + movementAction.ChargeMaxTime;
+                    if (_movement_node.charge_activated && _movement_node.chargeStartTime != 0)
+                    {
+                        movementCornerUI.PopulateSliderValue(0,
+                            Mathf.InverseLerp(
+                                _movement_node.chargeStartTime,
+                                chargeFullTime,
+                                Time.timeSinceLevelLoad));
+                    }
+                    else
+                    {
+                        movementCornerUI.PopulateSliderValue(0, 0);
+                    }
                 }
             }
         }
@@ -707,26 +714,29 @@ public class AttachNodeManager : MonoBehaviour
         {
             var outline = node.GetComponent<Outline>();
 
-            if (Display)
+            if (outline != null)
             {
-                if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
+                if (Display)
                 {
-                    outline.OutlineColor = MovementOutlineColour;
-                }
-                else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
-                {
-                    outline.OutlineColor = WeaponOutlineColour;
+                    if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
+                    {
+                        outline.OutlineColor = MovementOutlineColour;
+                    }
+                    else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
+                    {
+                        outline.OutlineColor = WeaponOutlineColour;
+                    }
+                    else
+                    {
+                        outline.OutlineColor = Color.white;
+                    }
+
+                    outline.enabled = true;
                 }
                 else
                 {
-                    outline.OutlineColor = Color.white;
+                    outline.enabled = false;
                 }
-
-                outline.enabled = true;
-            }
-            else
-            {
-                outline.enabled = false;
             }
         }
     }

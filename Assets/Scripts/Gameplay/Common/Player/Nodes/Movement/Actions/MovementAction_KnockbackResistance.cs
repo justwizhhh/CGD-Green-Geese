@@ -12,6 +12,10 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
     public float ShieldResistance;
     public float DurationTime;
 
+    [Space]
+    public float AnimSpinSpeed;
+
+    private bool resistance_active;
     private float resistance_cache;
 
     private GameObject shield_mesh;
@@ -27,8 +31,17 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
             player.health.KnockbackResistance = ShieldResistance;
             shield_mesh.SetActive(true);
 
+            resistance_active = true;
             is_on_cooldown = true;
             StartCoroutine(ShieldTimer());
+        }
+    }
+
+    private void Update()
+    {
+        if (resistance_active)
+        {
+            shield_mesh.transform.Rotate(new Vector3(0, AnimSpinSpeed * Time.deltaTime, 0));
         }
     }
 
@@ -43,6 +56,8 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
     {
         player.health.KnockbackResistance = resistance_cache;
         shield_mesh.SetActive(false);
+
+        resistance_active = false;
     }
 
     private void OnDisable()

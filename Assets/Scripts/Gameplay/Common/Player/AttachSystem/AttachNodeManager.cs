@@ -537,7 +537,10 @@ public class AttachNodeManager : MonoBehaviour
             {
                 movementCornerUI.PlayAnimationBool(0, "Enabled", true);
 
-                float chargeFullTime = _movement_node.chargeStartTime + _movement_node.GetComponentInChildren<BaseMovementAction>().ChargeMaxTime;
+                BaseMovementAction movementAction = _movement_node.GetComponent<BaseMovementAction>();
+                if (movementAction == null)
+                    movementAction = _movement_node.GetComponentInChildren<BaseMovementAction>();
+                float chargeFullTime = _movement_node.chargeStartTime + movementAction.ChargeMaxTime;
                 if (_movement_node.charge_activated && _movement_node.chargeStartTime != 0)
                 {
                     movementCornerUI.PopulateSliderValue(0,

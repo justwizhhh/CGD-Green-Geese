@@ -122,6 +122,7 @@ public class MovementAction_Stun : BaseMovementAction
 #if !UNITY_EDITOR
         EndAttack();
         is_on_cooldown = false;
+
 #endif
     }
 }

@@ -223,7 +223,9 @@ public class BasePlayerMovementNode : BasePlayerNode
         current_ground = null;
         foreach (RaycastHit hit in ground_check)
         {
-            if (hit.rigidbody != player.rb && hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground"))
+            if (hit.rigidbody != player.rb && 
+                (hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground")
+                || hit.collider.gameObject.layer == LayerMask.NameToLayer("Pickable")))
             {
                 if (hit.distance <= player.main_col.size.y / 2)
                 {

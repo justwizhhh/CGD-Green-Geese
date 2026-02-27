@@ -434,6 +434,7 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 0
+  Parryable: 1
   canAttack: 0
   doOnce: 1
   hitMinDistance: 0
@@ -502,9 +503,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Axe
-  NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: 0d342f36fae558b48bee200e20c11f49, type: 3}
   chargeStartTime: 0
   cooldownStartTime: 0
+  charge_activated: 0
   IsAttacking: 0
   chargeDuration: 1
   attackDuration: 0.25
@@ -521,7 +523,6 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 180}
   - position_offset: {x: 0.23, y: -0.25, z: 0}
     rotation_offset: {x: -70, y: 0, z: 90}
-  ChargeTime: 1
 --- !u!95 &7253674114898154807
 Animator:
   serializedVersion: 7

@@ -49,6 +49,7 @@ MonoBehaviour:
   DirectionalKnockback: 70
   owningPlayer: {fileID: 0}
   OnStay: 1
+  Parryable: 1
   canAttack: 0
   doOnce: 1
   hitMinDistance: 0
@@ -294,8 +295,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Flipper
-  NodeIconUI: {fileID: 21300000, guid: f540cbf4254775a4f83ea7e6856a8cc2, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: ef86484c5e3a7344ab3c74f56cab7882, type: 3}
+  chargeStartTime: 0
+  cooldownStartTime: 0
+  charge_activated: 0
   IsAttacking: 0
+  chargeDuration: 0
   attackDuration: 0.3
   coolDownDuration: 1.25
   damage_triggers:

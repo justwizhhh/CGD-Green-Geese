@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
     [Header("General Player Toggles")]
     public bool IsActive = true;
     public bool IsMovementActive = true;
+    public bool IsPlayerInvincible = false;
 
     [Space()]
     [Header("REQUIRED")]
@@ -45,6 +46,8 @@ public class PlayerController : MonoBehaviour
     {
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
+        user.OnPauseButtonPressed += OnPause;
+
         health = GetComponentInParent<PlayerHealth>();
         nodeManager = GetComponentInChildren<AttachNodeManager>();
         main_col = GetComponent<BoxCollider>();
@@ -74,6 +77,11 @@ public class PlayerController : MonoBehaviour
                 _nodeManager.OnInputWeapon(button, pressed);
             }
         }
+    }
+
+    private void OnPause(bool value)
+    {
+        GameplayController.instance.UpdatePause();
     }
 
     private void Update()

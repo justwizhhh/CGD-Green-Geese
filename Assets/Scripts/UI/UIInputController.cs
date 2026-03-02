@@ -9,10 +9,11 @@ public class UIInputController : MonoBehaviour
     //
     // -----------------------------
 
-    public UnityEvent<int, Vector2> OnNavigateEvent = new UnityEvent<int, Vector2>();
-    public UnityEvent<int> OnConfirmEvent = new UnityEvent<int>();
-    public UnityEvent<int> OnCancelEvent = new UnityEvent<int>();
-    public UnityEvent<int> OnAnyEvent = new UnityEvent<int>();
+    public float TransitionInputDelay;
+    [HideInInspector] public UnityEvent<int, Vector2> OnNavigateEvent = new UnityEvent<int, Vector2>();
+    [HideInInspector] public UnityEvent<int> OnConfirmEvent = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int> OnCancelEvent = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int> OnAnyEvent = new UnityEvent<int>();
 
     private int navigate_input_time;
     private int confirm_input_time;

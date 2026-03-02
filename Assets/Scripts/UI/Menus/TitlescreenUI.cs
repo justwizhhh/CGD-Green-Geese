@@ -17,9 +17,14 @@ public class TitlescreenUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-                gameObject.SetActive(false);
-                MainMenuUI.SetActive(true);
+                PlayFadeAnim(LoadMainMenu);
             }
         }
+    }
+
+    private void LoadMainMenu()
+    {
+        gameObject.SetActive(false);
+        MainMenuUI.SetActive(true);
     }
 }

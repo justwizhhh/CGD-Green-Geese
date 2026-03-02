@@ -48,23 +48,38 @@ public class MainMenuUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-                BackToTitlescreen();
+                PlayFadeAnim(BackToTitlescreen);
             }
         }
     }
 
     public void LoadPlayerSelect()
     {
+        PlayFadeAnim(LoadPlayerSelectAnim);
+    }
+
+    private void LoadPlayerSelectAnim()
+    {
         SceneManager.LoadScene("PlayerSelect");
     }
 
     public void LoadOptionsScreen()
+    {
+        PlayFadeAnim(LoadOptionsScreenAnim);
+    }
+
+    private void LoadOptionsScreenAnim()
     {
         gameObject.SetActive(false);
         OptionsScreenUI.SetActive(true);
     }
 
     public void LoadCreditsScreen()
+    {
+        PlayFadeAnim(LoadCreditsScreenAnim);
+    }
+
+    private void LoadCreditsScreenAnim()
     {
         gameObject.SetActive(false);
         CreditsScreenUI.SetActive(true);
@@ -77,6 +92,11 @@ public class MainMenuUI : BaseMenuUI
     }
 
     public void CloseGame()
+    {
+        PlayFadeAnim(CloseGameAnim);
+    }
+
+    private void CloseGameAnim()
     {
         Application.Quit();
     }

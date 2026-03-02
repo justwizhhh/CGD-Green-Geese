@@ -37,6 +37,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float SlopeChangeSpeed;
     public float MidairSlopeChangeSpeed;
     public float SlopeCheckOffset;
+    public float MaxSlopeAngle = 55f;
 
     [Space(10)]
     public float AdditionalGravityScale;
@@ -284,6 +285,13 @@ public class BasePlayerMovementNode : BasePlayerNode
             }
 
             new_up = overall_slope_normal / ray_offsets.Length;
+        }
+
+        // If the player is on too steep of a slope, set them back to their default rotation
+        float angle_from_floor = Vector3.Angle(Vector3.up, new_up);
+        if (angle_from_floor >= MaxSlopeAngle)
+        {
+            new_up = Vector3.up;
         }
 
         // Rotate the player towards the new "up direction"

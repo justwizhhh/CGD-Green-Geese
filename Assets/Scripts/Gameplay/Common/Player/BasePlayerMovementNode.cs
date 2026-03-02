@@ -57,9 +57,6 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     protected List<Collider> solid_colliders = new List<Collider>();
 
-    protected Quaternion current_slope_rotation;
-    protected float current_slope_angle;
-
     [Space(10)]
     [Header("Action Settings")]
     public UnityEvent ActionEventAwake = new UnityEvent();
@@ -290,13 +287,21 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
 
         // Rotate the player towards the new "up direction"
-        current_slope_rotation =
-            Quaternion.RotateTowards(
-                transform.rotation,
-                Quaternion.FromToRotation(transform.up, new_up) * transform.rotation,
-                (IsGrounded ? SlopeChangeSpeed : MidairSlopeChangeSpeed) * Time.deltaTime);
-        current_slope_angle = Vector3.Angle(Vector3.up, new_up) * Mathf.Rad2Deg;
+        Quaternion current_slope_rotation = Quaternion.RotateTowards(
+              player.transform.rotation,
+               Quaternion.FromToRotation(player.transform.up, new_up) * player.transform.rotation,
+               (IsGrounded ? SlopeChangeSpeed : MidairSlopeChangeSpeed) * Time.deltaTime);
+
         player.transform.rotation = current_slope_rotation;
+
+        // Handle in physics JITTERY
+        //Quaternion current_slope_rotation =
+        //    Quaternion.RotateTowards(
+        //       player.rb.rotation,
+        //        Quaternion.FromToRotation(transform.up, new_up) * player.rb.rotation,
+        //        (IsGrounded ? SlopeChangeSpeed : MidairSlopeChangeSpeed) * Time.deltaTime);
+
+        //player.rb.MoveRotation(current_slope_rotation);
     }
 
     /// <summary>

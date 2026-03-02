@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -18,9 +17,10 @@ public class PlayerSelectSlotUI : MonoBehaviour
     [Space(10)]
     public PlayerSkinMatcher[] RobotBodyTypes;
     public float InputDelay;
+    public float ConnectionInputDelay;
 
     [HideInInspector] public int robot_body_index;
-    private GameObject player_preview;
+    private bool player_slot_active;
     private bool input_active = true;
 
     private void Start()
@@ -42,8 +42,8 @@ public class PlayerSelectSlotUI : MonoBehaviour
             ConnectedUI.SetActive(true);
 
             ConnectedMainText.SetText("Player " + (AssignedUser.input.user.index + 1) + " has connected!");
-            player_preview = RobotBodyTypes[Random.Range(0, RobotBodyTypes.Length - 1)].gameObject;
-            player_preview.transform.eulerAngles = new Vector3(0, Random.Range(0, 360), 0);
+
+            Invoke("EnableConnectionInput", ConnectionInputDelay);
         }
         else
         {
@@ -63,14 +63,13 @@ public class PlayerSelectSlotUI : MonoBehaviour
             else
             {
                 RobotBodyTypes[i].gameObject.SetActive(true);
-                player_preview = RobotBodyTypes[i].gameObject;
             }
         }
     }
 
     private void Update()
     {
-        if (AssignedUser != null)
+        if (AssignedUser != null && player_slot_active)
         {
             float input = AssignedUser.MenuInput_Movement.x;
             if (input_active && input != 0)
@@ -93,5 +92,10 @@ public class PlayerSelectSlotUI : MonoBehaviour
     private void ReEnableInput()
     {
         input_active = true;
+    }
+
+    private void EnableConnectionInput()
+    {
+        player_slot_active = true;
     }
 }

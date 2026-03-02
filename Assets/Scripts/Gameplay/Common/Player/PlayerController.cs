@@ -15,6 +15,7 @@ public class PlayerController : MonoBehaviour
     [Header("General Player Toggles")]
     public bool IsActive = true;
     public bool IsMovementActive = true;
+    public bool movementAbility = false;
 
     [Space()]
     [Header("REQUIRED")]
@@ -66,7 +67,8 @@ public class PlayerController : MonoBehaviour
         {
             if (button == 0)
             {
-                _nodeManager.OnInputMovementAction(pressed);
+                if (movementAbility)
+                    _nodeManager.OnInputMovementAction(pressed);
             }
             else
             {

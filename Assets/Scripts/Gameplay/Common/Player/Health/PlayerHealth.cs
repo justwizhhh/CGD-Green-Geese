@@ -110,7 +110,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void TakeDamage(Attack attack)
     {
-        if (InvincibilityFrames(attack))
+        if (InvincibilityFrames(attack) || controller.IsPlayerInvincible)
             return;
 
         if (attack.node != null)
@@ -194,6 +194,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public void ResetHealth()
     {
         current_health = max_health;
+        controller.IsPlayerInvincible = false;
 
         reset_VFX_event.InvokeSafe();
 

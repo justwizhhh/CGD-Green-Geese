@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class BaseMenuUI : MonoBehaviour
@@ -26,6 +27,7 @@ public class BaseMenuUI : MonoBehaviour
     protected bool is_input_allowed = false;
     protected int current_selection;
 
+    protected FadeUIAnimator fade_animator;
     private List<UIInputController> user_inputs = new List<UIInputController>();
     
     public virtual void OnEnable()
@@ -64,6 +66,8 @@ public class BaseMenuUI : MonoBehaviour
 
         // Wait a short bit of time before allowing the player to interact with the menu
         StartCoroutine(InputDelayTimer());
+
+        fade_animator = FindFirstObjectByType<FadeUIAnimator>();
     }
 
     public virtual void OnDisable()
@@ -132,5 +136,15 @@ public class BaseMenuUI : MonoBehaviour
     public void SetButtonSelection(int i)
     {
         current_selection = i;
+    }
+
+    public void PlayFadeAnim(UnityAction action)
+    {
+        if (fade_animator != null)
+        {
+            fade_animator.PlayFadeOutAnimation(action);
+        }
+        else
+            action.DynamicInvoke();
     }
 }

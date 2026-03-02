@@ -72,8 +72,11 @@ public class BasePlayerMovementNode : BasePlayerNode
     FMOD.Studio.EventInstance MovementSound;
 
     // Private variables
+    [SerializeField]
     protected float speed;
     protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
+
+    protected Animator anim;
 
     private void Awake()
     {
@@ -87,6 +90,11 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
 
         action = GetComponentInChildren<BaseMovementAction>();
+
+        anim = GetComponentInChildren<Animator>();
+        if (anim == null)
+            anim = GetComponent<Animator>();
+
     }
 
     protected override void OnEnable()
@@ -129,6 +137,11 @@ public class BasePlayerMovementNode : BasePlayerNode
             speed = speedvec.magnitude;
         }
             UpdateSound();
+    }
+
+    private void Update()
+    {
+        anim.SetInteger("Speed", Mathf.RoundToInt(speed));
     }
 
     public void UpdateSound()

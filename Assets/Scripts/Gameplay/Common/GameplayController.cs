@@ -160,13 +160,7 @@ public class GameplayController : MonoBehaviour
     {
         if (!is_initialised)
         {
-            Search_UI.gameObject.SetActive(true);
-            CreatePlayers();
-            ResetGame();
-            Search_IntroTransition();
-            is_initialised = true;
-
-            CheckGameplaySettings();
+            StartGame();
         }
     }
 
@@ -198,6 +192,8 @@ public class GameplayController : MonoBehaviour
     // Assign every 'LocalUser' in the scene with a player character to take control of
     private void CreatePlayers()
     {
+        players.Clear();
+        
         for (int i = 0; i < users.Count; i++)
         {
             var user = users[i];
@@ -306,6 +302,17 @@ public class GameplayController : MonoBehaviour
             TransitionComplete.DynamicInvoke();
             TransitionComplete = null;
         }
+    }
+
+    public void StartGame()
+    {
+        Search_UI.gameObject.SetActive(true);
+        CreatePlayers();
+        ResetGame();
+        Search_IntroTransition();
+        is_initialised = true;
+
+        CheckGameplaySettings();
     }
 
     public void ResetGame()
@@ -546,7 +553,6 @@ public class GameplayController : MonoBehaviour
 
     public void EnableAllPlayers()
     {
-
         is_phase_transitioning = false;
         foreach (PlayerController player in players)
         {
@@ -582,6 +588,15 @@ public class GameplayController : MonoBehaviour
             player._nodeManager.DisableCornerUI();
             player._nodeManager.DisableNodeUI();
             player.RemoveAllPlayerStates();
+        }
+    }
+
+    public void DeleteAllPlayers()
+    {
+        Search_UI.DeletePlayerIcons();
+        foreach (PlayerController player in players)
+        {
+            Destroy(player.gameObject);
         }
     }
 

@@ -49,6 +49,8 @@ public class GameplayController : MonoBehaviour
             return players.ToArray();  
     }
 
+    public bool IsGamePaused;
+
 
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;
@@ -61,7 +63,7 @@ public class GameplayController : MonoBehaviour
     [Space(5)]
     [Header("Prefab Settings")]
     public GameObject UserPrefab;
-    public GameObject PlayerPrefab;
+    public PlayerController PlayerPrefab;
     public List<Material> PlayerMaterials = new List<Material>();
 
     [Space(20)]
@@ -77,6 +79,7 @@ public class GameplayController : MonoBehaviour
     [Space(5)]
     [Header("Misc.")]
     public ResultsScreenUI Results_UI;
+    public GameObject Pause_UI;
 
     // Events
     [HideInInspector] public UnityEvent<List<PlayerController>, List<CinemachineCamera>> m_SearchPhaseStarted 
@@ -104,6 +107,7 @@ public class GameplayController : MonoBehaviour
 
     // Private variables
     private bool is_initialised = false;
+    private float time_scale_cache = 1;
     private int current_game_round;
     private float current_game_time;
 
@@ -160,13 +164,7 @@ public class GameplayController : MonoBehaviour
     {
         if (!is_initialised)
         {
-            Search_UI.gameObject.SetActive(true);
-            CreatePlayers();
-            ResetGame();
-            Search_IntroTransition();
-            is_initialised = true;
-
-            CheckGameplaySettings();
+            StartGame();
         }
     }
 
@@ -198,15 +196,28 @@ public class GameplayController : MonoBehaviour
     // Assign every 'LocalUser' in the scene with a player character to take control of
     private void CreatePlayers()
     {
+        players.Clear();
+        InputConfigurator input_config = (InputConfigurator)FindFirstObjectByType(typeof(InputConfigurator));
+
         for (int i = 0; i < users.Count; i++)
         {
             var user = users[i];
             user.SwitchActionMap("Gameplay");
 
+            PlayerController player_prefab = null;
+            if (input_config == null)
+            {
+                player_prefab = PlayerPrefab;
+            }
+            else
+            {
+                player_prefab = input_config.PlayerSkins[i];
+            }
+            
             // Make sure players don't overlap and push each others' nodes around when first spawned
             Vector3 spawn_pos = new Vector3(i * 10, 25, 0);
             PlayerController new_player = 
-                Instantiate(PlayerPrefab, spawn_pos, Quaternion.identity, user.transform)
+                Instantiate(player_prefab, spawn_pos, Quaternion.identity, user.transform)
                     .GetComponent<PlayerController>();
             new_player.AssignMaterial(PlayerMaterials[i]);
 
@@ -218,6 +229,11 @@ public class GameplayController : MonoBehaviour
 
             players.Add(new_player);
             current_player_score.Add(0);
+        }
+
+        if (input_config != null)
+        {
+            input_config.gameObject.SetActive(false);
         }
     }
 
@@ -308,6 +324,17 @@ public class GameplayController : MonoBehaviour
         }
     }
 
+    public void StartGame()
+    {
+        Search_UI.gameObject.SetActive(true);
+        CreatePlayers();
+        ResetGame();
+        Search_IntroTransition();
+        is_initialised = true;
+
+        CheckGameplaySettings();
+    }
+
     public void ResetGame()
     {
         // Reset time, score, and round counters if game has been restarted from the results screen
@@ -354,6 +381,7 @@ public class GameplayController : MonoBehaviour
         search_level_info.InitialiseIntro(players);
 
         // Data/variable updates
+        UpdatePause(true);
         current_game_round++;
         current_game_time = Search_MaxTime;
         is_phase_transitioning = false;
@@ -397,6 +425,7 @@ public class GameplayController : MonoBehaviour
 
         is_phase_transitioning = true;
         DisableAllPlayers();
+        UpdatePause(true);
         search_level_info.InitialiseOutro();
         search_level_info.DisableSpawner();
 
@@ -434,6 +463,7 @@ public class GameplayController : MonoBehaviour
         destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
 
         // Data/variable updates
+        UpdatePause(true);
         current_game_time = Destroy_MaxTime;
         DisableAllPlayers();
         PlayerInvincibilityOff();
@@ -463,6 +493,7 @@ public class GameplayController : MonoBehaviour
 
         is_phase_transitioning = true;
         DisableAllPlayers();
+        UpdatePause(true);
         Destroy_UI.DisablePlayerIcons();
         destroy_level_info.InitialiseOutro();
 
@@ -513,6 +544,7 @@ public class GameplayController : MonoBehaviour
         SceneManager.SetActiveScene(GetActiveScene);
 
         // Data/variable updates
+        UpdatePause(true);
         is_phase_transitioning = false;
 
         // Object updates
@@ -544,9 +576,36 @@ public class GameplayController : MonoBehaviour
     //
     // ---------------------------
 
+    public void UpdatePause(bool force_unpause = false)
+    {
+        if (!force_unpause)
+        {
+            IsGamePaused = !IsGamePaused;
+
+            if (IsGamePaused)
+            {
+                time_scale_cache = Time.timeScale;
+                Time.timeScale = 0;
+
+                Pause_UI.SetActive(true);
+            }
+            else
+            {
+                Time.timeScale = time_scale_cache;
+
+                Pause_UI.SetActive(false);
+            }
+        }
+        else
+        {
+            time_scale_cache = 1;
+            Time.timeScale = 1;
+            Pause_UI.SetActive(false);
+        }
+    }
+
     public void EnableAllPlayers()
     {
-
         is_phase_transitioning = false;
         foreach (PlayerController player in players)
         {
@@ -554,6 +613,7 @@ public class GameplayController : MonoBehaviour
             {
                 player.IsActive = true;
                 player.IsMovementActive = true;
+                player.IsPlayerInvincible = false;
                 player.EnableCollision(true);
                 player._nodeManager.RefreshNodes();
                 player._nodeManager.EnableCornerUI();
@@ -582,6 +642,15 @@ public class GameplayController : MonoBehaviour
             player._nodeManager.DisableCornerUI();
             player._nodeManager.DisableNodeUI();
             player.RemoveAllPlayerStates();
+        }
+    }
+
+    public void DeleteAllPlayers()
+    {
+        Search_UI.DeletePlayerIcons();
+        foreach (PlayerController player in players)
+        {
+            Destroy(player.gameObject);
         }
     }
 

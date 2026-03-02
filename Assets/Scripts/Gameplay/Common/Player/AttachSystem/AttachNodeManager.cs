@@ -96,6 +96,7 @@ public class AttachNodeManager : MonoBehaviour
 
     // Internal
     private bool isInPickUpRange = false;
+    private bool isAttachDelayed = false;
     private int delayedButton = -1;
     private PlayerController playerController;
     private Transform nodeUIAnchor;
@@ -137,6 +138,12 @@ public class AttachNodeManager : MonoBehaviour
         // Position is set early to make sure they don't flash on the first frame of loading the game
         movementCornerUI = Instantiate(movementPickup_CornerUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
         weaponCornerUI = Instantiate(weaponPickup_CornerUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+
+
+        if (!playerController.movementAbility) 
+        {
+            movementCornerUI.gameObject.SetActive(false);
+        }
 
         // Create node-position-specific pick-up UI
         movementPickupUI = Instantiate(movementPickup_NodeUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
@@ -280,7 +287,10 @@ public class AttachNodeManager : MonoBehaviour
 
         _attachedNodes.Add((AttachPoint)number, new_node);
 
-        StartCoroutine(DelayAttackNodeInput(number));
+        if (!isAttachDelayed)
+        {
+            StartCoroutine(DelayAttackNodeInput(number));
+        }
 
         RefreshUI(true, new_node);
     }
@@ -288,8 +298,10 @@ public class AttachNodeManager : MonoBehaviour
     private IEnumerator DelayAttackNodeInput(int button)
     {
         delayedButton = button;
+        isAttachDelayed = true;
         yield return new WaitForSeconds(attachDelayTime);
         delayedButton = -1;
+        isAttachDelayed = false;
     }
 
     public void RefreshNodes()

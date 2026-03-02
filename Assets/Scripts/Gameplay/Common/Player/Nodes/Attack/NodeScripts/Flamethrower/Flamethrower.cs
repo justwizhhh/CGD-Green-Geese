@@ -40,8 +40,6 @@ public class Flamethrower : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
-        //main_damage_trigger.doOnce = true;
-        //main_damage_trigger.canAttack = true;
         triggerObject.enabled = true;
         particles.Play();
         anim.SetBool("Attack", true);
@@ -58,7 +56,7 @@ public class Flamethrower : BasePlayerAttackNode
     private void DisableAttack()
     {
         Debug.Log("Attack over");
-        //main_damage_trigger.canAttack = false;
+        particles.Stop();
         triggerObject.enabled = false;
         anim.SetBool("Attack", false);
     }

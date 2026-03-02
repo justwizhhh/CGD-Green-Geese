@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -15,6 +16,8 @@ public class PlayerController : MonoBehaviour
     [Header("General Player Toggles")]
     public bool IsActive = true;
     public bool IsMovementActive = true;
+    public bool movementAbility = false;
+    public bool IsPlayerInvincible = false;
 
     [Space()]
     [Header("REQUIRED")]
@@ -44,6 +47,8 @@ public class PlayerController : MonoBehaviour
     {
         user = GetComponentInParent<LocalUser>();
         user.OnFaceButtonPressed += OnFaceButtonPress;
+        user.OnPauseButtonPressed += OnPause;
+
         health = GetComponentInParent<PlayerHealth>();
         nodeManager = GetComponentInChildren<AttachNodeManager>();
         main_col = GetComponent<BoxCollider>();
@@ -66,13 +71,19 @@ public class PlayerController : MonoBehaviour
         {
             if (button == 0)
             {
-                _nodeManager.OnInputMovementAction(pressed);
+                if (movementAbility)
+                    _nodeManager.OnInputMovementAction(pressed);
             }
             else
             {
                 _nodeManager.OnInputWeapon(button, pressed);
             }
         }
+    }
+
+    private void OnPause(bool value)
+    {
+        GameplayController.instance.UpdatePause();
     }
 
     private void Update()
@@ -159,7 +170,7 @@ public class PlayerController : MonoBehaviour
 
     public void AssignMaterial(Material new_material)
     {
-        transform.GetChild(0).GetComponent<MeshRenderer>().sharedMaterial = new_material;
+        transform.GetChild(0).GetComponent<MeshRenderer>().materials.Append(new_material);
     }
 
     // ------------------------------------

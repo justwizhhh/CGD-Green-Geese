@@ -47,7 +47,7 @@ public class MainMenuSettingsUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-                LoadMenuScreen();
+                PlayFadeAnim(LoadMenuScreen);
             }
         }
     }

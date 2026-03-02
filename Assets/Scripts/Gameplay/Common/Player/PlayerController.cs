@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
 
@@ -159,7 +160,7 @@ public class PlayerController : MonoBehaviour
 
     public void AssignMaterial(Material new_material)
     {
-        transform.GetChild(0).GetComponent<MeshRenderer>().sharedMaterial = new_material;
+        transform.GetChild(0).GetComponent<MeshRenderer>().materials.Append(new_material);
     }
 
     // ------------------------------------

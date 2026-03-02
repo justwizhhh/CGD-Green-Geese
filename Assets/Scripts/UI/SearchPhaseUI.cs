@@ -76,6 +76,15 @@ public class SearchPhaseUI : MonoBehaviour
         }
     }
 
+    public void DeletePlayerIcons()
+    {
+        foreach (var icon in player_icons)
+        {
+            Destroy(icon.gameObject);
+        }
+        player_icons.Clear();
+    }
+
     // ---------------------------
     //
     // UI-updating events
@@ -109,6 +118,7 @@ public class SearchPhaseUI : MonoBehaviour
 
     private void CreatePlayerIconUI(List<PlayerController> players, List<CinemachineCamera> player_cameras)
     {
+        player_icons.Clear();
         for (int i = 0; i < players.Count; i++)
         {
             var new_icon = Instantiate(PlayerIconUIPrefab, transform.parent);

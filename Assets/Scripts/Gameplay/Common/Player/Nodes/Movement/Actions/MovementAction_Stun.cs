@@ -16,6 +16,7 @@ public class MovementAction_Stun : BaseMovementAction
     public bool IsLungeStationary;
     public bool IsInputDisabled;
     public float StunLungeForce;
+    public float StunLungeImpulseForce;
     public float StunLungeDuration;
 
     [Space(10)]
@@ -57,6 +58,8 @@ public class MovementAction_Stun : BaseMovementAction
             mesh.enabled = true;
             anim.Play();
 
+            player.rb.AddForce(player.transform.forward * StunLungeImpulseForce, ForceMode.Impulse);
+
             StopAllCoroutines();
             StartCoroutine(StunTimer());
         }
@@ -76,7 +79,7 @@ public class MovementAction_Stun : BaseMovementAction
         }
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
         if (is_attack_active)
         {

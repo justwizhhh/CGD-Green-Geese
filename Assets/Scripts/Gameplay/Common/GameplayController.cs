@@ -160,13 +160,7 @@ public class GameplayController : MonoBehaviour
     {
         if (!is_initialised)
         {
-            Search_UI.gameObject.SetActive(true);
-            CreatePlayers();
-            ResetGame();
-            Search_IntroTransition();
-            is_initialised = true;
-
-            CheckGameplaySettings();
+            StartGame();
         }
     }
 
@@ -198,15 +192,20 @@ public class GameplayController : MonoBehaviour
     // Assign every 'LocalUser' in the scene with a player character to take control of
     private void CreatePlayers()
     {
+        players.Clear();
+        InputConfigurator input_config = (InputConfigurator)FindFirstObjectByType(typeof(InputConfigurator));
+
         for (int i = 0; i < users.Count; i++)
         {
             var user = users[i];
             user.SwitchActionMap("Gameplay");
 
+            var player_prefab = input_config.PlayerSkins[i];
+
             // Make sure players don't overlap and push each others' nodes around when first spawned
             Vector3 spawn_pos = new Vector3(i * 10, 25, 0);
             PlayerController new_player = 
-                Instantiate(PlayerPrefab, spawn_pos, Quaternion.identity, user.transform)
+                Instantiate(player_prefab, spawn_pos, Quaternion.identity, user.transform)
                     .GetComponent<PlayerController>();
             new_player.AssignMaterial(PlayerMaterials[i]);
 
@@ -219,6 +218,8 @@ public class GameplayController : MonoBehaviour
             players.Add(new_player);
             current_player_score.Add(0);
         }
+
+        input_config.gameObject.SetActive(false);
     }
 
     // Update every player's score, and keep track of the one that just got defeated
@@ -306,6 +307,17 @@ public class GameplayController : MonoBehaviour
             TransitionComplete.DynamicInvoke();
             TransitionComplete = null;
         }
+    }
+
+    public void StartGame()
+    {
+        Search_UI.gameObject.SetActive(true);
+        CreatePlayers();
+        ResetGame();
+        Search_IntroTransition();
+        is_initialised = true;
+
+        CheckGameplaySettings();
     }
 
     public void ResetGame()
@@ -546,7 +558,6 @@ public class GameplayController : MonoBehaviour
 
     public void EnableAllPlayers()
     {
-
         is_phase_transitioning = false;
         foreach (PlayerController player in players)
         {
@@ -582,6 +593,15 @@ public class GameplayController : MonoBehaviour
             player._nodeManager.DisableCornerUI();
             player._nodeManager.DisableNodeUI();
             player.RemoveAllPlayerStates();
+        }
+    }
+
+    public void DeleteAllPlayers()
+    {
+        Search_UI.DeletePlayerIcons();
+        foreach (PlayerController player in players)
+        {
+            Destroy(player.gameObject);
         }
     }
 

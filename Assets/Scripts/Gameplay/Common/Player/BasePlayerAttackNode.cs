@@ -107,6 +107,11 @@ public class BasePlayerAttackNode : BasePlayerNode
         {
             trigger._Owner = player._owner;
         }
+
+        IsAttacking = false;
+        chargeStartTime = 0;
+        charge_activated = false;
+        cooldownStartTime = 0;
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

@@ -13,14 +13,20 @@ public class PlayerSelectSlotUI : MonoBehaviour
     [Space(10)]
     public TMP_Text DisconnectedMainText;
     public TMP_Text ConnectedMainText;
-    public GameObject ConnectedPlayerPreview;
 
     [Space(10)]
-    public GameObject[] RobotBodyTypes;
+    public PlayerSkinMatcher[] RobotBodyTypes;
     public float InputDelay;
+    public float ConnectionInputDelay;
 
-    private int robot_body_index;
+    [HideInInspector] public int robot_body_index;
+    private bool player_slot_active;
     private bool input_active = true;
+
+    private void Start()
+    {
+        UpdatePlayerPreview();
+    }
 
     public void UpdateSlotInfo()
     {
@@ -36,7 +42,8 @@ public class PlayerSelectSlotUI : MonoBehaviour
             ConnectedUI.SetActive(true);
 
             ConnectedMainText.SetText("Player " + (AssignedUser.input.user.index + 1) + " has connected!");
-            ConnectedPlayerPreview.transform.eulerAngles = new Vector3(0, Random.Range(0, 360), 0);
+
+            Invoke("EnableConnectionInput", ConnectionInputDelay);
         }
         else
         {
@@ -45,9 +52,24 @@ public class PlayerSelectSlotUI : MonoBehaviour
         }
     }
 
+    private void UpdatePlayerPreview()
+    {
+        for (int i = 0; i < RobotBodyTypes.Length; i++)
+        {
+            if (i != robot_body_index)
+            {
+                RobotBodyTypes[i].gameObject.SetActive(false);
+            }
+            else
+            {
+                RobotBodyTypes[i].gameObject.SetActive(true);
+            }
+        }
+    }
+
     private void Update()
     {
-        if (AssignedUser != null)
+        if (AssignedUser != null && player_slot_active)
         {
             float input = AssignedUser.MenuInput_Movement.x;
             if (input_active && input != 0)
@@ -59,6 +81,8 @@ public class PlayerSelectSlotUI : MonoBehaviour
                 if (robot_body_index < 0)
                     robot_body_index = RobotBodyTypes.Length - 1;
 
+                UpdatePlayerPreview();
+
                 input_active = false;
                 Invoke("ReEnableInput", InputDelay);
             }
@@ -68,5 +92,10 @@ public class PlayerSelectSlotUI : MonoBehaviour
     private void ReEnableInput()
     {
         input_active = true;
+    }
+
+    private void EnableConnectionInput()
+    {
+        player_slot_active = true;
     }
 }

@@ -221,8 +221,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.2
-  m_Center: {x: 4.440892e-16, y: 0.00000024586916, z: 0}
+  m_Radius: 0.25
+  m_Center: {x: 4.440892e-16, y: -0.05, z: 0}
 --- !u!114 &8927423711833387337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -240,7 +240,7 @@ MonoBehaviour:
   owningPlayer: {fileID: 0}
   OnStay: 1
   Parryable: 1
-  canAttack: 0
+  canAttack: 1
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
@@ -401,7 +401,7 @@ Rigidbody:
   m_GameObject: {fileID: 3694109055467602140}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 1
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}

@@ -96,6 +96,7 @@ public class AttachNodeManager : MonoBehaviour
 
     // Internal
     private bool isInPickUpRange = false;
+    private bool isAttachDelayed = false;
     private int delayedButton = -1;
     private PlayerController playerController;
     private Transform nodeUIAnchor;
@@ -280,7 +281,10 @@ public class AttachNodeManager : MonoBehaviour
 
         _attachedNodes.Add((AttachPoint)number, new_node);
 
-        StartCoroutine(DelayAttackNodeInput(number));
+        if (!isAttachDelayed)
+        {
+            StartCoroutine(DelayAttackNodeInput(number));
+        }
 
         RefreshUI(true, new_node);
     }
@@ -288,8 +292,10 @@ public class AttachNodeManager : MonoBehaviour
     private IEnumerator DelayAttackNodeInput(int button)
     {
         delayedButton = button;
+        isAttachDelayed = true;
         yield return new WaitForSeconds(attachDelayTime);
         delayedButton = -1;
+        isAttachDelayed = false;
     }
 
     public void RefreshNodes()

@@ -18,12 +18,15 @@ public class InputConfigurator : MonoBehaviour
     public float UserInputDelay;
     public GameObject PlayerConfirmText;
     public string NextSceneName;
+    //[HideInInspector] 
+    public List<PlayerController> PlayerSkins = new List<PlayerController>();
 
     [Space(10)]
     private List<LocalUser> user_inputs = new List<LocalUser>();
 
     private bool is_input_allowed;
     private PlayerInputManager input_manager;
+
     private Scene local_scene;
     private IEnumerator currentLoad;
 
@@ -31,6 +34,8 @@ public class InputConfigurator : MonoBehaviour
     {
         input_manager = GetComponent<PlayerInputManager>();
         local_scene = SceneManager.GetActiveScene();
+
+        DontDestroyOnLoad(gameObject);
     }
 
     private void Start()
@@ -157,6 +162,7 @@ public class InputConfigurator : MonoBehaviour
 
     public IEnumerator StartGame()
     {
+        input_manager.enabled = false;
         LoadSceneParameters loadParams = new LoadSceneParameters
         {
             loadSceneMode = LoadSceneMode.Additive
@@ -165,9 +171,14 @@ public class InputConfigurator : MonoBehaviour
 
         Scene new_scene = SceneManager.GetSceneByName(NextSceneName);
 
-        foreach (LocalUser user in user_inputs)
+        for (int i = 0; i < user_inputs.Count; i++)
         {
+            var user = user_inputs[i];
             SceneManager.MoveGameObjectToScene(user.gameObject, new_scene);
+
+            // Store references to the player skins the users have picked, so the GameplayController can find them later
+            var user_slot = UserSlotsUI[i];
+            PlayerSkins.Add(user_slot.RobotBodyTypes[user_slot.robot_body_index].GameplayPlayerPrefab);
         }
 
         yield return SceneManager.UnloadSceneAsync(local_scene);

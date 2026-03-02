@@ -193,16 +193,19 @@ public class GameplayController : MonoBehaviour
     private void CreatePlayers()
     {
         players.Clear();
-        
+        InputConfigurator input_config = (InputConfigurator)FindFirstObjectByType(typeof(InputConfigurator));
+
         for (int i = 0; i < users.Count; i++)
         {
             var user = users[i];
             user.SwitchActionMap("Gameplay");
 
+            var player_prefab = input_config.PlayerSkins[i];
+
             // Make sure players don't overlap and push each others' nodes around when first spawned
             Vector3 spawn_pos = new Vector3(i * 10, 25, 0);
             PlayerController new_player = 
-                Instantiate(PlayerPrefab, spawn_pos, Quaternion.identity, user.transform)
+                Instantiate(player_prefab, spawn_pos, Quaternion.identity, user.transform)
                     .GetComponent<PlayerController>();
             new_player.AssignMaterial(PlayerMaterials[i]);
 
@@ -215,6 +218,8 @@ public class GameplayController : MonoBehaviour
             players.Add(new_player);
             current_player_score.Add(0);
         }
+
+        input_config.gameObject.SetActive(false);
     }
 
     // Update every player's score, and keep track of the one that just got defeated

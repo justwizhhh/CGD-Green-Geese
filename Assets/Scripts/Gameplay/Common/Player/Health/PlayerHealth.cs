@@ -78,6 +78,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private List<Material> materials_cache = new List<Material>();
 
     private float current_health;
+    private bool is_player_flashing;
     private Dictionary<BasePlayerAttackNode, float> node_last_hit = new Dictionary<BasePlayerAttackNode, float>();
     private float last_slowMo = -100; // allow first slowmo frame 1
 
@@ -212,13 +213,16 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void CacheMeshMaterials()
     {
-        meshes_cache.Clear();
-        materials_cache.Clear();
-
-        foreach (var mesh in GetComponentsInChildren<MeshRenderer>(true))
+        if (!is_player_flashing)
         {
-            meshes_cache.Add(mesh);
-            materials_cache.Add(mesh.material);
+            meshes_cache.Clear();
+            materials_cache.Clear();
+
+            foreach (var mesh in GetComponentsInChildren<MeshRenderer>(true))
+            {
+                meshes_cache.Add(mesh);
+                materials_cache.Add(mesh.material);
+            }
         }
     }
 
@@ -236,7 +240,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         else
         {
             // Apply hit flash effect to the player
-            StartCoroutine(HitFlashTimer());
+            if (!is_player_flashing)
+            {
+                StartCoroutine(HitFlashTimer());
+            }
 
             // Apply VFX particles to indicate different health amounts
             if (current_health <= major_damage_threshold)
@@ -316,6 +323,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private IEnumerator HitFlashTimer()
     {
         // Apply a white flashing material to it for a short burst of time
+        is_player_flashing = true;
         foreach (var mesh in meshes_cache)
         { 
             mesh.material = HitFlashMaterial;
@@ -331,6 +339,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         yield return new WaitForSeconds(invincibility_time);
 
+        is_player_flashing = false;
         for (int i = 0; i < meshes_cache.Count; i++)
         {
             meshes_cache[i].material = materials_cache[i];

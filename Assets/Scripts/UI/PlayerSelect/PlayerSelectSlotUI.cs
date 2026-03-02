@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -13,14 +14,19 @@ public class PlayerSelectSlotUI : MonoBehaviour
     [Space(10)]
     public TMP_Text DisconnectedMainText;
     public TMP_Text ConnectedMainText;
-    public GameObject ConnectedPlayerPreview;
 
     [Space(10)]
-    public GameObject[] RobotBodyTypes;
+    public PlayerSkinMatcher[] RobotBodyTypes;
     public float InputDelay;
 
-    private int robot_body_index;
+    [HideInInspector] public int robot_body_index;
+    private GameObject player_preview;
     private bool input_active = true;
+
+    private void Start()
+    {
+        UpdatePlayerPreview();
+    }
 
     public void UpdateSlotInfo()
     {
@@ -36,12 +42,29 @@ public class PlayerSelectSlotUI : MonoBehaviour
             ConnectedUI.SetActive(true);
 
             ConnectedMainText.SetText("Player " + (AssignedUser.input.user.index + 1) + " has connected!");
-            ConnectedPlayerPreview.transform.eulerAngles = new Vector3(0, Random.Range(0, 360), 0);
+            player_preview = RobotBodyTypes[Random.Range(0, RobotBodyTypes.Length - 1)].gameObject;
+            player_preview.transform.eulerAngles = new Vector3(0, Random.Range(0, 360), 0);
         }
         else
         {
             DisconnectedUI.SetActive(true);
             ConnectedUI.SetActive(false);
+        }
+    }
+
+    private void UpdatePlayerPreview()
+    {
+        for (int i = 0; i < RobotBodyTypes.Length; i++)
+        {
+            if (i != robot_body_index)
+            {
+                RobotBodyTypes[i].gameObject.SetActive(false);
+            }
+            else
+            {
+                RobotBodyTypes[i].gameObject.SetActive(true);
+                player_preview = RobotBodyTypes[i].gameObject;
+            }
         }
     }
 
@@ -58,6 +81,8 @@ public class PlayerSelectSlotUI : MonoBehaviour
                     robot_body_index = 0;
                 if (robot_body_index < 0)
                     robot_body_index = RobotBodyTypes.Length - 1;
+
+                UpdatePlayerPreview();
 
                 input_active = false;
                 Invoke("ReEnableInput", InputDelay);

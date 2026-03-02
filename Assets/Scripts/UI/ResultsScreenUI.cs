@@ -114,7 +114,7 @@ public class ResultsScreenUI : MonoBehaviour
     }
 
     // UI button functions
-    public void LoadRematch()
+    public void LoadRematch(bool full_reset)
     {
         // Un-UI-ify all players and give them control of their robot again
         foreach (var user in user_inputs)
@@ -129,8 +129,16 @@ public class ResultsScreenUI : MonoBehaviour
         }
 
         UnloadCurrentScene();
-        GameplayController.instance.ResetGame();
-        GameplayController.instance.Search_IntroTransition();
+        if (full_reset)
+        {
+            GameplayController.instance.DeleteAllPlayers();
+            GameplayController.instance.StartGame();
+        }
+        else
+        {
+            GameplayController.instance.ResetGame();
+            GameplayController.instance.Search_IntroTransition();
+        }
     }
 
     public void LoadPlayerSelect()

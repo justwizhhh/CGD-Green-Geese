@@ -2,6 +2,7 @@ using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -77,6 +78,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private List<MeshRenderer> meshes_cache = new List<MeshRenderer>();
     private List<Material> materials_cache = new List<Material>();
 
+    float fixedDeltaTime;
     private float current_health;
     private bool is_player_flashing;
     private Dictionary<BasePlayerAttackNode, float> node_last_hit = new Dictionary<BasePlayerAttackNode, float>();
@@ -110,7 +112,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void TakeDamage(Attack attack)
     {
-        if (InvincibilityFrames(attack) || controller.IsPlayerInvincible)
+        if (InvincibilityFrames(attack) || (controller != null && controller.IsPlayerInvincible))
             return;
 
         if (attack.node != null)
@@ -313,7 +315,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     {
         _slowMotionCamera.enabled = true;
         Time.timeScale = slowMotionAmount;
-        float fixedDeltaTime = Time.fixedDeltaTime;
+        fixedDeltaTime = Time.fixedDeltaTime;
         Time.fixedDeltaTime = Time.fixedDeltaTime * slowMotionAmount;
         yield return new WaitForSecondsRealtime(slowMotionRealtime);
         _slowMotionCamera.enabled = false;  
@@ -354,6 +356,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         if (destroy_on_death)
         {
+            if (fixedDeltaTime != 0)
+            {
+                Time.fixedDeltaTime = fixedDeltaTime;
+                Time.timeScale = 1;
+            }
             Destroy(gameObject);
             return;
         }

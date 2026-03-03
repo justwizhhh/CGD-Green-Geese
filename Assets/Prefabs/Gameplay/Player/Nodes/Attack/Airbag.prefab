@@ -216,6 +216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Airbag
   NodeIconUI: {fileID: 21300000, guid: f59abf1ebe4b4f94a9e6bf163e29b574, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -314,6 +315,7 @@ MonoBehaviour:
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
+  statusEffectStackTime: 0
   impactEvent:
     Guid:
       Data1: 0
@@ -335,7 +337,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 1
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
+  outlineWidth: 10
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
@@ -420,6 +422,7 @@ MonoBehaviour:
   minKnockback: 0
   appliedStatusEffect: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
   statusEffectTime: 1.5
+  statusEffectStackTime: 0
   impactEvent:
     Guid:
       Data1: -1567531854

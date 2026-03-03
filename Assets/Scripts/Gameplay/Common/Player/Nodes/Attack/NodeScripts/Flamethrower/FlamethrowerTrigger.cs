@@ -31,11 +31,16 @@ public class FlamethrowerTrigger : MonoBehaviour
 
     private void OnParticleCollision(GameObject other)
     {
+        Debug.Log("fire applied");
+        
         if (other != null)
         {
             if (GetPlayer(other) != null)
             {
-                GetPlayer(other).AssignPlayerState(flamethrower.fireStatePrefab, flamethrower.fireStateDuration);
+                GetPlayer(other).AssignPlayerState(
+                    flamethrower.fireStatePrefab, 
+                    flamethrower.fireStateDuration,
+                    flamethrower.fireStateStackTime);
             }
         }
     }

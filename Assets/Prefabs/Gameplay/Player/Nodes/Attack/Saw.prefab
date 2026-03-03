@@ -250,6 +250,7 @@ MonoBehaviour:
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
+  statusEffectStackTime: 0
   impactEvent:
     Guid:
       Data1: 767430544
@@ -351,6 +352,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Buzzsaw
   NodeIconUI: {fileID: 21300000, guid: dd01e1b355b16584da2a6335caf3098e, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -433,7 +435,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 1
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
+  outlineWidth: 10
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []

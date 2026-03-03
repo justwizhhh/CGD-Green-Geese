@@ -243,30 +243,23 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     /// <param name="state_type"> The state object you want to attach to the player. </param>
     /// <param name="duration"> How long the state affects the player for. Set to 0 to make state remain on the player permanently. </param>
-    public void AssignPlayerState(BasePlayerState state_type, float duration)
+    public void AssignPlayerState(BasePlayerState state_type, float duration, float stack_time)
     {
-        // To-do: add bool for being able to add multiple states of the same type
-        if (states.Find(x => x.GetType() == state_type.GetType()) == null)
+        var current_state = states.Find(x => x.GetType() == state_type.GetType());
+        if (current_state == null)
         {
             var new_state = Instantiate(state_type, transform);
             states.Add(new_state);
-            new_state.Activate();
-
-            if (duration != 0)
-            {
-                StartCoroutine(PlayerStateTimer(state_type, duration));
-            }
+            new_state.Activate(duration);
         }
         else
         {
-            //Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
+            if (current_state.IsEffectStackable)
+            {
+                Debug.Log("test");
+                current_state.StackExistingEffect(stack_time);
+            }
         }
-    }
-
-    private IEnumerator PlayerStateTimer(BasePlayerState tracked_state, float duration)
-    {
-        yield return new WaitForSeconds(duration);
-        RemovePlayerState(tracked_state);
     }
 
     /// <summary>

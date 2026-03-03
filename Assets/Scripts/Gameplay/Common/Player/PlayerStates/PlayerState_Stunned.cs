@@ -8,9 +8,9 @@ public class PlayerState_Stunned : BasePlayerState
     //
     // -----------------------------
 
-    public override void Activate()
+    public override void Activate(float duration_time)
     {
-        base.Activate();
+        base.Activate(duration_time);
         player.IsActive = false;
     }
 

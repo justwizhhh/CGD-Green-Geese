@@ -45,7 +45,8 @@ public class AttachNodeManager : MonoBehaviour
     [Header("Attach Points")]
     [SerializeField] public Transform movementAttachPoint;
     [SerializeField] public Transform[] attackAttachPoints;
-    [SerializeField] private Transform discardPoint;
+    [SerializeField] private Transform discardPointBack;
+    [SerializeField] private Transform discardPointFront;
 
     [Space]
 
@@ -208,7 +209,7 @@ public class AttachNodeManager : MonoBehaviour
                 if (key == AttachPoint.Movement) 
                 {
                     oldNode.enabled = stay_enable;
-                    oldNode.transform.position = discardPoint.position;
+                    oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
                     oldNode.OnNodeDetatch(key);
                     _attachedNodes.Remove(AttachPoint.Movement);
                 }
@@ -217,7 +218,7 @@ public class AttachNodeManager : MonoBehaviour
                 {
                     oldNode.enabled = stay_enable;
                     oldNode.transform.parent = null;
-                    oldNode.transform.position = discardPoint.position;
+                    oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
                     ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
                     oldNode.OnNodeDetatch(key);
                     _attachedNodes.Remove(key);
@@ -235,7 +236,7 @@ public class AttachNodeManager : MonoBehaviour
             if (oldNode != null)
             {
                 oldNode.enabled = false;
-                oldNode.transform.position = discardPoint.position;
+                oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
                 if (disable_old)
                     oldNode.OnNodeDetatch(AttachPoint.Movement);
                 _attachedNodes.Remove(AttachPoint.Movement);
@@ -265,7 +266,7 @@ public class AttachNodeManager : MonoBehaviour
         if (oldNode != null)
         {
             oldNode.transform.parent = null;
-            oldNode.transform.position = discardPoint.position;
+            oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
             oldNode.AssignOwner(Owner.None);
             if (disable_old)
                 oldNode.OnNodeDetatch((AttachPoint)number);

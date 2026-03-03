@@ -135,6 +135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Hoverboard
   NodeIconUI: {fileID: 21300000, guid: 379c8e2fe2711ec47a02b5e8e9d74aaa, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -158,8 +159,10 @@ MonoBehaviour:
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
+  MaxSlopeAngle: 55
   AdditionalGravityScale: 0
   IsGrounded: 0
+  groundedRadius: 1.01
   ActionCooldownTime: 0
   ActionEventAwake:
     m_PersistentCalls:
@@ -180,6 +183,7 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
+  speed: 0
   newLinearDamping: 0
 --- !u!135 &7898492193699243612
 SphereCollider:

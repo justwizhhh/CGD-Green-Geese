@@ -14,9 +14,9 @@ public class PlayerState_Fire : BasePlayerState
 
     private Attack damage_tick_attack;
 
-    public override void Activate()
+    public override void Activate(float duration_time)
     {
-        base.Activate();
+        base.Activate(duration_time);
         damage_tick_attack = new Attack
         {
             damage = DamageTickAmount,
@@ -26,6 +26,12 @@ public class PlayerState_Fire : BasePlayerState
         StartCoroutine(DamageTickTimer());
 
         GetComponentInChildren<ParticleSystem>().Play();
+    }
+
+    public override void StackExistingEffect(float additional_time)
+    {
+        base.StackExistingEffect(additional_time);
+        Debug.Log(timer);
     }
 
     private IEnumerator DamageTickTimer()

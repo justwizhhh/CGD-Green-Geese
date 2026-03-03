@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7016835319954671812}
   m_Layer: 0
-  m_Name: Discard Location
+  m_Name: Discard Location (Back)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 51088036741498208}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -4.19}
+  m_LocalPosition: {x: 0, y: 0, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -864,6 +864,7 @@ Transform:
   - {fileID: 7168111436779610612}
   - {fileID: 445655023095553950}
   - {fileID: 7016835319954671812}
+  - {fileID: 2938804290624767382}
   m_Father: {fileID: 7601428662572697932}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6485382955152939188
@@ -885,7 +886,8 @@ MonoBehaviour:
   - {fileID: 5485792568456346945}
   - {fileID: 7168111436779610612}
   - {fileID: 445655023095553950}
-  discardPoint: {fileID: 7016835319954671812}
+  discardPointBack: {fileID: 7016835319954671812}
+  discardPointFront: {fileID: 2938804290624767382}
   pickupRadius: 3
   pickupMask:
     serializedVersion: 2
@@ -902,8 +904,8 @@ MonoBehaviour:
   movementPickup_NodeUIPrefab: {fileID: 4845697874553165678, guid: 9d09875de59facd42bce06a6710fcbcb, type: 3}
   movementPickup_CornerUIPrefab: {fileID: 4845697874553165678, guid: eee032be42848034c9000e57d7fc7237, type: 3}
   bodyUIPrefab: {fileID: 3857412282959248872, guid: 1f580c291674be742a7a7cb07ce1c0f1, type: 3}
-  unequippedNodeColor: {r: 0.23270428, g: 0.23270428, b: 0.23270428, a: 1}
-  equippedNodeColor: {r: 0.5597484, g: 0.5597484, b: 0.5597484, a: 1}
+  unequippedNodeColor: {r: 0.23270428, g: 0.23270428, b: 0.23270428, a: 0.5882353}
+  equippedNodeColor: {r: 0.5597484, g: 0.5597484, b: 0.5597484, a: 0.5882353}
 --- !u!1 &6067732086455209847
 GameObject:
   m_ObjectHideFlags: 0
@@ -1070,6 +1072,37 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5023006831202607617}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &9142852102252690527
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2938804290624767382}
+  m_Layer: 0
+  m_Name: Discard Location (Front)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2938804290624767382
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9142852102252690527}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

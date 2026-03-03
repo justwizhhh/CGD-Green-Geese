@@ -7,7 +7,10 @@ public class Flamethrower : BasePlayerAttackNode
     public ParticleSystem particles;
     public FlamethrowerTrigger triggerObject;
     public BasePlayerState fireStatePrefab;
+
+    [Space(10)]
     public float fireStateDuration;
+    public float fireStateStackTime;
 
     [Space(10)]
     public float attackDelayTime;

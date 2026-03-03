@@ -352,6 +352,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Monster Wheels
   NodeIconUI: {fileID: 21300000, guid: 79e9ca732bb024145822045d604e0828, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -375,8 +376,10 @@ MonoBehaviour:
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
+  MaxSlopeAngle: 55
   AdditionalGravityScale: 1
   IsGrounded: 0
+  groundedRadius: 1.01
   ActionCooldownTime: 4
   ActionEventAwake:
     m_PersistentCalls:
@@ -421,6 +424,7 @@ MonoBehaviour:
       Data3: -1190078050
       Data4: -1738925573
     Path: event:/Player/Movement/Tank Treads Driving
+  speed: 0
   speedModifierWhileTurning: 0.1
   reverseRotationAngle: 190
 --- !u!135 &5457441882350407628

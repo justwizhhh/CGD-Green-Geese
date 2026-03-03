@@ -51,10 +51,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 1.25
+  m_Radius: 1.515397
   m_Height: 5.73
   m_Direction: 0
-  m_Center: {x: 0, y: -0.03, z: 0}
+  m_Center: {x: 0, y: -0.29539692, z: 0}
 --- !u!1 &721304606074532993
 GameObject:
   m_ObjectHideFlags: 0
@@ -213,6 +213,7 @@ MonoBehaviour:
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
+  MaxSlopeAngle: 55
   AdditionalGravityScale: 5
   IsGrounded: 0
   ActionCooldownTime: 2

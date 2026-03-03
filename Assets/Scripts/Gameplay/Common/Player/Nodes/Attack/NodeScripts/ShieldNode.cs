@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using Unity.VisualScripting;
 
 public class ShieldNode : BasePlayerAttackNode
 {
@@ -16,6 +15,12 @@ public class ShieldNode : BasePlayerAttackNode
         base.Awake();
     }
 
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        base.OnNodeDetatch(pointDetachedFrom);
+        player.IsPlayerInvincible = false;
+    }
+
     //Begin inflation of airbag
     public override void OnAttack(bool input)
     {
@@ -27,6 +32,7 @@ public class ShieldNode : BasePlayerAttackNode
     IEnumerator AttackWait()
     {
         IsAttacking = true;
+        player.IsPlayerInvincible = true;
         //Inflate Sound
         anim.SetBool("Attack", true);
         yield return new WaitForSeconds(attackDuration);
@@ -36,6 +42,7 @@ public class ShieldNode : BasePlayerAttackNode
         yield return new WaitForSeconds(coolDownDuration);
 
         IsAttacking = false;
+        player.IsPlayerInvincible = false;
         if (!IsPopped)
         {
             DeactivateCooldownMaterials();
@@ -60,6 +67,7 @@ public class ShieldNode : BasePlayerAttackNode
 
         knockbackArea.canAttack = false;
         knockbackArea.gameObject.SetActive(false);
+        player.IsPlayerInvincible = false;
         ActivateCooldownMaterials();
         anim.SetBool("Pop", false);
         yield return new WaitForSeconds(poppedDuration);

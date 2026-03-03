@@ -27,6 +27,7 @@ public class LocalUser : MonoBehaviour
     public bool GameplayInput_Pause;
 
     public Action<int, bool> OnFaceButtonPressed;
+    public Action<bool> OnPauseButtonPressed;
 
     public PlayerInput input;
 
@@ -123,5 +124,6 @@ public class LocalUser : MonoBehaviour
     public void OnPause(InputValue value)
     {
         GameplayInput_Pause = value.isPressed;
+        OnPauseButtonPressed?.Invoke(value.isPressed);
     }
 }

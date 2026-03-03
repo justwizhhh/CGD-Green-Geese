@@ -171,6 +171,26 @@ public class PlayerController : MonoBehaviour
     public void AssignMaterial(Material new_material)
     {
         transform.GetChild(0).GetComponent<MeshRenderer>().materials.Append(new_material);
+
+        MeshRenderer[] meshes = GetComponentsInChildren<MeshRenderer>(true);
+
+        UpdateMaterialID(meshes);
+    }
+
+    public void UpdateMaterialID(MeshRenderer[] meshes) 
+    {
+        foreach (MeshRenderer mesh in meshes)
+        {
+            mesh.material.SetFloat("_LocalPlayerID", (int)_owner);
+        }
+    }
+
+    public void RemoveMaterialID(MeshRenderer[] meshes) 
+    {
+        foreach (MeshRenderer mesh in meshes)
+        {
+            mesh.material.SetFloat("_LocalPlayerID", (int)Owner.None);
+        }
     }
 
     // ------------------------------------

@@ -6,9 +6,9 @@ public interface IAttackReciever
 
 public enum Owner
 {
-    None,
-    Player1,
-    Player2,
+    None = 0,
+    Player1 = 1,
+    Player2 = 2,
     CPU
 }
 

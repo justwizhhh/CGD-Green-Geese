@@ -219,13 +219,16 @@ public class GameplayController : MonoBehaviour
             PlayerController new_player = 
                 Instantiate(player_prefab, spawn_pos, Quaternion.identity, user.transform)
                     .GetComponent<PlayerController>();
-            new_player.AssignMaterial(PlayerMaterials[i]);
 
             // Assign player number
             if (i <= 2)
             {
                 new_player._owner = (Owner)(i + 1); // 0 is None 1 Player1 2 Player2 3 CPU
             }
+
+
+            new_player.AssignMaterial(PlayerMaterials[i]);
+
 
             players.Add(new_player);
             current_player_score.Add(0);

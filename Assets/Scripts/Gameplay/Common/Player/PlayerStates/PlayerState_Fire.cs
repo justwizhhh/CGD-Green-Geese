@@ -28,6 +28,12 @@ public class PlayerState_Fire : BasePlayerState
         GetComponentInChildren<ParticleSystem>().Play();
     }
 
+    public override void StackExistingEffect(float additional_time)
+    {
+        base.StackExistingEffect(additional_time);
+        Debug.Log(timer);
+    }
+
     private IEnumerator DamageTickTimer()
     {
         while (enabled)

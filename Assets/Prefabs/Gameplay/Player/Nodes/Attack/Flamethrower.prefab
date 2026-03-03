@@ -109,7 +109,7 @@ ParticleSystem:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  moveWithTransform: 1
+  moveWithTransform: 0
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 1
   randomSeed: 0
@@ -1311,9 +1311,9 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1, g: 0.9945616, b: 0.9945616, a: 0.27450982}
-        key1: {r: 1, g: 0.7688679, b: 0.7688679, a: 0.20784314}
-        key2: {r: 1, g: 0.7688679, b: 0.7688679, a: 0}
+        key0: {r: 1, g: 0.9945616, b: 0.9945616, a: 1}
+        key1: {r: 1, g: 0.7688679, b: 0.7688679, a: 1}
+        key2: {r: 1, g: 0.7688679, b: 0.7688679, a: 0.20784314}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
         key5: {r: 0, g: 0, b: 0, a: 0}
@@ -1328,9 +1328,9 @@ ParticleSystem:
         ctime6: 0
         ctime7: 0
         atime0: 0
-        atime1: 35659
-        atime2: 65535
-        atime3: 0
+        atime1: 20303
+        atime2: 47545
+        atime3: 65535
         atime4: 0
         atime5: 0
         atime6: 0
@@ -1338,7 +1338,7 @@ ParticleSystem:
         m_Mode: 0
         m_ColorSpace: 0
         m_NumColorKeys: 2
-        m_NumAlphaKeys: 3
+        m_NumAlphaKeys: 4
       minGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -3635,7 +3635,7 @@ ParticleSystem:
     serializedVersion: 4
     type: 1
     collisionMode: 0
-    colliderForce: 0
+    colliderForce: 10
     multiplyColliderForceByParticleSize: 0
     multiplyColliderForceByParticleSpeed: 0
     multiplyColliderForceByCollisionAngle: 1
@@ -3807,7 +3807,7 @@ ParticleSystem:
         m_RotationOrder: 4
     minKillSpeed: 0
     maxKillSpeed: 10000
-    radiusScale: 0.25
+    radiusScale: 0.15
     collidesWith:
       serializedVersion: 2
       m_Bits: 87
@@ -4917,6 +4917,7 @@ MonoBehaviour:
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
+  statusEffectStackTime: 0
   impactEvent:
     Guid:
       Data1: 0
@@ -5268,7 +5269,8 @@ MonoBehaviour:
   particles: {fileID: 7246957653198823801}
   triggerObject: {fileID: 1169622197543150938}
   fireStatePrefab: {fileID: 2694515698417807087, guid: 7be81aaa08f65c44d92c302aa9d0fc5a, type: 3}
-  fireStateDuration: 3
+  fireStateDuration: 1.5
+  fireStateStackTime: 0.01
   attackDelayTime: 0.2
 --- !u!54 &6190988397610922897
 Rigidbody:
@@ -5311,7 +5313,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 1
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
+  outlineWidth: 10
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []

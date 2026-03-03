@@ -245,7 +245,6 @@ public class PlayerController : MonoBehaviour
     /// <param name="duration"> How long the state affects the player for. Set to 0 to make state remain on the player permanently. </param>
     public void AssignPlayerState(BasePlayerState state_type, float duration, float stack_time)
     {
-        // To-do: add bool for being able to add multiple states of the same type
         var current_state = states.Find(x => x.GetType() == state_type.GetType());
         if (current_state == null)
         {
@@ -257,6 +256,7 @@ public class PlayerController : MonoBehaviour
         {
             if (current_state.IsEffectStackable)
             {
+                Debug.Log("test");
                 current_state.StackExistingEffect(stack_time);
             }
         }

@@ -39,6 +39,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     [Space(10)]
     public BasePlayerState appliedStatusEffect;
     public float statusEffectTime;
+    public float statusEffectStackTime;
 
     [Space]
     [Header("Audio")]
@@ -153,7 +154,10 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             // Apply status effect on opponent player if any has been assigned
             if (appliedStatusEffect != null)
             {
-                other.GetComponentInParent<PlayerController>().AssignPlayerState(appliedStatusEffect, statusEffectTime);
+                other.GetComponentInParent<PlayerController>().AssignPlayerState(
+                    appliedStatusEffect, 
+                    statusEffectTime,
+                    statusEffectStackTime);
             }
 
             if (disableAttack)

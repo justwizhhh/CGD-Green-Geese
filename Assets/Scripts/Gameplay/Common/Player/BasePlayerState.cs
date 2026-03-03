@@ -8,14 +8,39 @@ public class BasePlayerState : MonoBehaviour
     //
     // -----------------------------
 
+    public bool IsEffectStackable;
+    [Space]
+
     protected PlayerController player;
+    protected float timer;
 
     /// <summary>
     /// Called when the player state has just been attached to the player
     /// </summary>
-    public virtual void Activate() 
+    public virtual void Activate(float duration_time) 
     {
         player = GetComponentInParent<PlayerController>();
+        timer = duration_time;
+    }
+
+    public virtual void StackExistingEffect(float additional_time)
+    {
+        timer += additional_time;
+    }
+
+    private void Update()
+    {
+        if (player != null)
+        {
+            if (timer > 0)
+            {
+                timer -= Time.deltaTime;
+            }
+            else
+            {
+                player.RemovePlayerState(this);
+            }
+        }
     }
 
     /// <summary>

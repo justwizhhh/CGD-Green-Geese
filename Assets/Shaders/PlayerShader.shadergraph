@@ -1312,8 +1312,8 @@
     "m_ObjectId": "04224e1b36d841b09643bbdec13e687c",
     "m_Title": "Albedo",
     "m_Position": {
-        "x": -785.3333129882813,
-        "y": -22.6666259765625
+        "x": -785.333251953125,
+        "y": -22.666748046875
     }
 }
 
@@ -1477,7 +1477,7 @@
         "a": 0.0
     },
     "isMainColor": false,
-    "m_ColorMode": 0
+    "m_ColorMode": 1
 }
 
 {
@@ -2906,8 +2906,8 @@
     "m_ObjectId": "43a56629cce34014a991c3cf49311290",
     "m_Title": "Ambient Occlussion",
     "m_Position": {
-        "x": 963.3333740234375,
-        "y": -26.6666259765625
+        "x": 963.33349609375,
+        "y": -26.666748046875
     }
 }
 
@@ -4228,7 +4228,7 @@
     "m_Title": "Roughness",
     "m_Position": {
         "x": 1438.66650390625,
-        "y": -38.6666259765625
+        "y": -38.666748046875
     }
 }
 
@@ -4525,7 +4525,7 @@
     "m_Type": "UnityEditor.ShaderGraph.Texture2DMaterialSlot",
     "m_ObjectId": "830eced2bfa441bfad1b023b85188b68",
     "m_Id": 0,
-    "m_DisplayName": "NormalMap",
+    "m_DisplayName": "Normal Map",
     "m_SlotType": 1,
     "m_Hidden": false,
     "m_ShaderOutputName": "Out",
@@ -4914,8 +4914,8 @@
     "m_CustomSlotLabel": "",
     "m_DismissedVersion": 0,
     "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
+    "overrideHLSLDeclaration": true,
+    "hlslDeclarationOverride": 2,
     "m_Hidden": false,
     "m_Value": 0.20000000298023225,
     "m_FloatType": 0,
@@ -6172,11 +6172,11 @@
     "m_Guid": {
         "m_GuidSerialized": "15c67dd6-14b9-46a2-b125-68ac3f0b7cbc"
     },
-    "m_Name": "NormalMap",
+    "m_Name": "Normal Map",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "NormalMap",
-    "m_DefaultReferenceName": "_NormalMap",
-    "m_OverrideReferenceName": "",
+    "m_RefNameGeneratedByDisplayName": "Normal Map",
+    "m_DefaultReferenceName": "_Normal_Map",
+    "m_OverrideReferenceName": "_BumpMap",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
     "m_CustomSlotLabel": "",
@@ -6202,8 +6202,8 @@
     "m_ObjectId": "c0a85890cae14e7eae21c4e86bb81143",
     "m_Title": "Emission",
     "m_Position": {
-        "x": 2466.666748046875,
-        "y": -23.33331298828125
+        "x": 2466.6669921875,
+        "y": -23.3333740234375
     }
 }
 
@@ -6291,8 +6291,8 @@
     "m_ObjectId": "c314caade0604d72a33b6c7e964f753e",
     "m_Title": "Metallic",
     "m_Position": {
-        "x": 308.6666259765625,
-        "y": -29.33331298828125
+        "x": 308.666748046875,
+        "y": -29.3333740234375
     }
 }
 
@@ -6407,8 +6407,8 @@
     "m_ObjectId": "c6e99fddbfdf4ef1b2f4f8ad1253dd37",
     "m_Title": "Check if in search arena (split screen)",
     "m_Position": {
-        "x": 2452.666748046875,
-        "y": 1054.66650390625
+        "x": 2452.6669921875,
+        "y": 1054.6661376953125
     }
 }
 
@@ -6738,7 +6738,7 @@
     "m_Title": "0 = no ownership for players",
     "m_Position": {
         "x": 1996.0,
-        "y": 1197.333251953125
+        "y": 1197.3333740234375
     }
 }
 
@@ -7145,8 +7145,8 @@
     "m_ObjectId": "e08d30d1e1384300abe424298ef945cb",
     "m_Title": "Normal",
     "m_Position": {
-        "x": -194.66668701171876,
-        "y": -24.6666259765625
+        "x": -194.66650390625,
+        "y": -24.666748046875
     }
 }
 
@@ -7602,7 +7602,7 @@
     "m_Title": "Tilling & Offset",
     "m_Position": {
         "x": -1178.6666259765625,
-        "y": -16.6666259765625
+        "y": -16.666748046875
     }
 }
 

@@ -259,6 +259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Spider Legs
   NodeIconUI: {fileID: 21300000, guid: 29a4a30e4903099459446196fe62facf, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -282,8 +283,10 @@ MonoBehaviour:
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
+  MaxSlopeAngle: 55
   AdditionalGravityScale: 3
   IsGrounded: 0
+  groundedRadius: 1.01
   ActionCooldownTime: 2
   ActionEventAwake:
     m_PersistentCalls:
@@ -328,6 +331,7 @@ MonoBehaviour:
       Data3: -1190078050
       Data4: -1738925573
     Path: event:/Player/Movement/Tank Treads Driving
+  speed: 0
   speedModifierWhileTurning: 0.5
   reverseRotationAngle: 190
 --- !u!135 &1015753361666202238
@@ -504,6 +508,7 @@ MonoBehaviour:
   IsLungeStationary: 1
   IsInputDisabled: 0
   StunLungeForce: 15
+  StunLungeImpulseForce: 0
   StunLungeDuration: 0.55
   StunKnockbackForce: 30
   is_attack_active: 0

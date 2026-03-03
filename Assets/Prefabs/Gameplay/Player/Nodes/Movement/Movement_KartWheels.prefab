@@ -107,8 +107,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Kart Wheels
   NodeIconUI: {fileID: 21300000, guid: addc16418f4591f49a45dd40f8ba27ae, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
+  charge_activated: 0
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -129,8 +131,10 @@ MonoBehaviour:
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
+  MaxSlopeAngle: 55
   AdditionalGravityScale: 1
   IsGrounded: 0
+  groundedRadius: 1.01
   ActionCooldownTime: 1
   ActionEventAwake:
     m_PersistentCalls:
@@ -175,6 +179,7 @@ MonoBehaviour:
       Data3: -1190078050
       Data4: -1738925573
     Path: event:/Player/Movement/Tank Treads Driving
+  speed: 0
   speedModifierWhileTurning: 0.1
   reverseRotationAngle: 190
 --- !u!135 &7640423469272697535
@@ -323,13 +328,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c62fb97af37d73740b984cf02645eda6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  ChargeMaxTime: 0
   AppliedState: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
   StunStateTime: 1
   IsLungeStationary: 0
   IsInputDisabled: 1
   StunLungeForce: 10
+  StunLungeImpulseForce: 0
   StunLungeDuration: 0.7
-  StunCooldownTime: 4
   StunKnockbackForce: 55
   is_attack_active: 0
 --- !u!33 &4125844064361749100

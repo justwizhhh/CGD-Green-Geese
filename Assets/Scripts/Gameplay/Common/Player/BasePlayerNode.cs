@@ -12,6 +12,7 @@ public class BasePlayerNode : MonoBehaviour
 
     public string NodeName;
     public Sprite NodeIconUI;
+    public bool DetachBehind = true;
 
     [Space(10)]
     [HideInInspector] public float chargeStartTime;

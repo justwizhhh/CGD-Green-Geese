@@ -110,7 +110,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void TakeDamage(Attack attack)
     {
-        if (InvincibilityFrames(attack) || controller.IsPlayerInvincible)
+        if (InvincibilityFrames(attack) || (controller != null && controller.IsPlayerInvincible))
             return;
 
         if (attack.node != null)

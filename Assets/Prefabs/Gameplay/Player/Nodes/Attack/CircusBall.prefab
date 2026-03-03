@@ -72,7 +72,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2ab8149ec4775284bada96c1b85b4a09, type: 2}
+  - {fileID: 2100000, guid: c5e5952f9bc0a574f924f55bc2a28918, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -156,6 +156,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Circus Ball
   NodeIconUI: {fileID: 21300000, guid: 0bd5e29bb838fa242b0d75e53403ac7b, type: 3}
+  DetachBehind: 0
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -175,7 +176,7 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0.3, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
-  throwForce: 30
+  throwForce: 40
   dudArm: {fileID: 2730007258979753105, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
 --- !u!114 &5319009829009737887
 MonoBehaviour:
@@ -191,7 +192,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 15
   knockback: 20
-  minimumDamageVelocity: 12
+  minimumDamageVelocity: 10
   BallSound:
     Guid:
       Data1: -1567531854

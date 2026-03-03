@@ -356,7 +356,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         if (destroy_on_death)
         {
-            if (fixedDeltaTime != 0)
+            if (fixedDeltaTime != 0) //Handle slow-mo deaths
             {
                 Time.fixedDeltaTime = fixedDeltaTime;
                 Time.timeScale = 1;

@@ -58,15 +58,11 @@ public class PaintGunNode : BasePlayerAttackNode
         IsAttacking = true;
         ShootProjectile();
         yield return new WaitForSeconds(attackDuration);
-        AttachNodeManager nodeManager = GetComponentInParent<AttachNodeManager>();
-        nodeManager.DetachNode(this);
-        enabled = false;
-        gameObject.SetActive(false);
         IsAttacking = false;
         is_in_cool_down = true;
-        //ActivateCooldownMaterials(); Commented out because gameObject is now not active
+        ActivateCooldownMaterials(); 
         yield return new WaitForSeconds(coolDownDuration);
-        //DeactivateCooldownMaterials();
+        DeactivateCooldownMaterials();
         is_in_cool_down = false;
     }
 

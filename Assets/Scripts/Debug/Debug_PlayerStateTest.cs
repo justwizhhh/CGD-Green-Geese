@@ -13,7 +13,7 @@ public class Debug_PlayerStateTest : MonoBehaviour
         other.TryGetComponent(out player);
         if (player != null)
         {
-            player.AssignPlayerState(PlayerState, StateDuration);
+            player.AssignPlayerState(PlayerState, StateDuration, 0);
         }
     }
 

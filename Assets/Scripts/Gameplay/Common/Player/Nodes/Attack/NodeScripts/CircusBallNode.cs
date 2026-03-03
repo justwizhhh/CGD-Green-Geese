@@ -28,6 +28,13 @@ public class CircusBallNode : BasePlayerAttackNode
         ui_arrow_size = ui_sprite.rect;
     }
 
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        nodeManager = GetComponentInParent<AttachNodeManager>();
+        enabled = true;
+    }
+
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
         charge_activated = false;
@@ -35,23 +42,19 @@ public class CircusBallNode : BasePlayerAttackNode
         ui_mask.sizeDelta = new Vector2(0, 0);
 
         base.OnNodeDetatch(pointDetachedFrom);
-        
-        
+        enabled = false;
     }
 
     public override void OnAttack(bool input)
     {
-        charge_activated = input;
         base.OnAttack(input);
-
-        if (input)
-            enabled = true;
-            nodeManager = GetComponentInParent<AttachNodeManager>();
-            transform.LookAt(transform.position + nodeManager.transform.forward);
+        charge_activated = input;
     }
 
     private void Update()
     {
+        transform.LookAt(transform.position + nodeManager.transform.forward);
+
         // If the player's attack input is held down, start a timer for throwing the ball
         // Do not detach the ball from the player until their throw is fully charged
         if (!charge_activated)

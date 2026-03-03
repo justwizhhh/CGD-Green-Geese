@@ -108,7 +108,7 @@ public class MovementAction_Stun : BaseMovementAction
                 other_player.rb.AddForce(
                     (other_player.rb.position - player.rb.position).normalized * StunKnockbackForce,
                     ForceMode.Impulse);
-                other_player.AssignPlayerState(AppliedState, StunStateTime);
+                other_player.AssignPlayerState(AppliedState, StunStateTime, 0);
             }
         }
     }

@@ -145,7 +145,10 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     private void Update()
     {
-        anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+        if (anim != null)
+        {
+            anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+        }
     }
 
     public void UpdateSound()

@@ -424,11 +424,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -18.45
+      value: -15.51
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.51
+      value: 2.64
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -550,13 +550,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Loosey Goosey
   NodeIconUI: {fileID: 21300000, guid: 56f255bc18e1bd045a398564a41dfefd, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
   IsAttacking: 0
   chargeDuration: 1
-  attackDuration: 1
-  coolDownDuration: 2
+  attackDuration: 0.2
+  coolDownDuration: 15
   damage_triggers:
   - {fileID: 8650546999946159759}
   main_damage_trigger: {fileID: 8650546999946159759}
@@ -600,6 +601,7 @@ MonoBehaviour:
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
+  statusEffectStackTime: 0
   impactEvent:
     Guid:
       Data1: -2139999562
@@ -648,7 +650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 1
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
+  outlineWidth: 10
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []

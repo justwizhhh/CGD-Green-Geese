@@ -281,7 +281,7 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.SetParent(attackAttachPoints[number].transform, true);
 
         new_node.AssignOwner(playerController._owner);
-        playerController.RemoveMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
+        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
         new_node.OnNodeActive((AttachPoint)number);
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);

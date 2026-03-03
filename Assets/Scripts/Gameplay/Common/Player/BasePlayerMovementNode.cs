@@ -48,6 +48,9 @@ public class BasePlayerMovementNode : BasePlayerNode
     public bool IsGrounded;
 
     [Space(10)]
+    public float groundedRadius = 1.01f;
+
+    [Space(10)]
     [Header("Ability Settings")]
     public float ActionCooldownTime;
 
@@ -73,8 +76,11 @@ public class BasePlayerMovementNode : BasePlayerNode
     FMOD.Studio.EventInstance MovementSound;
 
     // Private variables
+    [SerializeField]
     protected float speed;
     protected float is_moving; //FMOD DOESNT TAKE BOOLEANS AND USES FLOATS INSTEAD.
+
+    protected Animator anim;
 
     private void Awake()
     {
@@ -88,6 +94,11 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
 
         action = GetComponentInChildren<BaseMovementAction>();
+
+        anim = GetComponentInChildren<Animator>();
+        if (anim == null)
+            anim = GetComponent<Animator>();
+
     }
 
     protected override void OnEnable()
@@ -130,6 +141,11 @@ public class BasePlayerMovementNode : BasePlayerNode
             speed = speedvec.magnitude;
         }
             UpdateSound();
+    }
+
+    private void Update()
+    {
+        anim.SetInteger("Speed", Mathf.RoundToInt(speed));
     }
 
     public void UpdateSound()
@@ -215,7 +231,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     {
         // Maybe we change this back to vector3.up? Might be buggy? idk
         Ray ground_ray = new Ray(player.rb.position, -transform.up);
-        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, player.main_col.size.x);
+        RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, groundedRadius);
 
         IsGrounded = false;
         current_ground = null;
@@ -225,7 +241,7 @@ public class BasePlayerMovementNode : BasePlayerNode
                 (hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground")
                 || hit.collider.gameObject.layer == LayerMask.NameToLayer("Pickable")))
             {
-                if (hit.distance <= player.main_col.size.y / 2)
+                if (hit.distance <= groundedRadius / 2)
                 {
                     current_ground = hit.collider;
                     IsGrounded = true;

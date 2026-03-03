@@ -28,6 +28,15 @@ public class MovementAction_ChargeDash : BaseMovementAction
     private float final_charge_force;
     private float final_charge_duration;
 
+    protected Animator anim;
+
+    private void Awake()
+    {
+        anim = GetComponentInChildren<Animator>();
+        if (anim == null)
+            anim = GetComponent<Animator>();
+    }
+
     public void StartCharge()
     {
         GetPlayerRefs();
@@ -35,6 +44,7 @@ public class MovementAction_ChargeDash : BaseMovementAction
         if (!is_holding_input && !is_on_cooldown 
             && player.user.GameplayInput_Movement != Vector2.zero && movement_node.IsGrounded)
         {
+            anim.SetBool("Ability", true);
             max_speed_cache = movement_node.MaxMoveSpeed;
             movement_node.MaxMoveSpeed = CappedMaxSpeed;
 
@@ -45,6 +55,7 @@ public class MovementAction_ChargeDash : BaseMovementAction
             ChargeAnim.Play();
 
             is_holding_input = true;
+
         }
     }
 
@@ -52,6 +63,7 @@ public class MovementAction_ChargeDash : BaseMovementAction
     {
         if (player != null && is_holding_input)
         {
+            anim.SetBool("Ability", false);
             is_holding_input = false;
             movement_node.charge_activated = false;
             movement_node.MaxMoveSpeed = max_speed_cache;

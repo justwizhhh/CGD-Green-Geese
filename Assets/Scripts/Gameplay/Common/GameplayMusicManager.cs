@@ -19,14 +19,10 @@ public class GameplayMusicManager : MonoBehaviour
     [Header("Music")]
     [SerializeField] FMODUnity.EventReference DestroyMusicEvent;
     FMOD.Studio.EventInstance DestroyMusic;
-
     [SerializeField] FMODUnity.EventReference SearchMusicEvent;
-
     FMOD.Studio.EventInstance SearchMusic;
-
-    [SerializeField] string musicBusString;
+    [SerializeField] string musicBusString = "Bus:/Music";
     FMOD.Studio.Bus musicBus;
-
     [Range(0f, 1f)] public float musicVolume;
 
 

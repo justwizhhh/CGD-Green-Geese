@@ -257,7 +257,7 @@ MonoBehaviour:
       Data2: 1289690056
       Data3: 545561218
       Data4: 1134503838
-    Path: event:/Player/Impact/Saw Impact
+    Path: event:/Player/Weapons/SawBlade/Saw Impact
 --- !u!95 &3246017309858223302
 Animator:
   serializedVersion: 7
@@ -372,6 +372,27 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0.25}
     rotation_offset: {x: 20, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: -317160356
+      Data2: 1146851500
+      Data3: 1649636766
+      Data4: 1029602570
+    Path: event:/Player/Weapons/SawBlade/Saw Ambient
 --- !u!95 &4837233485637583206
 Animator:
   serializedVersion: 7

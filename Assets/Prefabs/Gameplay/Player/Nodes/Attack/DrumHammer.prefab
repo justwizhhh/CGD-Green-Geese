@@ -961,6 +961,27 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: -632044135
+      Data2: 1117820448
+      Data3: 1265301891
+      Data4: -251320148
+    Path: event:/Player/Weapons/Drum Hammer/HammerSwing
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
 --- !u!114 &1041367455468373350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1500,7 +1521,7 @@ MonoBehaviour:
       Data2: 1250974732
       Data3: 1780136102
       Data4: -1459017959
-    Path: event:/Player/Impact/Hammer
+    Path: event:/Player/Weapons/Drum Hammer/HammerHit
 --- !u!1 &4113827347832624391
 GameObject:
   m_ObjectHideFlags: 0

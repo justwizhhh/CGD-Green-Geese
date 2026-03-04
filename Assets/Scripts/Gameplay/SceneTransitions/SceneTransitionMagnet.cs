@@ -31,6 +31,7 @@ public class SceneTransitionMagnet : MonoBehaviour
     private bool moving_in;
     private bool moving_out;
     private Vector3 target_position;
+    private Vector3 target_offset;
 
     private float pull_timer;
 
@@ -97,6 +98,8 @@ public class SceneTransitionMagnet : MonoBehaviour
                 rb.position,
                 target_position,
                 Anim_MoveSpeed * Time.deltaTime);
+
+            target_player.rb.position = rb.position + target_offset;
         }
     }
 
@@ -143,9 +146,9 @@ public class SceneTransitionMagnet : MonoBehaviour
             target_player.transform.position.z);
 
         target_player.rb.position = PullOrigin.position;
-        target_player.transform.SetParent(PullOrigin, true);
         target_player.rb.isKinematic = true;
 
+        target_offset = target_player.rb.position - rb.position;
         moving_out = true;
         yield return new WaitForSeconds(Anim_OutroTime);
         moving_out = false;

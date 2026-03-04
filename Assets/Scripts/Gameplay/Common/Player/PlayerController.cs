@@ -172,6 +172,9 @@ public class PlayerController : MonoBehaviour
     public void AssignMaterial(Material new_material)
     {
         MainBodyMesh.materials.Append(new_material);
+
+        MeshRenderer[] meshes = GetComponentsInChildren<MeshRenderer>(true);
+        UpdateMaterialID(meshes);
     }
 
     public void AssignCollisionLayer(string layer_name)
@@ -195,6 +198,22 @@ public class PlayerController : MonoBehaviour
                 col.excludeLayers |= layer;
             else
                 col.excludeLayers &= ~layer;
+        }
+    }
+
+    public void UpdateMaterialID(MeshRenderer[] meshes) 
+    {
+        foreach (MeshRenderer mesh in meshes)
+        {
+            mesh.material.SetFloat("_LocalPlayerID", (int)_owner);
+        }
+    }
+
+    public void RemoveMaterialID(MeshRenderer[] meshes) 
+    {
+        foreach (MeshRenderer mesh in meshes)
+        {
+            mesh.material.SetFloat("_LocalPlayerID", (int)Owner.None);
         }
     }
 

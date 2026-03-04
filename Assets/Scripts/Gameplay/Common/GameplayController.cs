@@ -228,6 +228,10 @@ public class GameplayController : MonoBehaviour
                 new_player._owner = (Owner)(i + 1); // 0 is None 1 Player1 2 Player2 3 CPU
             }
 
+
+            new_player.AssignMaterial(PlayerMaterials[i]);
+
+
             players.Add(new_player);
             current_player_score.Add(0);
         }

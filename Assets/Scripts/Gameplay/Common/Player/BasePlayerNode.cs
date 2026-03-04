@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class BasePlayerNode : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class BasePlayerNode : MonoBehaviour
     // These are child objects of the main 'PlayerController' object
     //
     // -----------------------------
+
+    private string PickupableLayer = "Pickable";
+    private string PlayerLayer = "Player";
 
     public string NodeName;
     public Sprite NodeIconUI;
@@ -71,6 +75,8 @@ public class BasePlayerNode : MonoBehaviour
         }
 
         nodeAttachPoint = pointAttachedTo;
+
+        SetLayer(PlayerLayer);
     }
 
     /// <summary>
@@ -104,6 +110,19 @@ public class BasePlayerNode : MonoBehaviour
         {
             Rigidbody new_rb = gameObject.AddComponent<Rigidbody>();
             rb_cache.AssignCachedValuesToRigidbody(new_rb);
+        }
+
+        SetLayer(PickupableLayer);
+    }
+
+    private void SetLayer(string layer_name)
+    {
+        gameObject.layer = LayerMask.NameToLayer(layer_name);
+
+        var children = GetComponentsInChildren<Transform>(true);
+        foreach (var child in children)
+        {
+            child.gameObject.layer = LayerMask.NameToLayer(layer_name);
         }
     }
 }

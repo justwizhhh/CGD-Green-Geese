@@ -26,7 +26,7 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     {
         if (GetComponent<Rigidbody>().linearVelocity.sqrMagnitude >= minimumDamageVelocity)
         {
-            if ((collision.gameObject.CompareTag("Player") || collision.gameObject.GetComponentInParent<PlayerController>()) 
+            if ((collision.gameObject.CompareTag("Player") && collision.body && collision.body.GetComponentInParent<HurtBox>())
                 && team_owner == Owner.None)
             {
                 CheckCollision(collision);
@@ -37,7 +37,7 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     private void CheckCollision(Collision collision)
     {
         //Find all IAttackRecievers above the collider (in the hierarchy)
-        IAttackReciever[] recievers = collision.collider.GetComponents<IAttackReciever>();
+        IAttackReciever[] recievers = collision.collider.GetComponentsInParent<IAttackReciever>();
 
         if (recievers.Length == 0)
             return; // no point calculating damage if there is nothing to damage

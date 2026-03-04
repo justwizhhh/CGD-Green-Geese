@@ -64,7 +64,7 @@ public class AxeNode : BasePlayerAttackNode
     {
         if (input_attack_previous == input)
             return;
-        if (input == true)
+        if (input == true && !IsAttacking)
         {
             if (charge_activated && current_charge_timer >= chargeDuration)
             {

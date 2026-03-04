@@ -23,7 +23,7 @@ public class PaintGunNode : BasePlayerAttackNode
     private Canvas ui;
     private RectTransform ui_sprite;
     private RectTransform ui_mask;
-    private bool input_attack_previous;
+
 
     public override void Awake()
     {
@@ -119,5 +119,12 @@ public class PaintGunNode : BasePlayerAttackNode
         }
         else
             ui_mask.sizeDelta = new Vector2(0, 0);
+    }
+
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        base.OnNodeDetatch(pointDetachedFrom);
+        current_throw_timer = 0;
+        charge_activated = false;
     }
 }

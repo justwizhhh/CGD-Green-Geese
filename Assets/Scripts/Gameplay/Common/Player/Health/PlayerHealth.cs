@@ -72,6 +72,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference DeathSound;
+    [SerializeField] private FMODUnity.EventReference SlowSound;
 
     private PlayerController controller;
     private Rigidbody rb;
@@ -308,6 +309,9 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         last_slowMo = Time.time;
         Debug.Log("Starting Slow Motion");
+        FMOD.Studio.EventInstance slow = FMODUnity.RuntimeManager.CreateInstance(SlowSound);
+        slow.start();
+
         StartCoroutine(SlowMotionRoutine());
     }
 

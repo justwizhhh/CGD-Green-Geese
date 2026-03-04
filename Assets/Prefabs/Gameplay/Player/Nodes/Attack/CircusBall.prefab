@@ -176,6 +176,27 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0.3, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: -1550485818
+      Data2: 1274342040
+      Data3: -704809064
+      Data4: 420074457
+    Path: event:/Player/Weapons/Ball/Throw Ballton
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   throwForce: 40
   dudArm: {fileID: 2730007258979753105, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
 --- !u!114 &5319009829009737887
@@ -199,7 +220,7 @@ MonoBehaviour:
       Data2: 1225276961
       Data3: -760508023
       Data4: -1967863240
-    Path: event:/Player/Impact/Ball Squeak
+    Path: event:/Player/Weapons/Ball/Ball Squeak
 --- !u!114 &749742648805590386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,11 +251,11 @@ MonoBehaviour:
   statusEffectStackTime: 0
   impactEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -1567531854
+      Data2: 1225276961
+      Data3: -760508023
+      Data4: -1967863240
+    Path: event:/Player/Weapons/Ball/Ball Squeak
 --- !u!114 &6611821288636976740
 MonoBehaviour:
   m_ObjectHideFlags: 0

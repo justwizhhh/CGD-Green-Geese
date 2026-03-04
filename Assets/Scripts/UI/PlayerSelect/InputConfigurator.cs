@@ -30,6 +30,15 @@ public class InputConfigurator : MonoBehaviour
     private Scene local_scene;
     private IEnumerator currentLoad;
 
+
+    [Space(10)]
+    [Header("Music")]
+    [SerializeField] FMODUnity.EventReference PSMusicEvent;
+    FMOD.Studio.EventInstance PSMusic;
+    [SerializeField] string musicBusString = "Bus:/Music";
+    FMOD.Studio.Bus musicBus;
+    [Range(0f, 1f)] public float musicVolume = 1.0f;
+
     private void Awake()
     {
         input_manager = GetComponent<PlayerInputManager>();
@@ -40,11 +49,15 @@ public class InputConfigurator : MonoBehaviour
 
     private void Start()
     {
+        
         ToggleContinueText();
     }
 
     private void OnEnable()
     {
+        PSMusic = FMODUnity.RuntimeManager.CreateInstance(PSMusicEvent);
+        PSMusic.start();
+
         input_manager.onPlayerJoined += GetConnectedPlayer;
         input_manager.onPlayerLeft += GetDisconnectedPlayer;
 
@@ -142,6 +155,8 @@ public class InputConfigurator : MonoBehaviour
 
     private void Update()
     {
+        musicBus.setVolume(musicVolume);
+
         // If all players are ready, player 1 can confirm to load the next scene
         if (is_input_allowed)
         {
@@ -151,6 +166,8 @@ public class InputConfigurator : MonoBehaviour
                 {
                     if (currentLoad == null)
                     {
+                        PSMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
                         Debug.Log("Start game!");
                         currentLoad = StartGame();
                         StartCoroutine(currentLoad);

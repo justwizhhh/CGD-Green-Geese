@@ -63,11 +63,11 @@ MonoBehaviour:
   statusEffectStackTime: 0
   impactEvent:
     Guid:
-      Data1: -2139999562
-      Data2: 1250974732
-      Data3: 1780136102
-      Data4: -1459017959
-    Path: event:/Player/Impact/Hammer
+      Data1: 1475395293
+      Data2: 1306794623
+      Data3: 1327179692
+      Data4: -687958618
+    Path: event:/Player/Weapons/Flipper/Flipper Hit
 --- !u!135 &2630093846260432398
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -339,6 +339,27 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: -1344905308
+      Data2: 1246037112
+      Data3: -664462148
+      Data4: 1755161719
+    Path: event:/Player/Weapons/Flipper/Flipper Use
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   chargeUpDuration: 0.05
 --- !u!114 &4142883371037600459
 MonoBehaviour:

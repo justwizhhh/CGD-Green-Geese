@@ -10,6 +10,8 @@ public class ShieldNode : BasePlayerAttackNode
 
     public bool IsPopped = false;
 
+    public FMODUnity.EventReference PoppedEvent;
+
     public override void Awake()
     {
         base.Awake();
@@ -24,8 +26,13 @@ public class ShieldNode : BasePlayerAttackNode
     //Begin inflation of airbag
     public override void OnAttack(bool input)
     {
+        
         if (input && !IsAttacking && !IsPopped)
+        {
+            base.OnAttack(input);
             StartCoroutine("AttackWait");
+        }
+
     }
 
     //Airbag inflation animation
@@ -54,6 +61,9 @@ public class ShieldNode : BasePlayerAttackNode
         knockbackArea.gameObject.SetActive(true);
         knockbackArea.canAttack = true;
         StartCoroutine(BurstWait());
+        FMOD.Studio.EventInstance pop = FMODUnity.RuntimeManager.CreateInstance(PoppedEvent);
+        pop.start();
+
 
         StopCoroutine(AttackWait());
         IsAttacking = false;

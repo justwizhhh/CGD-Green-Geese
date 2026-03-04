@@ -139,11 +139,11 @@ MonoBehaviour:
   statusEffectStackTime: 0
   impactEvent:
     Guid:
-      Data1: -2139999562
-      Data2: 1250974732
-      Data3: 1780136102
-      Data4: -1459017959
-    Path: event:/Player/Impact/Hammer
+      Data1: 981602559
+      Data2: 1294868772
+      Data3: 1577371814
+      Data4: 1934418849
+    Path: event:/Player/Weapons/Prodder/Prodder Hit
 --- !u!1 &2696424281837657626
 GameObject:
   m_ObjectHideFlags: 0
@@ -263,6 +263,27 @@ MonoBehaviour:
     rotation_offset: {x: 90, y: 35, z: 0}
   - position_offset: {x: 0, y: 0.1, z: 1}
     rotation_offset: {x: 110, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: -25627227
+      Data2: 1127993332
+      Data3: -1862300024
+      Data4: 1265623783
+    Path: event:/Player/Weapons/Prodder/Prodder Use
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
 --- !u!95 &5707944174933751978
 Animator:
   serializedVersion: 7

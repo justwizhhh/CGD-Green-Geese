@@ -28,8 +28,18 @@ public class BasePlayerAttackNode : BasePlayerNode
     protected List<Material> mesh_materials = new List<Material>();
     protected Animator anim;
 
+
+    public FMODUnity.EventReference F_WpnUseEvent;
+    public FMODUnity.EventReference F_WpnCoolEvent;
+    public FMODUnity.EventReference F_AmbienceEvent;
+    FMOD.Studio.EventInstance F_Ambience;
+
+
     public virtual void Awake()
     {
+        F_Ambience = FMODUnity.RuntimeManager.CreateInstance(F_AmbienceEvent);
+        
+
         foreach (MeshRenderer mesh in GetComponentsInChildren<MeshRenderer>())
         {
             meshes.Add(mesh);
@@ -102,6 +112,9 @@ public class BasePlayerAttackNode : BasePlayerNode
         attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);
 
+        F_Ambience.start();
+        F_Ambience.setParameterByName("loop", 1.0f);
+
         RefreshTriggers();
         foreach (DamageTrigger trigger in damage_triggers)
         {
@@ -116,6 +129,8 @@ public class BasePlayerAttackNode : BasePlayerNode
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
+        F_Ambience.setParameterByName("loop", 0.0f);
+        
         if (colliders.Length == 0)
             colliders = GetComponentsInChildren<Collider>();
         int foregroundMask = LayerMask.GetMask("Foreground");
@@ -162,6 +177,16 @@ public class BasePlayerAttackNode : BasePlayerNode
         {
             chargeStartTime = Time.timeSinceLevelLoad;
         }
+        else if (!cooldown_started)
+        {
+            // use sound
+            FMOD.Studio.EventInstance usesound = FMODUnity.RuntimeManager.CreateInstance(F_WpnUseEvent);
+            usesound.start();
+            FMOD.Studio.EventInstance coolsound = FMODUnity.RuntimeManager.CreateInstance(F_WpnCoolEvent);
+            coolsound.start();
+        }
+
+           
     }
 
     public virtual void UpdateInput(bool input) { }

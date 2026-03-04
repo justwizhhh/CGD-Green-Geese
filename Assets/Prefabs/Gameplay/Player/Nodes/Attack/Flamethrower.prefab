@@ -4920,11 +4920,11 @@ MonoBehaviour:
   statusEffectStackTime: 0
   impactEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
 --- !u!1 &4364619544424181690
 GameObject:
   m_ObjectHideFlags: 0
@@ -5072,12 +5072,40 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0.25, z: 0}
     rotation_offset: {x: 20, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: -1195175835
+      Data2: 1214877374
+      Data3: 1027264915
+      Data4: 997145457
+    Path: event:/Player/Weapons/FlameThrower/FT Ambient
   particles: {fileID: 7246957653198823801}
   triggerObject: {fileID: 1169622197543150938}
   fireStatePrefab: {fileID: 2694515698417807087, guid: 7be81aaa08f65c44d92c302aa9d0fc5a, type: 3}
   fireStateDuration: 1.5
   fireStateStackTime: 0.01
   attackDelayTime: 0.2
+  FlameSoundEvent:
+    Guid:
+      Data1: 2025726991
+      Data2: 1271606505
+      Data3: -1496402531
+      Data4: -2121814066
+    Path: event:/Player/Weapons/FlameThrower/FT Attack
 --- !u!54 &6190988397610922897
 Rigidbody:
   m_ObjectHideFlags: 0

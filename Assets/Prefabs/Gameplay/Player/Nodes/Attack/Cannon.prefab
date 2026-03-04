@@ -570,6 +570,27 @@ MonoBehaviour:
     rotation_offset: {x: 10, y: 20, z: 0}
   - position_offset: {x: 0, y: 2, z: 1}
     rotation_offset: {x: 15, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: -1548392623
+      Data2: 1263068353
+      Data3: -1883550033
+      Data4: 166296188
+    Path: event:/Player/Weapons/Loosey Goosey/LG Fire
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   PaintProjectile: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}
   ProjectileSpawnPosition: {fileID: 3180325815881280175}
   ProjectilePoolSize: 2
@@ -604,11 +625,11 @@ MonoBehaviour:
   statusEffectStackTime: 0
   impactEvent:
     Guid:
-      Data1: -2139999562
-      Data2: 1250974732
-      Data3: 1780136102
-      Data4: -1459017959
-    Path: event:/Player/Impact/Hammer
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
 --- !u!54 &6007815080452988027
 Rigidbody:
   m_ObjectHideFlags: 0

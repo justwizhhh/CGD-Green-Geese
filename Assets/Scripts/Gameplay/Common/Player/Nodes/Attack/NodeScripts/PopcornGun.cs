@@ -16,8 +16,14 @@ public class PopcornGun : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
+        
+
         if (input && !IsAttacking)
+        {
+            base.OnAttack(input);
             StartCoroutine("AttackWait");
+        }
+            
     }
 
     IEnumerator AttackWait()

@@ -212,10 +212,7 @@ public class PlayerController : MonoBehaviour
             Material[] materials = mesh.materials;
             foreach(Material mat in materials) 
             {
-                if (mat.HasFloat("_LocalPlayerID"))
-                {
-                    mat.SetFloat("_LocalPlayerID", (int)_owner);
-                }
+                mat.SetFloat("_LocalPlayerID", (int)_owner);
             }            
         }
     }
@@ -224,9 +221,10 @@ public class PlayerController : MonoBehaviour
     {
         foreach (MeshRenderer mesh in meshes)
         {
-            if (mesh.material.HasFloat("_LocalPlayerID"))
+            Material[] materials = mesh.materials;
+            foreach (Material mat in materials)
             {
-                mesh.material.SetFloat("_LocalPlayerID", (int)Owner.None);
+                mat.SetFloat("_LocalPlayerID", (int)Owner.None);
             }
         }
     }

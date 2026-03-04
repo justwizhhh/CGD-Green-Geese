@@ -69,6 +69,7 @@ public class SearchLevelInfo : MonoBehaviour
                 new_brain.ChannelMask = OutputChannels.Channel01;
                 new_cam.OutputChannel = OutputChannels.Channel01;
                 new_brain.OutputCamera.rect = new Rect(-0.5f, 0, 1, 1);
+                new_brain.GetComponent<PlayerSplitScreenTransparency>().playerID = (int)Owner.Player1;
             }
             else
             {
@@ -76,8 +77,11 @@ public class SearchLevelInfo : MonoBehaviour
                 new_brain.ChannelMask = OutputChannels.Channel02;
                 new_cam.OutputChannel = OutputChannels.Channel02;
                 new_brain.OutputCamera.rect = new Rect(0.5f, 0, 1, 1);
+                new_brain.GetComponent<PlayerSplitScreenTransparency>().playerID = (int)Owner.Player2;
                 //new_brain.GetComponent<AudioListener>().enabled = false;
             }
+
+            Shader.SetGlobalInteger("_GlobalSeachArena", 1);
 
             cameras.Add(new_cam);
             brains.Add(new_brain);
@@ -112,6 +116,8 @@ public class SearchLevelInfo : MonoBehaviour
         {
             cam.gameObject.SetActive(false);
         }
+
+        Shader.SetGlobalInteger("_GlobalSeachArena", 0);
 
         OutroCamera.gameObject.SetActive(true);
         OutroCamera.transform.position = currentArenaVarient.end_phase_camera.position;

@@ -205,6 +205,7 @@ public class AttachNodeManager : MonoBehaviour
             if (value == node)
             {
                 BasePlayerNode oldNode = _attachedNodes[key];
+                playerController.RemoveMaterialID(oldNode.GetComponentsInChildren<MeshRenderer>(true));
                 // Detach a movement node
                 if (key == AttachPoint.Movement) 
                 {
@@ -237,6 +238,9 @@ public class AttachNodeManager : MonoBehaviour
             {
                 oldNode.enabled = false;
                 oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
+                playerController.RemoveMaterialID(oldNode.GetComponentsInChildren<MeshRenderer>(true));
+                oldNode.transform.position = discardPoint.position;
+
                 if (disable_old)
                     oldNode.OnNodeDetatch(AttachPoint.Movement);
                 _attachedNodes.Remove(AttachPoint.Movement);
@@ -249,6 +253,8 @@ public class AttachNodeManager : MonoBehaviour
 
         new_node.transform.position = movementAttachPoint.position;
         new_node.transform.rotation = movementAttachPoint.rotation;
+
+        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
 
         new_node.enabled = true;
 
@@ -268,6 +274,7 @@ public class AttachNodeManager : MonoBehaviour
             oldNode.transform.parent = null;
             oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
             oldNode.AssignOwner(Owner.None);
+            playerController.RemoveMaterialID(oldNode.GetComponentsInChildren<MeshRenderer>(true));
             if (disable_old)
                 oldNode.OnNodeDetatch((AttachPoint)number);
             _attachedNodes.Remove((AttachPoint)number);
@@ -277,6 +284,7 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.SetParent(attackAttachPoints[number].transform, true);
 
         new_node.AssignOwner(playerController._owner);
+        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
         new_node.OnNodeActive((AttachPoint)number);
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);

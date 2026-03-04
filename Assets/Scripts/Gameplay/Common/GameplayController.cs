@@ -603,21 +603,30 @@ public class GameplayController : MonoBehaviour
 
     public void UpdatePause(bool force_unpause = false)
     {
-        if (!force_unpause)
+        if (CurrentGameplayState == GameplayStates.Search || CurrentGameplayState == GameplayStates.Destroy)
         {
-            IsGamePaused = !IsGamePaused;
-
-            if (IsGamePaused)
+            if (!force_unpause)
             {
-                time_scale_cache = Time.timeScale;
-                Time.timeScale = 0;
+                IsGamePaused = !IsGamePaused;
 
-                Pause_UI.SetActive(true);
+                if (IsGamePaused)
+                {
+                    time_scale_cache = Time.timeScale;
+                    Time.timeScale = 0;
+
+                    Pause_UI.SetActive(true);
+                }
+                else
+                {
+                    Time.timeScale = time_scale_cache;
+
+                    Pause_UI.SetActive(false);
+                }
             }
             else
             {
-                Time.timeScale = time_scale_cache;
-
+                time_scale_cache = 1;
+                Time.timeScale = 1;
                 Pause_UI.SetActive(false);
             }
         }

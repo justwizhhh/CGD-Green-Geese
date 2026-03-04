@@ -8,6 +8,13 @@ public class SuddenDeathBomb : MonoBehaviour
     private Collider col;
     private MeshRenderer mesh;
 
+    [SerializeField]
+    private MeshRenderer Fuse;
+    [SerializeField]
+    private ParticleSystem explosionSystem;
+
+
+
     private DamageTrigger explosion;
 
     private void Awake()
@@ -26,6 +33,8 @@ public class SuddenDeathBomb : MonoBehaviour
         Rb.constraints = RigidbodyConstraints.None;
         col.enabled = true;
         mesh.enabled = true;
+        Fuse.enabled = true;
+        explosionSystem.Stop();
 
         transform.GetChild(0).gameObject.SetActive(false);
     }
@@ -35,6 +44,8 @@ public class SuddenDeathBomb : MonoBehaviour
         Rb.constraints = RigidbodyConstraints.FreezePosition;
         col.enabled = false;
         mesh.enabled = false;
+        Fuse.enabled = false;
+        explosionSystem.Play();
 
         explosion.canAttack = true;
         explosion.doOnce = true;

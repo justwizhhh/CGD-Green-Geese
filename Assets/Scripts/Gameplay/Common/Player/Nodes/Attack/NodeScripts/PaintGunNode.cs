@@ -51,10 +51,6 @@ public class PaintGunNode : BasePlayerAttackNode
         if (!is_in_cool_down && !IsAttacking)
             charge_activated = !charge_activated;
         base.OnAttack(input);
-
-        //what is enabled, and why does setting it false make me drop the weapon???
-        if (input)
-            enabled = true;
     }
 
     IEnumerator AttackAction()
@@ -121,10 +117,18 @@ public class PaintGunNode : BasePlayerAttackNode
             ui_mask.sizeDelta = new Vector2(0, 0);
     }
 
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        enabled = true;
+    }
+
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
         base.OnNodeDetatch(pointDetachedFrom);
         current_throw_timer = 0;
         charge_activated = false;
+
+        enabled = false;
     }
 }

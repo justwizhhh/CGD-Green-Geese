@@ -33,6 +33,9 @@ public class CircusBallNode : BasePlayerAttackNode
         base.OnNodeActive(pointAttachedTo);
         nodeManager = GetComponentInParent<AttachNodeManager>();
         enabled = true;
+
+        charge_activated = false;
+        current_throw_timer = 0;
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

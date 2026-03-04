@@ -23,6 +23,7 @@ public class PaintGunNode : BasePlayerAttackNode
     private Canvas ui;
     private RectTransform ui_sprite;
     private RectTransform ui_mask;
+    private bool input_attack_previous;
 
     public override void Awake()
     {
@@ -44,8 +45,11 @@ public class PaintGunNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
+        if (input == false)
+            return;
+
         if (!is_in_cool_down && !IsAttacking)
-            charge_activated = input;
+            charge_activated = !charge_activated;
         base.OnAttack(input);
 
         //what is enabled, and why does setting it false make me drop the weapon???

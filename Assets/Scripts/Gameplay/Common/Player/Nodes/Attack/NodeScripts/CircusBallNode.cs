@@ -48,7 +48,10 @@ public class CircusBallNode : BasePlayerAttackNode
     public override void OnAttack(bool input)
     {
         base.OnAttack(input);
-        charge_activated = input;
+        if (input == false)
+            return;
+
+        charge_activated = !charge_activated;
     }
 
     private void Update()

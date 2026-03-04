@@ -72,7 +72,6 @@ public class RandomSpawner : MonoBehaviour
             if (random_chance != 0.0f)
             {
                 float random = Random.Range(0.0f, 1.0f);
-                Debug.Log(random);
                 if (random <= random_chance)
                 {
                     GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);

@@ -60,7 +60,7 @@ public class AxeNode : BasePlayerAttackNode
             anim.SetBool("Invert", true);
             Debug.Log("Inverted"); 
             ui.transform.localScale = new Vector3(Mathf.Abs(ui.transform.localScale.x) * -1, ui.transform.localScale.y, ui.transform.localScale.z);
-            ui.transform.Rotate(0, 0, -45);
+            ui.transform.localRotation = new Quaternion(90, 0, 0, 90);
         }
         else
         {
@@ -154,10 +154,6 @@ public class AxeNode : BasePlayerAttackNode
     {
         enabled = false;
         StopAllCoroutines();
-        if (anim.GetBool("Invert"))
-        {
-            ui.transform.Rotate(0, 0, 45);
-        }
         ResetAxeAttack();
 
         ColliderToggle(true);

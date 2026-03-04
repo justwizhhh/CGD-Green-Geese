@@ -21,6 +21,7 @@ public class BasePlayerNode : MonoBehaviour
     [HideInInspector] public float cooldownStartTime;
 
     [HideInInspector] public bool charge_activated;
+    protected bool cooldown_started;
 
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
@@ -111,6 +112,24 @@ public class BasePlayerNode : MonoBehaviour
         }
 
         SetLayer(PickupableLayer);
+    }
+
+    public virtual void OnNodeCooldownStart()
+    {
+        if (!cooldown_started)
+        {
+            cooldown_started = true;
+            Debug.Log("Cooldown started for " + gameObject.name);
+        }
+    }
+
+    public virtual void OnNodeCooldownEnd()
+    {
+        if (cooldown_started)
+        {
+            cooldown_started = false;
+            Debug.Log("Cooldown ended for " + gameObject.name);
+        }
     }
 
     private void SetLayer(string layer_name)

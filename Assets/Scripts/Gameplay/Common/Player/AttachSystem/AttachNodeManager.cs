@@ -517,10 +517,12 @@ public class AttachNodeManager : MonoBehaviour
                             currentNode.cooldownStartTime,
                             Time.timeSinceLevelLoad));
 
+                    currentNode.OnNodeCooldownStart();
                     weaponCornerUI.PlayAnimationBool(i, "Enabled", false);
                 }
                 else
                 {
+                    currentNode.OnNodeCooldownEnd();
                     weaponCornerUI.PlayAnimationBool(i, "Enabled", true);
 
                     float chargeFullTime = currentNode.chargeStartTime + currentNode.chargeDuration;
@@ -531,6 +533,7 @@ public class AttachNodeManager : MonoBehaviour
                                 currentNode.chargeStartTime,
                                 chargeFullTime,
                                 Time.timeSinceLevelLoad));
+                        
                     }
                     else
                     {

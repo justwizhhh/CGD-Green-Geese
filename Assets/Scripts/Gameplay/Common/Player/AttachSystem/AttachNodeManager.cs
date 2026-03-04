@@ -205,7 +205,7 @@ public class AttachNodeManager : MonoBehaviour
             if (value == node)
             {
                 BasePlayerNode oldNode = _attachedNodes[key];
-                playerController.RemoveMaterialID(oldNode.GetComponentsInChildren<MeshRenderer>(true));
+                StartCoroutine(RemoveMaterialID(oldNode));
                 // Detach a movement node
                 if (key == AttachPoint.Movement) 
                 {
@@ -228,6 +228,19 @@ public class AttachNodeManager : MonoBehaviour
             }
         }
     }
+    private IEnumerator UpdateMaterialID(BasePlayerNode node)
+    {
+        yield return new WaitForSecondsRealtime(0.5f);
+        if (node != null)
+            playerController.UpdateMaterialID(node.GetComponentsInChildren<MeshRenderer>(true));
+    }
+
+    private IEnumerator RemoveMaterialID(BasePlayerNode node) 
+    {
+        yield return new WaitForSecondsRealtime(0.5f);
+        if (node != null)
+            playerController.RemoveMaterialID(node.GetComponentsInChildren<MeshRenderer>(true));
+    }
 
     public void SwitchMovementNode(BasePlayerMovementNode new_node, bool disable_old = true)
     {
@@ -238,7 +251,7 @@ public class AttachNodeManager : MonoBehaviour
             {
                 oldNode.enabled = false;
                 oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
-                playerController.RemoveMaterialID(oldNode.GetComponentsInChildren<MeshRenderer>(true));
+                StartCoroutine(RemoveMaterialID(oldNode));
 
                 if (disable_old)
                     oldNode.OnNodeDetatch(AttachPoint.Movement);
@@ -253,12 +266,12 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.position = movementAttachPoint.position;
         new_node.transform.rotation = movementAttachPoint.rotation;
 
+        StartCoroutine(UpdateMaterialID(new_node));
+
         new_node.enabled = true;
 
         _attachedNodes.Add(AttachPoint.Movement, new_node);
         new_node.OnNodeActive(AttachPoint.Movement);
-
-        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
 
         RefreshUI(true, new_node);
     }
@@ -273,7 +286,7 @@ public class AttachNodeManager : MonoBehaviour
             oldNode.transform.parent = null;
             oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
             oldNode.AssignOwner(Owner.None);
-            playerController.RemoveMaterialID(oldNode.GetComponentsInChildren<MeshRenderer>(true));
+            StartCoroutine(RemoveMaterialID(oldNode));
             if (disable_old)
                 oldNode.OnNodeDetatch((AttachPoint)number);
             _attachedNodes.Remove((AttachPoint)number);
@@ -283,6 +296,7 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.SetParent(attackAttachPoints[number].transform, true);
 
         new_node.AssignOwner(playerController._owner);
+        StartCoroutine(UpdateMaterialID(new_node));
         new_node.OnNodeActive((AttachPoint)number);
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
@@ -298,8 +312,6 @@ public class AttachNodeManager : MonoBehaviour
         {
             StartCoroutine(DelayAttackNodeInput(number));
         }
-
-        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
 
         RefreshUI(true, new_node);
     }
@@ -518,12 +530,10 @@ public class AttachNodeManager : MonoBehaviour
                             currentNode.cooldownStartTime,
                             Time.timeSinceLevelLoad));
 
-                    currentNode.OnNodeCooldownStart();
                     weaponCornerUI.PlayAnimationBool(i, "Enabled", false);
                 }
                 else
                 {
-                    currentNode.OnNodeCooldownEnd();
                     weaponCornerUI.PlayAnimationBool(i, "Enabled", true);
 
                     float chargeFullTime = currentNode.chargeStartTime + currentNode.chargeDuration;
@@ -534,7 +544,6 @@ public class AttachNodeManager : MonoBehaviour
                                 currentNode.chargeStartTime,
                                 chargeFullTime,
                                 Time.timeSinceLevelLoad));
-                        
                     }
                     else
                     {
@@ -734,7 +743,6 @@ public class AttachNodeManager : MonoBehaviour
 
     private void DisplayOutline(BasePlayerNode node, bool Display)
     {
-        /*
         if (node != null)
         {
             var outline = node.GetComponent<Outline>();
@@ -763,7 +771,7 @@ public class AttachNodeManager : MonoBehaviour
                     outline.enabled = false;
                 }
             }
-        }*/
+        }
     }
 
     /// <summary>

@@ -416,7 +416,7 @@ BoxCollider:
   m_ProvidesContacts: 1
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.69, y: 1.94, z: 2.19}
+  m_Size: {x: 1.5, y: 1.94, z: 2.19}
   m_Center: {x: 0, y: 0.89, z: 0}
 --- !u!114 &7389174139445139656
 MonoBehaviour:
@@ -445,6 +445,7 @@ MonoBehaviour:
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
+  statusEffectStackTime: 0
   impactEvent:
     Guid:
       Data1: 767430544
@@ -504,6 +505,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Axe
   NodeIconUI: {fileID: 21300000, guid: 0d342f36fae558b48bee200e20c11f49, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -607,7 +609,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   outlineMode: 1
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
-  outlineWidth: 2
+  outlineWidth: 10
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []

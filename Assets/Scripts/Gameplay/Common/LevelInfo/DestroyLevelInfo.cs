@@ -22,6 +22,7 @@ public class DestroyLevelInfo : MonoBehaviour
 
     public void InitialiseIntro(List<PlayerController> players)
     {
+        Shader.SetGlobalInteger("_GlobalSeachArena", 0);
         // Ready players into position
         for (int i = 0; i < players.Count; i++)
         {

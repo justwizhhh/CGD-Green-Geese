@@ -335,6 +335,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Tank Treads
   NodeIconUI: {fileID: 21300000, guid: 5d8c4b95043c1044fbaef1e627742abf, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -358,8 +359,10 @@ MonoBehaviour:
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
+  MaxSlopeAngle: 55
   AdditionalGravityScale: 1.5
   IsGrounded: 0
+  groundedRadius: 1.01
   ActionCooldownTime: 5
   ActionEventAwake:
     m_PersistentCalls:
@@ -392,6 +395,7 @@ MonoBehaviour:
       Data3: -1190078050
       Data4: -1738925573
     Path: event:/Player/Movement/Tank Treads Driving
+  speed: 0
   speedModifierWhileTurning: 0.527
   reverseRotationAngle: 190
 --- !u!135 &7898492193699243612

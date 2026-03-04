@@ -220,12 +220,17 @@ public class GameplayController : MonoBehaviour
                 Instantiate(player_prefab, spawn_pos, Quaternion.identity, user.transform)
                     .GetComponent<PlayerController>();
             new_player.AssignMaterial(PlayerMaterials[i]);
+            new_player.AssignCollisionLayer(i == 0 ? "Player1" : "Player2");
 
             // Assign player number
             if (i <= 2)
             {
                 new_player._owner = (Owner)(i + 1); // 0 is None 1 Player1 2 Player2 3 CPU
             }
+
+
+            new_player.AssignMaterial(PlayerMaterials[i]);
+
 
             players.Add(new_player);
             current_player_score.Add(0);
@@ -660,6 +665,9 @@ public class GameplayController : MonoBehaviour
         {
             player.health.CanReceiveDamage = false;
         }
+
+        players[0].ToggleCollisionWithOtherPlayer("Player2", true);
+        players[1].ToggleCollisionWithOtherPlayer("Player1", true);
     }
 
     public void PlayerInvincibilityOff()
@@ -668,6 +676,9 @@ public class GameplayController : MonoBehaviour
         {
             player.health.CanReceiveDamage = true;
         }
+
+        players[0].ToggleCollisionWithOtherPlayer("Player2", false);
+        players[1].ToggleCollisionWithOtherPlayer("Player1", false);
     }
 
     public void PlayerKnockbackOn()

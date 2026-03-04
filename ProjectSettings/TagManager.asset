@@ -17,8 +17,8 @@ TagManager:
   - UI
   - Foreground
   - Pickable
-  - 
-  - 
+  - Player1
+  - Player2
   - 
   - 
   - 
@@ -42,8 +42,14 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Particles_Back
+    uniqueID: 738493125
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Particles_Front
+    uniqueID: 2429191301
     locked: 0
   m_RenderingLayers:
   - Default
@@ -54,3 +60,4 @@ TagManager:
   - Light Layer 5
   - Light Layer 6
   - Light Layer 7
+  - ForegroundRenderLayer

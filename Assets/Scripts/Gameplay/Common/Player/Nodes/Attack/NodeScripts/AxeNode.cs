@@ -12,7 +12,7 @@ public class AxeNode : BasePlayerAttackNode
     private Canvas ui;
     private RectTransform ui_sprite;
     private RectTransform ui_mask;
-
+    private bool input_attack_previous;
     public override void Awake()
     {
         base.Awake();
@@ -62,7 +62,20 @@ public class AxeNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
-        charge_activated = input;
+        if (input_attack_previous == input)
+            return;
+        if (input == true)
+        {
+            if (charge_activated && current_charge_timer >= chargeDuration)
+            {
+                charge_activated = false;
+            }
+            else
+            {
+                charge_activated = true;
+            }
+        }
+
         base.OnAttack(input);
     }
 

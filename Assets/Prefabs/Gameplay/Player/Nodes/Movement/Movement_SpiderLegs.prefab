@@ -204,7 +204,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1719024703655815479}
+  - {fileID: 2001292685741251400}
   m_Father: {fileID: 3632956528290782074}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5922585173369378021
@@ -259,6 +259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   NodeName: Spider Legs
   NodeIconUI: {fileID: 21300000, guid: 29a4a30e4903099459446196fe62facf, type: 3}
+  DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -282,8 +283,10 @@ MonoBehaviour:
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
+  MaxSlopeAngle: 55
   AdditionalGravityScale: 3
   IsGrounded: 0
+  groundedRadius: 1.01
   ActionCooldownTime: 2
   ActionEventAwake:
     m_PersistentCalls:
@@ -328,6 +331,7 @@ MonoBehaviour:
       Data3: -1190078050
       Data4: -1738925573
     Path: event:/Player/Movement/Tank Treads Driving
+  speed: 0
   speedModifierWhileTurning: 0.5
   reverseRotationAngle: 190
 --- !u!135 &1015753361666202238
@@ -504,6 +508,7 @@ MonoBehaviour:
   IsLungeStationary: 1
   IsInputDisabled: 0
   StunLungeForce: 15
+  StunLungeImpulseForce: 0
   StunLungeDuration: 0.55
   StunKnockbackForce: 30
   is_attack_active: 0
@@ -545,7 +550,7 @@ Animation:
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
---- !u!1001 &1175873403076988636
+--- !u!1001 &2039211874738551971
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -553,73 +558,73 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2289621004939804157}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.25
+      value: 18
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.25
+      value: 19
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.12865518
+      value: 18
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.11
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.53999996
+      value: -0.9
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071067
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.000000030908616
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.000000030908623
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: f96821bbefeea864b9b418af4b8615ac, type: 2}
-    - target: {fileID: 919132149155446097, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
       propertyPath: m_Name
-      value: SpiderLegs
+      value: spider_legs
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
---- !u!4 &1719024703655815479 stripped
+  m_SourcePrefab: {fileID: 100100000, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
+--- !u!4 &2001292685741251400 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f69b0a341af411344b693ef46bb638c1, type: 3}
-  m_PrefabInstance: {fileID: 1175873403076988636}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3e928457a6d292f4a833262737f37b01, type: 3}
+  m_PrefabInstance: {fileID: 2039211874738551971}
   m_PrefabAsset: {fileID: 0}

@@ -22,6 +22,7 @@ public class PlayerController : MonoBehaviour
     [Space()]
     [Header("REQUIRED")]
     public AttachNodeManager _nodeManager;
+    public MeshRenderer MainBodyMesh;
     public Owner _owner;
 
     [Space]
@@ -170,7 +171,50 @@ public class PlayerController : MonoBehaviour
 
     public void AssignMaterial(Material new_material)
     {
-        transform.GetChild(0).GetComponent<MeshRenderer>().materials.Append(new_material);
+        MainBodyMesh.materials.Append(new_material);
+
+        MeshRenderer[] meshes = GetComponentsInChildren<MeshRenderer>(true);
+        UpdateMaterialID(meshes);
+    }
+
+    public void AssignCollisionLayer(string layer_name)
+    {
+        var colliders = transform.GetComponentsInChildren<Collider>();
+
+        foreach (var col in colliders)
+        {
+            col.gameObject.layer = LayerMask.NameToLayer(layer_name);
+        }
+    }
+
+    public void ToggleCollisionWithOtherPlayer(string opponent_player_layer, bool ignore)
+    {
+        var colliders = transform.GetComponentsInChildren<Collider>();
+        int layer = LayerMask.GetMask(opponent_player_layer);
+
+        foreach (var col in colliders)
+        {
+            if (ignore)
+                col.excludeLayers |= layer;
+            else
+                col.excludeLayers &= ~layer;
+        }
+    }
+
+    public void UpdateMaterialID(MeshRenderer[] meshes) 
+    {
+        foreach (MeshRenderer mesh in meshes)
+        {
+            mesh.material.SetFloat("_LocalPlayerID", (int)_owner);
+        }
+    }
+
+    public void RemoveMaterialID(MeshRenderer[] meshes) 
+    {
+        foreach (MeshRenderer mesh in meshes)
+        {
+            mesh.material.SetFloat("_LocalPlayerID", (int)Owner.None);
+        }
     }
 
     // ------------------------------------
@@ -243,30 +287,23 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     /// <param name="state_type"> The state object you want to attach to the player. </param>
     /// <param name="duration"> How long the state affects the player for. Set to 0 to make state remain on the player permanently. </param>
-    public void AssignPlayerState(BasePlayerState state_type, float duration)
+    public void AssignPlayerState(BasePlayerState state_type, float duration, float stack_time)
     {
-        // To-do: add bool for being able to add multiple states of the same type
-        if (states.Find(x => x.GetType() == state_type.GetType()) == null)
+        var current_state = states.Find(x => x.GetType() == state_type.GetType());
+        if (current_state == null)
         {
             var new_state = Instantiate(state_type, transform);
             states.Add(new_state);
-            new_state.Activate();
-
-            if (duration != 0)
-            {
-                StartCoroutine(PlayerStateTimer(state_type, duration));
-            }
+            new_state.Activate(duration);
         }
         else
         {
-            //Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
+            if (current_state.IsEffectStackable)
+            {
+                Debug.Log("test");
+                current_state.StackExistingEffect(stack_time);
+            }
         }
-    }
-
-    private IEnumerator PlayerStateTimer(BasePlayerState tracked_state, float duration)
-    {
-        yield return new WaitForSeconds(duration);
-        RemovePlayerState(tracked_state);
     }
 
     /// <summary>

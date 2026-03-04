@@ -87,7 +87,6 @@ public class GameplayMusicManager : MonoBehaviour
             SearchMusic.start();
             SearchMusic.setParameterByName("Search Music - To B", 0.0f);
             SearchMusic.setParameterByName("Search Music - To C", 0.0f);
-            Debug.Log(startpoint);
             switch (startpoint)
             {
                 case 1:

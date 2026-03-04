@@ -10,9 +10,9 @@ public class PlayerState_Zapped : BasePlayerState
 
     public float KnockbackForce;
 
-    public override void Activate()
+    public override void Activate(float duration_time)
     {
-        base.Activate();
+        base.Activate(duration_time);
         player.rb.AddForce(-transform.forward * KnockbackForce, ForceMode.Impulse);
         player.IsActive = false;
     }

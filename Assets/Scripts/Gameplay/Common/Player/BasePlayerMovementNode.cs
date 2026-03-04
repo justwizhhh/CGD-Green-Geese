@@ -133,8 +133,6 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     public void SetSpeed()
     {
-        if (anim != null)
-            anim.SetInteger("Speed", Mathf.RoundToInt(speed));
         if (player.rb != null)
         {
             Vector3 speedvec;
@@ -143,6 +141,14 @@ public class BasePlayerMovementNode : BasePlayerNode
             speed = speedvec.magnitude;
         }
             UpdateSound();
+    }
+
+    private void Update()
+    {
+        if (anim != null)
+        {
+            anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+        }
     }
 
     public void UpdateSound()

@@ -3,6 +3,7 @@ using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections;
 using UnityEngine.SceneManagement;
 
 public class GameplayController : MonoBehaviour
@@ -361,14 +362,22 @@ public class GameplayController : MonoBehaviour
             return;
         Debug.Log("Search phase STARTED");
 
-        AsyncOperation loadOp = SceneManager.LoadSceneAsync(SearchPhaseScene, LoadSceneMode.Additive);
-        loadOp.completed += Search_OnSceneLoad;
+        StartCoroutine(LoadSearchScene());
+    }
 
-
+    private IEnumerator LoadSearchScene() 
+    {
         if (SceneManager.GetSceneByName(DestroyPhaseScene).isLoaded)
         {
             AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+
+            if (!unloadOp.isDone)
+                yield return null;
         }
+
+        AsyncOperation loadOp = SceneManager.LoadSceneAsync(SearchPhaseScene, LoadSceneMode.Additive);
+        loadOp.completed += Search_OnSceneLoad;
+
     }
 
     // Setting up the scene at the start of the Search phase
@@ -377,6 +386,7 @@ public class GameplayController : MonoBehaviour
         CurrentGameplayState = GameplayStates.Search;
 
         SceneManager.SetActiveScene(GetActiveScene);
+        DynamicGI.UpdateEnvironment();
 
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
@@ -449,13 +459,21 @@ public class GameplayController : MonoBehaviour
             return;
         Debug.Log("Destroy phase STARTED");
 
-        AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
-        loadOP.completed += Destroy_OnSceneLoad;
 
+        StartCoroutine(LoadDestroyScene());
+    }
+
+    private IEnumerator LoadDestroyScene()
+    {
         if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
         {
             AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+            if (!unloadOp.isDone)
+                yield return null;
         }
+
+        AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
+        loadOP.completed += Destroy_OnSceneLoad;
     }
 
     // Setting up the scene for the start of the Destroy phase
@@ -489,6 +507,8 @@ public class GameplayController : MonoBehaviour
         m_DestroyPhaseStarted.Invoke();
 
         anim.SetTrigger("DestroyIntro");
+
+        DynamicGI.UpdateEnvironment();
     }
 
     // End of the Destroy phase

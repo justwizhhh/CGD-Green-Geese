@@ -24,6 +24,7 @@ public class PaintGunNode : BasePlayerAttackNode
     private RectTransform ui_sprite;
     private RectTransform ui_mask;
 
+
     public override void Awake()
     {
         base.Awake();
@@ -44,8 +45,11 @@ public class PaintGunNode : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
+        if (input == false)
+            return;
+
         if (!is_in_cool_down && !IsAttacking)
-            charge_activated = input;
+            charge_activated = !charge_activated;
         base.OnAttack(input);
 
         //what is enabled, and why does setting it false make me drop the weapon???
@@ -115,5 +119,12 @@ public class PaintGunNode : BasePlayerAttackNode
         }
         else
             ui_mask.sizeDelta = new Vector2(0, 0);
+    }
+
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        base.OnNodeDetatch(pointDetachedFrom);
+        current_throw_timer = 0;
+        charge_activated = false;
     }
 }

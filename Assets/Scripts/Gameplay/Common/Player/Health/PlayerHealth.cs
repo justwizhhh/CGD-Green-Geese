@@ -136,7 +136,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         if (CanReceiveDamage)
         {
             // Damage logging temporarily disables for audio logging purposes
-            //Debug.Log(attack.damage);
+            Debug.Log($"Attack: {attack.node} Dealt: {attack.damage} (Knockback: {attack.knockback})");
             current_health -= attack.damage;
 
             if (attack.damage > slowMotionDamageThreshold) 
@@ -356,7 +356,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         if (destroy_on_death)
         {
-            if (fixedDeltaTime != 0)
+            if (fixedDeltaTime != 0) //Handle slow-mo deaths
             {
                 Time.fixedDeltaTime = fixedDeltaTime;
                 Time.timeScale = 1;

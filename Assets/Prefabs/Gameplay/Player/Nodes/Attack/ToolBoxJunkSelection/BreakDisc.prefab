@@ -86,7 +86,7 @@ PrefabInstance:
       addedObject: {fileID: 9131934809331688344}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 066afdfc12e505f41a7a60d3c326a103, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4160677112423744056}
+      addedObject: {fileID: -3203374436495102691}
   m_SourcePrefab: {fileID: 100100000, guid: 066afdfc12e505f41a7a60d3c326a103, type: 3}
 --- !u!1 &4462186596487726376 stripped
 GameObject:
@@ -102,7 +102,7 @@ Rigidbody:
   m_GameObject: {fileID: 4462186596487726376}
   serializedVersion: 5
   m_Mass: 5
-  m_LinearDamping: 0
+  m_LinearDamping: 1
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -154,8 +154,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DespawnTime: 10
-  SpawnForce: 6
-  SpawnAngleRange: 45
+  SpawnForce: 75
+  SpawnAngleRange: 50
   damageTrigger: {fileID: 9131934809331688344}
 --- !u!114 &9131934809331688344
 MonoBehaviour:
@@ -173,6 +173,7 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 0
+  Parryable: 1
   canAttack: 1
   doOnce: 1
   hitMinDistance: 0
@@ -183,6 +184,7 @@ MonoBehaviour:
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
+  statusEffectStackTime: 0
   impactEvent:
     Guid:
       Data1: 0
@@ -190,8 +192,8 @@ MonoBehaviour:
       Data3: 0
       Data4: 0
     Path: 
---- !u!64 &4160677112423744056
-MeshCollider:
+--- !u!65 &-3203374436495102691
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -203,12 +205,11 @@ MeshCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 896
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2534964839176971238, guid: 066afdfc12e505f41a7a60d3c326a103, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 4, y: 0.24585071, z: 4}
+  m_Center: {x: 0.26445794, y: 0.049026687, z: 0}

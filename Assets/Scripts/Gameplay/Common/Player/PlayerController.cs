@@ -221,7 +221,11 @@ public class PlayerController : MonoBehaviour
     {
         foreach (MeshRenderer mesh in meshes)
         {
-            mesh.material.SetFloat("_LocalPlayerID", (int)Owner.None);
+            Material[] materials = mesh.materials;
+            foreach (Material mat in materials)
+            {
+                mat.SetFloat("_LocalPlayerID", (int)Owner.None);
+            }
         }
     }
 

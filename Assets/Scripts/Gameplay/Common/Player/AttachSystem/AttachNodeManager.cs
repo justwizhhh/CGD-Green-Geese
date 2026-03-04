@@ -239,7 +239,6 @@ public class AttachNodeManager : MonoBehaviour
                 oldNode.enabled = false;
                 oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
                 playerController.RemoveMaterialID(oldNode.GetComponentsInChildren<MeshRenderer>(true));
-                oldNode.transform.position = discardPoint.position;
 
                 if (disable_old)
                     oldNode.OnNodeDetatch(AttachPoint.Movement);

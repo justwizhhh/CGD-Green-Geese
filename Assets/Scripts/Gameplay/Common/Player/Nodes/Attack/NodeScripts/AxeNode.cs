@@ -50,11 +50,24 @@ public class AxeNode : BasePlayerAttackNode
     {
         base.OnNodeActive(pointAttachedTo);
         ResetAxeAttack();
+        
         enabled = true;
 
         anim.enabled = true;
         anim.SetBool("IsSwinging", false);
-        anim.SetTrigger("Reset");
+        if (pointAttachedTo == AttachNodeManager.AttachPoint.Weapon2)
+        {
+            anim.SetBool("Invert", true);
+            Debug.Log("Inverted"); 
+            ui.transform.localScale = new Vector3(Mathf.Abs(ui.transform.localScale.x) * -1, ui.transform.localScale.y, ui.transform.localScale.z);
+            ui.transform.Rotate(0, 0, -45);
+        }
+        else
+        {
+            anim.SetBool("Invert", false);
+           ui.transform.localScale = new Vector3(Mathf.Abs(ui.transform.localScale.x), ui.transform.localScale.y, ui.transform.localScale.z);
+        }
+            anim.SetTrigger("Reset");
         swing_start_activated = false;
 
         ColliderToggle(false);
@@ -141,7 +154,10 @@ public class AxeNode : BasePlayerAttackNode
     {
         enabled = false;
         StopAllCoroutines();
-
+        if (anim.GetBool("Invert"))
+        {
+            ui.transform.Rotate(0, 0, 45);
+        }
         ResetAxeAttack();
 
         ColliderToggle(true);

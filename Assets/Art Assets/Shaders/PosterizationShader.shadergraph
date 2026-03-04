@@ -935,31 +935,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.ColorRGBAMaterialSlot",
-    "m_ObjectId": "4035d8df55674a5badf3301cb9cc1a3d",
-    "m_Id": 2,
-    "m_DisplayName": "Output",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Output",
-    "m_StageCapability": 2,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 1.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 1.0
-    },
-    "m_Labels": []
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "44aa2c5ce89149e7a55d523f5aaff0ca",
     "m_Id": 1,
@@ -1236,10 +1211,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1780.9998779296875,
-            "y": 360.9999694824219,
-            "width": 155.0,
-            "height": 127.99993896484375
+            "x": -1784.0001220703125,
+            "y": 363.3333435058594,
+            "width": 159.333251953125,
+            "height": 131.3333740234375
         }
     },
     "m_Slots": [
@@ -1247,7 +1222,7 @@
             "m_Id": "14d1c4c41e0d48d3b1613b215424b06f"
         },
         {
-            "m_Id": "4035d8df55674a5badf3301cb9cc1a3d"
+            "m_Id": "bf666779860646a18b6ce847bcae100e"
         }
     ],
     "synonyms": [
@@ -1799,6 +1774,31 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.ColorRGBAMaterialSlot",
+    "m_ObjectId": "bf666779860646a18b6ce847bcae100e",
+    "m_Id": 2,
+    "m_DisplayName": "Output",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Output",
+    "m_StageCapability": 2,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "ca43b77374ad4b55bc68d0f901b94d9e",
     "m_Id": 1,
@@ -1947,9 +1947,9 @@
     "m_StencilReference": 0,
     "m_StencilReadMask": 255,
     "m_StencilWriteMask": 255,
-    "m_StencilCompareFunction": 8,
+    "m_StencilCompareFunction": 6,
     "m_StencilPassOperation": 0,
-    "m_StencilFailOperation": 0,
+    "m_StencilFailOperation": 1,
     "m_StencilDepthFailOperation": 0,
     "m_DepthWrite": false,
     "m_depthWriteMode": 0,

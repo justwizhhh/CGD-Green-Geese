@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class BasePlayerNode : MonoBehaviour
 {
@@ -12,7 +11,6 @@ public class BasePlayerNode : MonoBehaviour
     // -----------------------------
 
     private string PickupableLayer = "Pickable";
-    private string PlayerLayer = "Player";
 
     public string NodeName;
     public Sprite NodeIconUI;
@@ -76,7 +74,7 @@ public class BasePlayerNode : MonoBehaviour
 
         nodeAttachPoint = pointAttachedTo;
 
-        SetLayer(PlayerLayer);
+        SetLayer(player.LayerNameCache);
     }
 
     /// <summary>

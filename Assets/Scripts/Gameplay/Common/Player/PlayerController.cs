@@ -29,6 +29,8 @@ public class PlayerController : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference weldEvent;
 
+    [HideInInspector] public string LayerNameCache;
+
     // Component/child references
     [HideInInspector] public LocalUser user;
 
@@ -185,6 +187,8 @@ public class PlayerController : MonoBehaviour
         {
             col.gameObject.layer = LayerMask.NameToLayer(layer_name);
         }
+
+        LayerNameCache = layer_name;
     }
 
     public void ToggleCollisionWithOtherPlayer(string opponent_player_layer, bool ignore)

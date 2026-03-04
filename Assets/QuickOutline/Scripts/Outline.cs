@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [DisallowMultipleComponent]
 
@@ -100,16 +101,29 @@ public class Outline : MonoBehaviour {
   }
 
   void OnEnable() {
-    foreach (var renderer in renderers) {
+        foreach (var renderer in renderers) 
+        {
+            // Append outline shaders
+            var materials = renderer.sharedMaterials.ToList();
 
-      // Append outline shaders
-      var materials = renderer.sharedMaterials.ToList();
+            bool stop = false;
+            foreach (var material in materials)
+            {
+                if (material.name.Contains("Outline"))
+                {
+                    stop = true;
+                    break;
+                }
+            }
 
-      materials.Add(outlineMaskMaterial);
-      materials.Add(outlineFillMaterial);
+            if (!stop)
+            {
+                materials.Add(outlineMaskMaterial);
+                materials.Add(outlineFillMaterial);
 
-      renderer.materials = materials.ToArray();
-    }
+                renderer.materials = materials.ToArray();
+            }
+        }
   }
 
   void OnValidate() {

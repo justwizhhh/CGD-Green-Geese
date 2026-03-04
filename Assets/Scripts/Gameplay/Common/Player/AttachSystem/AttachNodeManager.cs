@@ -253,12 +253,12 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.position = movementAttachPoint.position;
         new_node.transform.rotation = movementAttachPoint.rotation;
 
-        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
-
         new_node.enabled = true;
 
         _attachedNodes.Add(AttachPoint.Movement, new_node);
         new_node.OnNodeActive(AttachPoint.Movement);
+
+        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
 
         RefreshUI(true, new_node);
     }
@@ -283,7 +283,6 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.SetParent(attackAttachPoints[number].transform, true);
 
         new_node.AssignOwner(playerController._owner);
-        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
         new_node.OnNodeActive((AttachPoint)number);
 
         NodeOffsetData offsetData = new_node.GetNodeOffsetData((AttachPoint)number);
@@ -299,6 +298,8 @@ public class AttachNodeManager : MonoBehaviour
         {
             StartCoroutine(DelayAttackNodeInput(number));
         }
+
+        playerController.UpdateMaterialID(new_node.GetComponentsInChildren<MeshRenderer>(true));
 
         RefreshUI(true, new_node);
     }
@@ -733,6 +734,7 @@ public class AttachNodeManager : MonoBehaviour
 
     private void DisplayOutline(BasePlayerNode node, bool Display)
     {
+        /*
         if (node != null)
         {
             var outline = node.GetComponent<Outline>();
@@ -761,7 +763,7 @@ public class AttachNodeManager : MonoBehaviour
                     outline.enabled = false;
                 }
             }
-        }
+        }*/
     }
 
     /// <summary>

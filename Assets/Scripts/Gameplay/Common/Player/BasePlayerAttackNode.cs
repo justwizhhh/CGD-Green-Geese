@@ -37,8 +37,10 @@ public class BasePlayerAttackNode : BasePlayerNode
 
     public virtual void Awake()
     {
-        F_Ambience = FMODUnity.RuntimeManager.CreateInstance(F_AmbienceEvent);
-        
+        if (!F_AmbienceEvent.IsNull)
+        {
+            F_Ambience = FMODUnity.RuntimeManager.CreateInstance(F_AmbienceEvent);
+        }
 
         foreach (MeshRenderer mesh in GetComponentsInChildren<MeshRenderer>())
         {
@@ -180,13 +182,18 @@ public class BasePlayerAttackNode : BasePlayerNode
         else if (!cooldown_started)
         {
             // use sound
-            FMOD.Studio.EventInstance usesound = FMODUnity.RuntimeManager.CreateInstance(F_WpnUseEvent);
-            usesound.start();
-            FMOD.Studio.EventInstance coolsound = FMODUnity.RuntimeManager.CreateInstance(F_WpnCoolEvent);
-            coolsound.start();
+            if (!F_WpnUseEvent.IsNull && swing_activated)
+            {
+                FMOD.Studio.EventInstance usesound = FMODUnity.RuntimeManager.CreateInstance(F_WpnUseEvent);
+                usesound.start();
+            }
+            
+            if (!F_WpnCoolEvent.IsNull)
+            {
+                FMOD.Studio.EventInstance coolsound = FMODUnity.RuntimeManager.CreateInstance(F_WpnCoolEvent);
+                coolsound.start();
+            }
         }
-
-           
     }
 
     public virtual void UpdateInput(bool input) { }

@@ -5,7 +5,6 @@ using UnityEngine.UI;
 public class AxeNode : BasePlayerAttackNode
 {
     private float current_charge_timer;
-    private bool swing_start_activated;
 
     private Rect ui_arrow_size;
 
@@ -68,7 +67,7 @@ public class AxeNode : BasePlayerAttackNode
            ui.transform.localScale = new Vector3(Mathf.Abs(ui.transform.localScale.x), ui.transform.localScale.y, ui.transform.localScale.z);
         }
             anim.SetTrigger("Reset");
-        swing_start_activated = false;
+        swing_activated = false;
 
         ColliderToggle(false);
     }
@@ -108,16 +107,16 @@ public class AxeNode : BasePlayerAttackNode
             }
 
             anim.SetBool("IsSwinging", false);
-            swing_start_activated = false;
+            swing_activated = false;
         }
         else
         {
             current_charge_timer += Time.deltaTime;
 
-            if (!swing_start_activated)
+            if (!swing_activated)
             {
                 anim.SetBool("IsSwinging", true);
-                swing_start_activated = true;
+                swing_activated = true;
             }
         }
 

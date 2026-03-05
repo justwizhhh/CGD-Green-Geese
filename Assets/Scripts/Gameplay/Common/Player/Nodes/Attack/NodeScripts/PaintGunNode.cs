@@ -49,8 +49,12 @@ public class PaintGunNode : BasePlayerAttackNode
             return;
 
         if (!is_in_cool_down && !IsAttacking)
+        {
             charge_activated = !charge_activated;
-        base.OnAttack(input);
+
+            if (current_throw_timer >= chargeDuration)
+                base.OnAttack(input);
+        }
     }
 
     IEnumerator AttackAction()
@@ -121,6 +125,9 @@ public class PaintGunNode : BasePlayerAttackNode
     {
         base.OnNodeActive(pointAttachedTo);
         enabled = true;
+
+        current_throw_timer = 0;
+        charge_activated = false;
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

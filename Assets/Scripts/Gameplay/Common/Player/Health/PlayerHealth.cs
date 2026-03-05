@@ -309,8 +309,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         last_slowMo = Time.time;
         Debug.Log("Starting Slow Motion");
-        FMOD.Studio.EventInstance slow = FMODUnity.RuntimeManager.CreateInstance(SlowSound);
-        slow.start();
+        if (!SlowSound.IsNull)
+        {
+            FMOD.Studio.EventInstance slow = FMODUnity.RuntimeManager.CreateInstance(SlowSound);
+            slow.start();
+        }
 
         StartCoroutine(SlowMotionRoutine());
     }
@@ -356,7 +359,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private void Die()
     {
         death_event.InvokeSafe(transform.position);
-        FMODUnity.RuntimeManager.PlayOneShot(DeathSound);
 
         if (destroy_on_death)
         {
@@ -376,6 +378,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         foreach (var mesh in meshes)
         {
             mesh.enabled = false;
+        }
+
+        if (!DeathSound.IsNull)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(DeathSound);
         }
     }
 }

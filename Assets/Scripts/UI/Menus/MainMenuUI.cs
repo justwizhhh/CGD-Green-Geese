@@ -116,11 +116,6 @@ public class MainMenuUI : BaseMenuUI
 
     public void CloseGame()
     {
-        PlayFadeAnim(CloseGameAnim);
-    }
-
-    private void CloseGameAnim()
-    {
         Application.Quit();
     }
 }

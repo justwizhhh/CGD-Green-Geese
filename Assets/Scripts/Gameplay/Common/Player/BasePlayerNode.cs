@@ -20,6 +20,7 @@ public class BasePlayerNode : MonoBehaviour
     [HideInInspector] public float chargeStartTime;
     [HideInInspector] public float cooldownStartTime;
 
+    protected bool swing_activated = true;
     [HideInInspector] public bool charge_activated;
     protected bool cooldown_started;
 

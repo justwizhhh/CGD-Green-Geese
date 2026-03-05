@@ -16,6 +16,27 @@ public class MainMenuUI : BaseMenuUI
     public GameObject OptionsScreenUI;
     public GameObject CreditsScreenUI;
 
+    [Space(10)]
+    [Header("Music")]
+    [SerializeField] FMODUnity.EventReference MainMusicEvent;
+    FMOD.Studio.EventInstance MainMusic;
+    [SerializeField] string musicBusString = "Bus:/Music";
+    FMOD.Studio.Bus musicBus;
+    [Range(0f, 1f)] public float musicVolume = 1.0f;
+
+
+    public void Start()
+    {
+        MainMusic = FMODUnity.RuntimeManager.CreateInstance(MainMusicEvent);
+        MainMusic.start();
+    }
+
+
+    public void Update()
+    {
+        musicBus.setVolume(musicVolume);
+    }
+
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
@@ -60,6 +81,7 @@ public class MainMenuUI : BaseMenuUI
 
     private void LoadPlayerSelectAnim()
     {
+        MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         SceneManager.LoadScene("PlayerSelect");
     }
 

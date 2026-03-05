@@ -127,10 +127,38 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0.41}
     rotation_offset: {x: 0, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: 404813884
+      Data2: 1307961882
+      Data3: -1106380886
+      Data4: -228624879
+    Path: event:/Player/Weapons/Shield/Shield Inflate
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   knockbackArea: {fileID: 7445635732030033145}
   burstDuration: 0.5
   poppedDuration: 7
   IsPopped: 0
+  PoppedEvent:
+    Guid:
+      Data1: 735814928
+      Data2: 1143184491
+      Data3: -1118358642
+      Data4: -1113691114
+    Path: event:/Player/Weapons/Shield/Shield Impact
 --- !u!54 &1845438792860867099
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -320,7 +348,7 @@ MonoBehaviour:
       Data2: 1225276961
       Data3: -760508023
       Data4: -1967863240
-    Path: event:/Player/Impact/Ball Squeak
+    Path: event:/Player/Weapons/Ball/Ball Squeak
 --- !u!1 &8175203609076113541
 GameObject:
   m_ObjectHideFlags: 0

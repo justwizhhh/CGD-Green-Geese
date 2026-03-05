@@ -10107,6 +10107,27 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: -1106878581
+      Data2: 1177892584
+      Data3: -1167927643
+      Data4: -30026123
+    Path: event:/Player/Weapons/Grain Amplifier/GA Fire
+  F_WpnCoolEvent:
+    Guid:
+      Data1: -1710936383
+      Data2: 1324503202
+      Data3: -158107474
+      Data4: 621375480
+    Path: event:/Player/Weapons/Grain Amplifier/GA Recharge
+  F_AmbienceEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   shootKickbackForce: 20
   shootMesh: {fileID: 2449401757737621340}
 --- !u!54 &8690576825124796182
@@ -15242,11 +15263,11 @@ MonoBehaviour:
   statusEffectStackTime: 0
   impactEvent:
     Guid:
-      Data1: 767430544
-      Data2: 1289690056
-      Data3: 545561218
-      Data4: 1134503838
-    Path: event:/Player/Impact/Saw Impact
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
 --- !u!1 &7695166616216881173
 GameObject:
   m_ObjectHideFlags: 0

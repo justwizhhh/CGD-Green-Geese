@@ -9,9 +9,14 @@ public class PaintPuddle : MonoBehaviour
 
     private bool can_shrink = false;
 
+    public FMODUnity.EventReference splatevent;
+
     //on enable set a timer for shrink
     private void OnEnable()
     {
+        FMOD.Studio.EventInstance splat = FMODUnity.RuntimeManager.CreateInstance(splatevent);
+        splat.start();
+
         StartCoroutine(ShrinkTimer());
     }
 

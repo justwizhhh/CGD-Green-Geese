@@ -8,9 +8,16 @@ public class SawNode : BasePlayerAttackNode
     //move to base class
     public override void OnAttack(bool input)
     {
+        
+
         //Add functionality for Weapon here
         if (input && !IsAttacking)
-            StartCoroutine("AttackAction");        
+        {
+            base.OnAttack(input);
+            StartCoroutine("AttackAction");
+            
+        }
+       
     }
 
     IEnumerator AttackAction()

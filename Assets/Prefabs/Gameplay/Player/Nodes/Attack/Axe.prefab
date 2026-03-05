@@ -448,11 +448,11 @@ MonoBehaviour:
   statusEffectStackTime: 0
   impactEvent:
     Guid:
-      Data1: 767430544
-      Data2: 1289690056
-      Data3: 545561218
-      Data4: 1134503838
-    Path: event:/Player/Impact/Saw Impact
+      Data1: 332073224
+      Data2: 1149370241
+      Data3: 1066430139
+      Data4: 1098923904
+    Path: event:/Player/Weapons/Axe/Axe Hit
 --- !u!1 &5735275788212614781
 GameObject:
   m_ObjectHideFlags: 0
@@ -525,6 +525,27 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0.23, y: -0.25, z: 0}
     rotation_offset: {x: -70, y: 0, z: 90}
+  F_WpnUseEvent:
+    Guid:
+      Data1: 1612027858
+      Data2: 1245549799
+      Data3: -1994466156
+      Data4: 2123482081
+    Path: event:/Player/Weapons/Axe/Axe Swing
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  F_AmbienceEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
 --- !u!95 &7253674114898154807
 Animator:
   serializedVersion: 7

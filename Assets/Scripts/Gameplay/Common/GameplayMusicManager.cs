@@ -25,7 +25,6 @@ public class GameplayMusicManager : MonoBehaviour
     FMOD.Studio.Bus musicBus;
     [Range(0f, 1f)] public float musicVolume;
 
-
     private GameplayController gameplay;
 
     private void Update()
@@ -145,6 +144,7 @@ public class GameplayMusicManager : MonoBehaviour
 
     private void LoadGameCompleteMusic(int winning_player)
     {
+        
         Debug.Log("MUSIC TRIGGER - Game Completed");
         // Start fade-out for destroy phase music here - function parameters can be ignored here
         // Here the game is completed, and we're just about to transition into the results screen
@@ -152,7 +152,13 @@ public class GameplayMusicManager : MonoBehaviour
 
     private void LoadResultsScreenMusic()
     {
+        StopAllAudio();
         Debug.Log("MUSIC TRIGGER - Results Screen Loaded");
         // Start playing results screen music here
+    }
+
+    private void StopAllAudio()
+    {
+        FMODUnity.RuntimeManager.GetBus("Bus:/Master").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
     }
 }

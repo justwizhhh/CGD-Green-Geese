@@ -11,6 +11,12 @@ public class TitlescreenUI : BaseMenuUI
     [Space(10)]
     public GameObject MainMenuUI;
 
+    private void Start()
+    {
+        FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+    }
+
     public override void MenuAny(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)

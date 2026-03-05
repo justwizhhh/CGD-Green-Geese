@@ -49,7 +49,7 @@ public class InputConfigurator : MonoBehaviour
 
     private void Start()
     {
-        
+        FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
         ToggleContinueText();
     }
 

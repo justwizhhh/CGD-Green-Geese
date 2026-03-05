@@ -163,27 +163,45 @@ public class Tredmill : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        //Gets rigidbody of the parent of colliding object
-        Rigidbody rb = other.GetComponentInParent<Rigidbody>();
-        //if the array isnt null, and doesnt contain the new object's rigidbody
-        if (whatOnTreadmill != null && !whatOnTreadmill.Contains(rb))
+        PlayerController player = null;
+        foreach (Collider child in other.transform.GetComponentsInParent<Collider>())
         {
-            //add rigidbody
-            whatOnTreadmill.Add(rb);
+            child.transform.TryGetComponent(out player);
+        }
+
+        if (player != null)
+        {
+            //Gets rigidbody of the parent of colliding object
+            Rigidbody player_rb = other.GetComponentInParent<Rigidbody>();
+            //if the array isnt null, and doesnt contain the new object's rigidbody
+            if (whatOnTreadmill != null && !whatOnTreadmill.Contains(player_rb))
+            {
+                //add rigidbody
+                whatOnTreadmill.Add(player_rb);
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (isJumpPad)
-            bounceOnce = true;
-        //get rigid body of parent of colliding object
-        Rigidbody rb = other.GetComponentInParent<Rigidbody>();
-        //if list isnt null, and does contain collider rigid body
-        if (whatOnTreadmill != null && whatOnTreadmill.Contains(rb))
+        PlayerController player = null;
+        foreach (Collider child in other.transform.GetComponentsInParent<Collider>())
         {
-            //remove from list
-            whatOnTreadmill.Remove(rb);
+            child.transform.TryGetComponent(out player);
+        }
+
+        if (player != null)
+        {
+            if (isJumpPad)
+                bounceOnce = true;
+            //get rigid body of parent of colliding object
+            Rigidbody player_rb = other.GetComponentInParent<Rigidbody>();
+            //if list isnt null, and does contain collider rigid body
+            if (whatOnTreadmill != null && whatOnTreadmill.Contains(player_rb))
+            {
+                //remove from list
+                whatOnTreadmill.Remove(player_rb);
+            }
         }
     }
 }

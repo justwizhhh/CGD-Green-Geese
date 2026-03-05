@@ -159,6 +159,7 @@ public class GameplayMusicManager : MonoBehaviour
 
     private void StopAllAudio()
     {
-        FMODUnity.RuntimeManager.GetBus("Bus:/Master").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
     }
 }

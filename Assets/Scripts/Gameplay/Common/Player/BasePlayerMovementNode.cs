@@ -103,7 +103,6 @@ public class BasePlayerMovementNode : BasePlayerNode
         anim = GetComponentInChildren<Animator>();
         if (anim == null)
             anim = GetComponent<Animator>();
-
     }
 
     protected override void OnEnable()
@@ -224,6 +223,10 @@ public class BasePlayerMovementNode : BasePlayerNode
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
         ActionEventDetach.Invoke();
+
+        if (anim != null)
+            anim.SetInteger("Speed", 0);
+
         base.OnNodeDetatch(pointDetachedFrom);
     }
 

@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 9087215325680993831}
   - component: {fileID: 1960152653837646605}
   - component: {fileID: 3974910034863456135}
-  - component: {fileID: 3339658091375125431}
-  - component: {fileID: 3138858422833086338}
+  - component: {fileID: 2142482348446591254}
+  - component: {fileID: 5850258188088090475}
   m_Layer: 7
   m_Name: Poker
   m_TagString: Untagged
@@ -88,8 +88,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &3339658091375125431
-SphereCollider:
+--- !u!65 &2142482348446591254
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -98,18 +98,18 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 246
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
-  m_ProvidesContacts: 1
+  m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.25
-  m_Center: {x: -2.5, y: 0, z: 0}
---- !u!114 &3138858422833086338
+  m_Size: {x: 2.9948678, y: 1, z: 1.5}
+  m_Center: {x: -1.2042353, y: 0, z: 0}
+--- !u!114 &5850258188088090475
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -126,7 +126,7 @@ MonoBehaviour:
   owningPlayer: {fileID: 0}
   OnStay: 1
   Parryable: 1
-  canAttack: 1
+  canAttack: 0
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 10
@@ -134,8 +134,8 @@ MonoBehaviour:
   minDamage: 0
   knockback: 10
   minKnockback: 0
-  appliedStatusEffect: {fileID: 0}
-  statusEffectTime: 0
+  appliedStatusEffect: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
+  statusEffectTime: 0.3
   statusEffectStackTime: 0
   impactEvent:
     Guid:
@@ -159,7 +159,7 @@ GameObject:
   - component: {fileID: 5707944174933751978}
   - component: {fileID: 2512830525061663326}
   m_Layer: 7
-  m_Name: ProderWeapon
+  m_Name: ProdderWeapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -175,8 +175,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0.5, y: 0.5, z: 0.5, w: 0.5}
   m_LocalPosition: {x: 6.98, y: -4.233, z: -7.3}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5616486450467307150}
   m_Father: {fileID: 0}
@@ -252,8 +252,8 @@ MonoBehaviour:
   attackDuration: 0.25
   coolDownDuration: 2
   damage_triggers:
-  - {fileID: 3138858422833086338}
-  main_damage_trigger: {fileID: 3138858422833086338}
+  - {fileID: 5850258188088090475}
+  main_damage_trigger: {fileID: 5850258188088090475}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}

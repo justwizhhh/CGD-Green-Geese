@@ -52,7 +52,6 @@ public class GameplayController : MonoBehaviour
 
     public bool IsGamePaused;
 
-
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;
     public int TotalPlayers;
@@ -124,6 +123,7 @@ public class GameplayController : MonoBehaviour
 
     private List<LocalUser> users = new List<LocalUser>();
     private List<PlayerController> players = new List<PlayerController>();
+    private List<PlayerController> player_skin_caches = new List<PlayerController>();
     private GameplaySettings settings;
 
     private GameplayMusicManager music_manager;
@@ -205,14 +205,23 @@ public class GameplayController : MonoBehaviour
             var user = users[i];
             user.SwitchActionMap("Gameplay");
 
+            // Store a cache of each player's skin prefab so they can be reloaded from the Results screen if needed
             PlayerController player_prefab = null;
-            if (input_config == null)
+            if (player_skin_caches.Count >= users.Count)
             {
-                player_prefab = PlayerPrefab;
+                player_prefab = player_skin_caches[i];
             }
             else
             {
-                player_prefab = input_config.PlayerSkins[i];
+                if (input_config == null)
+                {
+                    player_prefab = PlayerPrefab;
+                }
+                else
+                {
+                    player_prefab = input_config.PlayerSkins[i];
+                    player_skin_caches.Add(input_config.PlayerSkins[i]);
+                }
             }
             
             // Make sure players don't overlap and push each others' nodes around when first spawned
@@ -240,6 +249,10 @@ public class GameplayController : MonoBehaviour
         if (input_config != null)
         {
             input_config.gameObject.SetActive(false);
+        }
+        else
+        {
+            player_skin_caches.Clear();
         }
     }
 

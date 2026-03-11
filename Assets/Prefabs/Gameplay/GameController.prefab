@@ -373,14 +373,14 @@ RectTransform:
   m_GameObject: {fileID: 3947454932728852513}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5474641606798227045}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -230, y: 190}
+  m_AnchoredPosition: {x: -230, y: 180}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7805633012571644877
@@ -530,14 +530,14 @@ RectTransform:
   m_GameObject: {fileID: 6520055871700102332}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5474641606798227045}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 230, y: 190}
+  m_AnchoredPosition: {x: 230, y: 180}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &8520023530835648949
@@ -750,7 +750,7 @@ MonoBehaviour:
       Data4: -699341942
     Path: event:/Music/Search
   musicBusString: Bus:/Music
-  musicVolume: 0.527
+  musicVolume: 0.623
 --- !u!95 &6136068682197181830
 Animator:
   serializedVersion: 7
@@ -1097,6 +1097,14 @@ PrefabInstance:
       propertyPath: m_fontSizeBase
       value: 44
       objectReference: {fileID: 0}
+    - target: {fileID: 1893354509012992522, guid: 897424d19b583994b95919486b1e1e94, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1893354509012992522, guid: 897424d19b583994b95919486b1e1e94, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2971473550995700227, guid: 897424d19b583994b95919486b1e1e94, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 105
@@ -1111,7 +1119,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3579255073221141395, guid: 897424d19b583994b95919486b1e1e94, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3918455989908034286, guid: 897424d19b583994b95919486b1e1e94, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4615642530044118238, guid: 897424d19b583994b95919486b1e1e94, type: 3}
       propertyPath: m_Name
@@ -1127,11 +1139,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5308985948658710174, guid: 897424d19b583994b95919486b1e1e94, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5412971362768182935, guid: 897424d19b583994b95919486b1e1e94, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 414
+      objectReference: {fileID: 0}
+    - target: {fileID: 6443943097929087851, guid: 897424d19b583994b95919486b1e1e94, type: 3}
+      propertyPath: InputDelayTime
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 6443943097929087851, guid: 897424d19b583994b95919486b1e1e94, type: 3}
       propertyPath: MenuButtons.Array.size
@@ -1161,6 +1177,10 @@ PrefabInstance:
       propertyPath: 'UIScreens.Array.data[1]'
       value: 
       objectReference: {fileID: 5676532235834160622}
+    - target: {fileID: 7034914376275958641, guid: 897424d19b583994b95919486b1e1e94, type: 3}
+      propertyPath: m_text
+      value: New Nodes
+      objectReference: {fileID: 0}
     - target: {fileID: 9161421850265802890, guid: 897424d19b583994b95919486b1e1e94, type: 3}
       propertyPath: m_SizeDelta.x
       value: 223.2327

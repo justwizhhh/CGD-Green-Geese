@@ -22,8 +22,8 @@ public class MovementAction_Stun : BaseMovementAction
     [Space(10)]
     public float StunKnockbackForce;
 
-    [SerializeField]
     private bool is_attack_active;
+    private Vector2 input_cache;
 
     private Collider stun_collider;
     private Renderer mesh;
@@ -45,23 +45,43 @@ public class MovementAction_Stun : BaseMovementAction
         mesh.enabled = false;
     }
 
+    private Quaternion GetNewRotation(Vector2 input)
+    {
+        if (input != Vector2.zero)
+        {
+            Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
+            return Quaternion.LookRotation(dir, Vector3.up);
+        }
+        else
+        {
+            return player.rb.rotation;
+        }  
+    }
+
     public void PerformAttack()
     {
-        if (!is_on_cooldown && !is_attack_active)
+        if (!is_on_cooldown && !is_attack_active && player.user.GameplayInput_Movement != Vector2.zero)
         {
             if (IsInputDisabled)
             {
                 player.IsMovementActive = false;
             }
-            is_attack_active = true;
             stun_collider.enabled = true;
             mesh.enabled = true;
             anim.Play();
+
+            player.rb.linearVelocity = new Vector3(0, player.rb.linearVelocity.y, 0);
+            player.rb.angularVelocity = Vector2.zero;
+
+            input_cache = player.user.GameplayInput_Movement;
+            player.rb.MoveRotation(GetNewRotation(input_cache));
 
             player.rb.AddForce(player.transform.forward * StunLungeImpulseForce, ForceMode.Impulse);
 
             StopAllCoroutines();
             StartCoroutine(StunTimer());
+
+            is_attack_active = true;
         }
     }
 
@@ -87,11 +107,13 @@ public class MovementAction_Stun : BaseMovementAction
             {
                 if (player.user.GameplayInput_Movement == Vector2.zero)
                 {
+                    player.rb.MoveRotation(GetNewRotation(input_cache));
                     player.rb.AddForce(player.transform.forward * StunLungeForce, ForceMode.Force);
                 }
             }
             else
             {
+                player.rb.MoveRotation(GetNewRotation(input_cache));
                 player.rb.AddForce(player.transform.forward * StunLungeForce, ForceMode.Force);
             }
         }

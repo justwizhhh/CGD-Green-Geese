@@ -13,6 +13,11 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     public LayerMask ForegroundLayer;
 
+    [Header("Player Toggles")]
+    public float MaxHealthOverride;
+    public float KnockbackMultiplier;
+
+    [Space(10)]
     [Header("Physics Toggles")]
     public float MoveForce;
     public float MaxMoveSpeed;
@@ -209,6 +214,7 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        player.health.ChangeMovementNodeValues(this);
         RemoveFromGround();
         ActionEventAwake.Invoke();
 

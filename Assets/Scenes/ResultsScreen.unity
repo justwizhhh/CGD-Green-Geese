@@ -297,9 +297,9 @@ GameObject:
   m_Component:
   - component: {fileID: 633341194}
   - component: {fileID: 633341193}
-  - component: {fileID: 633341192}
   - component: {fileID: 633341195}
   - component: {fileID: 633341196}
+  - component: {fileID: 633341197}
   m_Layer: 0
   m_Name: CameraBrain
   m_TagString: MainCamera
@@ -307,14 +307,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!81 &633341192
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 633341191}
-  m_Enabled: 1
 --- !u!20 &633341193
 Camera:
   m_ObjectHideFlags: 0
@@ -457,6 +449,20 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!114 &633341197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633341191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1001 &1119001081
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -878,6 +884,13 @@ MonoBehaviour:
   PlayerSpawnPoints:
   - {fileID: 1313571123}
   - {fileID: 406284057}
+  WinJingle:
+    Guid:
+      Data1: 344154217
+      Data2: 1185917211
+      Data3: 637426356
+      Data4: -509521950
+    Path: event:/Music/Results
 --- !u!111 &1596115762
 Animation:
   m_ObjectHideFlags: 0

@@ -158,7 +158,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public void TakeKnockback(Attack attack, bool is_damage_dependent = true)
     {
         // This could maybe be replaced with a separate sound event?
-        if (attack.soundPath != null && attack.soundPath != null)
+        if (! attack.soundPath.IsNull)
         {
             FMODUnity.RuntimeManager.PlayOneShot(attack.soundPath, attack.position);
         }

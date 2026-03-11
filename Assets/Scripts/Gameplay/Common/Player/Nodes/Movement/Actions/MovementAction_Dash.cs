@@ -81,7 +81,8 @@ public class MovementAction_Dash : BaseMovementAction
             player.IsMovementActive = true;
 
             // After the dash has ended, cap the player's speed back to what their max velocity would be with their current movement node
-            player.rb.linearVelocity = player.rb.linearVelocity.normalized * Mathf.Sqrt(movement_node.MaxMoveSpeed);
+            Vector3 new_velocity = player.rb.linearVelocity.normalized * Mathf.Sqrt(movement_node.MaxMoveSpeed);
+            player.rb.linearVelocity = new Vector3(new_velocity.x, player.rb.linearVelocity.y, new_velocity.z);
 
             StartCoroutine(CooldownTimer());
         }

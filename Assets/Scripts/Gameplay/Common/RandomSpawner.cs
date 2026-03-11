@@ -23,6 +23,8 @@ public class RandomSpawner : MonoBehaviour
     public float DistanceFromPreviousSpawn;
     [Tooltip("When an object is spawned, how far should it be from the player(s)?")]
     public float DistanceFromPlayer;
+    [Tooltip("How big of a radius should the script check when scanning for overlapping foreground colliders?")]
+    public float CollisionCheckRadius;
 
     [Space(10)]
     public GameObject bound1;
@@ -115,6 +117,12 @@ public class RandomSpawner : MonoBehaviour
                     valid_spawn = false;
                     break;
                 }
+            }
+
+            // Make sure the object does not spawn inside of a piece of foreground
+            if (Physics.CheckSphere(spawn_pos, CollisionCheckRadius))
+            {
+                valid_spawn = false;
             }
         }
         while (!valid_spawn);

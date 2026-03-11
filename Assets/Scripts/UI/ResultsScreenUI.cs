@@ -74,7 +74,7 @@ public class ResultsScreenUI : MonoBehaviour
         {
             foreach (var user in user_inputs)
             {
-                if (user.GameplayInput_Pause || user.MenuInput_Submit)
+                if (user.GameplayInput_Pause)
                 {
                     // Load the next UI screen
                     if (ui_state < UIScreens.Count - 1)

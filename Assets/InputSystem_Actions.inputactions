@@ -88,9 +88,18 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "PauseQuit",
+                    "name": "PauseQuitLeft",
                     "type": "Button",
                     "id": "1a17e812-ceaa-4a4a-bdb4-6d38e65dfdd9",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "Press",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "PauseQuitRight",
+                    "type": "Button",
+                    "id": "7ace7d55-db91-46eb-969f-ff29c53adea6",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "Press",
@@ -550,48 +559,48 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "Two Modifiers",
-                    "id": "0c939035-62b8-420c-876f-785a4dc545e8",
-                    "path": "TwoModifiers",
+                    "name": "",
+                    "id": "06193d04-6cd5-462d-ba24-86528863ee3d",
+                    "path": "<Keyboard>/q",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "PauseQuit",
-                    "isComposite": true,
+                    "groups": ";Keyboard&Mouse",
+                    "action": "PauseQuitLeft",
+                    "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "modifier1",
-                    "id": "4939baf9-69f3-46a7-8d49-bc6d328d8455",
-                    "path": "<Gamepad>/leftStick/up",
+                    "name": "",
+                    "id": "f8adfca8-2c22-4900-be01-4679ba11fa87",
+                    "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
-                    "action": "PauseQuit",
+                    "groups": ";Gamepad",
+                    "action": "PauseQuitLeft",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 },
                 {
-                    "name": "modifier2",
-                    "id": "c43e8e34-9d5b-488e-af42-4dee97151a9d",
-                    "path": "<Gamepad>/rightStickPress",
+                    "name": "",
+                    "id": "23368950-f235-4a2e-8d72-16ea9f4114b7",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "PauseQuit",
+                    "action": "PauseQuitRight",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 },
                 {
-                    "name": "binding",
-                    "id": "19706d90-0290-4aba-a363-037beef6f74a",
-                    "path": "<Gamepad>/start",
+                    "name": "",
+                    "id": "55dde38e-001e-4d58-95e0-ecaf7b180c6d",
+                    "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "PauseQuit",
+                    "action": "PauseQuitRight",
                     "isComposite": false,
-                    "isPartOfComposite": true
+                    "isPartOfComposite": false
                 }
             ]
         },

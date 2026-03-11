@@ -59,6 +59,7 @@ public class GameplayController : MonoBehaviour
     public string SearchPhaseScene;
     public string DestroyPhaseScene;
     public string ResultsScreenScene;
+    public string TitlescreenScene;
 
     [Space(5)]
     [Header("Prefab Settings")]
@@ -409,7 +410,7 @@ public class GameplayController : MonoBehaviour
         search_level_info.InitialiseIntro(players);
 
         // Data/variable updates
-        UpdatePause(true);
+        UpdatePause(false, true);
         current_game_round++;
         current_game_time = Search_MaxTime;
         is_phase_transitioning = false;
@@ -453,7 +454,7 @@ public class GameplayController : MonoBehaviour
 
         is_phase_transitioning = true;
         DisableAllPlayers();
-        UpdatePause(true);
+        UpdatePause(false, true);
         search_level_info.InitialiseOutro();
         search_level_info.DisableSpawner();
 
@@ -499,7 +500,7 @@ public class GameplayController : MonoBehaviour
         destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
 
         // Data/variable updates
-        UpdatePause(true);
+        UpdatePause(false, true);
         current_game_time = Destroy_MaxTime;
         DisableAllPlayers();
         PlayerInvincibilityOff();
@@ -531,7 +532,7 @@ public class GameplayController : MonoBehaviour
 
         is_phase_transitioning = true;
         DisableAllPlayers();
-        UpdatePause(true);
+        UpdatePause(false, true);
         Destroy_UI.DisablePlayerIcons();
         destroy_level_info.InitialiseOutro();
 
@@ -582,7 +583,7 @@ public class GameplayController : MonoBehaviour
         SceneManager.SetActiveScene(GetActiveScene);
 
         // Data/variable updates
-        UpdatePause(true);
+        UpdatePause(false, true);
         is_phase_transitioning = false;
 
         // Object updates
@@ -608,13 +609,33 @@ public class GameplayController : MonoBehaviour
         anim.SetTrigger("Results");
     }
 
+    private void TitlescreenSceneUnload()
+    {
+        AsyncOperation unloadOp;
+        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
+        {
+            unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+        }
+        else
+        {
+            unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+        }
+
+        unloadOp.completed += TitlescreenSceneLoad;
+    }
+
+    private void TitlescreenSceneLoad(AsyncOperation operation)
+    {
+        SceneManager.LoadScene(TitlescreenScene);
+    }
+
     // ---------------------------
     //
     // Public game event functions
     //
     // ---------------------------
 
-    public void UpdatePause(bool force_unpause = false)
+    public void UpdatePause(bool quit_game, bool force_unpause = false)
     {
         if (CurrentGameplayState == GameplayStates.Search || CurrentGameplayState == GameplayStates.Destroy)
         {
@@ -631,9 +652,17 @@ public class GameplayController : MonoBehaviour
                 }
                 else
                 {
-                    Time.timeScale = time_scale_cache;
-
-                    Pause_UI.SetActive(false);
+                    if (quit_game)
+                    {
+                        // WIP - put players back into player select and then let them back into the titlescreen from there
+                        Time.timeScale = 1;
+                        TitlescreenSceneUnload();
+                    }
+                    else
+                    {
+                        Time.timeScale = time_scale_cache;
+                        Pause_UI.SetActive(false);
+                    }
                 }
             }
             else

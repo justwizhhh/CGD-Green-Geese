@@ -27,6 +27,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private CinemachineCamera _slowMotionCamera;
     [SerializeField] private float slowMotionCooldown = 10;
     [SerializeField] private float slowMotionMinimumDamageStateChange = 5;
+    [SerializeField] private float slowMotionMinimumHealth = 50;
     [SerializeField] private float slowMotionDamageThreshold = 33;
     [SerializeField] private float slowMotionAmount = 0.5f;
     [SerializeField] private float slowMotionRealtime = 1f;
@@ -334,6 +335,9 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void DramaticSlowMotion(Vector3 dramaticPoint, float slowMoTimeModifier = 1) 
     {
+        if (current_health > slowMotionMinimumHealth)
+            return;
+        
         if (Time.time < last_slowMo + slowMotionCooldown) 
         {
             Debug.Log("Slow Motion On Cooldown");

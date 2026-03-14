@@ -18,7 +18,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [Space]
 
     [Header("Reaction Parameters")]
-    public float KnockbackResistance;
+    public float KnockbackMultiplier;
     [SerializeField] private float knockback_per_velocity = 2;
     [SerializeField] private float invincibility_time = 0.2f;
     [SerializeField] private Material InvincibilityMaterial;
@@ -27,6 +27,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private CinemachineCamera _slowMotionCamera;
     [SerializeField] private float slowMotionCooldown = 10;
     [SerializeField] private float slowMotionMinimumDamageStateChange = 5;
+    [SerializeField] private float slowMotionMinimumHealth = 50;
     [SerializeField] private float slowMotionDamageThreshold = 33;
     [SerializeField] private float slowMotionAmount = 0.5f;
     [SerializeField] private float slowMotionRealtime = 1f;
@@ -74,6 +75,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private FMODUnity.EventReference DeathSound;
     [SerializeField] private FMODUnity.EventReference SlowSound;
 
+    private BasePlayerMovementNode current_movement_node;
     private PlayerController controller;
     private Rigidbody rb;
     private List<MeshRenderer> meshes_cache = new List<MeshRenderer>();
@@ -170,15 +172,14 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 // Knockback can be set to either scale based on dealt damage,
                 // or be managed by a separate 'knockback' value inside the 'Attack' struct
                 Vector3 force = Vector3.zero;
-                float knocback_damping = 1 - (KnockbackResistance / 100);
 
                 if (is_damage_dependent)
                 {
-                    force = attack.direction * (attack.damage * knockback_per_velocity) * knocback_damping;
+                    force = attack.direction * (attack.damage * knockback_per_velocity) * KnockbackMultiplier;
                 }
                 else
                 {
-                    force = attack.direction * attack.knockback * knocback_damping;
+                    force = attack.direction * attack.knockback * KnockbackMultiplier;
                 }
                 
                 // Don't force the opponent player downwards if you're already on the ground 
@@ -194,9 +195,42 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         }
     }
 
+    public void ChangeMovementNodeValues(BasePlayerMovementNode attached_movement)
+    {
+        if (attached_movement != null)
+        {
+            current_movement_node = attached_movement;
+
+            if (attached_movement.MaxHealthOverride > 0)
+                current_health = attached_movement.MaxHealthOverride;
+            else
+                current_health = max_health;
+
+            if (attached_movement.KnockbackMultiplier > 0)
+                KnockbackMultiplier = attached_movement.KnockbackMultiplier;
+            else
+                KnockbackMultiplier = 1;
+        }
+        else
+        {
+            current_health = max_health;
+            KnockbackMultiplier = 1;
+        }
+    }
+
     public void ResetHealth()
     {
-        current_health = max_health;
+        if (current_movement_node != null)
+        {
+            current_health = current_movement_node.MaxHealthOverride;
+            KnockbackMultiplier = current_movement_node.KnockbackMultiplier;
+        }
+        else
+        {
+            current_health = max_health;
+            KnockbackMultiplier = 1;
+        }
+
         controller.IsPlayerInvincible = false;
 
         reset_VFX_event.InvokeSafe();
@@ -301,6 +335,9 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void DramaticSlowMotion(Vector3 dramaticPoint, float slowMoTimeModifier = 1) 
     {
+        if (current_health > slowMotionMinimumHealth)
+            return;
+        
         if (Time.time < last_slowMo + slowMotionCooldown) 
         {
             Debug.Log("Slow Motion On Cooldown");

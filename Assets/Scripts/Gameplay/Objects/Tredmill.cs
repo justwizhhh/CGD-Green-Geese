@@ -140,33 +140,13 @@ public class Tredmill : MonoBehaviour
         }
     }
 
-    //Sets activated to not activated
-    private void TurnOnOff()
-    {
-        activated = !activated;
-    }
-
-    private void MoveTredmill()
-    {
-        if (activated)
-        {
-            matOffset = matOffset + offsetAdd;
-            
-            if (matOffset.z > trednum || matOffset.x > trednum || matOffset.z < trednum*-1 || matOffset.x < trednum*-1)
-            {
-                matOffset = new Vector3(0, 0, 0);
-            }
-
-            material.SetVector("_AnimationOffset", matOffset);
-        }
-    }
-
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
         PlayerController player = null;
         foreach (Collider child in other.transform.GetComponentsInParent<Collider>())
         {
-            child.transform.TryGetComponent(out player);
+            if (child.GetComponent<BasePlayerAttackNode>() == null)
+                child.transform.TryGetComponent(out player);
         }
 
         if (player != null)
@@ -184,24 +164,10 @@ public class Tredmill : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
-        PlayerController player = null;
-        foreach (Collider child in other.transform.GetComponentsInParent<Collider>())
+        if (whatOnTreadmill != null && whatOnTreadmill.Contains(other.attachedRigidbody))
         {
-            child.transform.TryGetComponent(out player);
-        }
-
-        if (player != null)
-        {
-            if (isJumpPad)
-                bounceOnce = true;
-            //get rigid body of parent of colliding object
-            Rigidbody player_rb = other.GetComponentInParent<Rigidbody>();
-            //if list isnt null, and does contain collider rigid body
-            if (whatOnTreadmill != null && whatOnTreadmill.Contains(player_rb))
-            {
-                //remove from list
-                whatOnTreadmill.Remove(player_rb);
-            }
+            //remove from list
+            whatOnTreadmill.Remove(other.attachedRigidbody);
         }
     }
 }

@@ -27,8 +27,8 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
             GetPlayerRefs();
             shield_mesh = transform.GetChild(0).gameObject;
 
-            resistance_cache = player.health.KnockbackResistance;
-            player.health.KnockbackResistance = ShieldResistance;
+            resistance_cache = player.health.KnockbackMultiplier;
+            player.health.KnockbackMultiplier = ShieldResistance;
             shield_mesh.SetActive(true);
 
             resistance_active = true;
@@ -54,7 +54,7 @@ public class MovementAction_KnockbackResistance : BaseMovementAction
 
     private void DisableShield()
     {
-        player.health.KnockbackResistance = resistance_cache;
+        player.health.KnockbackMultiplier = resistance_cache;
         shield_mesh.SetActive(false);
 
         resistance_active = false;

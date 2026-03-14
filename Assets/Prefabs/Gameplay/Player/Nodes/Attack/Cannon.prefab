@@ -1,5 +1,37 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1344549029292373390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7639801633638168283}
+  m_Layer: 7
+  m_Name: MeshOffset
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7639801633638168283
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1344549029292373390}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0, y: -1.808, z: -0.685}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4508282969787130400}
+  m_Father: {fileID: 8437253055664520423}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1951293022590431710
 GameObject:
   m_ObjectHideFlags: 0
@@ -27,12 +59,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1951293022590431710}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0.50000006, y: 0.50000006, z: 0.5, w: 0.5}
+  m_LocalPosition: {x: 0, y: 2.082, z: 0.508}
   m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8437253055664520423}
+  m_Father: {fileID: 7639801633638168283}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 90}
 --- !u!33 &1811508746429262560
 MeshFilter:
@@ -487,7 +519,7 @@ PrefabInstance:
       addedObject: {fileID: 2032840469640978505}
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 4508282969787130400}
+      addedObject: {fileID: 7639801633638168283}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       insertIndex: -1
@@ -504,6 +536,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       insertIndex: -1
       addedObject: {fileID: -1379573622313212264}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2421942629682402544}
   m_SourcePrefab: {fileID: 100100000, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
 --- !u!4 &8437253055664520423 stripped
 Transform:
@@ -556,7 +591,7 @@ MonoBehaviour:
   charge_activated: 0
   IsAttacking: 0
   chargeDuration: 1
-  attackDuration: 0.2
+  attackDuration: 0.02
   coolDownDuration: 15
   damage_triggers:
   - {fileID: 8650546999946159759}
@@ -591,10 +626,9 @@ MonoBehaviour:
       Data3: -519868493
       Data4: -1949796931
     Path: event:/Blank
-  PaintProjectile: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}
+  ProjectilePrefab: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}
   ProjectileSpawnPosition: {fileID: 3180325815881280175}
   ProjectilePoolSize: 2
-  current_throw_timer: 0
 --- !u!114 &8650546999946159759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -675,3 +709,25 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!95 &2421942629682402544
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9105421235567076957}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8a23b9927ccf3cd44abfcc5e3437d79e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

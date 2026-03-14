@@ -80,8 +80,8 @@ public class AttachNodeManager : MonoBehaviour
     /// ============ UI VARIABLES ==============
 
     //Currently selected nodes
-    private BasePlayerAttackNode currentAttackNode;
-    private BasePlayerMovementNode currentMovementNode;
+    private BasePlayerAttackNode selectedAttackNode;
+    private BasePlayerMovementNode selectedMovementNode;
 
     //Individual UIs for each implementation
     private UIControllerAttachPopup movementPickupUI;
@@ -304,7 +304,8 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.localRotation = Quaternion.Euler(offsetData.rotation_offset);
 
         //Reference to player for angle knockback - David
-        new_node.main_damage_trigger.owningPlayer = owningPlayer;
+        if (new_node.main_damage_trigger != null)
+            new_node.main_damage_trigger.owningPlayer = owningPlayer;
 
         _attachedNodes.Add((AttachPoint)number, new_node);
 
@@ -342,7 +343,7 @@ public class AttachNodeManager : MonoBehaviour
     public void OnInputMovementAction(bool value)
     {
         // Make sure the player is not triggering any movement action if they're trying to attach a new node
-        if (!isInPickUpRange)
+        if (selectedMovementNode == null)
         {
             if (_movement_node != null)
             {
@@ -459,8 +460,8 @@ public class AttachNodeManager : MonoBehaviour
                     {
                         faceButtonAttachValues[x] = 0;
                     }
-                    if (currentAttackNode != null)
-                        playerController.SwitchAttackNode(currentAttackNode, i);
+                    if (selectedAttackNode != null)
+                        playerController.SwitchAttackNode(selectedAttackNode, i);
                 }
             }
         }
@@ -489,8 +490,8 @@ public class AttachNodeManager : MonoBehaviour
         if (movementAttachValue >= 1)
         {
             movementAttachValue = 0;
-            if (currentMovementNode != null)
-                playerController.SwitchMovementNode(currentMovementNode);
+            if (selectedMovementNode != null)
+                playerController.SwitchMovementNode(selectedMovementNode);
         }
     }
 
@@ -503,11 +504,13 @@ public class AttachNodeManager : MonoBehaviour
     private void UpdateUI()
     {
         DisableNodeUI();
-        DisplayOutline(currentAttackNode, false);
-        DisplayOutline(currentMovementNode, false);
+        DisplayOutline(selectedAttackNode, false);
+        DisplayOutline(selectedMovementNode, false);
 
         System.Tuple<BasePlayerNode, float>[] nodes = CastForClosestNodes();
 
+        selectedAttackNode = null;
+        selectedMovementNode = null;
         isInPickUpRange = false;
 
         foreach (var item in nodes)
@@ -599,10 +602,10 @@ public class AttachNodeManager : MonoBehaviour
         if (node_attached)
         {
             isInPickUpRange = false;
-            DisplayOutline(currentAttackNode, false);
-            DisplayOutline(currentMovementNode, false);
-            currentAttackNode = null;
-            currentMovementNode = null;
+            DisplayOutline(selectedAttackNode, false);
+            DisplayOutline(selectedMovementNode, false);
+            selectedAttackNode = null;
+            selectedMovementNode = null;
             
             CheckInputFaceButtons();
             CheckInputMovementButtons();
@@ -649,13 +652,13 @@ public class AttachNodeManager : MonoBehaviour
             }
         }
 
-        if (currentAttackNode != null)
+        if (selectedAttackNode != null)
         {
-            weaponPickupUI.SetNewNodeText(currentAttackNode.GetNodeName());
+            weaponPickupUI.SetNewNodeText(selectedAttackNode.GetNodeName());
         }
-        if (currentMovementNode != null)
+        if (selectedMovementNode != null)
         {
-            movementPickupUI.SetNewNodeText(currentMovementNode.GetNodeName());
+            movementPickupUI.SetNewNodeText(selectedMovementNode.GetNodeName());
         }
     }
 
@@ -693,9 +696,9 @@ public class AttachNodeManager : MonoBehaviour
             weaponPickupUI.gameObject.SetActive(true);
             weaponPickupUI.AssignCamera(playerController.cam);
             weaponPickupUI.boundUIObject = node.transform;
-            DisplayOutline(currentAttackNode, false);
-            currentAttackNode = (BasePlayerAttackNode)node;
-            DisplayOutline(currentAttackNode, true);
+            DisplayOutline(selectedAttackNode, false);
+            selectedAttackNode = (BasePlayerAttackNode)node;
+            DisplayOutline(selectedAttackNode, true);
             // Update the names and colors of the player's currently-attached weapons for node hover-over UI
             for (int i = 0; i < attackAttachPoints.Length; i++)
             {
@@ -713,16 +716,16 @@ public class AttachNodeManager : MonoBehaviour
             }
 
             // Show the name of the node that is about to be attached
-            weaponPickupUI.SetNewNodeText(currentAttackNode.GetNodeName());
+            weaponPickupUI.SetNewNodeText(selectedAttackNode.GetNodeName());
         }
         else if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
         {
             movementPickupUI.gameObject.SetActive(true);
             movementPickupUI.AssignCamera(playerController.cam);
             movementPickupUI.boundUIObject = node.transform;
-            DisplayOutline(currentMovementNode, false);
-            currentMovementNode = (BasePlayerMovementNode)node;
-            DisplayOutline(currentMovementNode, true);
+            DisplayOutline(selectedMovementNode, false);
+            selectedMovementNode = (BasePlayerMovementNode)node;
+            DisplayOutline(selectedMovementNode, true);
             if (_movement_node != null)
             {
                 movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
@@ -734,7 +737,7 @@ public class AttachNodeManager : MonoBehaviour
                 //movementPickupUI.SetPopupText(0, "");
             }
 
-            movementPickupUI.SetNewNodeText(currentMovementNode.GetNodeName());
+            movementPickupUI.SetNewNodeText(selectedMovementNode.GetNodeName());
         }
         else
             Debug.Log($"Couldn't find node type: {node.gameObject.ToString()}");

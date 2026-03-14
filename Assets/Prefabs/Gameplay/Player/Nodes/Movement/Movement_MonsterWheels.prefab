@@ -1,91 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3044351377697025692
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3729247802994603539}
-  - component: {fileID: 551001940966587902}
-  - component: {fileID: 2680051725465192643}
-  m_Layer: 7
-  m_Name: Sphere
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &3729247802994603539
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3044351377697025692}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.44, z: 0}
-  m_LocalScale: {x: 8, y: 8, z: 8}
-  m_ConstrainProportionsScale: 1
-  m_Children: []
-  m_Father: {fileID: 3637062582382079743}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &551001940966587902
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3044351377697025692}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &2680051725465192643
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3044351377697025692}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 70cf7d7f4b1f00e46a541272bf72378c, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &3493949937270314189
 GameObject:
   m_ObjectHideFlags: 0
@@ -96,10 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7485877199494874133}
   - component: {fileID: 8373400911490560308}
-  - component: {fileID: 102796963897926905}
   - component: {fileID: 2142106218065162041}
   m_Layer: 7
-  m_Name: StunCollider
+  m_Name: DashEffect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -115,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 33210250730248204}
@@ -136,34 +49,10 @@ MonoBehaviour:
   ChargeMaxTime: 0
   AppliedState: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
   StunStateTime: 1.5
-  IsLungeStationary: 0
   IsInputDisabled: 1
-  StunLungeForce: 115
-  StunLungeImpulseForce: 15
-  StunLungeDuration: 0.7
-  StunKnockbackForce: 55
-  is_attack_active: 0
---- !u!65 &102796963897926905
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3493949937270314189}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 1
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 7, y: 4.94, z: 9}
-  m_Center: {x: 0, y: 1.03, z: 2.14}
+  DashForce: 120
+  DashImpulseForce: 60
+  DashDuration: 0.2
 --- !u!111 &2142106218065162041
 Animation:
   m_ObjectHideFlags: 0
@@ -177,7 +66,7 @@ Animation:
   m_Animations:
   - {fileID: 7400000, guid: 0899f1325f81ce348957440675d3aece, type: 2}
   m_WrapMode: 0
-  m_PlayAutomatically: 1
+  m_PlayAutomatically: 0
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
@@ -208,12 +97,12 @@ Transform:
   m_GameObject: {fileID: 3978809844382818157}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 1.89, z: 0.5}
+  m_LocalPosition: {x: 0, y: 1.89, z: 0.15}
   m_LocalScale: {x: 4, y: 3.26, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7485877199494874133}
-  m_LocalEulerAnglesHint: {x: 272.57144, y: -90, z: -90}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: -90}
 --- !u!33 &469051224791939216
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -229,7 +118,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3978809844382818157}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -337,7 +226,6 @@ Transform:
   m_Children:
   - {fileID: 3884424560043745787}
   - {fileID: 6687605843484400299}
-  - {fileID: 3637062582382079743}
   - {fileID: 7485877199494874133}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -354,7 +242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Monster Wheels
-  NodeIconUI: {fileID: 21300000, guid: 79e9ca732bb024145822045d604e0828, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: 7eaae6641dab59d49ba0bfa6870b84a0, type: 3}
   DetachBehind: 1
   chargeStartTime: 0
   cooldownStartTime: 0
@@ -362,10 +250,12 @@ MonoBehaviour:
   ForegroundLayer:
     serializedVersion: 2
     m_Bits: 64
+  MaxHealthOverride: 115
+  KnockbackMultiplier: 0.75
   MoveForce: 60
   MaxMoveSpeed: 300
   DecelerationTime: 1
-  MidairMoveForce: 50
+  MidairMoveForce: 250
   PlayerKnockbackForce: 7
   PlayerKnockbackDamping: 0.015
   WallKnockbackForce: 10
@@ -375,7 +265,7 @@ MonoBehaviour:
   TurnSpeed: 80
   MaxTurnSpeed: 7.5
   TurningStopTime: 13
-  MidairTurnSpeed: 30
+  MidairTurnSpeed: 60
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
@@ -383,7 +273,7 @@ MonoBehaviour:
   AdditionalGravityScale: 1
   IsGrounded: 0
   groundedRadius: 1.01
-  ActionCooldownTime: 4
+  ActionCooldownTime: 2.5
   ActionEventAwake:
     m_PersistentCalls:
       m_Calls:
@@ -419,7 +309,19 @@ MonoBehaviour:
       m_Calls: []
   ActionEventDetach:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 8373400911490560308}
+        m_TargetAssemblyTypeName: MovementAction_Dash, Assembly-CSharp
+        m_MethodName: EndAttack
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   MovementSoundEvent:
     Guid:
       Data1: -1839748830
@@ -573,55 +475,6 @@ CapsuleCollider:
   m_Height: 5.47
   m_Direction: 2
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &7712347746032393148
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3637062582382079743}
-  - component: {fileID: 5005252951409036899}
-  m_Layer: 7
-  m_Name: ShieldEffect
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3637062582382079743
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7712347746032393148}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3729247802994603539}
-  m_Father: {fileID: 4219526200925935028}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5005252951409036899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7712347746032393148}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: feb1427c3da970343851bc2e8fd6e682, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ChargeMaxTime: 0
-  ShieldResistance: 100
-  DurationTime: 3
-  AnimSpinSpeed: 0
 --- !u!1 &7815900902845501333
 GameObject:
   m_ObjectHideFlags: 0

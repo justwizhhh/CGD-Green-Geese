@@ -4,11 +4,21 @@ using UnityEngine.Events;
 
 public class FadeUIAnimator : MonoBehaviour
 {
+    public bool ForceFadeIn;
+    
     private Animator animator;
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
+    }
+
+    private void OnEnable()
+    {
+        if (ForceFadeIn)
+        {
+            PlayFadeInAnimation();
+        }
     }
 
     public void PlayFadeOutAnimation(UnityAction action)

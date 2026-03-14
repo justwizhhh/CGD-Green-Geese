@@ -86,7 +86,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnPause(bool value)
     {
-        GameplayController.instance.UpdatePause();
+        GameplayController.instance.UpdatePause(user.GameplayInput_PauseQuitLeft && user.GameplayInput_PauseQuitRight);
     }
 
     private void Update()

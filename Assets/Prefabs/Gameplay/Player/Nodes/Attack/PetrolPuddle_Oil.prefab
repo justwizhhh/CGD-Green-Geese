@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 526020972980255056}
   - component: {fileID: 6897746844717786700}
   - component: {fileID: 8988646367979314881}
+  - component: {fileID: 8568007279986715769}
   m_Layer: 0
   m_Name: PetrolPuddle_Oil
   m_TagString: Untagged
@@ -44,12 +45,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 3662740802418854327}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 96bf1f93574f056479d81510fe673d6c, type: 3}
+  m_Script: {fileID: 11500000, guid: a9d357874cd6e6b41ad6023a7c264966, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShrinkDelay: 1.75
-  ShrinkSpeed: 0.5
-  SlipSpinSpeed: 2
+  ShrinkDelay: 1
+  ShrinkSpeed: 1
+  splatevent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  SlipperyEffectPrefab: {fileID: 9031645222479987779, guid: ba7a8ced845596046b3fc3a54f0bdba8, type: 3}
+  SlipperyEffectTime: 4
 --- !u!33 &526020972980255056
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -110,7 +119,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3662740802418854327}
-  m_Material: {fileID: 13400000, guid: a4c1af86e265305448f057be7c25000a, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -118,9 +127,26 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8, y: 0.8, z: 0.8}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.8, y: 56.302666, z: 0.8}
+  m_Center: {x: 0, y: 27.151335, z: 0}
+--- !u!111 &8568007279986715769
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3662740802418854327}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0

@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1961128467908448944}
-  - component: {fileID: 6324875228103597033}
-  - component: {fileID: 2630093846260432398}
+  - component: {fileID: 261400874838075795}
+  - component: {fileID: 1447908087284936782}
   m_Layer: 7
   m_Name: Panel
   m_TagString: Untagged
@@ -27,13 +27,13 @@ Transform:
   m_GameObject: {fileID: 2540082485565627482}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071069, y: 0, z: 0, w: 0.7071067}
-  m_LocalPosition: {x: 0, y: 0, z: 4.078}
+  m_LocalPosition: {x: -0, y: 0, z: 0}
   m_LocalScale: {x: 2, y: 0.6666667, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3406679967116544469}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6324875228103597033
+--- !u!114 &261400874838075795
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -56,7 +56,7 @@ MonoBehaviour:
   hitMaxDistance: 0
   damage: 5
   minDamage: 0
-  knockback: 40
+  knockback: 45
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
@@ -68,8 +68,8 @@ MonoBehaviour:
       Data3: 1327179692
       Data4: -687958618
     Path: event:/Player/Weapons/Flipper/Flipper Hit
---- !u!135 &2630093846260432398
-SphereCollider:
+--- !u!65 &1447908087284936782
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -87,8 +87,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 4
-  m_Center: {x: 8.5, y: 6, z: 0}
+  m_Size: {x: 24, y: 30, z: 7}
+  m_Center: {x: 3, y: 0, z: 0}
 --- !u!1 &2597774126451757935
 GameObject:
   m_ObjectHideFlags: 0
@@ -197,7 +197,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 28, y: 3, z: 3.82}
+  m_Size: {x: 28, y: 0.5, z: 3.82}
   m_Center: {x: -4.5, y: 0, z: 0}
 --- !u!65 &6159858003450925372
 BoxCollider:
@@ -218,7 +218,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 21.6, y: 5.8, z: 20.55}
+  m_Size: {x: 21.6, y: 0.5, z: 20.55}
   m_Center: {x: 16.71, y: 0, z: 0}
 --- !u!1 &7135233052627284173
 GameObject:
@@ -251,7 +251,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -10.779, y: -2.46, z: -5.201058}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_LocalScale: {x: 0.7, y: 3, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3406679967116544469}
@@ -328,8 +328,8 @@ MonoBehaviour:
   attackDuration: 0.3
   coolDownDuration: 3
   damage_triggers:
-  - {fileID: 6324875228103597033}
-  main_damage_trigger: {fileID: 6324875228103597033}
+  - {fileID: 261400874838075795}
+  main_damage_trigger: {fileID: 261400874838075795}
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}

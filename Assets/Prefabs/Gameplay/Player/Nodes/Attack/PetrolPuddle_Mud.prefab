@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2635709313458963640}
   - component: {fileID: 4421635574421401096}
   - component: {fileID: 8136643399303310446}
+  - component: {fileID: -6193981256791547766}
   m_Layer: 0
   m_Name: PetrolPuddle_Mud
   m_TagString: Untagged
@@ -47,9 +48,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9d357874cd6e6b41ad6023a7c264966, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  affectPlayer: 1
   ShrinkDelay: 5
   ShrinkSpeed: 0.5
+  splatevent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  SlipperyEffectPrefab: {fileID: 0}
+  SlipperyEffectTime: 0
 --- !u!33 &2635709313458963640
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -110,7 +119,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1536481084884640471}
-  m_Material: {fileID: 13400000, guid: 78feab5eb58662a42b73a2c40cbbb988, type: 2}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -118,9 +127,26 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8, y: 0.8, z: 0.8}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.8, y: 56.302666, z: 0.8}
+  m_Center: {x: 0, y: 27.151335, z: 0}
+--- !u!111 &-6193981256791547766
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1536481084884640471}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0

@@ -3,41 +3,57 @@ using UnityEngine;
 
 public class SawNode : BasePlayerAttackNode
 {
-    private int Side = 1;
+    [Space(10)]
+    public float AttackSwingSpeed;
+    public float AttackSwingScale;
+    public float AttackTransitionSpeed;
 
-    //move to base class
+    private bool is_swinging;
+    private Vector3 scale_cache;
+    
     public override void OnAttack(bool input)
     {
-        //Add functionality for Weapon here
         if (input && !IsAttacking)
         {
             base.OnAttack(input);
             StartCoroutine("AttackAction");
-            
         }
     }
 
     IEnumerator AttackAction()
     {
         // Swing either left or right
-        Side = Side == 1 ? -1 : 1;
-        anim.SetInteger("AttackSide", Side);
-        anim.SetTrigger("Attack");
         IsAttacking = true;
-        main_damage_trigger.doOnce = true;
-        main_damage_trigger.canAttack = true;
+        is_swinging = true;
+        anim.SetFloat("SwingSpeed", AttackSwingSpeed);
         yield return new WaitForSeconds(attackDuration);
-        main_damage_trigger.canAttack = false;
+
+        is_swinging = false;
+        ActivateCooldownMaterials();
+        anim.SetFloat("SwingSpeed", 1);
+        yield return new WaitForSeconds(coolDownDuration);
+
+        DeactivateCooldownMaterials();
         IsAttacking = false;
     }
 
-    private void ColliderToggle(bool active)
+    private void Update()
     {
-        foreach (Collider collider in colliders)
+        if (is_swinging)
         {
-            if (collider.isTrigger == false)
+            transform.localScale = Vector3.MoveTowards(
+                transform.localScale, 
+                Vector3.one * AttackSwingScale, 
+                AttackTransitionSpeed * Time.deltaTime);
+        }
+        else
+        {
+            if (transform.localScale != scale_cache)
             {
-                collider.enabled = active;
+                transform.localScale = Vector3.MoveTowards(
+                    transform.localScale,
+                    scale_cache,
+                    AttackTransitionSpeed * Time.deltaTime);
             }
         }
     }
@@ -45,30 +61,33 @@ public class SawNode : BasePlayerAttackNode
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeActive(pointAttachedTo);
+        enabled = true;
 
-        anim.enabled = true;
-        // Start with an attack straight away upon being attached
-        switch (pointAttachedTo)
-        {
-            case AttachNodeManager.AttachPoint.Weapon1:
-                Side = -1;
-                break;
-            case AttachNodeManager.AttachPoint.Weapon2:
-                Side = 1;
-                break;
-            default:
-                Side = -1;
-                break;
-        }
-        StartCoroutine("AttackAction");
+        is_swinging = false;
+        anim.SetFloat("SwingSpeed", 1);
+        main_damage_trigger.canAttack = true;
+        main_damage_trigger.doOnce = false;
 
-        ColliderToggle(false);
+        scale_cache = transform.localScale;
+        anim.SetBool("Active", true);
     }
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         base.OnNodeDetatch(pointAttachedTo);
-        anim.enabled = false;
 
-        ColliderToggle(true);
+        is_swinging = false;
+        main_damage_trigger.canAttack = false;
+        anim.SetBool("Active", false);
+
+        if (scale_cache != Vector3.zero)
+        {
+            transform.localScale = scale_cache;
+        }
+        else
+        {
+            transform.localScale = Vector3.one * 2;
+        }
+
+        enabled = false;
     }
 }

@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9007963131708843236}
-  - component: {fileID: 4813935617872756056}
   - component: {fileID: 159906268380358720}
+  - component: {fileID: 4813935617872756056}
   m_Layer: 8
   m_Name: DamageTrigger
   m_TagString: Untagged
@@ -33,6 +33,41 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3512166061491861438}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &159906268380358720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 303487086229521437}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
+  OnStay: 1
+  Parryable: 1
+  canAttack: 0
+  doOnce: 1
+  hitMinDistance: 0
+  hitMaxDistance: 0
+  damage: 5
+  minDamage: 0
+  knockback: 15
+  minKnockback: 0
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
+  statusEffectStackTime: 0
+  impactEvent:
+    Guid:
+      Data1: 883043915
+      Data2: 1143464001
+      Data3: 380027805
+      Data4: 2074428775
+    Path: event:/Player/Weapons/Dud Arm/Dud Hit
 --- !u!65 &4813935617872756056
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -52,43 +87,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 1, z: 2.6859384}
-  m_Center: {x: 0, y: 0, z: 4.8959026}
---- !u!114 &159906268380358720
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 303487086229521437}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsDirectionalKnockback: 0
-  DirectionalKnockback: 0
-  owningPlayer: {fileID: 0}
-  OnStay: 0
-  Parryable: 1
-  canAttack: 0
-  doOnce: 1
-  hitMinDistance: 0
-  hitMaxDistance: 0
-  damage: 5
-  minDamage: 0
-  knockback: 12.5
-  minKnockback: 0
-  appliedStatusEffect: {fileID: 0}
-  statusEffectTime: 0
-  statusEffectStackTime: 0
-  impactEvent:
-    Guid:
-      Data1: 883043915
-      Data2: 1143464001
-      Data3: 380027805
-      Data4: 2074428775
-    Path: event:/Player/Weapons/Dud Arm/Dud Hit
+  m_Size: {x: 2.2, y: 2, z: 7.1809473}
+  m_Center: {x: 0, y: 0, z: 3.2015152}
 --- !u!1 &3640437552599346204
 GameObject:
   m_ObjectHideFlags: 0
@@ -331,7 +331,7 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -0.25}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2172358992041661165}
   m_Father: {fileID: 3512166061491861438}

@@ -40,8 +40,6 @@ public class Flamethrower : BasePlayerAttackNode
 
     public override void OnAttack(bool input)
     {
-
-
         if (input && !IsAttacking)
         {
             base.OnAttack(input);
@@ -51,12 +49,10 @@ public class Flamethrower : BasePlayerAttackNode
 
     IEnumerator AttackWait()
     {
-        // audio:
-        // start attack and set loop to true
+        yield return new WaitForSeconds(attackDelayTime);
+
         FlameSound.start();
         FlameSound.setParameterByName("loop", 1.0f);
-
-
 
         IsAttacking = true;
         triggerObject.enabled = true;
@@ -77,7 +73,6 @@ public class Flamethrower : BasePlayerAttackNode
         // audio:
         // set loop to false
         FlameSound.setParameterByName("loop", 0.0f);
-
 
         Debug.Log("Attack over");
         particles.Stop();

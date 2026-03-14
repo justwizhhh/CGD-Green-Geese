@@ -61,11 +61,14 @@ public class PaintGunNode : BasePlayerAttackNode
     {
         IsAttacking = true;
         ShootProjectile();
+        anim.SetTrigger("Swing");
         yield return new WaitForSeconds(attackDuration);
+
         IsAttacking = false;
         is_in_cool_down = true;
         ActivateCooldownMaterials(); 
         yield return new WaitForSeconds(coolDownDuration);
+
         DeactivateCooldownMaterials();
         is_in_cool_down = false;
     }
@@ -102,10 +105,13 @@ public class PaintGunNode : BasePlayerAttackNode
                     charge_activated = false;
                 }
             }
+
+            anim.SetBool("Charging", false);
         }
         else
         {
             current_throw_timer += Time.deltaTime;
+            anim.SetBool("Charging", true);
         }
 
         // Position the UI arrow in the shooting direction (AKA the player's forward direction)
@@ -128,6 +134,7 @@ public class PaintGunNode : BasePlayerAttackNode
 
         current_throw_timer = 0;
         charge_activated = false;
+        anim.SetBool("Charging", false);
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)

@@ -7,8 +7,6 @@ public class FlipperNode : BasePlayerAttackNode
     
     public override void OnAttack(bool input)
     {
-        
-
         if (input && !IsAttacking)
         {
             base.OnAttack(input);

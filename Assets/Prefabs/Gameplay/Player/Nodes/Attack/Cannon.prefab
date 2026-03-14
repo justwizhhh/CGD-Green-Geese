@@ -591,7 +591,7 @@ MonoBehaviour:
   charge_activated: 0
   IsAttacking: 0
   chargeDuration: 1
-  attackDuration: 0.2
+  attackDuration: 0.02
   coolDownDuration: 15
   damage_triggers:
   - {fileID: 8650546999946159759}
@@ -626,10 +626,9 @@ MonoBehaviour:
       Data3: -519868493
       Data4: -1949796931
     Path: event:/Blank
-  PaintProjectile: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}
+  ProjectilePrefab: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}
   ProjectileSpawnPosition: {fileID: 3180325815881280175}
   ProjectilePoolSize: 2
-  current_throw_timer: 0
 --- !u!114 &8650546999946159759
 MonoBehaviour:
   m_ObjectHideFlags: 0

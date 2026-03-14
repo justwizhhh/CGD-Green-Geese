@@ -3,12 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PaintGunNode : BasePlayerAttackNode
+public class BaseShooterNode : BasePlayerAttackNode
 {
-    /*Idea for paint cannon, does 25 initial damage, and then applies painted affect, which deals  25 damage which heals over time
-     means player has to run away to get the health back otherwise they die*/
+    // -----------------------------
+    //
+    // Generic base class for all projectile-shooting weapon nodes in the game
+    //
+    // -----------------------------
 
-    public GameObject PaintProjectile;
+    public GameObject ProjectilePrefab;
     public Transform ProjectileSpawnPosition;
     public int ProjectilePoolSize;
 
@@ -16,7 +19,7 @@ public class PaintGunNode : BasePlayerAttackNode
 
     private List<GameObject> pooled_projectiles = new List<GameObject>();
 
-    [SerializeField] private float current_throw_timer;
+    private float current_throw_timer;
 
     private Rect ui_arrow_size;
 
@@ -31,7 +34,7 @@ public class PaintGunNode : BasePlayerAttackNode
 
         for (int i = 0; i  < ProjectilePoolSize; i++)
         {
-            GameObject new_projectile = Instantiate(PaintProjectile, transform);
+            GameObject new_projectile = Instantiate(ProjectilePrefab, transform);
 
             new_projectile.SetActive(false);
             pooled_projectiles.Add(new_projectile);
@@ -60,10 +63,10 @@ public class PaintGunNode : BasePlayerAttackNode
     IEnumerator AttackAction()
     {
         IsAttacking = true;
-        ShootProjectile();
-        anim.SetTrigger("Swing");
+        anim.SetTrigger("Shoot");
         yield return new WaitForSeconds(attackDuration);
 
+        ShootProjectile();
         IsAttacking = false;
         is_in_cool_down = true;
         ActivateCooldownMaterials(); 

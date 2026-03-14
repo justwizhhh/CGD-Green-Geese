@@ -9,13 +9,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8342832029148961672}
-  - component: {fileID: 9100019765137594094}
+  - component: {fileID: 7755275090294777775}
   - component: {fileID: 6920503349278340659}
   - component: {fileID: 596020238934995711}
   - component: {fileID: 7502702115855438732}
   - component: {fileID: 7218604804724005538}
+  - component: {fileID: -8036387706983072689}
   m_Layer: 0
-  m_Name: PetrolOilProjectile
+  m_Name: PetrolPumpProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31,12 +32,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 11.692161, y: -6.68, z: 4.8288927}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9100019765137594094
+--- !u!114 &7755275090294777775
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -45,11 +46,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 6950208937164659960}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a53d4476531eea4fbcdf41be9f0baa2, type: 3}
+  m_Script: {fileID: 11500000, guid: e4b2fbbca7a646344a703ed93a67938f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShootForce: 18
-  PetrolPool: {fileID: 3662740802418854327, guid: dfccc7da8567acd49800819e00368aee, type: 3}
+  MaxSpawnDistance: 18
+  ShootForce: 130
+  CollisionPool: {fileID: 3662740802418854327, guid: dfccc7da8567acd49800819e00368aee, type: 3}
+  ForceSpawnCollisionPool: 0
+  ConstantPoolSpawnTime: 0.1
 --- !u!33 &6920503349278340659
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -134,7 +138,7 @@ Rigidbody:
   serializedVersion: 5
   m_Mass: 5
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
   m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
@@ -146,8 +150,43 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 2
+--- !u!114 &-8036387706983072689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6950208937164659960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d846d241dc9733f4ea9cbf08641a82a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsDirectionalKnockback: 0
+  DirectionalKnockback: 0
+  owningPlayer: {fileID: 0}
+  OnStay: 0
+  Parryable: 1
+  canAttack: 1
+  doOnce: 1
+  hitMinDistance: 0
+  hitMaxDistance: 0
+  damage: 10
+  minDamage: 0
+  knockback: 16
+  minKnockback: 16
+  appliedStatusEffect: {fileID: 0}
+  statusEffectTime: 0
+  statusEffectStackTime: 0
+  impactEvent:
+    Guid:
+      Data1: -1567531854
+      Data2: 1225276961
+      Data3: -760508023
+      Data4: -1967863240
+    Path: event:/Player/Weapons/Ball/Ball Squeak

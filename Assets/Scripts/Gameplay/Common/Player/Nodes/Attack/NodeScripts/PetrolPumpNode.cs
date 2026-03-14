@@ -14,21 +14,15 @@ public class PetrolPumpNode : BasePlayerAttackNode
 
     public override void Awake()
     {
-        //on awake make pool of objects to shoot
         base.Awake();
-        //loop for number of projectiles in pool
         for (int i = 0; i < ProjectilePoolSize; i++)
         {
-            //make new object
             GameObject new_projectile = Instantiate(PetrolProjectile, transform);
-            //set not active
             new_projectile.SetActive(false);
-            //add new projectiles to array
             pooled_projectiles.Add(new_projectile);
         }
     }
 
-    //when attack button pressed do attack action coroutine
     public override void OnAttack(bool input)
     {
         if (input && !IsAttacking)
@@ -63,12 +57,9 @@ public class PetrolPumpNode : BasePlayerAttackNode
             //when shoot projectile look for not active projectile
             if (!projectile.activeSelf)
             {
-                //un parent projectile from transform (not sure why, james please specify)
                 projectile.transform.parent = null;
-                //set position and rotation of projection
                 projectile.transform.position = ProjectileSpawnPosition.position;
                 projectile.transform.rotation = ProjectileSpawnPosition.rotation;
-                //set projectile to true
                 projectile.SetActive(true);
 
                 break;

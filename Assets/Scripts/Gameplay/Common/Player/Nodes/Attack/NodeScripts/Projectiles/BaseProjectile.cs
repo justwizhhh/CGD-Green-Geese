@@ -16,10 +16,14 @@ public class BaseProjectile : MonoBehaviour
 
     private Vector3 startPos;
 
+    private DamageTrigger damage_trigger;
+    private ParticleSystem particles;
     private Rigidbody rb;
     
     private void Awake()
     {
+        damage_trigger = GetComponentInChildren<DamageTrigger>();
+        particles = GetComponentInChildren<ParticleSystem>();
         rb = GetComponent<Rigidbody>();
     }
 
@@ -28,6 +32,8 @@ public class BaseProjectile : MonoBehaviour
         startPos = transform.position;
         rb.linearVelocity = Vector3.zero;
         rb.AddForce(transform.forward * ShootForce, ForceMode.Impulse);
+
+        damage_trigger.canAttack = true;
     }
 
     public virtual void Update()
@@ -38,17 +44,19 @@ public class BaseProjectile : MonoBehaviour
             {
                 SpawnCollisionPool();
             }
-            
-            gameObject.SetActive(false);
+
+            Destroy();
         }
     }
 
     public virtual void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == LayerMask.NameToLayer("Foreground") || other.GetComponent<IAttackReciever>() != null)
+        if (other.gameObject.layer == LayerMask.NameToLayer("Foreground") 
+            || other.gameObject.GetComponent<IAttackReciever>() != null)
         {
             SpawnCollisionPool();
-            gameObject.SetActive(false);
+
+            Destroy();
         }
     }
 
@@ -72,5 +80,17 @@ public class BaseProjectile : MonoBehaviour
                 break;
             }
         }
+    }
+
+    protected void Destroy()
+    {
+        if (particles != null)
+        {
+            particles.Play();
+            particles.transform.SetParent(null);
+            particles.transform.position = transform.position;
+        }
+
+        gameObject.SetActive(false);
     }
 }

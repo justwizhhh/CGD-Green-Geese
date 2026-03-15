@@ -16,8 +16,18 @@ public class PaintPuddle : MonoBehaviour
 
     protected bool can_shrink = false;
 
+    protected MeshRenderer mesh;
+
+    private void Awake()
+    {
+        mesh = GetComponent<MeshRenderer>();
+    }
+
     private void OnEnable()
     {
+        // Assign random transparency to the puddle
+        mesh.material.SetColor("_BaseColor", new Color(1, 1, 1, Random.Range(0.75f, 1f)));
+        
         FMOD.Studio.EventInstance splat = FMODUnity.RuntimeManager.CreateInstance(splatevent);
         splat.start();
 

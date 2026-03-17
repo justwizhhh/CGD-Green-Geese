@@ -113,7 +113,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.8
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &-5845517411098912800
 Rigidbody:
@@ -197,7 +197,7 @@ MonoBehaviour:
       Data3: -519868493
       Data4: -1949796931
     Path: event:/Blank
-  throwForce: 40
+  throwForce: 45
   dudArm: {fileID: 2730007258979753105, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
 --- !u!114 &5319009829009737887
 MonoBehaviour:
@@ -214,6 +214,7 @@ MonoBehaviour:
   damage: 20
   knockback: 35
   minimumDamageVelocity: 10
+  maximumVelocity: 50
   BallSound:
     Guid:
       Data1: -1567531854

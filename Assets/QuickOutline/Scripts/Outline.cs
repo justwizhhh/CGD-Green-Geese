@@ -10,7 +10,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 [DisallowMultipleComponent]
 
@@ -106,6 +105,10 @@ public class Outline : MonoBehaviour {
         {
             foreach (var renderer in renderers)
             {
+                // Don't overapply outline materials if one is already exist. This might fix some lag-spikes during gameplay?
+                if (renderer.materials.Length > 8)
+                    break;
+
                 // Append outline shaders
                 var materials = renderer.sharedMaterials.ToList();
 

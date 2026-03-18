@@ -11,6 +11,7 @@ public class AxeNode : BasePlayerAttackNode
     private Canvas ui;
     private RectTransform ui_sprite;
     private RectTransform ui_mask;
+    private Animator ui_animator;
     private bool input_attack_previous;
     public override void Awake()
     {
@@ -19,6 +20,7 @@ public class AxeNode : BasePlayerAttackNode
         ui = GetComponentInChildren<Canvas>();
         ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
         ui_sprite = ui_mask.GetChild(0).GetComponent<RectTransform>();
+        ui_animator = ui.GetComponentInChildren<Animator>();
 
         ui_arrow_size = ui_sprite.rect;
     }
@@ -128,6 +130,16 @@ public class AxeNode : BasePlayerAttackNode
                 0,
                 ui_arrow_size.height,
                 current_charge_timer / chargeDuration));
+
+            // Enable/disable flashing animation if charge is full
+            if (current_charge_timer >= chargeDuration)
+            {
+                ui_animator.SetBool("Charged", true);
+            }
+            else
+            {
+                ui_animator.SetBool("Charged", false);
+            }
         }
         else
         {

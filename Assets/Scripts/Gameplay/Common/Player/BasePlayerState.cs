@@ -28,7 +28,7 @@ public class BasePlayerState : MonoBehaviour
         timer += additional_time;
     }
 
-    private void Update()
+    public virtual void Update()
     {
         if (player != null)
         {

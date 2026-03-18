@@ -12,6 +12,8 @@ public class CircusBallNode : BasePlayerAttackNode
     private Canvas ui;
     private RectTransform ui_sprite;
     private RectTransform ui_mask;
+    private Animator ui_animator;
+
     private AttachNodeManager nodeManager;
 
     [SerializeField]
@@ -24,6 +26,7 @@ public class CircusBallNode : BasePlayerAttackNode
         ui = GetComponentInChildren<Canvas>();
         ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
         ui_sprite = ui_mask.GetChild(0).GetComponent<RectTransform>();
+        ui_animator = ui.GetComponentInChildren<Animator>();
 
         ui_arrow_size = ui_sprite.rect;
     }
@@ -88,6 +91,16 @@ public class CircusBallNode : BasePlayerAttackNode
                 0,
                 ui_arrow_size.height,
                 current_throw_timer / chargeDuration));
+
+            // Enable/disable flashing animation if charge is full
+            if (current_throw_timer >= chargeDuration)
+            {
+                ui_animator.SetBool("Charged", true);
+            }
+            else
+            {
+                ui_animator.SetBool("Charged", false);
+            }
         }
         else
             ui_mask.sizeDelta = new Vector2(0, 0);

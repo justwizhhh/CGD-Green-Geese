@@ -20,7 +20,7 @@ public class PaintPuddle : MonoBehaviour
 
     private void Awake()
     {
-        mesh = GetComponent<MeshRenderer>();
+        mesh = GetComponentInChildren<MeshRenderer>();
     }
 
     private void OnEnable()

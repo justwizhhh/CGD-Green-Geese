@@ -15,9 +15,9 @@ public class BaseShooterNode : BasePlayerAttackNode
     public Transform ProjectileSpawnPosition;
     public int ProjectilePoolSize;
 
-    private bool is_in_cool_down;
+    protected bool is_in_cool_down;
 
-    private List<GameObject> pooled_projectiles = new List<GameObject>();
+    protected List<GameObject> pooled_projectiles = new List<GameObject>();
 
     private float current_throw_timer;
 
@@ -26,7 +26,7 @@ public class BaseShooterNode : BasePlayerAttackNode
     private Canvas ui;
     private RectTransform ui_sprite;
     private RectTransform ui_mask;
-
+    private Animator ui_animator;
 
     public override void Awake()
     {
@@ -42,6 +42,7 @@ public class BaseShooterNode : BasePlayerAttackNode
         ui = GetComponentInChildren<Canvas>();
         ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
         ui_sprite = ui_mask.GetChild(0).GetComponent<RectTransform>();
+        ui_animator = ui.GetComponentInChildren<Animator>();
 
         ui_arrow_size = ui_sprite.rect;
     }
@@ -76,9 +77,10 @@ public class BaseShooterNode : BasePlayerAttackNode
         is_in_cool_down = false;
     }
 
-    private void ShootProjectile()
+    public virtual void ShootProjectile()
     {
         foreach (GameObject projectile in pooled_projectiles)
+        {
             if (!projectile.activeSelf)
             {
                 projectile.transform.parent = null;
@@ -88,6 +90,7 @@ public class BaseShooterNode : BasePlayerAttackNode
 
                 break;
             }
+        }
     }
 
     private void Update()
@@ -125,6 +128,16 @@ public class BaseShooterNode : BasePlayerAttackNode
                 0,
                 ui_arrow_size.height,
                 current_throw_timer / chargeDuration));
+
+            // Enable/disable flashing animation if charge is full
+            if (current_throw_timer >= chargeDuration)
+            {
+                ui_animator.SetBool("Charged", true);
+            }
+            else
+            {
+                ui_animator.SetBool("Charged", false);
+            }
         }
         else
             ui_mask.sizeDelta = new Vector2(0, 0);
@@ -137,6 +150,7 @@ public class BaseShooterNode : BasePlayerAttackNode
 
         current_throw_timer = 0;
         charge_activated = false;
+        ui_mask.sizeDelta = new Vector2(0, 0);
         anim.SetBool("Charging", false);
     }
 
@@ -145,6 +159,7 @@ public class BaseShooterNode : BasePlayerAttackNode
         base.OnNodeDetatch(pointDetachedFrom);
         current_throw_timer = 0;
         charge_activated = false;
+        ui_mask.sizeDelta = new Vector2(0, 0);
 
         enabled = false;
     }

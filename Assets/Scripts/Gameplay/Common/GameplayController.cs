@@ -596,7 +596,7 @@ public class GameplayController : MonoBehaviour
         }
 
         ResultsScreenManager results = FindFirstObjectByType<ResultsScreenManager>();
-        results.Initialise(players);
+        results.Initialise(players, winning_player_id);
 
         // UI updates
         Destroy_UI.DisablePlayerIcons();

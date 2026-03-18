@@ -2,6 +2,12 @@ using UnityEngine;
 
 public class HydralicPress : MonoBehaviour
 {
+    [Header("AUDIO")]
+
+    [SerializeField] private FMODUnity.EventReference startMovingSFX;
+    [SerializeField] private FMODUnity.EventReference crushSFX;
+
+
     [Range(0, 5)]
     [SerializeField] private float verticalMovement;
 
@@ -12,18 +18,27 @@ public class HydralicPress : MonoBehaviour
     PlayerHealth player;
     private float crushTimer = 0;
     private bool reverse = false;
+    private FMOD.Studio.EventInstance instance;
 
     private void OnEnable()
     {
         startingHeight = transform.localPosition.y;
         crushTimer = 0;
         reverse = false;
+
+        if (!startMovingSFX.IsNull)
+        {
+            instance = FMODUnity.RuntimeManager.CreateInstance(startMovingSFX);
+            instance.setParameterByName("Reverse", 0);
+            instance.start();
+            instance.release();
+        }
     }
 
     private void OnTriggerEnter(Collider other)
     {
         player = other.gameObject.GetComponentInParent<PlayerHealth>();
-
+        
     }
 
 
@@ -51,7 +66,7 @@ public class HydralicPress : MonoBehaviour
         }
     }
 
-    private void Reverse() 
+    private void Reverse()
     {
         crushTimer = 0;
 
@@ -60,21 +75,30 @@ public class HydralicPress : MonoBehaviour
             this.enabled = false;
         }
 
+        if (!startMovingSFX.IsNull)
+        {
+            instance.setParameterByName("Reverse", 1);
+        }
+
         reverse = true;
     }
 
     private void Compress() 
     {
-        if (player == null) 
+        if (reverse || player == null) 
         {
             return;
         }
         player.transform.localScale = new Vector3(1, 0.1f, 1);
+
+        if (!crushSFX.IsNull)
+            FMODUnity.RuntimeManager.PlayOneShot(crushSFX);
     }
 
     private void OnDestroy()
     {
         //Assumes player is a normal scale
-        player.transform.localScale = Vector3.one;
+        if (player != null)
+            player.transform.localScale = Vector3.one;
     }
 }

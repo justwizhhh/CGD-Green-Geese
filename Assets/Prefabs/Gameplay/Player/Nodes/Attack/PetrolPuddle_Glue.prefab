@@ -9,13 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9089838914371994560}
-  - component: {fileID: -6025455754076378401}
-  - component: {fileID: 2635709313458963640}
-  - component: {fileID: 4421635574421401096}
-  - component: {fileID: 8136643399303310446}
   - component: {fileID: -6193981256791547766}
   m_Layer: 0
-  m_Name: PetrolPuddle_Mud
+  m_Name: PetrolPuddle_Glue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31,49 +27,102 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 18.04357, y: -6.905, z: 11.39315}
-  m_LocalScale: {x: 8, y: 0.01, z: 8}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_LocalScale: {x: 8, y: 0.010000002, z: 8}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 1896553706367327340}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-6025455754076378401
-MonoBehaviour:
+--- !u!111 &-6193981256791547766
+Animation:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1536481084884640471}
   m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
+--- !u!1 &3910490510106631079
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1896553706367327340}
+  - component: {fileID: 3924699887858995114}
+  - component: {fileID: 6389167258573315136}
+  - component: {fileID: 8342737616895527145}
+  - component: {fileID: 2482504076881107932}
+  m_Layer: 0
+  m_Name: Mesh
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1896553706367327340
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3910490510106631079}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 9089838914371994560}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3924699887858995114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3910490510106631079}
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a9d357874cd6e6b41ad6023a7c264966, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShrinkDelay: 5
-  ShrinkSpeed: 0.5
+  ShrinkDelay: 2.5
+  ShrinkSpeed: 0.25
   splatevent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
-  SlipperyEffectPrefab: {fileID: 0}
-  SlipperyEffectTime: 0
---- !u!33 &2635709313458963640
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  SlipperyEffectPrefab: {fileID: 2782581749825600227, guid: 12c49517db2c0c84fb1bb824cd4eb8af, type: 3}
+  SlipperyEffectTime: 5
+--- !u!33 &6389167258573315136
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1536481084884640471}
+  m_GameObject: {fileID: 3910490510106631079}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &4421635574421401096
+--- !u!23 &8342737616895527145
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1536481084884640471}
+  m_GameObject: {fileID: 3910490510106631079}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -90,7 +139,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1705fe6e6b4691447b3f3a09d4f81f69, type: 2}
+  - {fileID: 2100000, guid: acd66db9a994817489008e65a237903e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -112,13 +161,13 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8136643399303310446
+--- !u!65 &2482504076881107932
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1536481084884640471}
+  m_GameObject: {fileID: 3910490510106631079}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -133,20 +182,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8, y: 56.302666, z: 0.8}
   m_Center: {x: 0, y: 27.151335, z: 0}
---- !u!111 &-6193981256791547766
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1536481084884640471}
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Animation: {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
-  m_Animations:
-  - {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_UpdateMode: 0
-  m_CullingType: 0

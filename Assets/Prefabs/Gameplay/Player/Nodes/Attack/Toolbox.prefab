@@ -158,7 +158,7 @@ MonoBehaviour:
   IsAttacking: 0
   chargeDuration: 0
   attackDuration: 3
-  coolDownDuration: 5
+  coolDownDuration: 3
   damage_triggers:
   - {fileID: 2493132783677634393}
   main_damage_trigger: {fileID: 2493132783677634393}
@@ -171,6 +171,27 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 20, z: 20}
   - position_offset: {x: 0, y: 0.4, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  F_AmbienceEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   DroppablePoolSize: 5
   Droppable:
   - {fileID: 908657129653936986, guid: ab750a85d7ace794599f6a445a3158da, type: 3}

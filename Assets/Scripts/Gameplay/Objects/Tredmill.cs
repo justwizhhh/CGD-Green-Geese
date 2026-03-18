@@ -1,10 +1,5 @@
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.Controls;
 using System.Collections.Generic;
-using System.Diagnostics;
-using UnityEditor;
 
 public class Tredmill : MonoBehaviour
 {
@@ -112,6 +107,21 @@ public class Tredmill : MonoBehaviour
         if (TurnsOnOff)
         {
             InvokeRepeating("TurnOnOff", 0, repeatRate);
+        }
+    }
+
+    private void MoveTredmill()
+    {
+        if (activated)
+        {
+            matOffset = matOffset + offsetAdd;
+
+            if (matOffset.z > trednum || matOffset.x > trednum || matOffset.z < trednum * -1 || matOffset.x < trednum * -1)
+            {
+                matOffset = new Vector3(0, 0, 0);
+            }
+
+            material.SetVector("_AnimationOffset", matOffset);
         }
     }
 

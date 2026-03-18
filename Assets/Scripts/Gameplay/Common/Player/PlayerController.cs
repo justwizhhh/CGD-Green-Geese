@@ -312,7 +312,6 @@ public class PlayerController : MonoBehaviour
         {
             if (current_state.IsEffectStackable)
             {
-                Debug.Log("test");
                 current_state.StackExistingEffect(stack_time);
             }
         }

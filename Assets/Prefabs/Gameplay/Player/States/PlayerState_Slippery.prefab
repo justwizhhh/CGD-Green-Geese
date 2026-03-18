@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6488525393459608427}
+  - component: {fileID: 9031645222479987779}
   - component: {fileID: 3274063113723633333}
   - component: {fileID: 2720259468888073187}
-  - component: {fileID: 9031645222479987779}
   m_Layer: 0
   m_Name: PlayerState_Slippery
   m_TagString: Untagged
@@ -34,6 +34,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9031645222479987779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7903574179072011221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8199f7568d9c5f545b1541ddf6f50121, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  IsEffectStackable: 0
+  SlipSpinSpeed: 35
 --- !u!33 &3274063113723633333
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -87,17 +101,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &9031645222479987779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7903574179072011221}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8199f7568d9c5f545b1541ddf6f50121, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  IsEffectStackable: 0
-  SlipSpinSpeed: 50

@@ -1,4 +1,7 @@
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ArmouryMenuUI : BaseMenuUI
 {
@@ -48,8 +51,10 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             Destroy(currentNode.gameObject);
         }
-        currentNode = Instantiate(node, new Vector3(50, 1, 80), new Quaternion(0, 0, 0, 0));
-        currentNode.transform.localScale = Vector3.one*10;
+        currentNode = Instantiate(node, new Vector3(50, 1, 80), Quaternion.Euler(45, 0, 0));
+        currentNode.AddComponent<MenuSpinningDiorama>();
+        currentNode.GetComponent<MenuSpinningDiorama>().SpinSpeed = 10;
+        currentNode.transform.localScale *= 15;
         currentNode.GetComponent<Rigidbody>().useGravity = false;
     }
 }

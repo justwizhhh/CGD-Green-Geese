@@ -555,18 +555,29 @@ public class GameplayController : MonoBehaviour
     public void Results_IntroTransition()
     {
         Debug.Log("Results screen has been loaded");
+        if (CurrentGameplayState == GameplayStates.Inactive)
+            return;
 
-        AsyncOperation unloadOp;
-        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
+        StartCoroutine(LoadResultsScene());
+    }
+
+    private IEnumerator LoadResultsScene() 
+    {
+        AsyncOperation unloadOP;
+        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded) 
         {
-            unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+            unloadOP = SceneManager.UnloadSceneAsync(SearchPhaseScene);
         }
         else
         {
-            unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+            unloadOP = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
         }
 
-        unloadOp.completed += Results_OnPrevSceneUnload;
+        if (!unloadOP.isDone)
+            yield return null;
+
+        AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
+        loadOp.completed += Results_OnSceneLoad;
     }
 
     private void Results_OnPrevSceneUnload(AsyncOperation operation)

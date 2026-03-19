@@ -22,6 +22,12 @@ public class MainMenuUI : BaseMenuUI
     FMOD.Studio.Bus musicBus;
     [Range(0f, 1f)] public float musicVolume = 1.0f;
 
+    public override void OnEnable()
+    {
+        base.OnEnable();
+        current_selection = 0;
+        MenuButtons[current_selection].Select();
+    }
 
     public void Start()
     {

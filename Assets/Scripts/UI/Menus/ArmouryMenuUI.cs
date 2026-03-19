@@ -1,6 +1,7 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class ArmouryMenuUI : BaseMenuUI
@@ -12,10 +13,14 @@ public class ArmouryMenuUI : BaseMenuUI
     public RectTransform ScrollButtonContainer;
     public TMP_Text NodeDescriptionText;
 
+    [Space]
+    public string MainMenuScene;
+
     public override void OnEnable()
     {
         base.OnEnable();
         SelectButton(0);
+        UpdateNodeDescription(MenuButtons[0].GetComponent<NodeDescription>());
     }
 
     public override void MenuNavigate(int user_id, Vector2 direction)
@@ -33,6 +38,7 @@ public class ArmouryMenuUI : BaseMenuUI
         }
     }
 
+    /*
     public override void MenuConfirm(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
@@ -40,15 +46,39 @@ public class ArmouryMenuUI : BaseMenuUI
             if (is_input_allowed)
             {
                 MenuButtons[current_selection].onClick.Invoke();
+                UpdateNodeDescription(MenuButtons[current_selection].GetComponent<NodeDescription>());
+            }
+        }
+    }*/
+
+    public override void MenuCancel(int user_id)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                LoadMainMenuScreen();
             }
         }
     }
 
+    public void LoadMainMenuScreen()
+    {
+        PlayFadeAnim(LoadMainMenuScreenAnim);
+    }
+
+    private void LoadMainMenuScreenAnim()
+    {
+        SceneManager.LoadScene(MainMenuScene);
+    }
+
     private void SelectButton(int i)
     {
+        // Might be better if node descriptions appeared when you hover over the button instead of pressing/clicking on them?
         Button selected_button = MenuButtons[current_selection];
         selected_button.Select();
-        selected_button.onClick.Invoke();
+        MenuButtons[current_selection].onClick.Invoke();
+
         UpdateScrollView(selected_button.GetComponent<RectTransform>());
         UpdateNodeDescription(selected_button.GetComponent<NodeDescription>());
     }
@@ -68,6 +98,7 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public void UpdateScrollView(RectTransform target)
     {
+        // Move the scroll rect so that it contains and shows the currently-selected button
         Canvas.ForceUpdateCanvases();
 
         Vector2 new_pos = 

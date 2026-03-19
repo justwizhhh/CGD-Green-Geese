@@ -37,6 +37,14 @@ public class ResultsScreenUI : MonoBehaviour
 
     public void InitialiseUI(int winning_player)
     {
+        for (int i = 0; i < UIScreens.Count; i++)
+        {
+            if (i == 0)
+                UIScreens[i].gameObject.SetActive(true);
+            else
+                UIScreens[i].gameObject.SetActive(false);
+        }
+        
         UIScreens[0].gameObject.SetActive(true);
         WinningPlayerUI.gameObject.SetActive(true);
         PressContinuePrompt.SetActive(true);

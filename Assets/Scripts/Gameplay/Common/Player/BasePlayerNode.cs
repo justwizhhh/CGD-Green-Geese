@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -110,6 +112,25 @@ public class BasePlayerNode : MonoBehaviour
         {
             Rigidbody new_rb = gameObject.AddComponent<Rigidbody>();
             rb_cache.AssignCachedValuesToRigidbody(new_rb);
+        }
+
+        // Remove flashing effect material on the weapon if it somehow stays on while detached
+        if (player != null)
+        {
+            List<MeshRenderer> meshes = GetComponentsInChildren<MeshRenderer>(true).ToList();
+            foreach (var mesh in meshes)
+            {
+                List<Material> new_materials = mesh.materials.ToList();
+                var flash_material = new_materials.Find(x => x.name.Contains(player.health.HitFlashMaterial.name));
+                var invinc_material = new_materials.Find(x => x.name.Contains(player.health.InvincibilityMaterial.name));
+
+                if (flash_material != null)
+                    new_materials.Remove(flash_material);
+                if (invinc_material != null)
+                    new_materials.Remove(invinc_material);
+
+                mesh.materials = new_materials.ToArray();
+            }
         }
 
         SetLayer(PickupableLayer);

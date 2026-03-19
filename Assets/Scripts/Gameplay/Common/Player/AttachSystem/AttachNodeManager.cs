@@ -169,8 +169,6 @@ public class AttachNodeManager : MonoBehaviour
         }
         movementCornerUI.boundUIObject = nodeUIAnchor;
         movementCornerUI.SetPopupButtonColor(0, equippedNodeColor);
-
-        playerController.health.CacheMeshMaterials();
     }
 
     private void CheckForStartingParts(Transform part, AttachPoint point)

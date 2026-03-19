@@ -1,6 +1,7 @@
 using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -21,7 +22,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public float KnockbackMultiplier;
     [SerializeField] private float knockback_per_velocity = 2;
     [SerializeField] private float invincibility_time = 0.2f;
-    [SerializeField] private Material InvincibilityMaterial;
+    public Material InvincibilityMaterial;
 
     [Header("Slow Motion Parameters")]
     [SerializeField] private CinemachineCamera _slowMotionCamera;
@@ -33,7 +34,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     [Space]
     [Header("Hit Flash Parameters")]
-    [SerializeField] private Material HitFlashMaterial;
+    public Material HitFlashMaterial;
     [SerializeField] private float HitFlashTime;
 
     [Space]
@@ -77,8 +78,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private BasePlayerMovementNode current_movement_node;
     private PlayerController controller;
     private Rigidbody rb;
-    private List<MeshRenderer> meshes_cache = new List<MeshRenderer>();
-    private List<Material> materials_cache = new List<Material>();
 
     float fixedDeltaTime;
     private float current_health;
@@ -217,6 +216,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         }
     }
 
+    [ContextMenu("Reset Health")]
     public void ResetHealth()
     {
         if (current_movement_node != null)
@@ -246,20 +246,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         major_damage_event_triggered = false;
         minor_damage_event_triggered = false;
         signs_of_damage_event_triggered = false;
-    }
 
-    public void CacheMeshMaterials()
-    {
-        if (!is_player_flashing)
+        if (is_player_flashing)
         {
-            meshes_cache.Clear();
-            materials_cache.Clear();
-
-            foreach (var mesh in GetComponentsInChildren<MeshRenderer>(true))
-            {
-                meshes_cache.Add(mesh);
-                materials_cache.Add(mesh.material);
-            }
+            ForceRemoveHitFlash();
         }
     }
 
@@ -277,10 +267,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         else
         {
             // Apply hit flash effect to the player
-            if (!is_player_flashing)
+            if (is_player_flashing)
             {
-                StartCoroutine(HitFlashTimer());
+                ForceRemoveHitFlash();
             }
+            StartCoroutine(HitFlashTimer());
 
             // Apply VFX particles to indicate different health amounts
             if (current_health <= major_damage_threshold)
@@ -363,9 +354,13 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     {
         // Apply a white flashing material to it for a short burst of time
         is_player_flashing = true;
+        List<MeshRenderer> meshes_cache = GetComponentsInChildren<MeshRenderer>(true).ToList();
+
         foreach (var mesh in meshes_cache)
-        { 
-            mesh.material = HitFlashMaterial;
+        {
+            List<Material> new_materials = mesh.materials.ToList();
+            new_materials.Add(HitFlashMaterial);
+            mesh.materials = new_materials.ToArray();
         }
 
         yield return new WaitForSeconds(HitFlashTime);
@@ -373,15 +368,39 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         // Make the player semi-transparent while they're invincibile
         foreach (var mesh in meshes_cache)
         {
-            mesh.material = InvincibilityMaterial;
+            List<Material> new_materials = mesh.materials.ToList();
+            new_materials.Remove(new_materials.Find(x => x.name.Contains(HitFlashMaterial.name)));
+            new_materials.Add(InvincibilityMaterial);
+            mesh.materials = new_materials.ToArray();
         }
 
         yield return new WaitForSeconds(invincibility_time);
 
-        is_player_flashing = false;
-        for (int i = 0; i < meshes_cache.Count; i++)
+        foreach (var mesh in meshes_cache)
         {
-            meshes_cache[i].material = materials_cache[i];
+            List<Material> new_materials = mesh.materials.ToList();
+            new_materials.Remove(new_materials.Find(x => x.name.Contains(InvincibilityMaterial.name)));
+            mesh.materials = new_materials.ToArray();
+        }
+
+        is_player_flashing = false;
+    }
+
+    public void ForceRemoveHitFlash()
+    {
+        List<MeshRenderer> meshes = GetComponentsInChildren<MeshRenderer>(true).ToList();
+        foreach (var mesh in meshes)
+        {
+            List<Material> new_materials = mesh.materials.ToList();
+            var flash_material = new_materials.Find(x => x.name.Contains(HitFlashMaterial.name));
+            var invinc_material = new_materials.Find(x => x.name.Contains(InvincibilityMaterial.name));
+
+            if (flash_material != null)
+                new_materials.Remove(flash_material);
+            if (invinc_material != null)
+                new_materials.Remove(invinc_material);
+
+            mesh.materials = new_materials.ToArray();
         }
     }
 

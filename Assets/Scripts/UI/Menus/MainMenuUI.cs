@@ -1,8 +1,5 @@
-using FMOD.Studio;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class MainMenuUI : BaseMenuUI
 {
@@ -75,6 +72,8 @@ public class MainMenuUI : BaseMenuUI
         }
     }
 
+    // Load player select screen
+
     public void LoadPlayerSelect()
     {
         PlayFadeAnim(LoadPlayerSelectAnim);
@@ -85,6 +84,8 @@ public class MainMenuUI : BaseMenuUI
         MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         SceneManager.LoadScene("PlayerSelect");
     }
+
+    // Load options screen (WIP)
 
     public void LoadOptionsScreen()
     {
@@ -97,6 +98,21 @@ public class MainMenuUI : BaseMenuUI
         OptionsScreenUI.SetActive(true);
     }
 
+    // Load armoury screen
+
+    public void LoadArmoury()
+    {
+        PlayFadeAnim(LoadArmouryAnim);
+    }
+
+    private void LoadArmouryAnim()
+    {
+        MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        SceneManager.LoadScene("Armoury");
+    }
+
+    // Load credits screen
+
     public void LoadCreditsScreen()
     {
         PlayFadeAnim(LoadCreditsScreenAnim);
@@ -107,6 +123,8 @@ public class MainMenuUI : BaseMenuUI
         gameObject.SetActive(false);
         CreditsScreenUI.SetActive(true);
     }
+
+    // Miscellaneous menu options
 
     public void BackToTitlescreen()
     {

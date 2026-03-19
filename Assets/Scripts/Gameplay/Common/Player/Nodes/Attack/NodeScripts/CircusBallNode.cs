@@ -39,6 +39,7 @@ public class CircusBallNode : BasePlayerAttackNode
 
         charge_activated = false;
         current_throw_timer = 0;
+        ui_sprite.gameObject.SetActive(false);
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
@@ -46,6 +47,7 @@ public class CircusBallNode : BasePlayerAttackNode
         charge_activated = false;
         current_throw_timer = 0;
         ui_mask.sizeDelta = new Vector2(0, 0);
+        ui_sprite.gameObject.SetActive(false);
 
         base.OnNodeDetatch(pointDetachedFrom);
         enabled = false;
@@ -58,6 +60,9 @@ public class CircusBallNode : BasePlayerAttackNode
             return;
 
         charge_activated = !charge_activated;
+
+        if (charge_activated)
+            ui_sprite.gameObject.SetActive(true);
     }
 
     private void Update()
@@ -111,6 +116,8 @@ public class CircusBallNode : BasePlayerAttackNode
         nodeManager = GetComponentInParent<AttachNodeManager>();
         nodeManager.DetachNode(this);
         //nodeManager.AttachNode(, Instantiate(dudArm), false);
+
+        ui_sprite.gameObject.SetActive(false);
 
         GetComponentInParent<Rigidbody>().AddForce(nodeManager.transform.forward * throwForce, ForceMode.VelocityChange);
         this.enabled = false;

@@ -5,18 +5,17 @@ using UnityEngine.UI;
 
 public class ArmouryMenuUI : BaseMenuUI
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
     public BasePlayerNode currentNode;
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+    [Space]
+    public ScrollRect ScrollArea;
+    public RectTransform ScrollButtonContainer;
+    public TMP_Text NodeDescriptionText;
+
+    public override void OnEnable()
     {
-        
+        base.OnEnable();
+        SelectButton(0);
     }
 
     public override void MenuNavigate(int user_id, Vector2 direction)
@@ -29,7 +28,7 @@ public class ArmouryMenuUI : BaseMenuUI
                 current_selection + (int)Mathf.Sign(direction.y * -1),
                 0, MenuButtons.Count - 1);
 
-                MenuButtons[current_selection].Select();
+                SelectButton(current_selection);
             }
         }
     }
@@ -45,6 +44,15 @@ public class ArmouryMenuUI : BaseMenuUI
         }
     }
 
+    private void SelectButton(int i)
+    {
+        Button selected_button = MenuButtons[current_selection];
+        selected_button.Select();
+        selected_button.onClick.Invoke();
+        UpdateScrollView(selected_button.GetComponent<RectTransform>());
+        UpdateNodeDescription(selected_button.GetComponent<NodeDescription>());
+    }
+
     public void SpawnItem(BasePlayerNode node)
     {
         if (currentNode != null)
@@ -56,5 +64,20 @@ public class ArmouryMenuUI : BaseMenuUI
         currentNode.GetComponent<MenuSpinningDiorama>().SpinSpeed = 10;
         currentNode.transform.localScale *= 15;
         currentNode.GetComponent<Rigidbody>().useGravity = false;
+    }
+
+    public void UpdateScrollView(RectTransform target)
+    {
+        Canvas.ForceUpdateCanvases();
+
+        Vector2 new_pos = 
+            (Vector2)ScrollArea.transform.InverseTransformPoint(ScrollButtonContainer.position)
+            - (Vector2)ScrollArea.transform.InverseTransformPoint(target.position);
+        ScrollButtonContainer.anchoredPosition = new Vector2(ScrollButtonContainer.anchoredPosition.x, new_pos.y);
+    }
+
+    public void UpdateNodeDescription(NodeDescription new_desc)
+    {
+        NodeDescriptionText.SetText(new_desc.description);
     }
 }

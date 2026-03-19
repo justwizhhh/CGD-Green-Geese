@@ -307,7 +307,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.38268343, z: 0, w: 0.92387956}
   m_LocalPosition: {x: 32.350002, y: -6.9300003, z: 9.18}
-  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1621143452484347125}
@@ -628,9 +628,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7203920451490144471}
     m_Modifications:
+    - target: {fileID: 72798855386666706, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1253304716663403012, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
       propertyPath: m_Name
       value: ChargeUICanvas_Curved
+      objectReference: {fileID: 0}
+    - target: {fileID: 1253304716663403012, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1717815538204794240, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
       propertyPath: m_Pivot.x
@@ -710,6 +718,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717815538204794240, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6305572952582115220, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6336002909345965345, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615296987655001872, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_Maskable
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

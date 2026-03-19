@@ -140,7 +140,10 @@ public class BasePlayerNode : MonoBehaviour
         var children = GetComponentsInChildren<Transform>(true);
         foreach (var child in children)
         {
-            child.gameObject.layer = LayerMask.NameToLayer(layer_name);
+            if (child.gameObject.layer != LayerMask.NameToLayer(layer_name))
+            {
+                child.gameObject.layer = LayerMask.NameToLayer(layer_name);
+            }
         }
     }
 }

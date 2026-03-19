@@ -610,15 +610,22 @@ public class AttachNodeManager : MonoBehaviour
             CheckInputFaceButtons();
             CheckInputMovementButtons();
         }
-        
+
         // Update the names and colors of the player's currently-attached weapons
-        if (node_attached)
+        for (int i = 0; i < attackAttachPoints.Length; i++)
         {
-            for (int i = 0; i < attackAttachPoints.Length; i++)
+            var currentNode = GetWeaponNodes(i);
+            if (currentNode == null)
             {
-                var currentNode = GetWeaponNodes(i);
-                if (currentNode != null && currentNode.GetType() != typeof(DudArmNode)
-                    && currentNode == new_node)
+                weaponCornerUI.SetPopupIcon(i, null);
+                weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
+                weaponCornerUI.PopulateSliderValue(i, 0);
+
+                weaponPickupUI.SetPopupButtonColor(i, unequippedNodeColor);
+            }
+            else
+            {
+                if (currentNode.GetType() != typeof(DudArmNode) && currentNode == new_node)
                 {
                     weaponCornerUI.SetPopupButtonColor(i, equippedNodeColor);
                     weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI);
@@ -627,15 +634,20 @@ public class AttachNodeManager : MonoBehaviour
 
                     weaponCornerUI.PlayAnimationTrigger(i, "NewNode");
                 }
-                else
-                {
-                    weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
-
-                    weaponPickupUI.SetPopupButtonColor(i, unequippedNodeColor);
-                }
             }
+        }
 
-            if (_movement_node != null && _movement_node == new_node)
+        if (_movement_node == null)
+        {
+            movementCornerUI.SetPopupIcon(0, null);
+            movementCornerUI.SetPopupButtonColor(0, unequippedNodeColor);
+            movementCornerUI.PopulateSliderValue(0, 0);
+
+            movementPickupUI.SetPopupButtonColor(0, unequippedNodeColor);
+        }
+        else
+        {
+            if (_movement_node == new_node)
             {
                 movementCornerUI.SetPopupButtonColor(0, equippedNodeColor);
                 movementCornerUI.SetPopupIcon(0, _movement_node.NodeIconUI);
@@ -643,12 +655,6 @@ public class AttachNodeManager : MonoBehaviour
                 movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
 
                 movementCornerUI.PlayAnimationTrigger(0, "NewNode");
-            }
-            else
-            {
-                movementCornerUI.SetPopupButtonColor(0, unequippedNodeColor);
-
-                movementPickupUI.SetPopupButtonColor(0, unequippedNodeColor);
             }
         }
 

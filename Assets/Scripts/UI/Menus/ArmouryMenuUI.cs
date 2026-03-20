@@ -18,6 +18,15 @@ public class ArmouryMenuUI : BaseMenuUI
     public string MainMenuScene;
     [SerializeField]
     private bool isViewing;
+    private bool isNodeMoving;
+    private bool isSliderMoving;
+    private bool isDescriptionMoving;
+
+    public RectTransform ScrollRect1;
+    public RectTransform ScrollRect2;
+    public RectTransform DescRect1;
+    public RectTransform DescRect2;
+
 
     public override void OnEnable()
     {
@@ -31,6 +40,70 @@ public class ArmouryMenuUI : BaseMenuUI
             user.OnViewerEvent.AddListener(Viewing);
         }*/
         
+    }
+
+    private void Update()
+    {
+        if (isViewing)
+        {
+            if (isNodeMoving)
+            {
+                currentNode.transform.position = Vector3.MoveTowards(currentNode.transform.position, new Vector3(0,1,-7.5f), 3 * Time.fixedDeltaTime);
+                if (Vector3.Distance(currentNode.transform.position, new Vector3(0, 0, -7.5f)) < 0.001f)
+                {
+                    currentNode.transform.position = new Vector3(0, 0, -7.5f);
+                    isNodeMoving = false;
+                }
+            }
+            if (isSliderMoving)
+            {
+                ScrollArea.transform.localPosition = Vector3.MoveTowards(ScrollArea.transform.localPosition, ScrollRect1.localPosition , 200 * Time.fixedDeltaTime);
+                if (Vector3.Distance(currentNode.transform.localPosition, ScrollRect1.localPosition) < 0.001f)
+                {
+                    ScrollArea.transform.localPosition = ScrollRect1.localPosition;
+                    isSliderMoving = false;
+                }
+            }
+            if (isDescriptionMoving)
+            {
+                DescriptionArea.transform.localPosition = Vector3.MoveTowards(DescriptionArea.transform.localPosition, DescRect1.localPosition, 100 * Time.fixedDeltaTime);
+                if (Vector3.Distance(currentNode.transform.localPosition, DescRect1.localPosition) < 0.001f)
+                {
+                    ScrollArea.transform.localPosition = DescRect1.localPosition;
+                    isDescriptionMoving = false;
+                }
+            }
+        }
+        else if (!isViewing)
+        {
+            if (isNodeMoving)
+            {
+                currentNode.transform.position = Vector3.MoveTowards(currentNode.transform.position, new Vector3(2.5f, 1.5f, -5), 3 * Time.fixedDeltaTime);
+                if (Vector3.Distance(currentNode.transform.position, new Vector3(2.5f, 1.5f, -5)) < 0.001f)
+                {
+                    currentNode.transform.position = new Vector3(2.5f, 1.5f, -5);
+                    isNodeMoving = false;
+                }
+            }
+            if (isSliderMoving)
+            {
+                ScrollArea.transform.localPosition = Vector3.MoveTowards(ScrollArea.transform.localPosition, ScrollRect2.localPosition, 200 * Time.fixedDeltaTime);
+                if (Vector3.Distance(currentNode.transform.localPosition, ScrollRect2.localPosition) < 0.001f)
+                {
+                    ScrollArea.transform.localPosition = ScrollRect2.localPosition;
+                    isSliderMoving = false;
+                }
+            }
+            if (isDescriptionMoving)
+            {
+                DescriptionArea.transform.localPosition = Vector3.MoveTowards(DescriptionArea.transform.localPosition, DescRect2.localPosition, 100 * Time.fixedDeltaTime);
+                if (Vector3.Distance(currentNode.transform.localPosition, DescRect2.localPosition) < 0.001f)
+                {
+                    ScrollArea.transform.localPosition = DescRect2.localPosition;
+                    isDescriptionMoving = false;
+                }
+            }
+        }
     }
 
     public override void MenuNavigate(int user_id, Vector2 direction)
@@ -71,18 +144,24 @@ public class ArmouryMenuUI : BaseMenuUI
         
     }
 
-    /*
+
     public override void MenuConfirm(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
             {
-                MenuButtons[current_selection].onClick.Invoke();
-                UpdateNodeDescription(MenuButtons[current_selection].GetComponent<NodeDescription>());
+                if (currentNode.GetType() == typeof(BasePlayerAttackNode)) 
+                {
+                    //Play Attack Animations
+                }
+                else if (currentNode.GetType() == typeof(BasePlayerMovementNode))
+                {
+                    //Play Movement Animations
+                }
             }
         }
-    }*/
+    }
 
     public override void MenuCancel(int user_id)
     {
@@ -93,7 +172,12 @@ public class ArmouryMenuUI : BaseMenuUI
                 if (isViewing)
                 {
                     isViewing = false;
-                    SpawnItem(currentNode);
+                    isDescriptionMoving = true;
+                    isNodeMoving = true;
+                    isSliderMoving = true;
+                    currentNode.AddComponent<MenuSpinningDiorama>();
+                    currentNode.GetComponent<MenuSpinningDiorama>().SpinSpeed = 10;
+
                 }
                 else
                 {
@@ -165,6 +249,9 @@ public class ArmouryMenuUI : BaseMenuUI
                 {
                     Debug.Log("R pressed");
                     isViewing = true;
+                    isNodeMoving = true;
+                    isSliderMoving = true;
+                    isDescriptionMoving = true;
                     Destroy(currentNode.GetComponent<MenuSpinningDiorama>());
                 }
             }

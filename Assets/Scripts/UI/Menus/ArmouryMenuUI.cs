@@ -29,10 +29,19 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-                current_selection = Mathf.Clamp(
-                current_selection + (int)Mathf.Sign(direction.y * -1),
+                if (direction.y != 0)
+                {
+                    current_selection = Mathf.Clamp(
+                current_selection + (int)Mathf.Sign(direction.y * -1) + (int)(direction.y * -2),
                 0, MenuButtons.Count - 1);
-
+                }
+                SelectButton(current_selection);
+                if (direction.x != 0)
+                {
+                    current_selection = Mathf.Clamp(
+                    current_selection + (int)Mathf.Sign(direction.x),
+                    0, MenuButtons.Count - 1);
+                }
                 SelectButton(current_selection);
             }
         }

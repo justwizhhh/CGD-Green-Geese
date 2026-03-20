@@ -51,6 +51,7 @@ public class BaseMenuUI : MonoBehaviour
             user.OnConfirmEvent.AddListener(MenuConfirm);
             user.OnCancelEvent.AddListener(MenuCancel);
             user.OnAnyEvent.AddListener(MenuAny);
+            user.OnViewerEvent.AddListener(MenuNorth);
         }
 
         // Mark specific buttons as already selected upon load
@@ -78,6 +79,7 @@ public class BaseMenuUI : MonoBehaviour
             user.OnConfirmEvent.RemoveListener(MenuConfirm);
             user.OnCancelEvent.RemoveListener(MenuCancel);
             user.OnAnyEvent.RemoveListener(MenuAny);
+            user.OnViewerEvent.RemoveListener(MenuNorth);
         }
     }
 
@@ -123,6 +125,17 @@ public class BaseMenuUI : MonoBehaviour
     }
 
     public virtual void MenuAny(int user_id)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Any.");
+            }
+        }
+    }
+
+    public virtual void MenuNorth(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {

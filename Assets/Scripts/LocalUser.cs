@@ -74,7 +74,7 @@ public class LocalUser : MonoBehaviour
         MenuInput_Any = value.isPressed;
     }
 
-    public void OnArmouryView(InputValue value)
+    public void OnArmouryInspect(InputValue value)
     {
         MenuInput_ArmouryInspect = value.isPressed;
     }

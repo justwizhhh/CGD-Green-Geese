@@ -16,7 +16,7 @@ public class ArmouryMenuUI : BaseMenuUI
     public RectTransform DescriptionArea;
     [Space]
     public string MainMenuScene;
-
+    [SerializeField]
     private bool isViewing;
 
     public override void OnEnable()
@@ -60,7 +60,13 @@ public class ArmouryMenuUI : BaseMenuUI
         }
         else
         {
-            currentNode.transform.Rotate(direction.x * 10, direction.y * 10, 0);
+            if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+            {
+                if (is_input_allowed)
+                {
+                    currentNode.transform.Rotate(direction.y * 10, direction.x * 10, 0, Space.World);
+                }
+            }
         }
         
     }
@@ -84,7 +90,16 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-                LoadMainMenuScreen();
+                if (isViewing)
+                {
+                    isViewing = false;
+                    SpawnItem(currentNode);
+                }
+                else
+                {
+                    LoadMainMenuScreen();
+                }
+                
             }
         }
     }
@@ -116,11 +131,12 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             Destroy(currentNode.gameObject);
         }
-        currentNode = Instantiate(node, new Vector3(50, 1, 80), Quaternion.Euler(45, 0, 0));
+        currentNode = Instantiate(node, new Vector3(2.5f, 1.5f, -5), Quaternion.Euler(45, 0, 0));
         currentNode.AddComponent<MenuSpinningDiorama>();
         currentNode.GetComponent<MenuSpinningDiorama>().SpinSpeed = 10;
-        currentNode.transform.localScale *= 15;
+        //currentNode.transform.localScale *= 15;
         currentNode.GetComponent<Rigidbody>().useGravity = false;
+        isViewing = false;
     }
 
     public void UpdateScrollView(RectTransform target)
@@ -139,7 +155,7 @@ public class ArmouryMenuUI : BaseMenuUI
         NodeDescriptionText.SetText(new_desc.description);
     }
 
-    public virtual void Viewing(int user_id)
+    public override void MenuNorth(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
@@ -147,11 +163,11 @@ public class ArmouryMenuUI : BaseMenuUI
             {
                if (!isViewing)
                 {
+                    Debug.Log("R pressed");
                     isViewing = true;
                     Destroy(currentNode.GetComponent<MenuSpinningDiorama>());
                 }
             }
         }
-        
     }
 }

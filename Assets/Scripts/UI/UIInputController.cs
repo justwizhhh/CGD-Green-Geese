@@ -98,7 +98,7 @@ public class UIInputController : MonoBehaviour
                 OnViewerEvent.Invoke(user.input.user.index);
                 user.MenuInput_ArmouryInspect = false;
             }
-            any_input_time++;
+            viewer_input_time++;
         }
         else
         {

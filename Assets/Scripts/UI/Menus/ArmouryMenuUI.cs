@@ -27,6 +27,8 @@ public class ArmouryMenuUI : BaseMenuUI
     public RectTransform DescRect1;
     public RectTransform DescRect2;
 
+    public GameObject viewPrompt;
+
 
     public override void OnEnable()
     {
@@ -145,6 +147,7 @@ public class ArmouryMenuUI : BaseMenuUI
     }
 
 
+    //Possible extra: press A to play the node's attack or movement animation
     public override void MenuConfirm(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
@@ -177,7 +180,7 @@ public class ArmouryMenuUI : BaseMenuUI
                     isSliderMoving = true;
                     currentNode.AddComponent<MenuSpinningDiorama>();
                     currentNode.GetComponent<MenuSpinningDiorama>().SpinSpeed = 10;
-
+                    viewPrompt.SetActive(true);
                 }
                 else
                 {
@@ -253,6 +256,7 @@ public class ArmouryMenuUI : BaseMenuUI
                     isSliderMoving = true;
                     isDescriptionMoving = true;
                     Destroy(currentNode.GetComponent<MenuSpinningDiorama>());
+                    viewPrompt.SetActive(false);
                 }
             }
         }

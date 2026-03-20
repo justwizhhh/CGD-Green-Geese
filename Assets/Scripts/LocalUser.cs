@@ -17,6 +17,7 @@ public class LocalUser : MonoBehaviour
     public bool MenuInput_Cancel;
     public bool MenuInput_Any;
     public bool MenuInput_ArmouryInspect;
+    public Vector2 MenuInput_ArmouryRotate;
 
     [Space(10)]
     [Header("Gameplay Input Variables")]
@@ -77,6 +78,13 @@ public class LocalUser : MonoBehaviour
     public void OnArmouryInspect(InputValue value)
     {
         MenuInput_ArmouryInspect = value.isPressed;
+    }
+
+    public void OnArmouryRotate(InputValue value)
+    {
+        Vector2 originalInput = value.Get<Vector2>();
+        Vector2 truncatedInput = new Vector2(Mathf.Round(originalInput.x * 10) / 10, MathF.Round(originalInput.y * 10) / 10);
+        MenuInput_ArmouryRotate = truncatedInput;
     }
 
     // Gameplay inputs

@@ -15,6 +15,7 @@ public class UIInputController : MonoBehaviour
     [HideInInspector] public UnityEvent<int> OnCancelEvent = new UnityEvent<int>();
     [HideInInspector] public UnityEvent<int> OnAnyEvent = new UnityEvent<int>();
     [HideInInspector] public UnityEvent<int> OnViewerEvent = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int, Vector2> OnRotateEvent = new UnityEvent<int, Vector2>();
 
     private int navigate_input_time;
     private int confirm_input_time;
@@ -103,6 +104,15 @@ public class UIInputController : MonoBehaviour
         else
         {
             viewer_input_time = 0;
+        }
+
+        if (user.MenuInput_ArmouryRotate != Vector2.zero)
+        {
+            OnRotateEvent.Invoke(user.input.user.index, user.MenuInput_ArmouryRotate);
+        }
+        else
+        {
+
         }
     }
 }

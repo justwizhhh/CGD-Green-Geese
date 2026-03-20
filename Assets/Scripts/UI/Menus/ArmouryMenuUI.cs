@@ -37,10 +37,7 @@ public class ArmouryMenuUI : BaseMenuUI
         SelectButton(0);
         UpdateNodeDescription(MenuButtons[0].GetComponent<NodeDescription>());
         isViewing = false;
-        /*foreach (var user in base.user_inputs)
-        {
-            user.OnViewerEvent.AddListener(Viewing);
-        }*/
+        
         
     }
 
@@ -130,16 +127,6 @@ public class ArmouryMenuUI : BaseMenuUI
                         0, MenuButtons.Count - 1);
                     }
                     SelectButton(current_selection);
-                }
-            }
-        }
-        else
-        {
-            if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
-            {
-                if (is_input_allowed)
-                {
-                    currentNode.transform.Rotate(direction.y * 10, direction.x * 10, 0, Space.World);
                 }
             }
         }
@@ -260,5 +247,21 @@ public class ArmouryMenuUI : BaseMenuUI
                 }
             }
         }
+    }
+
+    public override void MenuRotate(int user_id, Vector2 rotation)
+    {
+        if (isViewing)
+        {
+            if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+            {
+                if (is_input_allowed)
+                {
+                    currentNode.transform.Rotate(rotation.y * 0.5f, rotation.x * 0.5f, 0, Space.World);
+                }
+            }
+
+        }
+
     }
 }

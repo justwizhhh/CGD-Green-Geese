@@ -28,7 +28,7 @@ public class BaseMenuUI : MonoBehaviour
     protected int current_selection;
 
     protected FadeUIAnimator fade_animator;
-    private List<UIInputController> user_inputs = new List<UIInputController>();
+    protected List<UIInputController> user_inputs = new List<UIInputController>();
     
     public virtual void OnEnable()
     {

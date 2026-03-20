@@ -14,11 +14,13 @@ public class UIInputController : MonoBehaviour
     [HideInInspector] public UnityEvent<int> OnConfirmEvent = new UnityEvent<int>();
     [HideInInspector] public UnityEvent<int> OnCancelEvent = new UnityEvent<int>();
     [HideInInspector] public UnityEvent<int> OnAnyEvent = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int> OnViewerEvent = new UnityEvent<int>();
 
     private int navigate_input_time;
     private int confirm_input_time;
     private int cancel_input_time;
     private int any_input_time;
+    private int viewer_input_time;
 
     private LocalUser user;
 
@@ -87,6 +89,20 @@ public class UIInputController : MonoBehaviour
         else
         {
             any_input_time = 0;
+        }
+
+        if (user.MenuInput_ArmouryInspect)
+        {
+            if (viewer_input_time == 0)
+            {
+                OnViewerEvent.Invoke(user.input.user.index);
+                user.MenuInput_ArmouryInspect = false;
+            }
+            any_input_time++;
+        }
+        else
+        {
+            viewer_input_time = 0;
         }
     }
 }

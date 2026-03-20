@@ -3,6 +3,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+//using UnityEngine.UIElements;
 
 public class ArmouryMenuUI : BaseMenuUI
 {
@@ -12,39 +13,56 @@ public class ArmouryMenuUI : BaseMenuUI
     public ScrollRect ScrollArea;
     public RectTransform ScrollButtonContainer;
     public TMP_Text NodeDescriptionText;
-
+    public RectTransform DescriptionArea;
     [Space]
     public string MainMenuScene;
 
+    private bool isViewing;
+
     public override void OnEnable()
     {
+        
         base.OnEnable();
         SelectButton(0);
         UpdateNodeDescription(MenuButtons[0].GetComponent<NodeDescription>());
+        isViewing = false;
+        /*foreach (var user in base.user_inputs)
+        {
+            user.OnViewerEvent.AddListener(Viewing);
+        }*/
+        
     }
 
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
-        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        if (!isViewing)
         {
-            if (is_input_allowed)
+            if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
             {
-                if (direction.y != 0)
+                if (is_input_allowed)
                 {
-                    current_selection = Mathf.Clamp(
-                current_selection + (int)Mathf.Sign(direction.y * -1) + (int)(direction.y * -2),
-                0, MenuButtons.Count - 1);
-                }
-                SelectButton(current_selection);
-                if (direction.x != 0)
-                {
-                    current_selection = Mathf.Clamp(
-                    current_selection + (int)Mathf.Sign(direction.x),
+                    if (direction.y != 0)
+                    {
+                        current_selection = Mathf.Clamp(
+                    current_selection + (int)Mathf.Sign(direction.y * -1) + (int)(direction.y * -2),
                     0, MenuButtons.Count - 1);
+                    }
+                    SelectButton(current_selection);
+                    if (direction.x != 0)
+                    {
+                        current_selection = Mathf.Clamp(
+                        current_selection + (int)Mathf.Sign(direction.x),
+                        0, MenuButtons.Count - 1);
+                    }
+                    SelectButton(current_selection);
                 }
-                SelectButton(current_selection);
             }
         }
+        else
+        {
+            currentNode.transform.Rotate(direction.x * 10, direction.y * 10, 0);
+        }
+        
     }
 
     /*
@@ -119,5 +137,21 @@ public class ArmouryMenuUI : BaseMenuUI
     public void UpdateNodeDescription(NodeDescription new_desc)
     {
         NodeDescriptionText.SetText(new_desc.description);
+    }
+
+    public virtual void Viewing(int user_id)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+               if (!isViewing)
+                {
+                    isViewing = true;
+                    Destroy(currentNode.GetComponent<MenuSpinningDiorama>());
+                }
+            }
+        }
+        
     }
 }

@@ -16,6 +16,7 @@ public class LocalUser : MonoBehaviour
     public bool MenuInput_Submit;
     public bool MenuInput_Cancel;
     public bool MenuInput_Any;
+    public bool MenuInput_ArmouryInspect;
 
     [Space(10)]
     [Header("Gameplay Input Variables")]
@@ -71,6 +72,11 @@ public class LocalUser : MonoBehaviour
     public void OnAny(InputValue value)
     {
         MenuInput_Any = value.isPressed;
+    }
+
+    public void OnArmouryView(InputValue value)
+    {
+        MenuInput_ArmouryInspect = value.isPressed;
     }
 
     // Gameplay inputs

@@ -121,6 +121,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 560538984052846916}
   - {fileID: 6378825613266985900}
   - {fileID: 3237121371175856846}
   - {fileID: 5921510722033810034}
@@ -141,6 +142,7 @@ MonoBehaviour:
   NodeName: Oil Pump
   NodeIconUI: {fileID: 21300000, guid: addc16418f4591f49a45dd40f8ba27ae, type: 3}
   DetachBehind: 1
+  CooldownRechargeParticles: {fileID: 7878614329316780206}
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -628,4 +630,71 @@ PrefabInstance:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7383460845110029027, guid: a83a50b37b73a234aa1bc38843bdae2f, type: 3}
   m_PrefabInstance: {fileID: 3772393763825258641}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6827733332178867324
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8350261676599155248}
+    m_Modifications:
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.282
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7059828575817164345, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_Name
+      value: RechargeSparkles
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+--- !u!4 &560538984052846916 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+  m_PrefabInstance: {fileID: 6827733332178867324}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &7878614329316780206 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3717315459216260306, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+  m_PrefabInstance: {fileID: 6827733332178867324}
   m_PrefabAsset: {fileID: 0}

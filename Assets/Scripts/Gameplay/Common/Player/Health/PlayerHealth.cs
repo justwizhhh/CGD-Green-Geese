@@ -355,6 +355,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         // Apply a white flashing material to it for a short burst of time
         is_player_flashing = true;
         List<MeshRenderer> meshes_cache = GetComponentsInChildren<MeshRenderer>(true).ToList();
+        meshes_cache.Remove(controller.HighlightRingMesh);
 
         foreach (var mesh in meshes_cache)
         {
@@ -389,6 +390,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public void ForceRemoveHitFlash()
     {
         List<MeshRenderer> meshes = GetComponentsInChildren<MeshRenderer>(true).ToList();
+        meshes.Remove(controller.HighlightRingMesh);
+
         foreach (var mesh in meshes)
         {
             List<Material> new_materials = mesh.materials.ToList();

@@ -95,6 +95,7 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
 
         cooldownStartTime = 0;
+        PlayRechargeAnimation();
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)

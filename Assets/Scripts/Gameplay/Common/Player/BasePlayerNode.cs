@@ -17,6 +17,7 @@ public class BasePlayerNode : MonoBehaviour
     public string NodeName;
     public Sprite NodeIconUI;
     public bool DetachBehind = true;
+    public ParticleSystem CooldownRechargeParticles;
 
     [Space(10)]
     [HideInInspector] public float chargeStartTime;
@@ -136,22 +137,10 @@ public class BasePlayerNode : MonoBehaviour
         SetLayer(PickupableLayer);
     }
 
-    public virtual void OnNodeCooldownStart()
+    public void PlayRechargeAnimation()
     {
-        if (!cooldown_started)
-        {
-            cooldown_started = true;
-            Debug.Log("Cooldown started for " + gameObject.name);
-        }
-    }
-
-    public virtual void OnNodeCooldownEnd()
-    {
-        if (cooldown_started)
-        {
-            cooldown_started = false;
-            Debug.Log("Cooldown ended for " + gameObject.name);
-        }
+        if (CooldownRechargeParticles != null)
+            CooldownRechargeParticles.Play();
     }
 
     private void SetLayer(string layer_name)

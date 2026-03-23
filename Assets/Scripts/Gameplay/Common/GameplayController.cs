@@ -245,14 +245,17 @@ public class GameplayController : MonoBehaviour
                 {
                     case Owner.Player1:
                         new_player.AssignRingColour(Player1RingColour);
+                        new_player.AssignUIColour(Player1RingColour);
                         break;
 
                     case Owner.Player2:
                         new_player.AssignRingColour(Player2RingColour);
+                        new_player.AssignUIColour(Player2RingColour);
                         break;
 
                     default:
                         new_player.AssignRingColour(DefaultPlayerRingColour);
+                        new_player.AssignUIColour(Color.white);
                         break;
                 }
             }

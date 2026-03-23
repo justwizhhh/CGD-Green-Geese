@@ -46,7 +46,9 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public Animator anim;
 
-    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>(); 
+    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>();
+
+    [HideInInspector] public Color nodeUIColour;
 
     private void Awake()
     {
@@ -177,6 +179,11 @@ public class PlayerController : MonoBehaviour
     {
         // Assign the player's highlight ring a unique colour if they are Player 1 or 2
         HighlightRingMesh.material.SetColor("_BaseColor", new_colour);
+    }
+
+    public void AssignUIColour(Color new_colour)
+    {
+        nodeUIColour = new_colour;
     }
 
     public void AssignMaterial(Material new_material)

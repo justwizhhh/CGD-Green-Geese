@@ -615,7 +615,7 @@ public class AttachNodeManager : MonoBehaviour
             var currentNode = GetWeaponNodes(i);
             if (currentNode == null)
             {
-                weaponCornerUI.SetPopupIcon(i, null);
+                weaponCornerUI.SetPopupIcon(i, null, Color.white);
                 weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
                 weaponCornerUI.PopulateSliderValue(i, 0);
 
@@ -626,8 +626,8 @@ public class AttachNodeManager : MonoBehaviour
                 if (currentNode.GetType() != typeof(DudArmNode) && currentNode == new_node)
                 {
                     weaponCornerUI.SetPopupButtonColor(i, equippedNodeColor);
-                    weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI);
-
+                    weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI, playerController.nodeUIColour);
+                    
                     weaponPickupUI.SetPopupButtonColor(i, equippedNodeColor);
 
                     weaponCornerUI.PlayAnimationTrigger(i, "NewNode");
@@ -637,7 +637,7 @@ public class AttachNodeManager : MonoBehaviour
 
         if (_movement_node == null)
         {
-            movementCornerUI.SetPopupIcon(0, null);
+            movementCornerUI.SetPopupIcon(0, null, Color.white);
             movementCornerUI.SetPopupButtonColor(0, unequippedNodeColor);
             movementCornerUI.PopulateSliderValue(0, 0);
 
@@ -648,7 +648,7 @@ public class AttachNodeManager : MonoBehaviour
             if (_movement_node == new_node)
             {
                 movementCornerUI.SetPopupButtonColor(0, equippedNodeColor);
-                movementCornerUI.SetPopupIcon(0, _movement_node.NodeIconUI);
+                movementCornerUI.SetPopupIcon(0, _movement_node.NodeIconUI, Color.white);
 
                 movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
 

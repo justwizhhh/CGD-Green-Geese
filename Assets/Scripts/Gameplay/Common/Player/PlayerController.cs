@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
     [Header("REQUIRED")]
     public AttachNodeManager _nodeManager;
     public MeshRenderer MainBodyMesh;
+    public MeshRenderer HighlightRingMesh;
     public Owner _owner;
 
     [Space]
@@ -169,6 +170,12 @@ public class PlayerController : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
         nodeManager.UpdateCameraRef();
+    }
+
+    public void AssignRingColour(Color new_colour)
+    {
+        // Assign the player's highlight ring a unique colour if they are Player 1 or 2
+        HighlightRingMesh.material.SetColor("_BaseColor", new_colour);
     }
 
     public void AssignMaterial(Material new_material)

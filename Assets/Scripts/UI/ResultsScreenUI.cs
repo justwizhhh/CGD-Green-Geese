@@ -49,6 +49,7 @@ public class ResultsScreenUI : MonoBehaviour
         PressContinuePrompt.SetActive(true);
         ui_state = 0;
 
+        GameplayController gameplay = GameplayController.instance;
         if (winning_player == 0)
         {
             WinningPlayerUI.text = "No contest!";
@@ -56,6 +57,19 @@ public class ResultsScreenUI : MonoBehaviour
         else
         {
             WinningPlayerUI.text = "Player " + winning_player + " wins!";
+
+            switch (winning_player)
+            {
+                case 1:
+                    WinningPlayerUI.color = gameplay.Player1RingColour;
+                    break;
+                case 2:
+                    WinningPlayerUI.color = gameplay.Player2RingColour;
+                    break;
+                default:
+                    WinningPlayerUI.color = Color.white;
+                    break;
+            }
         }
     }
 

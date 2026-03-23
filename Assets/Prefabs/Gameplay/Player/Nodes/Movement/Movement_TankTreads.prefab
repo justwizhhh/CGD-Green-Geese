@@ -331,6 +331,7 @@ Transform:
   - {fileID: 1767043009776038537}
   - {fileID: 1931116663847867248}
   - {fileID: 1914427240498646706}
+  - {fileID: 702461615899125844}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &442517344458337553
@@ -348,6 +349,7 @@ MonoBehaviour:
   NodeName: Tank Treads
   NodeIconUI: {fileID: 21300000, guid: 7eaae6641dab59d49ba0bfa6870b84a0, type: 3}
   DetachBehind: 1
+  CooldownRechargeParticles: {fileID: 8193151863515086186}
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -648,6 +650,73 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 2e345492b68ef3349bd44ba498a1006c, type: 3}
   m_PrefabInstance: {fileID: 714737235299047006}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3184379380164791676
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4381542069975614362}
+    m_Modifications:
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6049282930442475368, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_Name
+      value: MovementRechargeSparkles
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+--- !u!4 &702461615899125844 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+  m_PrefabInstance: {fileID: 3184379380164791676}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &8193151863515086186 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6738189993898438678, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+  m_PrefabInstance: {fileID: 3184379380164791676}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4466874794693954434
 PrefabInstance:

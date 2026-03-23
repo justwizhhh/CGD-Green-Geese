@@ -23,6 +23,7 @@ public class BasePlayerNode : MonoBehaviour
     [HideInInspector] public float chargeStartTime;
     [HideInInspector] public float cooldownStartTime;
 
+    protected bool attached = false;
     protected bool swing_activated = true;
     [HideInInspector] public bool charge_activated;
     protected bool cooldown_started;
@@ -79,6 +80,7 @@ public class BasePlayerNode : MonoBehaviour
 
         nodeAttachPoint = pointAttachedTo;
 
+        attached = true;
         SetLayer(player.LayerNameCache);
     }
 
@@ -134,12 +136,13 @@ public class BasePlayerNode : MonoBehaviour
             }
         }
 
+        attached = false;
         SetLayer(PickupableLayer);
     }
 
     public void PlayRechargeAnimation()
     {
-        if (CooldownRechargeParticles != null)
+        if (CooldownRechargeParticles != null && attached)
             CooldownRechargeParticles.Play();
     }
 

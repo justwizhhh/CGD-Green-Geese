@@ -44,5 +44,6 @@ public class BaseMovementAction : MonoBehaviour
         movement_node.cooldownStartTime = Time.timeSinceLevelLoad;
         yield return new WaitForSeconds(movement_node.ActionCooldownTime);
         is_on_cooldown = false;
+        movement_node.PlayRechargeAnimation();
     }
 }

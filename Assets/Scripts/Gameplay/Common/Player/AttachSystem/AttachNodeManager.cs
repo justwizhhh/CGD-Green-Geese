@@ -110,6 +110,7 @@ public class AttachNodeManager : MonoBehaviour
     private void Start()
     {
         GameObject parent = Instantiate(pickUIParentPrefab);
+        equippedNodeColor = playerController.nodeUIColour;
 
         // Temporary support for DebugGameplayController
         Canvas canvas = null;
@@ -626,7 +627,7 @@ public class AttachNodeManager : MonoBehaviour
                 if (currentNode.GetType() != typeof(DudArmNode) && currentNode == new_node)
                 {
                     weaponCornerUI.SetPopupButtonColor(i, equippedNodeColor);
-                    weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI, playerController.nodeUIColour);
+                    weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI, Color.white);
                     
                     weaponPickupUI.SetPopupButtonColor(i, equippedNodeColor);
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -284,7 +285,13 @@ public class PlayerController : MonoBehaviour
                 col.enabled = true;
             }
         }
+        rb.linearDamping = 1;
         rb.useGravity = true;
+    }
+
+    private void ToggleDamping()
+    {
+        rb.linearDamping = 100;
     }
 
     public void DisableCollision()
@@ -295,8 +302,10 @@ public class PlayerController : MonoBehaviour
             {
                 col.enabled = false;
             }
-        } 
+        }
+        Invoke("ToggleDamping", 0.1f);
         rb.useGravity = false;
+        Debug.Log(rb.linearDamping);
     }
 
     /// <summary>

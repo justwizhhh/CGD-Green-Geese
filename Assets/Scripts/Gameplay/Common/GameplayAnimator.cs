@@ -4,19 +4,26 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using static UnityEditor.Experimental.GraphView.GraphView;
 
 public class GameplayAnimator : MonoBehaviour
 {
     [Header("Search Phase Assets")]
     public SceneTransitionMagnet Search_OutroMagnetPrefab;
 
+    [Space(10)]
     [Header("Destroy Phase Assets")]
+    public DestroyIntroMagnet Destroy_IntroMagnetPrefab;
+
+    [Space(10)]
     public Color Destroy_SuddenDeathFlashColor;
     public bool Destroy_SuddenDeathActive;
     public float Destroy_SuddenDeathFadeState;
 
     // Object/component references
-    private List<SceneTransitionMagnet> outro_magnets = new List<SceneTransitionMagnet>();
+    private List<SceneTransitionMagnet> search_outro_magnets = new List<SceneTransitionMagnet>();
+    private List<DestroyIntroMagnet> destroy_intro_magnets = new List<DestroyIntroMagnet>();
+    private List<PlayerController> players_cache = new List<PlayerController>();
 
     private Volume pp_volume;
     private ColorAdjustments color_adjustments;
@@ -64,19 +71,21 @@ public class GameplayAnimator : MonoBehaviour
     // Pool all of the magnet objects that will pick up the players at the end of Search
     public void Search_CreateOutroMagnets(List<PlayerController> players, List<CinemachineCamera> cameras)
     {
-        outro_magnets.Clear();
+        search_outro_magnets.Clear();
         foreach (PlayerController player in players)
         {
             var magnet = Instantiate(Search_OutroMagnetPrefab);
-            outro_magnets.Add(magnet);
+            search_outro_magnets.Add(magnet);
             magnet.AssignPlayer(player);
             magnet.gameObject.SetActive(false);
         }
+
+        players_cache = players;
     }
 
     public void Search_PlayOutro()
     {
-        foreach (SceneTransitionMagnet magnet in outro_magnets)
+        foreach (SceneTransitionMagnet magnet in search_outro_magnets)
         {
             magnet.gameObject.SetActive(true);
             magnet.PlayIntroAnim();
@@ -91,9 +100,17 @@ public class GameplayAnimator : MonoBehaviour
 
     public void Destroy_DestroyOutroMagnets()
     {
-        foreach (SceneTransitionMagnet magnet in outro_magnets)
+        foreach (SceneTransitionMagnet magnet in search_outro_magnets)
         {
             magnet.DisablePull();
+        }
+
+        destroy_intro_magnets.Clear();
+        foreach (PlayerController player in players_cache)
+        {
+            var magnet = Instantiate(Destroy_IntroMagnetPrefab);
+            destroy_intro_magnets.Add(magnet);
+            magnet.AssignPlayer(player);
         }
     }
 

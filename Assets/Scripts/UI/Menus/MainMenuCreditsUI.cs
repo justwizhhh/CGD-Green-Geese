@@ -11,6 +11,39 @@ public class MainMenuCreditsUI : BaseMenuUI
     [Space(10)]
     public GameObject MainMenuUI;
 
+    [Space(10)]
+    public GameObject[] CreditsTextBoxes;
+
+    private int index = 0;
+
+    public override void OnEnable()
+    {
+        base.OnEnable();
+        
+        index = 0;
+        ToggleCreditsTextbox();
+    }
+
+    public override void MenuNavigate(int user_id, Vector2 direction)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                if (direction.x != 0)
+                {
+                    index += (int)Mathf.Sign(direction.x);
+                    if (index < 0)
+                        index = CreditsTextBoxes.Length - 1;
+                    else if (index >= CreditsTextBoxes.Length)
+                        index = 0;
+
+                    ToggleCreditsTextbox();
+                }
+            }
+        }
+    }
+
     public override void MenuConfirm(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
@@ -37,5 +70,22 @@ public class MainMenuCreditsUI : BaseMenuUI
     {
         gameObject.SetActive(false);
         MainMenuUI.SetActive(true);
+    }
+
+    private void ToggleCreditsTextbox()
+    {
+        for (int i = 0; i < CreditsTextBoxes.Length; i++)
+        {
+            if (i == index)
+            {
+                CreditsTextBoxes[i].SetActive(true);
+            }
+            else
+            {
+                CreditsTextBoxes[i].SetActive(false);
+            }
+        }
+
+        StartCoroutine(InputDelayTimer());
     }
 }

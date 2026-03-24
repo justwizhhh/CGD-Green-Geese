@@ -624,7 +624,7 @@ public class AttachNodeManager : MonoBehaviour
             }
             else
             {
-                if (currentNode.GetType() != typeof(DudArmNode) && currentNode == new_node)
+                if (currentNode == new_node)
                 {
                     weaponCornerUI.SetPopupButtonColor(i, equippedNodeColor);
                     weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI, Color.white);

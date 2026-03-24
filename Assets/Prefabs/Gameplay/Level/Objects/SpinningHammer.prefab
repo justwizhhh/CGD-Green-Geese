@@ -49,6 +49,7 @@ MonoBehaviour:
   NodeName: 
   NodeIconUI: {fileID: 0}
   DetachBehind: 1
+  CooldownRechargeParticles: {fileID: 0}
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -67,6 +68,27 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
+  F_WpnUseEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  F_WpnCoolEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  F_AmbienceEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
 --- !u!1 &4937566760121757841
 GameObject:
   m_ObjectHideFlags: 0
@@ -300,7 +322,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 25
   knockback: 0
-  minimumDamageVelocity: 18
+  minimumDamageVelocity: 3
+  maximumVelocity: 5000
   BallSound:
     Guid:
       Data1: 1582914443

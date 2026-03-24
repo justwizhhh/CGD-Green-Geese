@@ -107,6 +107,8 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
+        base.MenuNavigate(user_id, direction);
+
         if (!isViewing)
         {
             if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
@@ -137,6 +139,8 @@ public class ArmouryMenuUI : BaseMenuUI
     //Possible extra: press A to play the node's attack or movement animation
     public override void MenuConfirm(int user_id)
     {
+        base.MenuConfirm(user_id);
+
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -155,6 +159,8 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public override void MenuCancel(int user_id)
     {
+        base.MenuCancel(user_id);
+
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)

@@ -2065,7 +2065,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1597804810}
   m_HandleRect: {fileID: 1597804809}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0.9999998
   m_Size: 0
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -4074,6 +4074,27 @@ MonoBehaviour:
   - {fileID: 1014735714}
   - {fileID: 1933621748}
   - {fileID: 685593000}
+  MenuSelectEvent:
+    Guid:
+      Data1: -1499762779
+      Data2: 1258040541
+      Data3: -2049224571
+      Data4: 432173655
+    Path: event:/UI/Navigate - Select
+  MenuReturnEvent:
+    Guid:
+      Data1: 2136666399
+      Data2: 1141037445
+      Data3: -1556732524
+      Data4: -681793667
+    Path: event:/UI/Navigate - Return
+  MenuMoveEvent:
+    Guid:
+      Data1: 368088610
+      Data2: 1103485481
+      Data3: -357550693
+      Data4: 399742657
+    Path: event:/UI/Navigate - Move
   currentNode: {fileID: 0}
   ScrollArea: {fileID: 1002698485}
   ScrollButtonContainer: {fileID: 1605326131}
@@ -5677,7 +5698,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -9.2234, y: -180.00003}
+  m_AnchoredPosition: {x: -9.2234, y: -180}
   m_SizeDelta: {x: -18.447, y: 359.99997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1605326132

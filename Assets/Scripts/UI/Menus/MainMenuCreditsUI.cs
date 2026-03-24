@@ -26,6 +26,7 @@ public class MainMenuCreditsUI : BaseMenuUI
 
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
+        base.MenuNavigate(user_id, direction);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -46,6 +47,7 @@ public class MainMenuCreditsUI : BaseMenuUI
 
     public override void MenuConfirm(int user_id)
     {
+        base.MenuConfirm(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -57,6 +59,7 @@ public class MainMenuCreditsUI : BaseMenuUI
 
     public override void MenuCancel(int user_id)
     {
+        base.MenuCancel(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)

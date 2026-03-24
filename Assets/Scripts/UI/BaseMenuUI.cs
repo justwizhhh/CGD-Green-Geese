@@ -29,6 +29,12 @@ public class BaseMenuUI : MonoBehaviour
 
     protected FadeUIAnimator fade_animator;
     protected List<UIInputController> user_inputs = new List<UIInputController>();
+
+    [Space(10)]
+
+    [SerializeField] FMODUnity.EventReference MenuSelectEvent;
+    [SerializeField] FMODUnity.EventReference MenuReturnEvent;
+    [SerializeField] FMODUnity.EventReference MenuMoveEvent;
     
     public virtual void OnEnable()
     {
@@ -98,6 +104,8 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
+
                 //Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
             }
         }
@@ -109,6 +117,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuSelectEvent);
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
             }
         }
@@ -120,6 +129,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
             }
         }

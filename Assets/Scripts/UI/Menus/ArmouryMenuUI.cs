@@ -208,6 +208,7 @@ public class ArmouryMenuUI : BaseMenuUI
         currentNode = Instantiate(node, new Vector3(2.5f, 1.5f, -5), Quaternion.Euler(45, 0, 0));
         currentNode.AddComponent<MenuSpinningDiorama>();
         currentNode.GetComponent<MenuSpinningDiorama>().SpinSpeed = 10;
+        currentNode.GetComponent<MenuSpinningDiorama>().SetRandomRotation();
         //currentNode.transform.localScale *= 15;
         currentNode.GetComponent<Rigidbody>().useGravity = false;
         isViewing = false;

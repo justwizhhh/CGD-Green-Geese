@@ -29,6 +29,9 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public GameObject viewPrompt;
 
+    public FMODUnity.EventReference F_ZoomInEvent;
+    public FMODUnity.EventReference F_ZoomOutEvent;
+
 
     public override void OnEnable()
     {
@@ -139,12 +142,22 @@ public class ArmouryMenuUI : BaseMenuUI
     //Possible extra: press A to play the node's attack or movement animation
     public override void MenuConfirm(int user_id)
     {
-        base.MenuConfirm(user_id);
-
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
             {
+                if (!isViewing)
+                {
+                    isViewing = true;
+                    isNodeMoving = true;
+                    isSliderMoving = true;
+                    isDescriptionMoving = true;
+                    Destroy(currentNode.GetComponent<MenuSpinningDiorama>());
+                    viewPrompt.SetActive(false);
+
+                    FMODUnity.RuntimeManager.PlayOneShot(F_ZoomInEvent);
+                }
+
                 if (currentNode.GetType() == typeof(BasePlayerAttackNode)) 
                 {
                     //Play Attack Animations
@@ -159,8 +172,6 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public override void MenuCancel(int user_id)
     {
-        base.MenuCancel(user_id);
-
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -174,6 +185,8 @@ public class ArmouryMenuUI : BaseMenuUI
                     currentNode.AddComponent<MenuSpinningDiorama>();
                     currentNode.GetComponent<MenuSpinningDiorama>().SpinSpeed = 10;
                     viewPrompt.SetActive(true);
+
+                    FMODUnity.RuntimeManager.PlayOneShot(F_ZoomOutEvent);
                 }
                 else
                 {
@@ -217,6 +230,22 @@ public class ArmouryMenuUI : BaseMenuUI
         currentNode.GetComponent<MenuSpinningDiorama>().SetRandomRotation();
         //currentNode.transform.localScale *= 15;
         currentNode.GetComponent<Rigidbody>().useGravity = false;
+        currentNode.GetComponent<BasePlayerNode>().enabled = false;
+
+        Animator anim = currentNode.GetComponent<Animator>();
+        if (anim != null)
+        {
+            anim.enabled = false;
+        }
+        else
+        {
+            Animator child_anim = currentNode.GetComponentInChildren<Animator>();
+            if (child_anim != null)
+            {
+                child_anim.enabled = false;
+            }
+        }
+
         isViewing = false;
     }
 
@@ -234,26 +263,6 @@ public class ArmouryMenuUI : BaseMenuUI
     public void UpdateNodeDescription(NodeDescription new_desc)
     {
         NodeDescriptionText.SetText(new_desc.description);
-    }
-
-    public override void MenuNorth(int user_id)
-    {
-        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
-        {
-            if (is_input_allowed)
-            {
-               if (!isViewing)
-                {
-                    Debug.Log("R pressed");
-                    isViewing = true;
-                    isNodeMoving = true;
-                    isSliderMoving = true;
-                    isDescriptionMoving = true;
-                    Destroy(currentNode.GetComponent<MenuSpinningDiorama>());
-                    viewPrompt.SetActive(false);
-                }
-            }
-        }
     }
 
     public override void MenuRotate(int user_id, Vector2 rotation)

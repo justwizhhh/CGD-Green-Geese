@@ -18,6 +18,7 @@ public class BasePlayerNode : MonoBehaviour
     public Sprite NodeIconUI;
     public bool DetachBehind = true;
     public ParticleSystem CooldownRechargeParticles;
+    public FMODUnity.EventReference F_CooldownRechargeEvent;
 
     [Space(10)]
     [HideInInspector] public float chargeStartTime;
@@ -143,7 +144,14 @@ public class BasePlayerNode : MonoBehaviour
     public void PlayRechargeAnimation()
     {
         if (CooldownRechargeParticles != null && attached)
+        {
             CooldownRechargeParticles.Play();
+            if (!F_CooldownRechargeEvent.IsNull)
+            {
+                FMOD.Studio.EventInstance rechargeSound = FMODUnity.RuntimeManager.CreateInstance(F_CooldownRechargeEvent);
+                rechargeSound.start();
+            }
+        }
     }
 
     private void SetLayer(string layer_name)

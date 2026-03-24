@@ -21,6 +21,9 @@ public class InputConfigurator : MonoBehaviour
     //[HideInInspector] 
     public List<PlayerController> PlayerSkins = new List<PlayerController>();
 
+    [SerializeField] FMODUnity.EventReference PlayerJoinEvent;
+    [SerializeField] FMODUnity.EventReference MenuReturnEvent;
+
     [Space(10)]
     private List<LocalUser> user_inputs = new List<LocalUser>();
 
@@ -51,6 +54,10 @@ public class InputConfigurator : MonoBehaviour
     {
         FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
         ToggleContinueText();
+
+        var menu_resetter = FindFirstObjectByType<MainMenuResetter>();
+        if (menu_resetter != null)
+            Destroy(menu_resetter);
     }
 
     private void OnEnable()
@@ -110,6 +117,11 @@ public class InputConfigurator : MonoBehaviour
                     break;
                 }
             }
+
+            if (!PlayerJoinEvent.IsNull)
+            {
+                FMODUnity.RuntimeManager.PlayOneShot(PlayerJoinEvent);
+            }
         }
 
         UpdateUISlots();
@@ -132,6 +144,11 @@ public class InputConfigurator : MonoBehaviour
             }
 
             Destroy(new_input.gameObject);
+
+            if (!MenuReturnEvent.IsNull)
+            {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
+            }
         }
 
         UpdateUISlots();

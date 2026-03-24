@@ -27,6 +27,7 @@ public class SceneTransitionMagnet : MonoBehaviour
     public float Anim_SpawnMaxHeight;
     public float Anim_MoveSpeed;
     public float Anim_OutroTime;
+    public FMODUnity.EventReference F_MagnetEvent;
 
     [Space(10)]
     public float EffectTransparency = 0;
@@ -36,6 +37,8 @@ public class SceneTransitionMagnet : MonoBehaviour
     private bool moving_out;
     private Vector3 target_position;
     private Vector3 target_offset;
+
+    FMOD.Studio.EventInstance magnetSound;
 
     // Object/component references
     private Rigidbody rb;
@@ -67,6 +70,12 @@ public class SceneTransitionMagnet : MonoBehaviour
         target_player.main_col.enabled = false;
 
         IsPulling = true;
+
+        if (!F_MagnetEvent.IsNull)
+        {
+            magnetSound = FMODUnity.RuntimeManager.CreateInstance(F_MagnetEvent);
+            magnetSound.start();
+        }
 
         GetComponent<Animation>().Play();
         StartCoroutine(PullSequenceTimer());
@@ -181,5 +190,10 @@ public class SceneTransitionMagnet : MonoBehaviour
         yield return new WaitForSeconds(PullSequenceTime);
         StartCoroutine(PlayOutroAnim());
         StopCoroutine(PullSequenceTimer());
+    }
+
+    private void OnDisable()
+    {
+        magnetSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
     }
 }

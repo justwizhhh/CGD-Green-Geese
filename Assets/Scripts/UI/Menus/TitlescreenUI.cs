@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TitlescreenUI : BaseMenuUI
 {
@@ -9,12 +10,18 @@ public class TitlescreenUI : BaseMenuUI
     // -----------------------------
 
     [Space(10)]
-    public GameObject MainMenuUI;
+    public MainMenuUI MainMenuUIObject;
 
     private void Start()
     {
         FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
         FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
+        if (FindFirstObjectByType<MainMenuResetter>() != null)
+        {
+            MainMenuUIObject.current_selection = 0;
+            LoadMainMenu();
+        }
     }
 
     public override void MenuAny(int user_id)
@@ -32,6 +39,6 @@ public class TitlescreenUI : BaseMenuUI
     private void LoadMainMenu()
     {
         gameObject.SetActive(false);
-        MainMenuUI.SetActive(true);
+        MainMenuUIObject.gameObject.SetActive(true);
     }
 }

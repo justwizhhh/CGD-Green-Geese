@@ -74,6 +74,7 @@ public class GameplayController : MonoBehaviour
     [Header("Search Phase Settings")]
     public float Search_MaxTime;
     public SearchPhaseUI Search_UI;
+    public FMODUnity.EventReference SearchPhaseEndSound;
 
     [Space(5)]
     [Header("Destroy Phase Settings")]
@@ -480,6 +481,11 @@ public class GameplayController : MonoBehaviour
         m_SearchPhaseEnded.Invoke();
 
         Search_UI.DisablePlayerIcons();
+
+        if (!SearchPhaseEndSound.IsNull)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(SearchPhaseEndSound);
+        }
 
         TransitionComplete = Destroy_IntroTransition;
         anim.SetTrigger("SearchOutro");

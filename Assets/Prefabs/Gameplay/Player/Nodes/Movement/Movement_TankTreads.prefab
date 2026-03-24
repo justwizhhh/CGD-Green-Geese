@@ -106,6 +106,13 @@ MonoBehaviour:
   DashForce: 100
   DashImpulseForce: 50
   DashDuration: 0.2
+  F_DashEvent:
+    Guid:
+      Data1: -1086058157
+      Data2: 1268375607
+      Data3: 445421757
+      Data4: -660200809
+    Path: event:/Player/Movement/Dash
 --- !u!111 &7863334727148718861
 Animation:
   m_ObjectHideFlags: 0
@@ -350,6 +357,13 @@ MonoBehaviour:
   NodeIconUI: {fileID: 21300000, guid: 7eaae6641dab59d49ba0bfa6870b84a0, type: 3}
   DetachBehind: 1
   CooldownRechargeParticles: {fileID: 8193151863515086186}
+  F_CooldownRechargeEvent:
+    Guid:
+      Data1: 1053681493
+      Data2: 1265090666
+      Data3: -799049082
+      Data4: 347993763
+    Path: event:/Player/Movement/Dash Recharge
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0

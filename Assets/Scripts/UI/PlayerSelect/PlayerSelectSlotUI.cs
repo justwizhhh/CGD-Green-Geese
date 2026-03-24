@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.InputSystem.PlayerInputManager;
 
 public class PlayerSelectSlotUI : MonoBehaviour
 {
@@ -19,6 +20,8 @@ public class PlayerSelectSlotUI : MonoBehaviour
     public PlayerSkinMatcher[] RobotBodyTypes;
     public float InputDelay;
     public float ConnectionInputDelay;
+
+    [SerializeField] FMODUnity.EventReference MenuMoveEvent;
 
     [HideInInspector] public int robot_body_index;
     private bool player_slot_active;
@@ -73,6 +76,11 @@ public class PlayerSelectSlotUI : MonoBehaviour
             {
                 RobotBodyTypes[i].gameObject.SetActive(true);
             }
+        }
+
+        if (!MenuMoveEvent.IsNull)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
         }
     }
 

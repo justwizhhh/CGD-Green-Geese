@@ -5,6 +5,8 @@ public class CircusBallNode : BasePlayerAttackNode
 {
     [SerializeField] private float throwForce;
 
+    [SerializeField] FMODUnity.EventReference ThrowEvent;
+
     private float current_throw_timer;
 
     private Rect ui_arrow_size;
@@ -118,6 +120,12 @@ public class CircusBallNode : BasePlayerAttackNode
         //nodeManager.AttachNode(, Instantiate(dudArm), false);
 
         ui_sprite.gameObject.SetActive(false);
+
+        if (!ThrowEvent.IsNull)
+        {
+            FMOD.Studio.EventInstance throwSound = FMODUnity.RuntimeManager.CreateInstance(ThrowEvent);
+            throwSound.start();
+        }
 
         GetComponentInParent<Rigidbody>().AddForce(nodeManager.transform.forward * throwForce, ForceMode.VelocityChange);
         this.enabled = false;

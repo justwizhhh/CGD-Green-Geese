@@ -25,7 +25,7 @@ public class BaseMenuUI : MonoBehaviour
     public List<Button> MenuButtons = new List<Button>();
 
     protected bool is_input_allowed = false;
-    protected int current_selection;
+    [HideInInspector] public int current_selection;
 
     protected FadeUIAnimator fade_animator;
     protected List<UIInputController> user_inputs = new List<UIInputController>();

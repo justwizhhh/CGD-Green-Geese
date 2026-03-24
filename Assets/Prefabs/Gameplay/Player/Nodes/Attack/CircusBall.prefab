@@ -157,6 +157,14 @@ MonoBehaviour:
   NodeName: Circus Ball
   NodeIconUI: {fileID: 21300000, guid: 0bd5e29bb838fa242b0d75e53403ac7b, type: 3}
   DetachBehind: 0
+  CooldownRechargeParticles: {fileID: 0}
+  F_CooldownRechargeEvent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -178,11 +186,11 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   F_WpnUseEvent:
     Guid:
-      Data1: -1550485818
-      Data2: 1274342040
-      Data3: -704809064
-      Data4: 420074457
-    Path: event:/Player/Weapons/Ball/Throw Ballton
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   F_WpnCoolEvent:
     Guid:
       Data1: 1125920519
@@ -198,6 +206,13 @@ MonoBehaviour:
       Data4: -1949796931
     Path: event:/Blank
   throwForce: 45
+  ThrowEvent:
+    Guid:
+      Data1: -1550485818
+      Data2: 1274342040
+      Data3: -704809064
+      Data4: 420074457
+    Path: event:/Player/Weapons/Ball/Throw Ballton
   dudArm: {fileID: 2730007258979753105, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
 --- !u!114 &5319009829009737887
 MonoBehaviour:

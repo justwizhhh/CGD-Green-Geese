@@ -143,6 +143,7 @@ MonoBehaviour:
   rb: {fileID: 0}
   anim: {fileID: 0}
   states: []
+  nodeUIColour: {r: 0, g: 0, b: 0, a: 0}
 --- !u!54 &4210763904875341924
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -993,8 +994,8 @@ MonoBehaviour:
   fadeTime: 0.76
   attachDelayTime: 0.3
   nodeCooldownMaterial: {fileID: 2100000, guid: 0ab4b2f31c38b6145918f83acb8270cc, type: 2}
-  WeaponOutlineColour: {r: 1, g: 0.75157225, b: 0.75157225, a: 1}
-  MovementOutlineColour: {r: 0.49009126, g: 0.8805031, b: 0.55798894, a: 1}
+  SelectedOutlineColour: {r: 1, g: 1, b: 1, a: 1}
+  UnselectedOutlineColour: {r: 0.47798735, g: 0.47798735, b: 0.47798735, a: 1}
   pickUIParentPrefab: {fileID: 7790351537555169673, guid: 3b1c1b1c7a54ea24586cbed2603b605c, type: 3}
   weaponPickup_NodeUIPrefab: {fileID: 927926267456832590, guid: b69d99e802e1c4f4581b252c28b0acc5, type: 3}
   weaponPickup_CornerUIPrefab: {fileID: 927926267456832590, guid: c5f5b4ae8483f674b8273b2e758e0964, type: 3}
@@ -1061,8 +1062,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6342545430799675728}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.35930693, y: 0.31795442, z: -0.13170104, w: 0.8674436}
-  m_LocalPosition: {x: -6.4625716, y: 10, z: -7.631196}
+  m_LocalRotation: {x: 0.38268346, y: 0, z: 0, w: 0.92387956}
+  m_LocalPosition: {x: 0, y: 10, z: -9.999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

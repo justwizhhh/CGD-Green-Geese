@@ -302,6 +302,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             {
                 if (!signs_of_damage_event_triggered)
                 {
+                    if (IsStateChangeIsDramaticEnough(attack))
+                    {
+                        DramaticSlowMotion(attack);
+                    }
                     signs_of_damage_event.Invoke();
                     signs_of_damage_event_triggered = true;
                 }
@@ -311,7 +315,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private bool IsStateChangeIsDramaticEnough(Attack attack) 
     {
-        return attack.damage > slowMotionMinimumDamageStateChange && attack.owner != Owner.None;
+        return attack.damage > slowMotionMinimumDamageStateChange;
     }
 
     public void DramaticSlowMotion(Attack attack) 

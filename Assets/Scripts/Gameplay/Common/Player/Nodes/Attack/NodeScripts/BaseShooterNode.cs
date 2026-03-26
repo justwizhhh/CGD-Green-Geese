@@ -56,6 +56,11 @@ public class BaseShooterNode : BasePlayerAttackNode
         {
             charge_activated = !charge_activated;
 
+            if (charge_activated)
+            {
+                ui_sprite.gameObject.SetActive(true);
+            }
+
             if (current_throw_timer >= chargeDuration)
                 base.OnAttack(input);
         }
@@ -109,6 +114,7 @@ public class BaseShooterNode : BasePlayerAttackNode
                     StartCoroutine(AttackAction());
                     current_throw_timer = 0;
                     charge_activated = false;
+                    ui_sprite.gameObject.SetActive(false);
                 }
             }
 
@@ -148,18 +154,25 @@ public class BaseShooterNode : BasePlayerAttackNode
         base.OnNodeActive(pointAttachedTo);
         enabled = true;
 
+        is_in_cool_down = false;
+
         current_throw_timer = 0;
         charge_activated = false;
         ui_mask.sizeDelta = new Vector2(0, 0);
+        ui_sprite.gameObject.SetActive(false);
         anim.SetBool("Charging", false);
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
         base.OnNodeDetatch(pointDetachedFrom);
+
+        is_in_cool_down = false;
+
         current_throw_timer = 0;
         charge_activated = false;
         ui_mask.sizeDelta = new Vector2(0, 0);
+        ui_sprite.gameObject.SetActive(false);
 
         enabled = false;
     }

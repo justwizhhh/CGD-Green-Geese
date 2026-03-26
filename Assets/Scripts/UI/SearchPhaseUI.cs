@@ -122,7 +122,7 @@ public class SearchPhaseUI : MonoBehaviour
         for (int i = 0; i < players.Count; i++)
         {
             var new_icon = Instantiate(PlayerIconUIPrefab, transform.parent);
-            new_icon.AssignPlayer(players[i]._owner, player_cameras[i]);
+            new_icon.AssignPlayer(players[i]._owner, player_cameras[i], gameplay);
 
             player_icons.Add(new_icon);
         }

@@ -92,6 +92,7 @@ Transform:
   - {fileID: 1008942874821518559}
   - {fileID: 5937300847080981764}
   - {fileID: 5461945528495133311}
+  - {fileID: 8385953261778726266}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6608899585440208082
@@ -109,6 +110,14 @@ MonoBehaviour:
   NodeName: Kart Wheels
   NodeIconUI: {fileID: 21300000, guid: 7eaae6641dab59d49ba0bfa6870b84a0, type: 3}
   DetachBehind: 1
+  CooldownRechargeParticles: {fileID: 895280797496358980}
+  F_CooldownRechargeEvent:
+    Guid:
+      Data1: 1053681493
+      Data2: 1265090666
+      Data3: -799049082
+      Data4: 347993763
+    Path: event:/Player/Movement/Dash Recharge
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -116,7 +125,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   MaxHealthOverride: 70
-  KnockbackMultiplier: 1.5
+  KnockbackMultiplier: 1.3
   MoveForce: 60
   MaxMoveSpeed: 480
   DecelerationTime: 1
@@ -252,17 +261,18 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2420689239226567945}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   outlineMode: 1
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineColor: {r: 0.47843137, g: 0.47843137, b: 0.47843137, a: 1}
   outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  outline_active: 1
 --- !u!95 &5296940616188463445
 Animator:
   serializedVersion: 7
@@ -806,9 +816,16 @@ MonoBehaviour:
   AppliedState: {fileID: 5811630625464219944, guid: 3c3c23598ac5660418cfd512f0cdcff6, type: 3}
   StunStateTime: 1.5
   IsInputDisabled: 1
-  DashForce: 100
-  DashImpulseForce: 50
+  DashForce: 125
+  DashImpulseForce: 80
   DashDuration: 0.2
+  F_DashEvent:
+    Guid:
+      Data1: -1086058157
+      Data2: 1268375607
+      Data3: 445421757
+      Data4: -660200809
+    Path: event:/Player/Movement/Dash
 --- !u!111 &5103084018486511343
 Animation:
   m_ObjectHideFlags: 0
@@ -1145,6 +1162,73 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5378a8941da6c384392ccb2f731ce01b, type: 3}
   m_PrefabInstance: {fileID: 5094875272111885278}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5903780668396521554
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4944839713366111264}
+    m_Modifications:
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6049282930442475368, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+      propertyPath: m_Name
+      value: MovementRechargeSparkles
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+--- !u!198 &895280797496358980 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6738189993898438678, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+  m_PrefabInstance: {fileID: 5903780668396521554}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8385953261778726266 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2706264470573720872, guid: 481ea487af445244fa1de628c2250e8e, type: 3}
+  m_PrefabInstance: {fileID: 5903780668396521554}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7141080048460119291
 PrefabInstance:

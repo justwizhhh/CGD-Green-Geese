@@ -17,6 +17,7 @@ public class MovementAction_Dash : BaseMovementAction
     public float DashForce;
     public float DashImpulseForce;
     public float DashDuration;
+    public FMODUnity.EventReference F_DashEvent;
 
     private bool is_attack_active;
     private Vector2 input_cache;
@@ -62,9 +63,14 @@ public class MovementAction_Dash : BaseMovementAction
             player.rb.angularVelocity = Vector2.zero;
 
             input_cache = player.user.GameplayInput_Movement;
-            player.transform.rotation = GetNewRotation(input_cache);
 
-            player.rb.AddForce(player.transform.forward * DashImpulseForce, ForceMode.Impulse);
+            player.rb.AddForce(GetNewRotation(input_cache) * Vector3.forward * DashImpulseForce, ForceMode.Impulse);
+
+            if (!F_DashEvent.IsNull)
+            {
+                FMOD.Studio.EventInstance dashSound = FMODUnity.RuntimeManager.CreateInstance(F_DashEvent);
+                dashSound.start();
+            }
 
             StopAllCoroutines();
             StartCoroutine(StunTimer());
@@ -92,7 +98,6 @@ public class MovementAction_Dash : BaseMovementAction
     {
         if (is_attack_active)
         {
-            player.transform.rotation = GetNewRotation(input_cache);
             player.rb.AddForce(player.transform.forward * DashForce, ForceMode.Force);
         }
     }

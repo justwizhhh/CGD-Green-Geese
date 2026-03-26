@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,11 +17,14 @@ public class BasePlayerNode : MonoBehaviour
     public string NodeName;
     public Sprite NodeIconUI;
     public bool DetachBehind = true;
+    public ParticleSystem CooldownRechargeParticles;
+    public FMODUnity.EventReference F_CooldownRechargeEvent;
 
     [Space(10)]
     [HideInInspector] public float chargeStartTime;
     [HideInInspector] public float cooldownStartTime;
 
+    protected bool attached = false;
     protected bool swing_activated = true;
     [HideInInspector] public bool charge_activated;
     protected bool cooldown_started;
@@ -76,6 +81,7 @@ public class BasePlayerNode : MonoBehaviour
 
         nodeAttachPoint = pointAttachedTo;
 
+        attached = true;
         SetLayer(player.LayerNameCache);
     }
 
@@ -112,24 +118,39 @@ public class BasePlayerNode : MonoBehaviour
             rb_cache.AssignCachedValuesToRigidbody(new_rb);
         }
 
+        // Remove flashing effect material on the weapon if it somehow stays on while detached
+        if (player != null)
+        {
+            List<MeshRenderer> meshes = GetComponentsInChildren<MeshRenderer>(true).ToList();
+            foreach (var mesh in meshes)
+            {
+                List<Material> new_materials = mesh.materials.ToList();
+                var flash_material = new_materials.Find(x => x.name.Contains(player.health.HitFlashMaterial.name));
+                var invinc_material = new_materials.Find(x => x.name.Contains(player.health.InvincibilityMaterial.name));
+
+                if (flash_material != null)
+                    new_materials.Remove(flash_material);
+                if (invinc_material != null)
+                    new_materials.Remove(invinc_material);
+
+                mesh.materials = new_materials.ToArray();
+            }
+        }
+
+        attached = false;
         SetLayer(PickupableLayer);
     }
 
-    public virtual void OnNodeCooldownStart()
+    public void PlayRechargeAnimation()
     {
-        if (!cooldown_started)
+        if (CooldownRechargeParticles != null && attached)
         {
-            cooldown_started = true;
-            Debug.Log("Cooldown started for " + gameObject.name);
-        }
-    }
-
-    public virtual void OnNodeCooldownEnd()
-    {
-        if (cooldown_started)
-        {
-            cooldown_started = false;
-            Debug.Log("Cooldown ended for " + gameObject.name);
+            CooldownRechargeParticles.Play();
+            if (!F_CooldownRechargeEvent.IsNull)
+            {
+                FMOD.Studio.EventInstance rechargeSound = FMODUnity.RuntimeManager.CreateInstance(F_CooldownRechargeEvent);
+                rechargeSound.start();
+            }
         }
     }
 
@@ -140,7 +161,10 @@ public class BasePlayerNode : MonoBehaviour
         var children = GetComponentsInChildren<Transform>(true);
         foreach (var child in children)
         {
-            child.gameObject.layer = LayerMask.NameToLayer(layer_name);
+            if (child.gameObject.layer != LayerMask.NameToLayer(layer_name))
+            {
+                child.gameObject.layer = LayerMask.NameToLayer(layer_name);
+            }
         }
     }
 }

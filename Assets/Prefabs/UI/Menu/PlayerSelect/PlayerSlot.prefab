@@ -754,6 +754,13 @@ MonoBehaviour:
   - {fileID: 5216496421507246778}
   InputDelay: 0.25
   ConnectionInputDelay: 0.4
+  MenuMoveEvent:
+    Guid:
+      Data1: 368088610
+      Data2: 1103485481
+      Data3: -357550693
+      Data4: 399742657
+    Path: event:/UI/Navigate - Move
   robot_body_index: 0
 --- !u!222 &8091757008392702085
 CanvasRenderer:
@@ -983,7 +990,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Press any button to connect.
+  m_text: Press the A button to connect.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 79a7f96b6dcd9f84f80fc94b7d021645, type: 2}
   m_sharedMaterial: {fileID: 1051804578169945719, guid: 79a7f96b6dcd9f84f80fc94b7d021645, type: 2}

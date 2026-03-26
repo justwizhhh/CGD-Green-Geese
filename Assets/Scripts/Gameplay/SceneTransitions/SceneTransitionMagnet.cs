@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class SceneTransitionMagnet : MonoBehaviour
@@ -13,19 +11,26 @@ public class SceneTransitionMagnet : MonoBehaviour
 
     public bool IsPulling;
     public Transform PullOrigin;
+    public MeshRenderer PullEffectRenderer;
 
     [Space(10)]
     [Header("Physics Settings")]
-    public float PullForce;
+    public float PullSpeed;
+    public Vector3 PullPlayerSpinSpeed;
     public float PullTime;
     public float PullSequenceTime;
 
     [Space(10)]
     [Header("Animation Settings")]
     public float Anim_SpawnDistance;
-    public float Anim_SpawnHeight;
+    public float Anim_SpawnMinHeight;
+    public float Anim_SpawnMaxHeight;
     public float Anim_MoveSpeed;
     public float Anim_OutroTime;
+    public FMODUnity.EventReference F_MagnetEvent;
+
+    [Space(10)]
+    public float EffectTransparency = 0;
 
     // Private variables
     private bool moving_in;
@@ -33,7 +38,7 @@ public class SceneTransitionMagnet : MonoBehaviour
     private Vector3 target_position;
     private Vector3 target_offset;
 
-    private float pull_timer;
+    FMOD.Studio.EventInstance magnetSound;
 
     // Object/component references
     private Rigidbody rb;
@@ -53,26 +58,44 @@ public class SceneTransitionMagnet : MonoBehaviour
     [ContextMenu("Enable Pull")]
     public void EnablePull()
     {
-        target_player.IsActive = false;
-        target_player.rb.constraints = RigidbodyConstraints.None;
+        if (target_player == null)
+        {
+            // Find any player to pull towards them for debugging purposes
+            target_player = FindFirstObjectByType<PlayerController>();
+        }
 
-        pull_timer = PullTime;
+        target_player.IsActive = false;
+        target_player.rb.isKinematic = true;
+        target_player.rb.constraints = RigidbodyConstraints.None;
+        target_player.main_col.enabled = false;
+
         IsPulling = true;
 
+        if (!F_MagnetEvent.IsNull)
+        {
+            magnetSound = FMODUnity.RuntimeManager.CreateInstance(F_MagnetEvent);
+            magnetSound.start();
+        }
+
+        GetComponent<Animation>().Play();
         StartCoroutine(PullSequenceTimer());
     }
 
     // Disable magnetic pull and re-enable input/physics on the player
+    [ContextMenu("Disable Pull")]
     public void DisablePull()
     {
         target_player.transform.SetParent(target_player.user.transform, true);
-        target_player.rb.isKinematic = false;
         target_player.IsActive = true;
+        target_player.rb.isKinematic = false;
+        target_player.rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        target_player.transform.eulerAngles = new Vector3(0, target_player.transform.eulerAngles.y, 0);
+        target_player.main_col.enabled = true;
 
         IsPulling = false;
     }
 
-    private void FixedUpdate()
+    private void Update()
     {
         if (IsPulling)
         {
@@ -101,6 +124,12 @@ public class SceneTransitionMagnet : MonoBehaviour
 
             target_player.rb.position = rb.position + target_offset;
         }
+
+        // Update the pulling effect material to be semi-transparent
+        if (PullEffectRenderer != null)
+        {
+            PullEffectRenderer.material.SetFloat("_Transparency", EffectTransparency);
+        }
     }
 
     // Actual physics of pulling the player towards the magnet
@@ -111,11 +140,9 @@ public class SceneTransitionMagnet : MonoBehaviour
 
         Vector3 player_dir = (PullOrigin.position - player_rb.position).normalized;
         player_dir = new Vector3(player_dir.x, player_dir.y / 4, player_dir.z);
-        float force = Mathf.Lerp(PullTime, 0, pull_timer) * PullForce;
 
-        player_rb.AddForce(player_dir * force, ForceMode.Force);
-
-        pull_timer -= Time.fixedDeltaTime;
+        player_rb.transform.position = Vector3.MoveTowards(player_rb.position, PullOrigin.position, PullSpeed * Time.fixedDeltaTime);
+        player_rb.transform.eulerAngles += PullPlayerSpinSpeed * Time.fixedDeltaTime;
     }
 
     // ---------------------------
@@ -126,13 +153,15 @@ public class SceneTransitionMagnet : MonoBehaviour
 
     public void PlayIntroAnim()
     {
+        float random_y = Random.Range(Anim_SpawnMinHeight, Anim_SpawnMaxHeight);
+        
         transform.position = new Vector3(
             target_player.transform.position.x,
-            target_player.transform.position.y + Anim_SpawnHeight,
+            random_y,
             target_player.transform.position.z + Anim_SpawnDistance);
         target_position = new Vector3(
             target_player.transform.position.x,
-            target_player.transform.position.y + Anim_SpawnHeight,
+            random_y,
             target_player.transform.position.z);
 
         moving_in = true;
@@ -161,5 +190,10 @@ public class SceneTransitionMagnet : MonoBehaviour
         yield return new WaitForSeconds(PullSequenceTime);
         StartCoroutine(PlayOutroAnim());
         StopCoroutine(PullSequenceTimer());
+    }
+
+    private void OnDisable()
+    {
+        magnetSound.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
     }
 }

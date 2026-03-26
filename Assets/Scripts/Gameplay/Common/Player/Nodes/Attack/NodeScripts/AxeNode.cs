@@ -23,6 +23,8 @@ public class AxeNode : BasePlayerAttackNode
         ui_animator = ui.GetComponentInChildren<Animator>();
 
         ui_arrow_size = ui_sprite.rect;
+
+        ui_sprite.gameObject.SetActive(false);
     }
 
     private void ColliderToggle(bool active)
@@ -66,10 +68,12 @@ public class AxeNode : BasePlayerAttackNode
         else
         {
             anim.SetBool("Invert", false);
-           ui.transform.localScale = new Vector3(Mathf.Abs(ui.transform.localScale.x), ui.transform.localScale.y, ui.transform.localScale.z);
+            ui.transform.localScale = new Vector3(Mathf.Abs(ui.transform.localScale.x), ui.transform.localScale.y, ui.transform.localScale.z);
         }
-            anim.SetTrigger("Reset");
+
+        anim.SetTrigger("Reset");
         swing_activated = false;
+        ui_sprite.gameObject.SetActive(false);
 
         ColliderToggle(false);
     }
@@ -83,10 +87,12 @@ public class AxeNode : BasePlayerAttackNode
             if (charge_activated && current_charge_timer >= chargeDuration)
             {
                 charge_activated = false;
+                ui_sprite.gameObject.SetActive(false);
             }
             else
             {
                 charge_activated = true;
+                ui_sprite.gameObject.SetActive(true);
             }
         }
 
@@ -102,6 +108,7 @@ public class AxeNode : BasePlayerAttackNode
                 StartCoroutine("AttackAction");
                 charge_activated = false;
                 current_charge_timer = 0;
+                ui_sprite.gameObject.SetActive(false);
             }
             else
             {
@@ -168,6 +175,7 @@ public class AxeNode : BasePlayerAttackNode
         ResetAxeAttack();
 
         ColliderToggle(true);
+        ui_sprite.gameObject.SetActive(false);
         base.OnNodeDetatch(pointAttachedTo);
     }
 }

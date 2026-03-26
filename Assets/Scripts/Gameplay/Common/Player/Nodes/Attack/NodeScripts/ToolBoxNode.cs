@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,11 +8,13 @@ public class ToolBoxNode : BasePlayerAttackNode
 {
     [Space(10)]
     public int DroppablePoolSize;
-    public List<SimpleCogScript> Droppable = new List<SimpleCogScript>();
+    public List<GameObject> Droppable = new List<GameObject>();
     public List<RandomSpawnerEntry> Spawnables = new List<RandomSpawnerEntry>();
     public Transform DroppableSpawnPosition;
+    public float SpawnForce;
+    public float SpawnAngleRange;
 
-    private List<SimpleCogScript> PooledDroppables = new List<SimpleCogScript>();
+    private List<GameObject> PooledDroppables = new List<GameObject>();
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
@@ -29,7 +32,7 @@ public class ToolBoxNode : BasePlayerAttackNode
             for (int i = 0; i < DroppablePoolSize; i++)
             {
                 //makes new droppable, instantiates it, sets active to false, then adds to pooled dropopables
-                SimpleCogScript new_droppable = Instantiate(Droppable[Random.Range(0,(Droppable.Count))]);
+                GameObject new_droppable = Instantiate(Droppable[Random.Range(0,(Droppable.Count))]);
                 if (GameplayController.instance != null)
                 {
                     SceneManager.MoveGameObjectToScene(new_droppable.gameObject, GameplayController.instance.GetActiveScene);
@@ -67,7 +70,7 @@ public class ToolBoxNode : BasePlayerAttackNode
     public void SpawnDroppable()
     {
         //find pooled droppable that isnt active
-        foreach (SimpleCogScript Droppable in PooledDroppables)
+        foreach (GameObject Droppable in PooledDroppables)
         {
             //if not active
             if (!Droppable.gameObject.activeSelf)
@@ -78,7 +81,13 @@ public class ToolBoxNode : BasePlayerAttackNode
                 Droppable.transform.position = DroppableSpawnPosition.position;
                 Droppable.gameObject.SetActive(true);
 
-                Droppable.Initiate(DroppableSpawnPosition);
+                // Apply force to bomb manually
+                Droppable.GetComponent<SuddenDeathBomb>().ActivateBomb();
+                Rigidbody rb = Droppable.GetComponent<Rigidbody>();
+                Vector3 dir = Quaternion.AngleAxis(
+                    Random.Range(0f, SpawnAngleRange),
+                    Random.onUnitSphere) * transform.up;
+                rb.AddForce(dir * SpawnForce, ForceMode.Impulse);
 
                 break;
             }

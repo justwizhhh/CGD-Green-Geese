@@ -307,11 +307,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.38268343, z: 0, w: 0.92387956}
   m_LocalPosition: {x: 32.350002, y: -6.9300003, z: 9.18}
-  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1621143452484347125}
   - {fileID: 4888771847700355260}
+  - {fileID: 5294410044236315268}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 45, z: 0}
 --- !u!114 &8938646643067117153
@@ -326,9 +327,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24bdb0937290ff442ae1d13c0f0562ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  NodeName: Axe
+  NodeName: Stop Sign
   NodeIconUI: {fileID: 21300000, guid: 0d342f36fae558b48bee200e20c11f49, type: 3}
   DetachBehind: 1
+  CooldownRechargeParticles: {fileID: 2587492959871558510}
+  F_CooldownRechargeEvent:
+    Guid:
+      Data1: 1405409471
+      Data2: 1111906403
+      Data3: 318930838
+      Data4: 495131219
+    Path: event:/Player/Weapons/Weapon Recharge
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -446,17 +455,18 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5735275788212614781}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   outlineMode: 1
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineColor: {r: 0.47843137, g: 0.47843137, b: 0.47843137, a: 1}
   outlineWidth: 6
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+  outline_active: 1
 --- !u!1 &5939673425872198752
 GameObject:
   m_ObjectHideFlags: 0
@@ -620,6 +630,73 @@ Transform:
   - {fileID: 4308026893433259042}
   m_Father: {fileID: 7203920451490144471}
   m_LocalEulerAnglesHint: {x: -89.98, y: 180, z: 0}
+--- !u!1001 &1188406680154595260
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7203920451490144471}
+    m_Modifications:
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.398
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7059828575817164345, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_Name
+      value: RechargeSparkles
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+--- !u!198 &2587492959871558510 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3717315459216260306, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+  m_PrefabInstance: {fileID: 1188406680154595260}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5294410044236315268 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+  m_PrefabInstance: {fileID: 1188406680154595260}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6056919520596706620
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -628,9 +705,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7203920451490144471}
     m_Modifications:
+    - target: {fileID: 72798855386666706, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1253304716663403012, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
       propertyPath: m_Name
       value: ChargeUICanvas_Curved
+      objectReference: {fileID: 0}
+    - target: {fileID: 1253304716663403012, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1717815538204794240, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
       propertyPath: m_Pivot.x
@@ -710,6 +795,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717815538204794240, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6305572952582115220, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6336002909345965345, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7615296987655001872, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_Maskable
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

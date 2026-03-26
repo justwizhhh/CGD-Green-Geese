@@ -66,11 +66,15 @@ public class GameplayController : MonoBehaviour
     public GameObject UserPrefab;
     public PlayerController PlayerPrefab;
     public List<Material> PlayerMaterials = new List<Material>();
+    public Color Player1RingColour;
+    public Color Player2RingColour;
+    public Color DefaultPlayerRingColour;
 
     [Space(20)]
     [Header("Search Phase Settings")]
     public float Search_MaxTime;
     public SearchPhaseUI Search_UI;
+    public FMODUnity.EventReference SearchPhaseEndSound;
 
     [Space(5)]
     [Header("Destroy Phase Settings")]
@@ -237,11 +241,27 @@ public class GameplayController : MonoBehaviour
             if (i <= 2)
             {
                 new_player._owner = (Owner)(i + 1); // 0 is None 1 Player1 2 Player2 3 CPU
+
+                switch (new_player._owner)
+                {
+                    case Owner.Player1:
+                        new_player.AssignRingColour(Player1RingColour);
+                        new_player.AssignUIColour(Player1RingColour);
+                        break;
+
+                    case Owner.Player2:
+                        new_player.AssignRingColour(Player2RingColour);
+                        new_player.AssignUIColour(Player2RingColour);
+                        break;
+
+                    default:
+                        new_player.AssignRingColour(DefaultPlayerRingColour);
+                        new_player.AssignUIColour(Color.white);
+                        break;
+                }
             }
 
-
             new_player.AssignMaterial(PlayerMaterials[i]);
-
 
             players.Add(new_player);
             current_player_score.Add(0);
@@ -462,6 +482,11 @@ public class GameplayController : MonoBehaviour
 
         Search_UI.DisablePlayerIcons();
 
+        if (!SearchPhaseEndSound.IsNull)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(SearchPhaseEndSound);
+        }
+
         TransitionComplete = Destroy_IntroTransition;
         anim.SetTrigger("SearchOutro");
     }
@@ -555,22 +580,27 @@ public class GameplayController : MonoBehaviour
     public void Results_IntroTransition()
     {
         Debug.Log("Results screen has been loaded");
+        if (CurrentGameplayState == GameplayStates.Inactive)
+            return;
 
-        AsyncOperation unloadOp;
-        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
+        StartCoroutine(LoadResultsScene());
+    }
+
+    private IEnumerator LoadResultsScene() 
+    {
+        AsyncOperation unloadOP;
+        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded) 
         {
-            unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+            unloadOP = SceneManager.UnloadSceneAsync(SearchPhaseScene);
         }
         else
         {
-            unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+            unloadOP = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
         }
 
-        unloadOp.completed += Results_OnPrevSceneUnload;
-    }
+        if (!unloadOP.isDone)
+            yield return null;
 
-    private void Results_OnPrevSceneUnload(AsyncOperation operation)
-    {
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
         loadOp.completed += Results_OnSceneLoad;
     }
@@ -696,6 +726,7 @@ public class GameplayController : MonoBehaviour
                 player.health.enabled = true;
                 player.health.ResetHealth();
                 player.RemoveAllPlayerStates();
+                player.HighlightRingMesh.enabled = true;
             }
             catch (System.Exception ex)
             {
@@ -718,6 +749,7 @@ public class GameplayController : MonoBehaviour
             player._nodeManager.DisableCornerUI();
             player._nodeManager.DisableNodeUI();
             player.RemoveAllPlayerStates();
+            player.HighlightRingMesh.enabled = false;
         }
     }
 

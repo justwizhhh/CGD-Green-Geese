@@ -152,14 +152,7 @@ public class Tredmill : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        PlayerController player = null;
-        foreach (Collider child in other.transform.GetComponentsInParent<Collider>())
-        {
-            if (child.GetComponent<BasePlayerAttackNode>() == null)
-                child.transform.TryGetComponent(out player);
-        }
-
-        if (player != null)
+        if (other.GetComponent<PlayerController>() != null)
         {
             //Gets rigidbody of the parent of colliding object
             Rigidbody player_rb = other.GetComponentInParent<Rigidbody>();

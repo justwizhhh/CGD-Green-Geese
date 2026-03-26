@@ -25,10 +25,16 @@ public class BaseMenuUI : MonoBehaviour
     public List<Button> MenuButtons = new List<Button>();
 
     protected bool is_input_allowed = false;
-    protected int current_selection;
+    [HideInInspector] public int current_selection;
 
     protected FadeUIAnimator fade_animator;
-    private List<UIInputController> user_inputs = new List<UIInputController>();
+    protected List<UIInputController> user_inputs = new List<UIInputController>();
+
+    [Space(10)]
+
+    [SerializeField] FMODUnity.EventReference MenuSelectEvent;
+    [SerializeField] FMODUnity.EventReference MenuReturnEvent;
+    [SerializeField] FMODUnity.EventReference MenuMoveEvent;
     
     public virtual void OnEnable()
     {
@@ -51,6 +57,8 @@ public class BaseMenuUI : MonoBehaviour
             user.OnConfirmEvent.AddListener(MenuConfirm);
             user.OnCancelEvent.AddListener(MenuCancel);
             user.OnAnyEvent.AddListener(MenuAny);
+            user.OnViewerEvent.AddListener(MenuNorth);
+            user.OnRotateEvent.AddListener(MenuRotate);
         }
 
         // Mark specific buttons as already selected upon load
@@ -78,6 +86,7 @@ public class BaseMenuUI : MonoBehaviour
             user.OnConfirmEvent.RemoveListener(MenuConfirm);
             user.OnCancelEvent.RemoveListener(MenuCancel);
             user.OnAnyEvent.RemoveListener(MenuAny);
+            user.OnViewerEvent.RemoveListener(MenuNorth);
         }
     }
 
@@ -95,6 +104,8 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
+
                 //Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
             }
         }
@@ -106,6 +117,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuSelectEvent);
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
             }
         }
@@ -117,6 +129,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
             }
         }
@@ -129,6 +142,28 @@ public class BaseMenuUI : MonoBehaviour
             if (is_input_allowed)
             {
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Any.");
+            }
+        }
+    }
+
+    public virtual void MenuNorth(int user_id)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                
+            }
+        }
+    }
+
+    public virtual void MenuRotate(int user_id, Vector2 rotation)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                
             }
         }
     }

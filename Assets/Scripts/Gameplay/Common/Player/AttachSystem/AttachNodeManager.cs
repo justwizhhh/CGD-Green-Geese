@@ -59,8 +59,8 @@ public class AttachNodeManager : MonoBehaviour
     public Material nodeCooldownMaterial;
 
     [Space]
-    [SerializeField] private Color WeaponOutlineColour;
-    [SerializeField] private Color MovementOutlineColour;
+    [SerializeField] private Color SelectedOutlineColour;
+    [SerializeField] private Color UnselectedOutlineColour;
 
     [Space]
 
@@ -110,6 +110,7 @@ public class AttachNodeManager : MonoBehaviour
     private void Start()
     {
         GameObject parent = Instantiate(pickUIParentPrefab);
+        equippedNodeColor = playerController.nodeUIColour;
 
         // Temporary support for DebugGameplayController
         Canvas canvas = null;
@@ -169,8 +170,6 @@ public class AttachNodeManager : MonoBehaviour
         }
         movementCornerUI.boundUIObject = nodeUIAnchor;
         movementCornerUI.SetPopupButtonColor(0, equippedNodeColor);
-
-        playerController.health.CacheMeshMaterials();
     }
 
     private void CheckForStartingParts(Transform part, AttachPoint point)
@@ -213,6 +212,9 @@ public class AttachNodeManager : MonoBehaviour
                     oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
                     oldNode.OnNodeDetatch(key);
                     _attachedNodes.Remove(AttachPoint.Movement);
+
+                    DisplayOutline(oldNode, true);
+                    ChangeOutlineColor(oldNode, false);
                 }
                 // Detach a weapon node
                 else
@@ -223,6 +225,9 @@ public class AttachNodeManager : MonoBehaviour
                     ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
                     oldNode.OnNodeDetatch(key);
                     _attachedNodes.Remove(key);
+
+                    DisplayOutline(oldNode, true);
+                    ChangeOutlineColor(oldNode, false);
                 }
                 break;
             }
@@ -244,6 +249,8 @@ public class AttachNodeManager : MonoBehaviour
 
     public void SwitchMovementNode(BasePlayerMovementNode new_node, bool disable_old = true)
     {
+        DisplayOutline(new_node, false);
+
         if (_attachedNodes.ContainsKey(AttachPoint.Movement))
         {
             BasePlayerNode oldNode = _attachedNodes[AttachPoint.Movement];
@@ -256,6 +263,9 @@ public class AttachNodeManager : MonoBehaviour
                 if (disable_old)
                     oldNode.OnNodeDetatch(AttachPoint.Movement);
                 _attachedNodes.Remove(AttachPoint.Movement);
+
+                DisplayOutline(oldNode, true);
+                ChangeOutlineColor(oldNode, false);
             }
             else
                 _attachedNodes.Remove(AttachPoint.Movement);
@@ -279,6 +289,8 @@ public class AttachNodeManager : MonoBehaviour
     // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
     public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0, bool disable_old = true)
     {
+        DisplayOutline(new_node, false);
+
         //DETACH EXISTING!
         BasePlayerAttackNode oldNode = GetWeaponNodes(number);
         if (oldNode != null)
@@ -290,6 +302,9 @@ public class AttachNodeManager : MonoBehaviour
             if (disable_old)
                 oldNode.OnNodeDetatch((AttachPoint)number);
             _attachedNodes.Remove((AttachPoint)number);
+
+            DisplayOutline(oldNode, true);
+            ChangeOutlineColor(oldNode, false);
         }
 
         // Attach new node
@@ -504,8 +519,6 @@ public class AttachNodeManager : MonoBehaviour
     private void UpdateUI()
     {
         DisableNodeUI();
-        DisplayOutline(selectedAttackNode, false);
-        DisplayOutline(selectedMovementNode, false);
 
         System.Tuple<BasePlayerNode, float>[] nodes = CastForClosestNodes();
 
@@ -599,56 +612,67 @@ public class AttachNodeManager : MonoBehaviour
 
     private void RefreshUI(bool node_attached, BasePlayerNode new_node)
     {
+        if (selectedAttackNode != null)
+            ChangeOutlineColor(selectedAttackNode, false);
+        if (selectedMovementNode != null)
+            ChangeOutlineColor(selectedMovementNode, false);
+
         if (node_attached)
         {
             isInPickUpRange = false;
-            DisplayOutline(selectedAttackNode, false);
-            DisplayOutline(selectedMovementNode, false);
+            //DisplayOutline(selectedAttackNode, false);
+            //DisplayOutline(selectedMovementNode, false);
             selectedAttackNode = null;
             selectedMovementNode = null;
             
             CheckInputFaceButtons();
             CheckInputMovementButtons();
         }
-        
+
         // Update the names and colors of the player's currently-attached weapons
-        if (node_attached)
+        for (int i = 0; i < attackAttachPoints.Length; i++)
         {
-            for (int i = 0; i < attackAttachPoints.Length; i++)
+            var currentNode = GetWeaponNodes(i);
+            if (currentNode == null)
             {
-                var currentNode = GetWeaponNodes(i);
-                if (currentNode != null && currentNode.GetType() != typeof(DudArmNode)
-                    && currentNode == new_node)
+                weaponCornerUI.SetPopupIcon(i, null, Color.white);
+                weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
+                weaponCornerUI.PopulateSliderValue(i, 0);
+
+                weaponPickupUI.SetPopupButtonColor(i, unequippedNodeColor);
+            }
+            else
+            {
+                if (currentNode == new_node)
                 {
                     weaponCornerUI.SetPopupButtonColor(i, equippedNodeColor);
-                    weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI);
-
+                    weaponCornerUI.SetPopupIcon(i, currentNode.NodeIconUI, Color.white);
+                    
                     weaponPickupUI.SetPopupButtonColor(i, equippedNodeColor);
 
                     weaponCornerUI.PlayAnimationTrigger(i, "NewNode");
                 }
-                else
-                {
-                    weaponCornerUI.SetPopupButtonColor(i, unequippedNodeColor);
-
-                    weaponPickupUI.SetPopupButtonColor(i, unequippedNodeColor);
-                }
             }
+        }
 
-            if (_movement_node != null && _movement_node == new_node)
+        if (_movement_node == null)
+        {
+            movementCornerUI.SetPopupIcon(0, null, Color.white);
+            movementCornerUI.SetPopupButtonColor(0, unequippedNodeColor);
+            movementCornerUI.PopulateSliderValue(0, 0);
+
+            movementPickupUI.SetPopupButtonColor(0, unequippedNodeColor);
+        }
+        else
+        {
+            if (_movement_node == new_node)
             {
                 movementCornerUI.SetPopupButtonColor(0, equippedNodeColor);
-                movementCornerUI.SetPopupIcon(0, _movement_node.NodeIconUI);
+                movementCornerUI.SetPopupIcon(0, _movement_node.NodeIconUI, Color.white);
 
                 movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
 
                 movementCornerUI.PlayAnimationTrigger(0, "NewNode");
-            }
-            else
-            {
-                movementCornerUI.SetPopupButtonColor(0, unequippedNodeColor);
-
-                movementPickupUI.SetPopupButtonColor(0, unequippedNodeColor);
             }
         }
 
@@ -656,6 +680,7 @@ public class AttachNodeManager : MonoBehaviour
         {
             weaponPickupUI.SetNewNodeText(selectedAttackNode.GetNodeName());
         }
+
         if (selectedMovementNode != null)
         {
             movementPickupUI.SetNewNodeText(selectedMovementNode.GetNodeName());
@@ -678,6 +703,11 @@ public class AttachNodeManager : MonoBehaviour
     {
         weaponPickupUI.gameObject.SetActive(false);
         movementPickupUI.gameObject.SetActive(false);
+
+        if (selectedAttackNode != null)
+            ChangeOutlineColor(selectedAttackNode, false);
+        if (selectedMovementNode != null)
+            ChangeOutlineColor(selectedMovementNode, false);
     }
 
     public void UpdateCameraRef()
@@ -696,9 +726,8 @@ public class AttachNodeManager : MonoBehaviour
             weaponPickupUI.gameObject.SetActive(true);
             weaponPickupUI.AssignCamera(playerController.cam);
             weaponPickupUI.boundUIObject = node.transform;
-            DisplayOutline(selectedAttackNode, false);
             selectedAttackNode = (BasePlayerAttackNode)node;
-            DisplayOutline(selectedAttackNode, true);
+            ChangeOutlineColor(selectedAttackNode, true);
             // Update the names and colors of the player's currently-attached weapons for node hover-over UI
             for (int i = 0; i < attackAttachPoints.Length; i++)
             {
@@ -723,9 +752,8 @@ public class AttachNodeManager : MonoBehaviour
             movementPickupUI.gameObject.SetActive(true);
             movementPickupUI.AssignCamera(playerController.cam);
             movementPickupUI.boundUIObject = node.transform;
-            DisplayOutline(selectedMovementNode, false);
             selectedMovementNode = (BasePlayerMovementNode)node;
-            DisplayOutline(selectedMovementNode, true);
+            ChangeOutlineColor(selectedMovementNode, true);
             if (_movement_node != null)
             {
                 movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
@@ -754,25 +782,28 @@ public class AttachNodeManager : MonoBehaviour
             {
                 if (Display)
                 {
-                    if (node.GetType().IsSubclassOf(typeof(BasePlayerMovementNode)))
-                    {
-                        outline.OutlineColor = MovementOutlineColour;
-                    }
-                    else if (node.GetType().IsSubclassOf(typeof(BasePlayerAttackNode)))
-                    {
-                        outline.OutlineColor = WeaponOutlineColour;
-                    }
-                    else
-                    {
-                        outline.OutlineColor = Color.white;
-                    }
-
-                    outline.enabled = true;
+                    outline.ForceEnable();
                 }
                 else
                 {
-                    outline.enabled = false;
+                    outline.ForceDisable();
                 }
+            }
+
+            Debug.Log(node.name + " - " + Display);
+        }
+    }
+
+    private void ChangeOutlineColor(BasePlayerNode node, bool selected)
+    {
+        if (node != null)
+        {
+            var outline = node.GetComponent<Outline>();
+
+            if (outline != null)
+            {
+                outline.OutlineColor = selected ? SelectedOutlineColour : UnselectedOutlineColour;
+                outline.UpdateMaterialProperties();
             }
         }
     }

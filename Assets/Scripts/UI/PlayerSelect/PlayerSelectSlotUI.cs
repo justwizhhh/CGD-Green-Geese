@@ -1,6 +1,8 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using static UnityEngine.InputSystem.PlayerInputManager;
 
 public class PlayerSelectSlotUI : MonoBehaviour
 {
@@ -19,9 +21,18 @@ public class PlayerSelectSlotUI : MonoBehaviour
     public float InputDelay;
     public float ConnectionInputDelay;
 
+    [SerializeField] FMODUnity.EventReference MenuMoveEvent;
+
     [HideInInspector] public int robot_body_index;
     private bool player_slot_active;
     private bool input_active = true;
+
+    private Image panel_image;
+
+    private void Awake()
+    {
+        panel_image = GetComponent<Image>();
+    }
 
     private void Start()
     {
@@ -42,6 +53,7 @@ public class PlayerSelectSlotUI : MonoBehaviour
             ConnectedUI.SetActive(true);
 
             ConnectedMainText.SetText("Player " + (AssignedUser.input.user.index + 1) + " has connected!");
+            ConnectedMainText.color = panel_image.color;
 
             Invoke("EnableConnectionInput", ConnectionInputDelay);
         }
@@ -64,6 +76,11 @@ public class PlayerSelectSlotUI : MonoBehaviour
             {
                 RobotBodyTypes[i].gameObject.SetActive(true);
             }
+        }
+
+        if (!MenuMoveEvent.IsNull)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
         }
     }
 

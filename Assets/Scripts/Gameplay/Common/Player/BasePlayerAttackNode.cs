@@ -95,6 +95,7 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
 
         cooldownStartTime = 0;
+        PlayRechargeAnimation();
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -127,6 +128,12 @@ public class BasePlayerAttackNode : BasePlayerNode
         chargeStartTime = 0;
         charge_activated = false;
         cooldownStartTime = 0;
+
+        if (anim != null)
+        {
+            anim.Rebind();
+            anim.Update(0f);
+        }
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
@@ -152,6 +159,12 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
 
         attachPoint = 0;
+
+        if (anim != null)
+        {
+            anim.Rebind();
+            anim.Update(0f);
+        }
 
         base.OnNodeDetatch(pointDetachedFrom);
         StopAllCoroutines();

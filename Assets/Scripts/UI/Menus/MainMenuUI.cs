@@ -1,8 +1,5 @@
-using FMOD.Studio;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class MainMenuUI : BaseMenuUI
 {
@@ -25,6 +22,12 @@ public class MainMenuUI : BaseMenuUI
     FMOD.Studio.Bus musicBus;
     [Range(0f, 1f)] public float musicVolume = 1.0f;
 
+    public override void OnEnable()
+    {
+        base.OnEnable();
+        current_selection = 0;
+        MenuButtons[current_selection].Select();
+    }
 
     public void Start()
     {
@@ -40,6 +43,7 @@ public class MainMenuUI : BaseMenuUI
 
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
+        base.MenuNavigate(user_id, direction);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -55,6 +59,7 @@ public class MainMenuUI : BaseMenuUI
 
     public override void MenuConfirm(int user_id)
     {
+        base.MenuConfirm(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -66,6 +71,7 @@ public class MainMenuUI : BaseMenuUI
 
     public override void MenuCancel(int user_id)
     {
+        base.MenuCancel(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -74,6 +80,8 @@ public class MainMenuUI : BaseMenuUI
             }
         }
     }
+
+    // Load player select screen
 
     public void LoadPlayerSelect()
     {
@@ -86,6 +94,8 @@ public class MainMenuUI : BaseMenuUI
         SceneManager.LoadScene("PlayerSelect");
     }
 
+    // Load options screen (WIP)
+
     public void LoadOptionsScreen()
     {
         PlayFadeAnim(LoadOptionsScreenAnim);
@@ -97,6 +107,21 @@ public class MainMenuUI : BaseMenuUI
         OptionsScreenUI.SetActive(true);
     }
 
+    // Load armoury screen
+
+    public void LoadArmoury()
+    {
+        PlayFadeAnim(LoadArmouryAnim);
+    }
+
+    private void LoadArmouryAnim()
+    {
+        MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        SceneManager.LoadScene("Armoury");
+    }
+
+    // Load credits screen
+
     public void LoadCreditsScreen()
     {
         PlayFadeAnim(LoadCreditsScreenAnim);
@@ -107,6 +132,8 @@ public class MainMenuUI : BaseMenuUI
         gameObject.SetActive(false);
         CreditsScreenUI.SetActive(true);
     }
+
+    // Miscellaneous menu options
 
     public void BackToTitlescreen()
     {

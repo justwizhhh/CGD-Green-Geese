@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -23,6 +24,7 @@ public class PlayerController : MonoBehaviour
     [Header("REQUIRED")]
     public AttachNodeManager _nodeManager;
     public MeshRenderer MainBodyMesh;
+    public MeshRenderer HighlightRingMesh;
     public Owner _owner;
 
     [Space]
@@ -44,7 +46,9 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public Animator anim;
 
-    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>(); 
+    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>();
+
+    [HideInInspector] public Color nodeUIColour;
 
     private void Awake()
     {
@@ -171,6 +175,17 @@ public class PlayerController : MonoBehaviour
         nodeManager.UpdateCameraRef();
     }
 
+    public void AssignRingColour(Color new_colour)
+    {
+        // Assign the player's highlight ring a unique colour if they are Player 1 or 2
+        HighlightRingMesh.material.SetColor("_BaseColor", new_colour);
+    }
+
+    public void AssignUIColour(Color new_colour)
+    {
+        nodeUIColour = new_colour;
+    }
+
     public void AssignMaterial(Material new_material)
     {
         MainBodyMesh.materials.Append(new_material);
@@ -238,7 +253,6 @@ public class PlayerController : MonoBehaviour
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
         _nodeManager.SwitchMovementNode(new_node);
-        health.CacheMeshMaterials();
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
@@ -247,7 +261,6 @@ public class PlayerController : MonoBehaviour
     {
         _nodeManager.owningPlayer = gameObject;
         _nodeManager.SwitchAttackNode(new_node, number);
-        health.CacheMeshMaterials();
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
@@ -279,7 +292,13 @@ public class PlayerController : MonoBehaviour
                 col.enabled = true;
             }
         }
+        rb.linearDamping = 1;
         rb.useGravity = true;
+    }
+
+    private void ToggleDamping()
+    {
+        rb.linearDamping = 100;
     }
 
     public void DisableCollision()
@@ -290,8 +309,10 @@ public class PlayerController : MonoBehaviour
             {
                 col.enabled = false;
             }
-        } 
+        }
+        Invoke("ToggleDamping", 0.1f);
         rb.useGravity = false;
+        Debug.Log(rb.linearDamping);
     }
 
     /// <summary>

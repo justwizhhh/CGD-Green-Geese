@@ -62,22 +62,25 @@ public class BaseProjectile : MonoBehaviour
 
     protected void SpawnCollisionPool()
     {
-        RaycastHit[] flat_ground_check = Physics.RaycastAll(rb.position + Vector3.up, Vector3.down);
-        foreach (RaycastHit hit in flat_ground_check)
+        if (CollisionPool != null)
         {
-            if (hit.rigidbody == rb)
-                continue;
-
-            // Check to see if the floor is flat enough to create an after-effect pool by comparing the Dot Product
-            if (Vector3.Dot(hit.normal, Vector3.up) > 0.5f)
+            RaycastHit[] flat_ground_check = Physics.RaycastAll(rb.position + Vector3.up, Vector3.down);
+            foreach (RaycastHit hit in flat_ground_check)
             {
-                GameObject new_pool = Instantiate(CollisionPool);
+                if (hit.rigidbody == rb)
+                    continue;
 
-                new_pool.transform.position = hit.point;
-                new_pool.transform.rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
-                new_pool.transform.Rotate(new Vector3(0, Random.Range(0, 360), 0));
+                // Check to see if the floor is flat enough to create an after-effect pool by comparing the Dot Product
+                if (Vector3.Dot(hit.normal, Vector3.up) > 0.5f)
+                {
+                    GameObject new_pool = Instantiate(CollisionPool);
 
-                break;
+                    new_pool.transform.position = hit.point;
+                    new_pool.transform.rotation = Quaternion.FromToRotation(Vector3.up, hit.normal);
+                    new_pool.transform.Rotate(new Vector3(0, Random.Range(0, 360), 0));
+
+                    break;
+                }
             }
         }
     }

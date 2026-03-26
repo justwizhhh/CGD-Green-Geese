@@ -156,7 +156,7 @@ MonoBehaviour:
   MaxHealthOverride: 100
   KnockbackMultiplier: 0.5
   MoveForce: 60
-  MaxMoveSpeed: 750
+  MaxMoveSpeed: 150
   DecelerationTime: 0.001
   MidairMoveForce: 90
   PlayerKnockbackForce: 5
@@ -165,15 +165,15 @@ MonoBehaviour:
   WallKnockbackAngleTolerance: 0.25
   KnockbackDelayTime: 0.2
   AttachUpwardsForce: 5
-  TurnSpeed: 100
-  MaxTurnSpeed: 20
-  TurningStopTime: 0.5
-  MidairTurnSpeed: 100
+  TurnSpeed: 35
+  MaxTurnSpeed: 5
+  TurningStopTime: 1
+  MidairTurnSpeed: 20
   SlopeChangeSpeed: 250
   MidairSlopeChangeSpeed: 35
   SlopeCheckOffset: 0.25
   MaxSlopeAngle: 55
-  AdditionalGravityScale: 0
+  AdditionalGravityScale: 1.25
   IsGrounded: 0
   groundedRadius: 1.01
   ActionCooldownTime: 1
@@ -227,11 +227,11 @@ MonoBehaviour:
         m_CallState: 2
   MovementSoundEvent:
     Guid:
-      Data1: -1839748830
-      Data2: 1230725276
-      Data3: -1190078050
-      Data4: -1738925573
-    Path: event:/Player/Movement/Tank Treads Driving
+      Data1: -1215780447
+      Data2: 1213707655
+      Data3: -1444502134
+      Data4: -499755530
+    Path: event:/Player/Movement/Hover Driving
   speed: 0
   newLinearDamping: 0
 --- !u!135 &7898492193699243612

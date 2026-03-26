@@ -325,7 +325,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private bool IsStateChangeIsDramaticEnough(Attack attack) 
     {
-        return attack.damage > slowMotionMinimumDamageStateChange && attack.owner != Owner.None;
+        return attack.damage > slowMotionMinimumDamageStateChange;
     }
 
     public void DramaticSlowMotion(Attack attack) 
@@ -371,6 +371,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     {
         // Apply a white flashing material to it for a short burst of time
         is_player_flashing = true;
+
+        List<MeshRenderer> meshes_cache = GetComponentsInChildren<MeshRenderer>(true).ToList();
+        if (controller)
+            meshes_cache.Remove(controller.HighlightRingMesh);
+
         foreach (var mesh in meshes_cache)
         { 
             mesh.material = HitFlashMaterial;

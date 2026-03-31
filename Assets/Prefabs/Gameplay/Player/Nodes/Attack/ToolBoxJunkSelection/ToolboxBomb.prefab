@@ -8,17 +8,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -314618859342104500, guid: 90495cfb65225f641bd21d137288768b, type: 3}
+      propertyPath: RandomSpinSpeed
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -314618859342104500, guid: 90495cfb65225f641bd21d137288768b, type: 3}
+      propertyPath: AdditionalGravityForce
+      value: 2000
+      objectReference: {fileID: 0}
+    - target: {fileID: 99765709792813902, guid: 90495cfb65225f641bd21d137288768b, type: 3}
+      propertyPath: m_Radius
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 3631904568866118760, guid: 90495cfb65225f641bd21d137288768b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3631904568866118760, guid: 90495cfb65225f641bd21d137288768b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3631904568866118760, guid: 90495cfb65225f641bd21d137288768b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3631904568866118760, guid: 90495cfb65225f641bd21d137288768b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 3631904568866118760, guid: 90495cfb65225f641bd21d137288768b, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5865134872885767731, guid: 90495cfb65225f641bd21d137288768b, type: 3}
       propertyPath: damage
-      value: 10
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 5865134872885767731, guid: 90495cfb65225f641bd21d137288768b, type: 3}
       propertyPath: knockback
-      value: 10
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 5865134872885767731, guid: 90495cfb65225f641bd21d137288768b, type: 3}
       propertyPath: IsDirectionalKnockback
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8093882578821446188, guid: 90495cfb65225f641bd21d137288768b, type: 3}
       propertyPath: m_LocalScale.x

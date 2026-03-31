@@ -50,6 +50,13 @@ MonoBehaviour:
   NodeIconUI: {fileID: 0}
   DetachBehind: 1
   CooldownRechargeParticles: {fileID: 0}
+  F_CooldownRechargeEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -320,8 +327,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 25
-  knockback: 0
+  damage: 8
+  knockback: 20
   minimumDamageVelocity: 3
   maximumVelocity: 5000
   BallSound:

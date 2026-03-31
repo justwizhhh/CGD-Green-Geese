@@ -3,6 +3,8 @@ using UnityEngine;
 public class SuddenDeathBomb : MonoBehaviour
 {
     public float ExplosionTime;
+    public float RandomSpinSpeed;
+    public float AdditionalGravityForce;
     
     [HideInInspector] public Rigidbody Rb;
     private Collider col;
@@ -36,6 +38,11 @@ public class SuddenDeathBomb : MonoBehaviour
         Fuse.enabled = true;
         explosionSystem.Stop();
 
+        Rb.angularVelocity = new Vector3(
+            Random.Range(0, RandomSpinSpeed),
+            Random.Range(0, RandomSpinSpeed),
+            Random.Range(0, RandomSpinSpeed));
+
         transform.GetChild(0).gameObject.SetActive(false);
     }
 
@@ -65,6 +72,14 @@ public class SuddenDeathBomb : MonoBehaviour
             && !collision.gameObject.CompareTag("ForegroundWall"))
         {
             ExplodeBomb();
+        }
+    }
+
+    private void Update()
+    {
+        if (AdditionalGravityForce != 0)
+        {
+            Rb.AddForce(Vector3.down * AdditionalGravityForce * Time.deltaTime, ForceMode.Force);
         }
     }
 }

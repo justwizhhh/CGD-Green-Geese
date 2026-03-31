@@ -108,7 +108,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.75
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &5865134872885767731
 MonoBehaviour:
@@ -196,6 +196,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ExplosionTime: 0.5
+  RandomSpinSpeed: 4
+  AdditionalGravityForce: 50
   Rb: {fileID: 0}
   Fuse: {fileID: 985782297901183110}
   explosionSystem: {fileID: 4159258647621311093}

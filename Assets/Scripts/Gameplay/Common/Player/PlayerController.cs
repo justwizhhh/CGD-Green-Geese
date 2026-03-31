@@ -181,6 +181,11 @@ public class PlayerController : MonoBehaviour
         HighlightRingMesh.material.SetColor("_BaseColor", new_colour);
     }
 
+    public void AssignRingFlashSpeed(float new_speed)
+    {
+        HighlightRingMesh.material.SetFloat("_FlashSpeed", new_speed);
+    }
+
     public void AssignUIColour(Color new_colour)
     {
         nodeUIColour = new_colour;

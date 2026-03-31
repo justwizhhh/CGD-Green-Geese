@@ -1,9 +1,7 @@
-using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -91,6 +89,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         current_health = max_health;
         controller = GetComponent<PlayerController>();
         rb = GetComponentInParent<Rigidbody>();
+
+        controller.AssignRingFlashSpeed(0);
     }
 
     // ------------------------------------
@@ -246,6 +246,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         major_damage_event_triggered = false;
         minor_damage_event_triggered = false;
         signs_of_damage_event_triggered = false;
+
+        controller.AssignRingFlashSpeed(0);
 
         if (is_player_flashing)
         {

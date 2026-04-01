@@ -186,11 +186,12 @@ public class BasePlayerAttackNode : BasePlayerNode
     /// Called whenever the player presses the face button associated to that weapon node
     /// </summary>
     /// <param name="input"> Current input state </param>
-    public virtual void OnAttack(bool input) 
+    public virtual void OnAttack(bool input, bool updateChargeTime = true) 
     {
         if (charge_activated)
         {
-            chargeStartTime = Time.timeSinceLevelLoad;
+            if (updateChargeTime)
+                chargeStartTime = Time.timeSinceLevelLoad;
         }
         else if (!cooldown_started)
         {

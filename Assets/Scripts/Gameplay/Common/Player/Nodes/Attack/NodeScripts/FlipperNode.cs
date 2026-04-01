@@ -5,7 +5,7 @@ public class FlipperNode : BasePlayerAttackNode
 {
     [SerializeField] private float chargeUpDuration;
     
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
         {

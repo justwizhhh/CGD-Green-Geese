@@ -11,7 +11,7 @@ public class SawNode : BasePlayerAttackNode
     private bool is_swinging;
     private Vector3 scale_cache;
     
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
         {

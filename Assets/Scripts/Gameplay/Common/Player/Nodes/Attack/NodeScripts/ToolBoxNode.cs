@@ -48,7 +48,7 @@ public class ToolBoxNode : BasePlayerAttackNode
         }
     }
 
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
             StartCoroutine("AttackWait");

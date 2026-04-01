@@ -31,6 +31,8 @@ public class CircusBallNode : BasePlayerAttackNode
         ui_animator = ui.GetComponentInChildren<Animator>();
 
         ui_arrow_size = ui_sprite.rect;
+
+        ui.enabled = false;
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -55,7 +57,7 @@ public class CircusBallNode : BasePlayerAttackNode
         enabled = false;
     }
 
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         base.OnAttack(input);
         if (input == false)
@@ -111,6 +113,8 @@ public class CircusBallNode : BasePlayerAttackNode
         }
         else
             ui_mask.sizeDelta = new Vector2(0, 0);
+
+        ui.enabled = current_throw_timer > 0 ? true : false;
     }
 
     private void ThrowBall()
@@ -119,6 +123,7 @@ public class CircusBallNode : BasePlayerAttackNode
         nodeManager.DetachNode(this);
         //nodeManager.AttachNode(, Instantiate(dudArm), false);
 
+        ui.enabled = false;
         ui_sprite.gameObject.SetActive(false);
 
         if (!ThrowEvent.IsNull)

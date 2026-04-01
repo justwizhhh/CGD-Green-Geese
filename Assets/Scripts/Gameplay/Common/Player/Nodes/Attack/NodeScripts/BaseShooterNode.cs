@@ -45,9 +45,10 @@ public class BaseShooterNode : BasePlayerAttackNode
         ui_animator = ui.GetComponentInChildren<Animator>();
 
         ui_arrow_size = ui_sprite.rect;
+        ui.enabled = false;
     }
 
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input == false)
             return;
@@ -147,6 +148,8 @@ public class BaseShooterNode : BasePlayerAttackNode
         }
         else
             ui_mask.sizeDelta = new Vector2(0, 0);
+
+        ui.enabled = current_throw_timer > 0 ? true : false;
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)

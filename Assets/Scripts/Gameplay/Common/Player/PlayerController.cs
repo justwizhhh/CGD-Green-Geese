@@ -178,12 +178,14 @@ public class PlayerController : MonoBehaviour
     public void AssignRingColour(Color new_colour)
     {
         // Assign the player's highlight ring a unique colour if they are Player 1 or 2
-        HighlightRingMesh.material.SetColor("_BaseColor", new_colour);
+        if (HighlightRingMesh != null)
+            HighlightRingMesh.material.SetColor("_BaseColor", new_colour);
     }
 
     public void AssignRingFlashSpeed(float new_speed)
     {
-        HighlightRingMesh.material.SetFloat("_FlashSpeed", new_speed);
+        if (HighlightRingMesh != null)
+            HighlightRingMesh.material.SetFloat("_FlashSpeed", new_speed);
     }
 
     public void AssignUIColour(Color new_colour)

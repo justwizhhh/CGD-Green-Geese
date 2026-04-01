@@ -9,10 +9,14 @@ public class PlayerState_Fire : BasePlayerState
     //
     // -----------------------------
 
+    public float CollisionDamage;
+
+    [Space(10)]
     public float DamageTickAmount;
     public float DamageTickDelay;
 
     private Attack damage_tick_attack;
+    private Attack damage_tick_collision;
 
     public override void Activate(float duration_time)
     {
@@ -23,6 +27,14 @@ public class PlayerState_Fire : BasePlayerState
             knockback = 0,
             owner = Owner.None
         };
+        damage_tick_collision = new Attack
+        {
+            damage = CollisionDamage,
+            knockback = 0,
+            owner = Owner.None
+        };
+
+        player.health.TakeDamage(damage_tick_collision);
         StartCoroutine(DamageTickTimer());
 
         GetComponentInChildren<ParticleSystem>().Play();
@@ -31,6 +43,7 @@ public class PlayerState_Fire : BasePlayerState
     public override void StackExistingEffect(float additional_time)
     {
         base.StackExistingEffect(additional_time);
+        player.health.TakeDamage(damage_tick_collision);
         Debug.Log(timer);
     }
 

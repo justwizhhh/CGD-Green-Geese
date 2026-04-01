@@ -385,9 +385,12 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         foreach (var mesh in meshes_cache)
         {
-            List<Material> new_materials = mesh.materials.ToList();
-            new_materials.Remove(new_materials.Find(x => x.name.Contains(InvincibilityMaterial.name)));
-            mesh.materials = new_materials.ToArray();
+            if (mesh != null)
+            {
+                List<Material> new_materials = mesh.materials.ToList();
+                new_materials.Remove(new_materials.Find(x => x.name.Contains(InvincibilityMaterial.name)));
+                mesh.materials = new_materials.ToArray();
+            }
         }
 
         is_player_flashing = false;

@@ -31,8 +31,6 @@ public class FlamethrowerTrigger : MonoBehaviour
 
     private void OnParticleCollision(GameObject other)
     {
-        Debug.Log("fire applied");
-        
         if (other != null)
         {
             if (GetPlayer(other) != null)

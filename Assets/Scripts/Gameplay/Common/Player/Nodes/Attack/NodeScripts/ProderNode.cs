@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class ProderNode : BasePlayerAttackNode
 {
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         
 

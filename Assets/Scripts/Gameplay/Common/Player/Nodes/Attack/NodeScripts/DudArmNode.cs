@@ -24,7 +24,7 @@ public class DudArmNode : BasePlayerAttackNode
         }
     }
     
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
         {

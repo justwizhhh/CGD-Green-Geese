@@ -26,7 +26,7 @@ public class ShieldNode : BasePlayerAttackNode
     }
 
     //Begin inflation of airbag
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking && !IsPopped)
         {

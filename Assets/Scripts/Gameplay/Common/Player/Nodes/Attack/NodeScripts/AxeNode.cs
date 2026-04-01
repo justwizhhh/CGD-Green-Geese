@@ -6,11 +6,9 @@ public class AxeNode : BasePlayerAttackNode
 {
     private float current_charge_timer;
 
-    private Rect ui_arrow_size;
-
     private Canvas ui;
     private RectTransform ui_sprite;
-    private RectTransform ui_mask;
+    private Slider ui_slider;
     private Animator ui_animator;
     private bool input_attack_previous;
     public override void Awake()
@@ -18,13 +16,12 @@ public class AxeNode : BasePlayerAttackNode
         base.Awake();
         
         ui = GetComponentInChildren<Canvas>();
-        ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
-        ui_sprite = ui_mask.GetChild(0).GetComponent<RectTransform>();
+        ui_slider = ui.GetComponentInChildren<Slider>();
+        ui_sprite = ui_slider.transform.GetChild(0).GetComponent<RectTransform>();
         ui_animator = ui.GetComponentInChildren<Animator>();
 
-        ui_arrow_size = ui_sprite.rect;
-
         ui_sprite.gameObject.SetActive(false);
+        ui.enabled = false;
     }
 
     private void ColliderToggle(bool active)
@@ -42,7 +39,7 @@ public class AxeNode : BasePlayerAttackNode
     {
         charge_activated = false;
         current_charge_timer = 0;
-        ui_mask.sizeDelta = new Vector2(0, 0);
+        ui_slider.value = 0;
 
         anim.SetTrigger("Reset");
         anim.enabled = false;
@@ -78,7 +75,7 @@ public class AxeNode : BasePlayerAttackNode
         ColliderToggle(false);
     }
 
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input_attack_previous == input)
             return;
@@ -92,11 +89,13 @@ public class AxeNode : BasePlayerAttackNode
             else
             {
                 charge_activated = true;
+                if (current_charge_timer == 0)
+                    chargeStartTime = Time.timeSinceLevelLoad;
                 ui_sprite.gameObject.SetActive(true);
             }
         }
 
-        base.OnAttack(input);
+        base.OnAttack(input, false);
     }
 
     private void Update()
@@ -132,11 +131,7 @@ public class AxeNode : BasePlayerAttackNode
         // Position the UI arrow in the axe's charging direction
         if (current_charge_timer > 0)
         {
-            ui_mask.sizeDelta = new Vector2(ui_arrow_size.width,
-                Mathf.Lerp(
-                0,
-                ui_arrow_size.height,
-                current_charge_timer / chargeDuration));
+            ui_slider.value = Mathf.Lerp(0, 1, current_charge_timer / chargeDuration);
 
             // Enable/disable flashing animation if charge is full
             if (current_charge_timer >= chargeDuration)
@@ -150,8 +145,10 @@ public class AxeNode : BasePlayerAttackNode
         }
         else
         {
-            ui_mask.sizeDelta = Vector2.zero;
-        } 
+            ui_slider.value = 0;
+        }
+
+        ui.enabled = current_charge_timer > 0 ? true : false;
     }
 
     IEnumerator AttackAction()

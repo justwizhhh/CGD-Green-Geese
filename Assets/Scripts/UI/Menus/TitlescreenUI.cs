@@ -12,15 +12,17 @@ public class TitlescreenUI : BaseMenuUI
     [Space(10)]
     public MainMenuUI MainMenuUIObject;
 
-    private void Start()
+    public void Start()
     {
         FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
         FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
-        if (FindFirstObjectByType<MainMenuResetter>() != null)
+        if (MainMenuResetter.instance != null)
         {
             MainMenuUIObject.current_selection = 0;
             LoadMainMenu();
+
+            Destroy(MainMenuResetter.instance.gameObject);
         }
     }
 

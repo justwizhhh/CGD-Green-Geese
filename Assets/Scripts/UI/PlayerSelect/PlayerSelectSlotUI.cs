@@ -1,8 +1,8 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using static UnityEngine.InputSystem.PlayerInputManager;
 
 public class PlayerSelectSlotUI : MonoBehaviour
 {
@@ -20,6 +20,7 @@ public class PlayerSelectSlotUI : MonoBehaviour
     public PlayerSkinMatcher[] RobotBodyTypes;
     public float InputDelay;
     public float ConnectionInputDelay;
+    public string TitlescreenScene;
 
     [SerializeField] FMODUnity.EventReference MenuMoveEvent;
 
@@ -28,10 +29,14 @@ public class PlayerSelectSlotUI : MonoBehaviour
     private bool input_active = true;
 
     private Image panel_image;
+    private InputConfigurator input_config;
+    private FadeUIAnimator fade_animator;
 
     private void Awake()
     {
         panel_image = GetComponent<Image>();
+        input_config = FindFirstObjectByType<InputConfigurator>();
+        fade_animator = FindFirstObjectByType<FadeUIAnimator>();
     }
 
     private void Start()
@@ -103,6 +108,12 @@ public class PlayerSelectSlotUI : MonoBehaviour
                 input_active = false;
                 Invoke("ReEnableInput", InputDelay);
             }
+
+            // Exit the player select screen and go back to the titlescreen
+            if (input_active && AssignedUser.MenuInput_Cancel)
+            {
+                fade_animator.PlayFadeOutAnimation(LoadTitlescreen);
+            }
         }
     }
 
@@ -114,5 +125,12 @@ public class PlayerSelectSlotUI : MonoBehaviour
     private void EnableConnectionInput()
     {
         player_slot_active = true;
+    }
+    
+    private void LoadTitlescreen()
+    {
+        input_config.PSMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        Destroy(input_config.gameObject);
+        SceneManager.LoadScene(TitlescreenScene);
     }
 }

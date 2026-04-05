@@ -37,7 +37,7 @@ public class InputConfigurator : MonoBehaviour
     [Space(10)]
     [Header("Music")]
     [SerializeField] FMODUnity.EventReference PSMusicEvent;
-    FMOD.Studio.EventInstance PSMusic;
+    [HideInInspector] public FMOD.Studio.EventInstance PSMusic;
     [SerializeField] string musicBusString = "Bus:/Music";
     FMOD.Studio.Bus musicBus;
     [Range(0f, 1f)] public float musicVolume = 1.0f;

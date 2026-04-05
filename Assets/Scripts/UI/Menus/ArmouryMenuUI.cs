@@ -10,6 +10,9 @@ public class ArmouryMenuUI : BaseMenuUI
     public BasePlayerNode currentNode;
 
     [Space]
+    public int MenuRows;
+    public int MenuColumns;
+    [Space]
     public ScrollRect ScrollArea;
     public RectTransform ScrollButtonContainer;
     public TMP_Text NodeDescriptionText;
@@ -35,13 +38,10 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public override void OnEnable()
     {
-        
         base.OnEnable();
         SelectButton(0);
         UpdateNodeDescription(MenuButtons[0].GetComponent<NodeDescription>());
         isViewing = false;
-        
-        
     }
 
     private void Update()
@@ -110,34 +110,39 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
-        base.MenuNavigate(user_id, direction);
-
         if (!isViewing)
         {
             if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
             {
                 if (is_input_allowed)
                 {
-                    if (direction.y != 0)
-                    {
-                        current_selection = Mathf.Clamp(
-                    current_selection + (int)Mathf.Sign(direction.y * -1) + (int)(direction.y * -2),
-                    0, MenuButtons.Count - 1);
-                    }
-                    SelectButton(current_selection);
+                    base.MenuNavigate(user_id, direction);
+
+                    int current_row = current_selection / MenuColumns;
+                    int current_column = current_selection % MenuColumns;
+
                     if (direction.x != 0)
                     {
-                        current_selection = Mathf.Clamp(
-                        current_selection + (int)Mathf.Sign(direction.x),
-                        0, MenuButtons.Count - 1);
+                        current_column += (int)Mathf.Sign(direction.x);
                     }
+                    if (direction.y != 0)
+                    {
+                        current_row += (int)Mathf.Sign(direction.y * -1);
+                    }
+
+                    current_row = Mathf.Clamp(current_row, 0, MenuRows - 1);
+                    current_column = Mathf.Clamp(current_column, 0, MenuColumns - 1);
+                    current_selection = current_row * MenuColumns + current_column;
+                    if (current_selection >= MenuButtons.Count)
+                    {
+                        current_selection = MenuButtons.Count - 1;
+                    }
+
                     SelectButton(current_selection);
                 }
             }
         }
-        
     }
-
 
     //Possible extra: press A to play the node's attack or movement animation
     public override void MenuConfirm(int user_id)
@@ -209,13 +214,14 @@ public class ArmouryMenuUI : BaseMenuUI
 
     private void SelectButton(int i)
     {
-        // Might be better if node descriptions appeared when you hover over the button instead of pressing/clicking on them?
         Button selected_button = MenuButtons[current_selection];
         selected_button.Select();
         MenuButtons[current_selection].onClick.Invoke();
 
         UpdateScrollView(selected_button.GetComponent<RectTransform>());
         UpdateNodeDescription(selected_button.GetComponent<NodeDescription>());
+
+        StartCoroutine(InputDelayTimer());
     }
 
     public void SpawnItem(BasePlayerNode node)

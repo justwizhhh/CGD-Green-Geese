@@ -2,8 +2,18 @@ using UnityEngine;
 
 public class MainMenuResetter : MonoBehaviour
 {
-    private void Awake()
+    public static MainMenuResetter instance { get; private set; }
+    
+    private void OnEnable()
     {
-        DontDestroyOnLoad(this);
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
     }
 }

@@ -43,6 +43,7 @@ public class BaseMenuUI : MonoBehaviour
         List<LocalUser> users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
         foreach (var user in users)
         {
+            user.SwitchActionMap("UI");
             var input = user.GetComponentInChildren<UIInputController>();
             if (input == null)
             {

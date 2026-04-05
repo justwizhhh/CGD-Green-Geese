@@ -91,6 +91,7 @@ public class MainMenuUI : BaseMenuUI
     private void LoadPlayerSelectAnim()
     {
         MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
         SceneManager.LoadScene("PlayerSelect");
     }
 
@@ -117,6 +118,7 @@ public class MainMenuUI : BaseMenuUI
     private void LoadArmouryAnim()
     {
         MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
         SceneManager.LoadScene("Armoury");
     }
 

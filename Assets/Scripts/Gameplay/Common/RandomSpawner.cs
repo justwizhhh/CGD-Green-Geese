@@ -62,11 +62,13 @@ public class RandomSpawner : MonoBehaviour
         {
             float total_duplicates = Mathf.FloorToInt(obj.Duplicates);
             float random_chance = obj.Duplicates - total_duplicates;
-            
+
+            Quaternion random_rot = Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360));
+
             // Pool all duplicates for an object that are 100% sure to be spawned in
             for (int i = 0; i < total_duplicates; i++)
             {
-                GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);
+                GameObject new_object = Instantiate(obj.Object, Vector3.zero, random_rot);
                 new_object.SetActive(false);
                 pooled_spawnables.Add(new_object);
             }
@@ -77,7 +79,7 @@ public class RandomSpawner : MonoBehaviour
                 float random = Random.Range(0.0f, 1.0f);
                 if (random <= random_chance)
                 {
-                    GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);
+                    GameObject new_object = Instantiate(obj.Object, Vector3.zero, random_rot);
                     new_object.SetActive(false);
                     pooled_spawnables.Add(new_object);
                 }

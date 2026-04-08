@@ -5,7 +5,8 @@ public class SuddenDeathBomb : MonoBehaviour
     public float ExplosionTime;
     public float RandomSpinSpeed;
     public float AdditionalGravityForce;
-    
+    [SerializeField] FMODUnity.EventReference ExplosionEvent;
+
     [HideInInspector] public Rigidbody Rb;
     private Collider col;
     private MeshRenderer mesh;
@@ -71,6 +72,10 @@ public class SuddenDeathBomb : MonoBehaviour
         if (collision.gameObject.layer == LayerMask.NameToLayer("Foreground")
             && !collision.gameObject.CompareTag("ForegroundWall"))
         {
+            if (mesh.enabled)
+            {
+                FMODUnity.RuntimeManager.PlayOneShot(ExplosionEvent);
+            }
             ExplodeBomb();
         }
     }

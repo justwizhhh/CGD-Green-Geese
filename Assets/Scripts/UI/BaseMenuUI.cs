@@ -32,9 +32,9 @@ public class BaseMenuUI : MonoBehaviour
 
     [Space(10)]
 
-    [SerializeField] FMODUnity.EventReference MenuSelectEvent;
-    [SerializeField] FMODUnity.EventReference MenuReturnEvent;
-    [SerializeField] FMODUnity.EventReference MenuMoveEvent;
+    [SerializeField] protected FMODUnity.EventReference MenuSelectEvent;
+    [SerializeField] protected FMODUnity.EventReference MenuReturnEvent;
+    [SerializeField] protected FMODUnity.EventReference MenuMoveEvent;
     
     public virtual void OnEnable()
     {

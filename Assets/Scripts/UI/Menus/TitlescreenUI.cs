@@ -14,7 +14,6 @@ public class TitlescreenUI : BaseMenuUI
 
     public void Start()
     {
-        FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
         FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
         if (MainMenuResetter.instance != null)
@@ -23,6 +22,10 @@ public class TitlescreenUI : BaseMenuUI
             LoadMainMenu();
 
             Destroy(MainMenuResetter.instance.gameObject);
+        }
+        else
+        {
+            FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
     }
 

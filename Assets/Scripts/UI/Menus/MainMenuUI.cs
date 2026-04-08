@@ -31,8 +31,13 @@ public class MainMenuUI : BaseMenuUI
 
     public void Start()
     {
-        MainMusic = FMODUnity.RuntimeManager.CreateInstance(MainMusicEvent);
-        MainMusic.start();
+        if (MainMenuResetter.instance == null)
+        {
+            MainMusic = FMODUnity.RuntimeManager.CreateInstance(MainMusicEvent);
+            MainMusic.start();
+
+            Destroy(MainMenuResetter.instance.gameObject);
+        }
     }
 
 
@@ -117,7 +122,7 @@ public class MainMenuUI : BaseMenuUI
 
     private void LoadArmouryAnim()
     {
-        MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        //MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
         SceneManager.LoadScene("Armoury");
     }

@@ -204,7 +204,10 @@ public class AttachNodeManager : MonoBehaviour
             if (value == node)
             {
                 BasePlayerNode oldNode = _attachedNodes[key];
+                ChangeOutlineColor(oldNode, false);
+                ChangeOutlineColor(node, false);
                 StartCoroutine(RemoveMaterialID(oldNode));
+
                 // Detach a movement node
                 if (key == AttachPoint.Movement) 
                 {
@@ -212,9 +215,6 @@ public class AttachNodeManager : MonoBehaviour
                     oldNode.transform.position = oldNode.DetachBehind ? discardPointBack.position : discardPointFront.position;
                     oldNode.OnNodeDetatch(key);
                     _attachedNodes.Remove(AttachPoint.Movement);
-
-                    DisplayOutline(oldNode, true);
-                    ChangeOutlineColor(oldNode, false);
                 }
                 // Detach a weapon node
                 else
@@ -225,10 +225,8 @@ public class AttachNodeManager : MonoBehaviour
                     ((BasePlayerAttackNode)oldNode).AssignOwner(Owner.None);
                     oldNode.OnNodeDetatch(key);
                     _attachedNodes.Remove(key);
-
-                    DisplayOutline(oldNode, true);
-                    ChangeOutlineColor(oldNode, false);
                 }
+
                 break;
             }
         }
@@ -620,8 +618,6 @@ public class AttachNodeManager : MonoBehaviour
         if (node_attached)
         {
             isInPickUpRange = false;
-            //DisplayOutline(selectedAttackNode, false);
-            //DisplayOutline(selectedMovementNode, false);
             selectedAttackNode = null;
             selectedMovementNode = null;
             
@@ -788,9 +784,9 @@ public class AttachNodeManager : MonoBehaviour
                 {
                     outline.ForceDisable();
                 }
-            }
 
-            Debug.Log(node.name + " - " + Display);
+                outline.UpdateMaterialProperties();
+            }
         }
     }
 

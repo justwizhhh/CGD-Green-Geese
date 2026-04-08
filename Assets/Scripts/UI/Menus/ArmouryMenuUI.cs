@@ -204,6 +204,7 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public void LoadMainMenuScreen()
     {
+        FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
         PlayFadeAnim(LoadMainMenuScreenAnim);
     }
 

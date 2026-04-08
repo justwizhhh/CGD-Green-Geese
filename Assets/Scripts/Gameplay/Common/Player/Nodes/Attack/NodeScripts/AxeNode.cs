@@ -168,6 +168,7 @@ public class AxeNode : BasePlayerAttackNode
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
     {
         enabled = false;
+        ui.enabled = false;
         StopAllCoroutines();
         ResetAxeAttack();
 

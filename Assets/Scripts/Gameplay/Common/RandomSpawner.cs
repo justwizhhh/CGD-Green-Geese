@@ -25,6 +25,7 @@ public class RandomSpawner : MonoBehaviour
     public float DistanceFromPlayer;
     [Tooltip("How big of a radius should the script check when scanning for overlapping foreground colliders?")]
     public float CollisionCheckRadius;
+    public float CollisionAngleMax;
 
     [Space(10)]
     public GameObject bound1;
@@ -121,6 +122,28 @@ public class RandomSpawner : MonoBehaviour
 
             // Make sure the object does not spawn inside of a piece of foreground
             if (Physics.CheckSphere(spawn_pos, CollisionCheckRadius))
+            {
+                valid_spawn = false;
+            }
+
+            // Check if the floor below the object is flat ground or not
+            bool foreground_found = false;
+            RaycastHit[] ground_check = Physics.RaycastAll(spawn_pos, Vector3.down);
+            foreach (var hit in ground_check)
+            {
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground"))
+                {
+                    foreground_found = true;
+                    if (Vector3.Angle(Vector3.up, hit.normal) >= CollisionAngleMax + 1)
+                    {
+                        valid_spawn = false;
+                    }
+
+                    break;
+                }
+            }
+
+            if (!foreground_found)
             {
                 valid_spawn = false;
             }

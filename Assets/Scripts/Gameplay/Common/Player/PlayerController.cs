@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -19,6 +18,7 @@ public class PlayerController : MonoBehaviour
     public bool IsMovementActive = true;
     public bool movementAbility = false;
     public bool IsPlayerInvincible = false;
+    public bool IsPlayerBeingPushed = false;
 
     [Space()]
     [Header("REQUIRED")]

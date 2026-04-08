@@ -799,7 +799,14 @@ public class AttachNodeManager : MonoBehaviour
             if (outline != null)
             {
                 outline.OutlineColor = selected ? SelectedOutlineColour : UnselectedOutlineColour;
-                outline.UpdateMaterialProperties();
+
+                MaterialPropertyBlock block = new MaterialPropertyBlock();
+                foreach (Renderer r in outline.GetComponentsInChildren<Renderer>())
+                {
+                    r.GetPropertyBlock(block);
+                    block.SetColor("_OutlineColor", outline.OutlineColor);
+                    r.SetPropertyBlock(block);
+                }
             }
         }
     }

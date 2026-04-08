@@ -152,14 +152,13 @@ public class Tredmill : MonoBehaviour
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.GetComponent<PlayerController>() != null)
+        PlayerController player = other.GetComponent<PlayerController>();
+        if (player != null)
         {
-            //Gets rigidbody of the parent of colliding object
             Rigidbody player_rb = other.GetComponentInParent<Rigidbody>();
-            //if the array isnt null, and doesnt contain the new object's rigidbody
             if (whatOnTreadmill != null && !whatOnTreadmill.Contains(player_rb))
             {
-                //add rigidbody
+                player.IsPlayerBeingPushed = true;
                 whatOnTreadmill.Add(player_rb);
             }
         }
@@ -169,8 +168,13 @@ public class Tredmill : MonoBehaviour
     {
         if (whatOnTreadmill != null && whatOnTreadmill.Contains(other.attachedRigidbody))
         {
-            //remove from list
             whatOnTreadmill.Remove(other.attachedRigidbody);
+
+            PlayerController player = other.GetComponent<PlayerController>();
+            if (player != null)
+            {
+                player.IsPlayerBeingPushed = false;
+            }
         }
     }
 }

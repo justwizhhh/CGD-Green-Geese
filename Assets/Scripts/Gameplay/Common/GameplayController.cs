@@ -720,6 +720,7 @@ public class GameplayController : MonoBehaviour
                 player.IsActive = true;
                 player.IsMovementActive = true;
                 player.IsPlayerInvincible = false;
+                player.IsPlayerBeingPushed = false;
                 player.EnableCollision(true);
                 player._nodeManager.RefreshNodes();
                 player._nodeManager.EnableCornerUI();

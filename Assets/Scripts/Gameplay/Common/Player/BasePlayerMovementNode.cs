@@ -151,7 +151,14 @@ public class BasePlayerMovementNode : BasePlayerNode
     {
         if (anim != null)
         {
-            anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+            if (!player.IsPlayerBeingPushed)
+            {
+                anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+            }
+            else
+            {
+                anim.SetInteger("Speed", 0);
+            }
         }
     }
 

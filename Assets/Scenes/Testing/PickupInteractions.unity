@@ -353,6 +353,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1001 &226794444
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -12.014014
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -6.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -15.27
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 270
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599232221582970466, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9207638440957978040, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
+      propertyPath: m_Name
+      value: Tredmill East Fast
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4c74f9d3f9134af42af687e0f683edee, type: 3}
 --- !u!1 &230659382
 GameObject:
   m_ObjectHideFlags: 0
@@ -2562,6 +2619,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5736650353846525419, guid: 8d345e1b890c1844da785559b830af0e, type: 3}
+      propertyPath: coolDownDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8437253055664520423, guid: 8d345e1b890c1844da785559b830af0e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.71
@@ -128330,8 +128391,8 @@ SceneRoots:
   - {fileID: 8629619759955679948}
   - {fileID: 309646976111798327}
   - {fileID: 601000186}
-  - {fileID: 1718708307169030284}
   - {fileID: 8104229724293542690}
+  - {fileID: 1718708307169030284}
   - {fileID: 335797838658960378}
   - {fileID: 6869784666831394394}
   - {fileID: 1804485586}
@@ -128343,3 +128404,4 @@ SceneRoots:
   - {fileID: 541115462}
   - {fileID: 8915094432828098035}
   - {fileID: 879302076}
+  - {fileID: 226794444}

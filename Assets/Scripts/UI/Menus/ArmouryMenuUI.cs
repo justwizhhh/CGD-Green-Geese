@@ -12,6 +12,7 @@ public class ArmouryMenuUI : BaseMenuUI
     public int MenuRows;
     public int MenuColumns;
     public float WeaponMoveSpeed;
+    public float WeaponRotationSpeed;
     public float MenuMoveSpeed;
     public float DescriptionMoveSpeed;
 
@@ -286,11 +287,11 @@ public class ArmouryMenuUI : BaseMenuUI
             {
                 if (is_input_allowed)
                 {
-                    currentNode.transform.Rotate(rotation.y * 0.5f, rotation.x * 0.5f, 0, Space.World);
+                    currentNode.transform.Rotate(
+                        rotation.y * WeaponRotationSpeed * Time.deltaTime, 
+                        rotation.x * WeaponRotationSpeed * Time.deltaTime, 0, Space.World);
                 }
             }
-
         }
-
     }
 }

@@ -24,15 +24,19 @@ public class DudArmNode : BasePlayerAttackNode
         }
     }
     
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
+        {
+            base.OnAttack(input);
             StartCoroutine("AttackWait");
+        }
     }
 
     IEnumerator AttackWait()
     {
         IsAttacking = true;
+        main_damage_trigger.doOnce = true;
         anim.SetBool("AttackOnSide", current_point != AttachNodeManager.AttachPoint.Weapon3);
         anim.SetTrigger("Attack");
         yield return new WaitForSeconds(chargeUpDuration);
@@ -43,5 +47,6 @@ public class DudArmNode : BasePlayerAttackNode
         yield return new WaitForSeconds(coolDownDuration);
         DeactivateCooldownMaterials();
         IsAttacking = false;
+        main_damage_trigger.doOnce = false;
     }
 }

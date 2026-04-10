@@ -13,6 +13,11 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     public LayerMask ForegroundLayer;
 
+    [Header("Player Toggles")]
+    public float MaxHealthOverride;
+    public float KnockbackMultiplier;
+
+    [Space(10)]
     [Header("Physics Toggles")]
     public float MoveForce;
     public float MaxMoveSpeed;
@@ -98,7 +103,6 @@ public class BasePlayerMovementNode : BasePlayerNode
         anim = GetComponentInChildren<Animator>();
         if (anim == null)
             anim = GetComponent<Animator>();
-
     }
 
     protected override void OnEnable()
@@ -145,7 +149,17 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     private void Update()
     {
-        anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+        if (anim != null)
+        {
+            if (!player.IsPlayerBeingPushed)
+            {
+                anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+            }
+            else
+            {
+                anim.SetInteger("Speed", 0);
+            }
+        }
     }
 
     public void UpdateSound()
@@ -206,6 +220,7 @@ public class BasePlayerMovementNode : BasePlayerNode
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        player.health.ChangeMovementNodeValues(this);
         RemoveFromGround();
         ActionEventAwake.Invoke();
 
@@ -215,6 +230,10 @@ public class BasePlayerMovementNode : BasePlayerNode
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
         ActionEventDetach.Invoke();
+
+        if (anim != null)
+            anim.SetInteger("Speed", 0);
+
         base.OnNodeDetatch(pointDetachedFrom);
     }
 

@@ -15,10 +15,13 @@ public class HammerNode : BasePlayerAttackNode
         base.OnNodeDetatch(pointDetachedFrom);
         anim.enabled = false;
     }
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
+        {
+            base.OnAttack(input);
             StartCoroutine("AttackWait");
+        }
     }
 
     IEnumerator AttackWait()

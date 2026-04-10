@@ -4,11 +4,24 @@ using UnityEngine;
 public class FlipperNode : BasePlayerAttackNode
 {
     [SerializeField] private float chargeUpDuration;
-    
-    public override void OnAttack(bool input)
+
+    public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
+    {
+        base.OnNodeActive(pointAttachedTo);
+        anim.enabled = true;
+    }
+
+    public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
+    {
+        base.OnNodeDetatch(pointDetachedFrom);
+        anim.enabled = false;
+    }
+
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
         {
+            base.OnAttack(input);
             StartCoroutine("AttackAction");
         }
     }

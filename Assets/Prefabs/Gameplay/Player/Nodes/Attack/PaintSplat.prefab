@@ -9,10 +9,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1063107898588720840}
+  - component: {fileID: 8308676444701416478}
   - component: {fileID: 5876056694364924473}
   - component: {fileID: 5519645266977445263}
   - component: {fileID: 5642385159510659130}
-  - component: {fileID: 8308676444701416478}
   m_Layer: 6
   m_Name: PaintSplat
   m_TagString: Untagged
@@ -35,6 +35,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8308676444701416478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303895598462068049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87955b4a1d54b2241b77ae95ac224cb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ShrinkDelay: 0.5
+  ShrinkSpeed: 1
+  splatevent:
+    Guid:
+      Data1: -388656389
+      Data2: 1293045356
+      Data3: 921959320
+      Data4: 2086744120
+    Path: event:/Player/Weapons/Loosey Goosey/LG Splat
 --- !u!33 &5876056694364924473
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -109,17 +130,3 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8, y: 0.8, z: 0.8}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &8308676444701416478
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303895598462068049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 87955b4a1d54b2241b77ae95ac224cb3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ShrinkDelay: 0
-  ShrinkSpeed: 1

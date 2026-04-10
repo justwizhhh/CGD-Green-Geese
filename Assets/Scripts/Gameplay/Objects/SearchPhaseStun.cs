@@ -42,7 +42,7 @@ public class SearchPhaseStun : MonoBehaviour
 
         if (attacking_player != null)
         {
-            attacking_player.AssignPlayerState(StunEffectPrefab, StunEffectDuration);
+            attacking_player.AssignPlayerState(StunEffectPrefab, StunEffectDuration, 0);
         }
     }
 }

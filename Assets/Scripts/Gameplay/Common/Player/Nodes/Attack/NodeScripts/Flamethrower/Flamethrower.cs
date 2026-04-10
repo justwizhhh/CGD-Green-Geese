@@ -7,14 +7,21 @@ public class Flamethrower : BasePlayerAttackNode
     public ParticleSystem particles;
     public FlamethrowerTrigger triggerObject;
     public BasePlayerState fireStatePrefab;
+
+    [Space(10)]
     public float fireStateDuration;
+    public float fireStateStackTime;
 
     [Space(10)]
     public float attackDelayTime;
 
+    public FMODUnity.EventReference FlameSoundEvent;
+    FMOD.Studio.EventInstance FlameSound;
+
     public override void Awake()
     {
         base.Awake();
+        FlameSound = FMODUnity.RuntimeManager.CreateInstance(FlameSoundEvent);
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -31,14 +38,22 @@ public class Flamethrower : BasePlayerAttackNode
         IsAttacking = false;
     }
 
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
+        {
+            base.OnAttack(input);
             StartCoroutine("AttackWait");
+        }
     }
 
     IEnumerator AttackWait()
     {
+        yield return new WaitForSeconds(attackDelayTime);
+
+        FlameSound.start();
+        FlameSound.setParameterByName("loop", 1.0f);
+
         IsAttacking = true;
         triggerObject.enabled = true;
         particles.Play();
@@ -55,6 +70,10 @@ public class Flamethrower : BasePlayerAttackNode
 
     private void DisableAttack()
     {
+        // audio:
+        // set loop to false
+        FlameSound.setParameterByName("loop", 0.0f);
+
         Debug.Log("Attack over");
         particles.Stop();
         triggerObject.enabled = false;

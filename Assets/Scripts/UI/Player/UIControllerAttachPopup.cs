@@ -50,12 +50,12 @@ public class UIControllerAttachPopup : MonoBehaviour
         sliders[index].GetComponentInChildren<Image>().color = newColor;
     }
 
-    public void SetPopupIcon(int index, Sprite newIcon)
+    public void SetPopupIcon(int index, Sprite newIcon, Color playerColour)
     {
         if (newIcon != null)
         {
             currentNodeIcons[index].sprite = newIcon;
-            currentNodeIcons[index].color = Color.white;
+            currentNodeIcons[index].color = playerColour;
         }
         else
         {

@@ -16,6 +16,8 @@ public class LocalUser : MonoBehaviour
     public bool MenuInput_Submit;
     public bool MenuInput_Cancel;
     public bool MenuInput_Any;
+    public bool MenuInput_ArmouryInspect;
+    public Vector2 MenuInput_ArmouryRotate;
 
     [Space(10)]
     [Header("Gameplay Input Variables")]
@@ -25,6 +27,8 @@ public class LocalUser : MonoBehaviour
     public bool GameplayInput_rightBody;
     public bool GameplayInput_movementDown;
     public bool GameplayInput_Pause;
+    public bool GameplayInput_PauseQuitLeft;
+    public bool GameplayInput_PauseQuitRight;
 
     public Action<int, bool> OnFaceButtonPressed;
     public Action<bool> OnPauseButtonPressed;
@@ -69,6 +73,18 @@ public class LocalUser : MonoBehaviour
     public void OnAny(InputValue value)
     {
         MenuInput_Any = value.isPressed;
+    }
+
+    public void OnArmouryInspect(InputValue value)
+    {
+        MenuInput_ArmouryInspect = value.isPressed;
+    }
+
+    public void OnArmouryRotate(InputValue value)
+    {
+        Vector2 originalInput = value.Get<Vector2>();
+        Vector2 truncatedInput = new Vector2(Mathf.Round(originalInput.x * 10) / 10, MathF.Round(originalInput.y * 10) / 10);
+        MenuInput_ArmouryRotate = truncatedInput;
     }
 
     // Gameplay inputs
@@ -125,5 +141,15 @@ public class LocalUser : MonoBehaviour
     {
         GameplayInput_Pause = value.isPressed;
         OnPauseButtonPressed?.Invoke(value.isPressed);
+    }
+
+    public void OnPauseQuitLeft(InputValue value)
+    {
+        GameplayInput_PauseQuitLeft = value.isPressed;
+    }
+
+    public void OnPauseQuitRight(InputValue value)
+    {
+        GameplayInput_PauseQuitRight = value.isPressed;
     }
 }

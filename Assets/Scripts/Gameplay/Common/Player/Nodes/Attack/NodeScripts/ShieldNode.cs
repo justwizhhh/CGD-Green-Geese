@@ -10,6 +10,10 @@ public class ShieldNode : BasePlayerAttackNode
 
     public bool IsPopped = false;
 
+    public FMODUnity.EventReference PoppedEvent;
+
+    private float cooldownDurationCache;
+
     public override void Awake()
     {
         base.Awake();
@@ -22,10 +26,18 @@ public class ShieldNode : BasePlayerAttackNode
     }
 
     //Begin inflation of airbag
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking && !IsPopped)
+        {
+            base.OnAttack(input);
+            if (cooldownDurationCache != 0)
+            {
+                coolDownDuration = cooldownDurationCache;
+            }
+
             StartCoroutine("AttackWait");
+        }
     }
 
     //Airbag inflation animation
@@ -43,6 +55,7 @@ public class ShieldNode : BasePlayerAttackNode
 
         IsAttacking = false;
         player.IsPlayerInvincible = false;
+
         if (!IsPopped)
         {
             DeactivateCooldownMaterials();
@@ -54,6 +67,9 @@ public class ShieldNode : BasePlayerAttackNode
         knockbackArea.gameObject.SetActive(true);
         knockbackArea.canAttack = true;
         StartCoroutine(BurstWait());
+        FMOD.Studio.EventInstance pop = FMODUnity.RuntimeManager.CreateInstance(PoppedEvent);
+        pop.start();
+
 
         StopCoroutine(AttackWait());
         IsAttacking = false;
@@ -68,6 +84,9 @@ public class ShieldNode : BasePlayerAttackNode
         knockbackArea.canAttack = false;
         knockbackArea.gameObject.SetActive(false);
         player.IsPlayerInvincible = false;
+        cooldownDurationCache = coolDownDuration;
+        coolDownDuration = poppedDuration;
+        cooldownStartTime = Time.timeSinceLevelLoad;
         ActivateCooldownMaterials();
         anim.SetBool("Pop", false);
         yield return new WaitForSeconds(poppedDuration);

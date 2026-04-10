@@ -19,16 +19,11 @@ public class GameplayMusicManager : MonoBehaviour
     [Header("Music")]
     [SerializeField] FMODUnity.EventReference DestroyMusicEvent;
     FMOD.Studio.EventInstance DestroyMusic;
-
     [SerializeField] FMODUnity.EventReference SearchMusicEvent;
-
     FMOD.Studio.EventInstance SearchMusic;
-
-    [SerializeField] string musicBusString;
+    [SerializeField] string musicBusString = "Bus:/Music";
     FMOD.Studio.Bus musicBus;
-
     [Range(0f, 1f)] public float musicVolume;
-
 
     private GameplayController gameplay;
 
@@ -87,7 +82,6 @@ public class GameplayMusicManager : MonoBehaviour
             SearchMusic.start();
             SearchMusic.setParameterByName("Search Music - To B", 0.0f);
             SearchMusic.setParameterByName("Search Music - To C", 0.0f);
-            Debug.Log(startpoint);
             switch (startpoint)
             {
                 case 1:
@@ -150,6 +144,7 @@ public class GameplayMusicManager : MonoBehaviour
 
     private void LoadGameCompleteMusic(int winning_player)
     {
+        
         Debug.Log("MUSIC TRIGGER - Game Completed");
         // Start fade-out for destroy phase music here - function parameters can be ignored here
         // Here the game is completed, and we're just about to transition into the results screen
@@ -157,7 +152,14 @@ public class GameplayMusicManager : MonoBehaviour
 
     private void LoadResultsScreenMusic()
     {
+        StopAllAudio();
         Debug.Log("MUSIC TRIGGER - Results Screen Loaded");
         // Start playing results screen music here
+    }
+
+    private void StopAllAudio()
+    {
+        FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
     }
 }

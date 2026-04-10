@@ -1,5 +1,4 @@
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
 
 public class PlayerMovement_Standard : BasePlayerMovementNode
 {
@@ -93,12 +92,16 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
             }
 
             //Position
-            Vector3 velocity = player.rb.linearVelocity;
-            if (new Vector3(velocity.x, 0, velocity.z).sqrMagnitude > 0.5f)
+            if (!player.IsPlayerBeingPushed)
             {
-                Vector3 oppositeForce = (velocity * -1) * DecelerationTime * Time.fixedDeltaTime;
+                // Only apply opposition force if the player's velocity is NOT being externally changed (e.g. by a treadmill object)
+                Vector3 velocity = player.rb.linearVelocity;
+                if (new Vector3(velocity.x, 0, velocity.z).sqrMagnitude > 0.5f)
+                {
+                    Vector3 oppositeForce = (velocity * -1) * DecelerationTime * Time.fixedDeltaTime;
 
-                player.rb.AddForce(new Vector3(oppositeForce.x, 0, oppositeForce.z), ForceMode.Acceleration);
+                    player.rb.AddForce(new Vector3(oppositeForce.x, 0, oppositeForce.z), ForceMode.Acceleration);
+                }
             }
         }
     }

@@ -1,10 +1,5 @@
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.Controls;
 using System.Collections.Generic;
-using System.Diagnostics;
-using UnityEditor;
 
 public class Tredmill : MonoBehaviour
 {
@@ -115,6 +110,21 @@ public class Tredmill : MonoBehaviour
         }
     }
 
+    private void MoveTredmill()
+    {
+        if (activated)
+        {
+            matOffset = matOffset + offsetAdd;
+
+            if (matOffset.z > trednum || matOffset.x > trednum || matOffset.z < trednum * -1 || matOffset.x < trednum * -1)
+            {
+                matOffset = new Vector3(0, 0, 0);
+            }
+
+            material.SetVector("_AnimationOffset", matOffset);
+        }
+    }
+
     // Update is called once per frame
     void FixedUpdate()
     {
@@ -140,50 +150,31 @@ public class Tredmill : MonoBehaviour
         }
     }
 
-    //Sets activated to not activated
-    private void TurnOnOff()
+    private void OnTriggerStay(Collider other)
     {
-        activated = !activated;
-    }
-
-    private void MoveTredmill()
-    {
-        if (activated)
+        PlayerController player = other.GetComponent<PlayerController>();
+        if (player != null)
         {
-            matOffset = matOffset + offsetAdd;
-            
-            if (matOffset.z > trednum || matOffset.x > trednum || matOffset.z < trednum*-1 || matOffset.x < trednum*-1)
+            Rigidbody player_rb = other.GetComponentInParent<Rigidbody>();
+            if (whatOnTreadmill != null && !whatOnTreadmill.Contains(player_rb))
             {
-                matOffset = new Vector3(0, 0, 0);
+                player.IsPlayerBeingPushed = true;
+                whatOnTreadmill.Add(player_rb);
             }
-
-            material.SetVector("_AnimationOffset", matOffset);
-        }
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        //Gets rigidbody of the parent of colliding object
-        Rigidbody rb = other.GetComponentInParent<Rigidbody>();
-        //if the array isnt null, and doesnt contain the new object's rigidbody
-        if (whatOnTreadmill != null && !whatOnTreadmill.Contains(rb))
-        {
-            //add rigidbody
-            whatOnTreadmill.Add(rb);
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (isJumpPad)
-            bounceOnce = true;
-        //get rigid body of parent of colliding object
-        Rigidbody rb = other.GetComponentInParent<Rigidbody>();
-        //if list isnt null, and does contain collider rigid body
-        if (whatOnTreadmill != null && whatOnTreadmill.Contains(rb))
+        if (whatOnTreadmill != null && whatOnTreadmill.Contains(other.attachedRigidbody))
         {
-            //remove from list
-            whatOnTreadmill.Remove(rb);
+            whatOnTreadmill.Remove(other.attachedRigidbody);
+
+            PlayerController player = other.GetComponent<PlayerController>();
+            if (player != null)
+            {
+                player.IsPlayerBeingPushed = false;
+            }
         }
     }
 }

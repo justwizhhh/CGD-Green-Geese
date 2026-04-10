@@ -28,8 +28,20 @@ public class BasePlayerAttackNode : BasePlayerNode
     protected List<Material> mesh_materials = new List<Material>();
     protected Animator anim;
 
+
+    public FMODUnity.EventReference F_WpnUseEvent;
+    public FMODUnity.EventReference F_WpnCoolEvent;
+    public FMODUnity.EventReference F_AmbienceEvent;
+    FMOD.Studio.EventInstance F_Ambience;
+
+
     public virtual void Awake()
     {
+        if (!F_AmbienceEvent.IsNull)
+        {
+            F_Ambience = FMODUnity.RuntimeManager.CreateInstance(F_AmbienceEvent);
+        }
+
         foreach (MeshRenderer mesh in GetComponentsInChildren<MeshRenderer>())
         {
             meshes.Add(mesh);
@@ -83,6 +95,7 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
 
         cooldownStartTime = 0;
+        PlayRechargeAnimation();
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -102,6 +115,9 @@ public class BasePlayerAttackNode : BasePlayerNode
         attachPoint = pointAttachedTo;
         base.OnNodeActive(pointAttachedTo);
 
+        F_Ambience.start();
+        F_Ambience.setParameterByName("loop", 1.0f);
+
         RefreshTriggers();
         foreach (DamageTrigger trigger in damage_triggers)
         {
@@ -112,10 +128,18 @@ public class BasePlayerAttackNode : BasePlayerNode
         chargeStartTime = 0;
         charge_activated = false;
         cooldownStartTime = 0;
+
+        if (anim != null)
+        {
+            anim.Rebind();
+            anim.Update(0f);
+        }
     }
 
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointDetachedFrom)
     {
+        F_Ambience.setParameterByName("loop", 0.0f);
+        
         if (colliders.Length == 0)
             colliders = GetComponentsInChildren<Collider>();
         int foregroundMask = LayerMask.GetMask("Foreground");
@@ -135,6 +159,12 @@ public class BasePlayerAttackNode : BasePlayerNode
         }
 
         attachPoint = 0;
+
+        if (anim != null)
+        {
+            anim.Rebind();
+            anim.Update(0f);
+        }
 
         base.OnNodeDetatch(pointDetachedFrom);
         StopAllCoroutines();
@@ -156,11 +186,27 @@ public class BasePlayerAttackNode : BasePlayerNode
     /// Called whenever the player presses the face button associated to that weapon node
     /// </summary>
     /// <param name="input"> Current input state </param>
-    public virtual void OnAttack(bool input) 
+    public virtual void OnAttack(bool input, bool updateChargeTime = true) 
     {
         if (charge_activated)
         {
-            chargeStartTime = Time.timeSinceLevelLoad;
+            if (updateChargeTime)
+                chargeStartTime = Time.timeSinceLevelLoad;
+        }
+        else if (!cooldown_started)
+        {
+            // use sound
+            if (!F_WpnUseEvent.IsNull && swing_activated)
+            {
+                FMOD.Studio.EventInstance usesound = FMODUnity.RuntimeManager.CreateInstance(F_WpnUseEvent);
+                usesound.start();
+            }
+            
+            if (!F_WpnCoolEvent.IsNull)
+            {
+                FMOD.Studio.EventInstance coolsound = FMODUnity.RuntimeManager.CreateInstance(F_WpnCoolEvent);
+                coolsound.start();
+            }
         }
     }
 

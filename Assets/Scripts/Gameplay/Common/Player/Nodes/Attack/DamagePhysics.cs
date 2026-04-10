@@ -8,6 +8,7 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     [SerializeField] private float damage;
     [SerializeField] private float knockback;
     [SerializeField] private float minimumDamageVelocity;
+    [SerializeField] private float maximumVelocity;
 
     [Space]
     [Header("Audio")]
@@ -24,9 +25,11 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (GetComponent<Rigidbody>().linearVelocity.sqrMagnitude >= minimumDamageVelocity)
+        // For some reason, stationary circus balls have unusually high velocities, so 'maximumVelocity' will hopefully catch that and stop dealing damage when not moving
+        float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
+        if (velocity >= minimumDamageVelocity && velocity < maximumVelocity)
         {
-            if ((collision.gameObject.CompareTag("Player") || collision.gameObject.GetComponentInParent<PlayerController>()) 
+            if ((collision.gameObject.CompareTag("Player") && collision.body && collision.body.GetComponentInParent<HurtBox>())
                 && team_owner == Owner.None)
             {
                 CheckCollision(collision);
@@ -37,7 +40,7 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     private void CheckCollision(Collision collision)
     {
         //Find all IAttackRecievers above the collider (in the hierarchy)
-        IAttackReciever[] recievers = collision.collider.GetComponents<IAttackReciever>();
+        IAttackReciever[] recievers = collision.collider.GetComponentsInParent<IAttackReciever>();
 
         if (recievers.Length == 0)
             return; // no point calculating damage if there is nothing to damage

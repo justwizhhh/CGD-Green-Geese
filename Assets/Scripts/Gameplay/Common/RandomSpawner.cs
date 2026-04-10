@@ -23,6 +23,9 @@ public class RandomSpawner : MonoBehaviour
     public float DistanceFromPreviousSpawn;
     [Tooltip("When an object is spawned, how far should it be from the player(s)?")]
     public float DistanceFromPlayer;
+    [Tooltip("How big of a radius should the script check when scanning for overlapping foreground colliders?")]
+    public float CollisionCheckRadius;
+    public float CollisionAngleMax;
 
     [Space(10)]
     public GameObject bound1;
@@ -59,11 +62,13 @@ public class RandomSpawner : MonoBehaviour
         {
             float total_duplicates = Mathf.FloorToInt(obj.Duplicates);
             float random_chance = obj.Duplicates - total_duplicates;
-            
+
+            Quaternion random_rot = Quaternion.Euler(Random.Range(0, 360), Random.Range(0, 360), Random.Range(0, 360));
+
             // Pool all duplicates for an object that are 100% sure to be spawned in
             for (int i = 0; i < total_duplicates; i++)
             {
-                GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);
+                GameObject new_object = Instantiate(obj.Object, Vector3.zero, random_rot);
                 new_object.SetActive(false);
                 pooled_spawnables.Add(new_object);
             }
@@ -72,10 +77,9 @@ public class RandomSpawner : MonoBehaviour
             if (random_chance != 0.0f)
             {
                 float random = Random.Range(0.0f, 1.0f);
-                Debug.Log(random);
                 if (random <= random_chance)
                 {
-                    GameObject new_object = Instantiate(obj.Object, Vector3.zero, Quaternion.identity);
+                    GameObject new_object = Instantiate(obj.Object, Vector3.zero, random_rot);
                     new_object.SetActive(false);
                     pooled_spawnables.Add(new_object);
                 }
@@ -116,6 +120,34 @@ public class RandomSpawner : MonoBehaviour
                     valid_spawn = false;
                     break;
                 }
+            }
+
+            // Make sure the object does not spawn inside of a piece of foreground
+            if (Physics.CheckSphere(spawn_pos, CollisionCheckRadius))
+            {
+                valid_spawn = false;
+            }
+
+            // Check if the floor below the object is flat ground or not
+            bool foreground_found = false;
+            RaycastHit[] ground_check = Physics.RaycastAll(spawn_pos, Vector3.down);
+            foreach (var hit in ground_check)
+            {
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground"))
+                {
+                    foreground_found = true;
+                    if (Vector3.Angle(Vector3.up, hit.normal) >= CollisionAngleMax + 1)
+                    {
+                        valid_spawn = false;
+                    }
+
+                    break;
+                }
+            }
+
+            if (!foreground_found)
+            {
+                valid_spawn = false;
             }
         }
         while (!valid_spawn);

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2694618794528082836}
   - component: {fileID: 4222832076374518548}
   - component: {fileID: 7973759242317361442}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tredmill East Fast
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,8 +107,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2, y: 1, z: 2}
-  m_Center: {x: 0, y: 0.5, z: 0}
+  m_Size: {x: 2, y: 2, z: 2}
+  m_Center: {x: 0, y: 0.75, z: 0}
 --- !u!114 &7973759242317361442
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,9 +122,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isJumpPad: 0
-  material: {fileID: 2100000, guid: 6dd46c2f9d75a68489519d2c2a45c2b3, type: 2}
   SpeedIndex: 0
   forceAmount: 50
   DirectionIndex: 1
   TurnsOnOff: 0
   repeatRate: 1
+  material: {fileID: 2100000, guid: 6dd46c2f9d75a68489519d2c2a45c2b3, type: 2}

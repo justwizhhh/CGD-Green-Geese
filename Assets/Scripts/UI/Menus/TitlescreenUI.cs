@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TitlescreenUI : BaseMenuUI
 {
@@ -9,7 +10,24 @@ public class TitlescreenUI : BaseMenuUI
     // -----------------------------
 
     [Space(10)]
-    public GameObject MainMenuUI;
+    public MainMenuUI MainMenuUIObject;
+
+    public void Start()
+    {
+        FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
+        if (MainMenuResetter.instance != null)
+        {
+            MainMenuUIObject.current_selection = 0;
+            LoadMainMenu();
+
+            Destroy(MainMenuResetter.instance.gameObject);
+        }
+        else
+        {
+            FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        }
+    }
 
     public override void MenuAny(int user_id)
     {
@@ -17,6 +35,7 @@ public class TitlescreenUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
+
                 PlayFadeAnim(LoadMainMenu);
             }
         }
@@ -25,6 +44,6 @@ public class TitlescreenUI : BaseMenuUI
     private void LoadMainMenu()
     {
         gameObject.SetActive(false);
-        MainMenuUI.SetActive(true);
+        MainMenuUIObject.gameObject.SetActive(true);
     }
 }

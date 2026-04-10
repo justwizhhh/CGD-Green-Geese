@@ -78,6 +78,7 @@ public class Outline : MonoBehaviour {
   private Material outlineMaskMaterial;
   private Material outlineFillMaterial;
 
+    public bool outline_active = true;
   private bool needsUpdate;
 
   void Awake() {
@@ -95,21 +96,11 @@ public class Outline : MonoBehaviour {
     // Retrieve or generate smooth normals
     LoadSmoothNormals();
 
+        if (outline_active)
+            ForceEnable();
+
     // Apply material properties immediately
     needsUpdate = true;
-  }
-
-  void OnEnable() {
-    foreach (var renderer in renderers) {
-
-      // Append outline shaders
-      var materials = renderer.sharedMaterials.ToList();
-
-      materials.Add(outlineMaskMaterial);
-      materials.Add(outlineFillMaterial);
-
-      renderer.materials = materials.ToArray();
-    }
   }
 
   void OnValidate() {
@@ -137,25 +128,71 @@ public class Outline : MonoBehaviour {
     }
   }
 
-  void OnDisable() {
-    foreach (var renderer in renderers) {
-
-      // Remove outline shaders
-      var materials = renderer.sharedMaterials.ToList();
-
-      materials.Remove(outlineMaskMaterial);
-      materials.Remove(outlineFillMaterial);
-
-      renderer.materials = materials.ToArray();
-    }
-  }
-
   void OnDestroy() {
 
     // Destroy material instances
     Destroy(outlineMaskMaterial);
     Destroy(outlineFillMaterial);
-  }
+
+        outline_active = false;
+    }
+
+    [ContextMenu("Force Enable")]
+    public void ForceEnable()
+    {
+        renderers = GetComponentsInChildren<Renderer>();
+
+        foreach (var renderer in renderers)
+        {
+            // Don't overapply outline materials if one is already exist. This might fix some lag-spikes during gameplay?
+            if (renderer.materials.Length > 8)
+                break;
+
+            // Append outline shaders
+            var materials = renderer.sharedMaterials.ToList();
+
+            bool stop = false;
+            foreach (var material in materials)
+            {
+                if (material.name.Contains("Outline"))
+                {
+                    stop = true;
+                    break;
+                }
+            }
+
+            if (!stop)
+            {
+                materials.Add(outlineMaskMaterial);
+                materials.Add(outlineFillMaterial);
+
+                renderer.materials = materials.ToArray();
+            }
+        }
+
+        outline_active = true;
+        needsUpdate = true;
+    }
+
+    [ContextMenu("Force Disable")]
+    public void ForceDisable()
+    {
+        renderers = GetComponentsInChildren<Renderer>();
+
+        foreach (var renderer in renderers)
+        {
+            // Remove outline shaders
+            var materials = renderer.sharedMaterials.ToList();
+
+            materials.Remove(materials.Find(x => x.name.Contains(outlineMaskMaterial.name)));
+            materials.Remove(materials.Find(x => x.name.Contains(outlineFillMaterial.name)));
+
+            renderer.materials = materials.ToArray();
+        }
+
+        outline_active = false;
+        needsUpdate = true;
+    }
 
   void Bake() {
 
@@ -269,7 +306,8 @@ public class Outline : MonoBehaviour {
     mesh.SetTriangles(mesh.triangles, mesh.subMeshCount - 1);
   }
 
-  void UpdateMaterialProperties() {
+
+    public void UpdateMaterialProperties() {
 
     // Apply properties according to mode
     outlineFillMaterial.SetColor("_OutlineColor", outlineColor);

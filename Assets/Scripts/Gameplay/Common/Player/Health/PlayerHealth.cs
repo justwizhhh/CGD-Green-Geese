@@ -1,8 +1,7 @@
-using FMODUnity;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Cinemachine;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -18,10 +17,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [Space]
 
     [Header("Reaction Parameters")]
-    public float KnockbackResistance;
+    public float KnockbackMultiplier;
     [SerializeField] private float knockback_per_velocity = 2;
     [SerializeField] private float invincibility_time = 0.2f;
-    [SerializeField] private Material InvincibilityMaterial;
+    public Material InvincibilityMaterial;
 
     [Header("Slow Motion Parameters")]
     [SerializeField] private CinemachineCamera _slowMotionCamera;
@@ -33,7 +32,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     [Space]
     [Header("Hit Flash Parameters")]
-    [SerializeField] private Material HitFlashMaterial;
+    public Material HitFlashMaterial;
     [SerializeField] private float HitFlashTime;
 
     [Space]
@@ -72,11 +71,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference DeathSound;
+    [SerializeField] private FMODUnity.EventReference SlowSound;
 
+    private BasePlayerMovementNode current_movement_node;
     private PlayerController controller;
     private Rigidbody rb;
-    private List<MeshRenderer> meshes_cache = new List<MeshRenderer>();
-    private List<Material> materials_cache = new List<Material>();
 
     float fixedDeltaTime;
     private float current_health;
@@ -90,6 +89,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         current_health = max_health;
         controller = GetComponent<PlayerController>();
         rb = GetComponentInParent<Rigidbody>();
+
+        controller.AssignRingFlashSpeed(0);
     }
 
     // ------------------------------------
@@ -136,7 +137,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         if (CanReceiveDamage)
         {
             // Damage logging temporarily disables for audio logging purposes
-            //Debug.Log(attack.damage);
+            Debug.Log($"Attack: {attack.node} Dealt: {attack.damage} (Knockback: {attack.knockback})");
             current_health -= attack.damage;
 
             if (attack.damage > slowMotionDamageThreshold) 
@@ -157,7 +158,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public void TakeKnockback(Attack attack, bool is_damage_dependent = true)
     {
         // This could maybe be replaced with a separate sound event?
-        if (attack.soundPath != null && attack.soundPath != null)
+        if (! attack.soundPath.IsNull)
         {
             FMODUnity.RuntimeManager.PlayOneShot(attack.soundPath, attack.position);
         }
@@ -169,15 +170,14 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 // Knockback can be set to either scale based on dealt damage,
                 // or be managed by a separate 'knockback' value inside the 'Attack' struct
                 Vector3 force = Vector3.zero;
-                float knocback_damping = 1 - (KnockbackResistance / 100);
 
                 if (is_damage_dependent)
                 {
-                    force = attack.direction * (attack.damage * knockback_per_velocity) * knocback_damping;
+                    force = attack.direction * (attack.damage * knockback_per_velocity) * KnockbackMultiplier;
                 }
                 else
                 {
-                    force = attack.direction * attack.knockback * knocback_damping;
+                    force = attack.direction * attack.knockback * KnockbackMultiplier;
                 }
                 
                 // Don't force the opponent player downwards if you're already on the ground 
@@ -193,9 +193,43 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         }
     }
 
+    public void ChangeMovementNodeValues(BasePlayerMovementNode attached_movement)
+    {
+        if (attached_movement != null)
+        {
+            current_movement_node = attached_movement;
+
+            if (attached_movement.MaxHealthOverride > 0)
+                current_health = attached_movement.MaxHealthOverride;
+            else
+                current_health = max_health;
+
+            if (attached_movement.KnockbackMultiplier > 0)
+                KnockbackMultiplier = attached_movement.KnockbackMultiplier;
+            else
+                KnockbackMultiplier = 1;
+        }
+        else
+        {
+            current_health = max_health;
+            KnockbackMultiplier = 1;
+        }
+    }
+
+    [ContextMenu("Reset Health")]
     public void ResetHealth()
     {
-        current_health = max_health;
+        if (current_movement_node != null)
+        {
+            current_health = current_movement_node.MaxHealthOverride;
+            KnockbackMultiplier = current_movement_node.KnockbackMultiplier;
+        }
+        else
+        {
+            current_health = max_health;
+            KnockbackMultiplier = 1;
+        }
+
         controller.IsPlayerInvincible = false;
 
         reset_VFX_event.InvokeSafe();
@@ -212,20 +246,12 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         major_damage_event_triggered = false;
         minor_damage_event_triggered = false;
         signs_of_damage_event_triggered = false;
-    }
 
-    public void CacheMeshMaterials()
-    {
-        if (!is_player_flashing)
+        controller.AssignRingFlashSpeed(0);
+
+        if (is_player_flashing)
         {
-            meshes_cache.Clear();
-            materials_cache.Clear();
-
-            foreach (var mesh in GetComponentsInChildren<MeshRenderer>(true))
-            {
-                meshes_cache.Add(mesh);
-                materials_cache.Add(mesh.material);
-            }
+            ForceRemoveHitFlash();
         }
     }
 
@@ -243,10 +269,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         else
         {
             // Apply hit flash effect to the player
-            if (!is_player_flashing)
+            if (is_player_flashing)
             {
-                StartCoroutine(HitFlashTimer());
+                ForceRemoveHitFlash();
             }
+            StartCoroutine(HitFlashTimer());
 
             // Apply VFX particles to indicate different health amounts
             if (current_health <= major_damage_threshold)
@@ -290,7 +317,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private bool IsStateChangeIsDramaticEnough(Attack attack) 
     {
-        return attack.damage > slowMotionMinimumDamageStateChange && attack.owner != Owner.None;
+        return attack.damage > slowMotionMinimumDamageStateChange;
     }
 
     public void DramaticSlowMotion(Attack attack) 
@@ -308,6 +335,12 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         last_slowMo = Time.time;
         Debug.Log("Starting Slow Motion");
+        if (!SlowSound.IsNull)
+        {
+            FMOD.Studio.EventInstance slow = FMODUnity.RuntimeManager.CreateInstance(SlowSound);
+            slow.start();
+        }
+
         StartCoroutine(SlowMotionRoutine());
     }
 
@@ -327,9 +360,14 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     {
         // Apply a white flashing material to it for a short burst of time
         is_player_flashing = true;
+        List<MeshRenderer> meshes_cache = GetComponentsInChildren<MeshRenderer>(true).ToList();
+        meshes_cache.Remove(controller.HighlightRingMesh);
+
         foreach (var mesh in meshes_cache)
-        { 
-            mesh.material = HitFlashMaterial;
+        {
+            List<Material> new_materials = mesh.materials.ToList();
+            new_materials.Add(HitFlashMaterial);
+            mesh.materials = new_materials.ToArray();
         }
 
         yield return new WaitForSeconds(HitFlashTime);
@@ -337,26 +375,54 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         // Make the player semi-transparent while they're invincibile
         foreach (var mesh in meshes_cache)
         {
-            mesh.material = InvincibilityMaterial;
+            List<Material> new_materials = mesh.materials.ToList();
+            new_materials.Remove(new_materials.Find(x => x.name.Contains(HitFlashMaterial.name)));
+            new_materials.Add(InvincibilityMaterial);
+            mesh.materials = new_materials.ToArray();
         }
 
         yield return new WaitForSeconds(invincibility_time);
 
-        is_player_flashing = false;
-        for (int i = 0; i < meshes_cache.Count; i++)
+        foreach (var mesh in meshes_cache)
         {
-            meshes_cache[i].material = materials_cache[i];
+            if (mesh != null)
+            {
+                List<Material> new_materials = mesh.materials.ToList();
+                new_materials.Remove(new_materials.Find(x => x.name.Contains(InvincibilityMaterial.name)));
+                mesh.materials = new_materials.ToArray();
+            }
+        }
+
+        is_player_flashing = false;
+    }
+
+    public void ForceRemoveHitFlash()
+    {
+        List<MeshRenderer> meshes = GetComponentsInChildren<MeshRenderer>(true).ToList();
+        meshes.Remove(controller.HighlightRingMesh);
+
+        foreach (var mesh in meshes)
+        {
+            List<Material> new_materials = mesh.materials.ToList();
+            var flash_material = new_materials.Find(x => x.name.Contains(HitFlashMaterial.name));
+            var invinc_material = new_materials.Find(x => x.name.Contains(InvincibilityMaterial.name));
+
+            if (flash_material != null)
+                new_materials.Remove(flash_material);
+            if (invinc_material != null)
+                new_materials.Remove(invinc_material);
+
+            mesh.materials = new_materials.ToArray();
         }
     }
 
     private void Die()
     {
         death_event.InvokeSafe(transform.position);
-        FMODUnity.RuntimeManager.PlayOneShot(DeathSound);
 
         if (destroy_on_death)
         {
-            if (fixedDeltaTime != 0)
+            if (fixedDeltaTime != 0) //Handle slow-mo deaths
             {
                 Time.fixedDeltaTime = fixedDeltaTime;
                 Time.timeScale = 1;
@@ -367,11 +433,15 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         this.enabled = false;
 
         controller.DisableCollision();
-        controller.rb.linearVelocity = Vector2.zero;
         var meshes = GetComponentsInChildren<MeshRenderer>();
         foreach (var mesh in meshes)
         {
             mesh.enabled = false;
+        }
+
+        if (!DeathSound.IsNull)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(DeathSound);
         }
     }
 }

@@ -1,7 +1,5 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class MainMenuUI : BaseMenuUI
 {
@@ -16,8 +14,41 @@ public class MainMenuUI : BaseMenuUI
     public GameObject OptionsScreenUI;
     public GameObject CreditsScreenUI;
 
+    [Space(10)]
+    [Header("Music")]
+    [SerializeField] FMODUnity.EventReference MainMusicEvent;
+    FMOD.Studio.EventInstance MainMusic;
+    [SerializeField] string musicBusString = "Bus:/Music";
+    FMOD.Studio.Bus musicBus;
+    [Range(0f, 1f)] public float musicVolume = 1.0f;
+
+    public override void OnEnable()
+    {
+        base.OnEnable();
+        current_selection = 0;
+        MenuButtons[current_selection].Select();
+    }
+
+    public void Start()
+    {
+        if (MainMenuResetter.instance == null)
+        {
+            MainMusic = FMODUnity.RuntimeManager.CreateInstance(MainMusicEvent);
+            MainMusic.start();
+
+            Destroy(MainMenuResetter.instance.gameObject);
+        }
+    }
+
+
+    public void Update()
+    {
+        musicBus.setVolume(musicVolume);
+    }
+
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
+        base.MenuNavigate(user_id, direction);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -33,6 +64,7 @@ public class MainMenuUI : BaseMenuUI
 
     public override void MenuConfirm(int user_id)
     {
+        base.MenuConfirm(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -44,6 +76,7 @@ public class MainMenuUI : BaseMenuUI
 
     public override void MenuCancel(int user_id)
     {
+        base.MenuCancel(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
             if (is_input_allowed)
@@ -53,6 +86,8 @@ public class MainMenuUI : BaseMenuUI
         }
     }
 
+    // Load player select screen
+
     public void LoadPlayerSelect()
     {
         PlayFadeAnim(LoadPlayerSelectAnim);
@@ -60,8 +95,12 @@ public class MainMenuUI : BaseMenuUI
 
     private void LoadPlayerSelectAnim()
     {
+        MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
         SceneManager.LoadScene("PlayerSelect");
     }
+
+    // Load options screen (WIP)
 
     public void LoadOptionsScreen()
     {
@@ -74,6 +113,22 @@ public class MainMenuUI : BaseMenuUI
         OptionsScreenUI.SetActive(true);
     }
 
+    // Load armoury screen
+
+    public void LoadArmoury()
+    {
+        PlayFadeAnim(LoadArmouryAnim);
+    }
+
+    private void LoadArmouryAnim()
+    {
+        //MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
+        SceneManager.LoadScene("Armoury");
+    }
+
+    // Load credits screen
+
     public void LoadCreditsScreen()
     {
         PlayFadeAnim(LoadCreditsScreenAnim);
@@ -85,6 +140,8 @@ public class MainMenuUI : BaseMenuUI
         CreditsScreenUI.SetActive(true);
     }
 
+    // Miscellaneous menu options
+
     public void BackToTitlescreen()
     {
         gameObject.SetActive(false);
@@ -92,11 +149,6 @@ public class MainMenuUI : BaseMenuUI
     }
 
     public void CloseGame()
-    {
-        PlayFadeAnim(CloseGameAnim);
-    }
-
-    private void CloseGameAnim()
     {
         Application.Quit();
     }

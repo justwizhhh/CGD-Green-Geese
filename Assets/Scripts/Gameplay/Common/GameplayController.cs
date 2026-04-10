@@ -3,6 +3,7 @@ using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
+using System.Collections;
 using UnityEngine.SceneManagement;
 
 public class GameplayController : MonoBehaviour
@@ -51,7 +52,6 @@ public class GameplayController : MonoBehaviour
 
     public bool IsGamePaused;
 
-
     [Header("Level Settings")]
     public GameplayStates CurrentGameplayState;
     public int TotalPlayers;
@@ -59,17 +59,22 @@ public class GameplayController : MonoBehaviour
     public string SearchPhaseScene;
     public string DestroyPhaseScene;
     public string ResultsScreenScene;
+    public string TitlescreenScene;
 
     [Space(5)]
     [Header("Prefab Settings")]
     public GameObject UserPrefab;
     public PlayerController PlayerPrefab;
     public List<Material> PlayerMaterials = new List<Material>();
+    public Color Player1RingColour;
+    public Color Player2RingColour;
+    public Color DefaultPlayerRingColour;
 
     [Space(20)]
     [Header("Search Phase Settings")]
     public float Search_MaxTime;
     public SearchPhaseUI Search_UI;
+    public FMODUnity.EventReference SearchPhaseEndSound;
 
     [Space(5)]
     [Header("Destroy Phase Settings")]
@@ -123,6 +128,7 @@ public class GameplayController : MonoBehaviour
 
     private List<LocalUser> users = new List<LocalUser>();
     private List<PlayerController> players = new List<PlayerController>();
+    private List<PlayerController> player_skin_caches = new List<PlayerController>();
     private GameplaySettings settings;
 
     private GameplayMusicManager music_manager;
@@ -204,14 +210,23 @@ public class GameplayController : MonoBehaviour
             var user = users[i];
             user.SwitchActionMap("Gameplay");
 
+            // Store a cache of each player's skin prefab so they can be reloaded from the Results screen if needed
             PlayerController player_prefab = null;
-            if (input_config == null)
+            if (player_skin_caches.Count >= users.Count)
             {
-                player_prefab = PlayerPrefab;
+                player_prefab = player_skin_caches[i];
             }
             else
             {
-                player_prefab = input_config.PlayerSkins[i];
+                if (input_config == null)
+                {
+                    player_prefab = PlayerPrefab;
+                }
+                else
+                {
+                    player_prefab = input_config.PlayerSkins[i];
+                    player_skin_caches.Add(input_config.PlayerSkins[i]);
+                }
             }
             
             // Make sure players don't overlap and push each others' nodes around when first spawned
@@ -220,12 +235,33 @@ public class GameplayController : MonoBehaviour
                 Instantiate(player_prefab, spawn_pos, Quaternion.identity, user.transform)
                     .GetComponent<PlayerController>();
             new_player.AssignMaterial(PlayerMaterials[i]);
+            new_player.AssignCollisionLayer(i == 0 ? "Player1" : "Player2");
 
             // Assign player number
             if (i <= 2)
             {
                 new_player._owner = (Owner)(i + 1); // 0 is None 1 Player1 2 Player2 3 CPU
+
+                switch (new_player._owner)
+                {
+                    case Owner.Player1:
+                        new_player.AssignRingColour(Player1RingColour);
+                        new_player.AssignUIColour(Player1RingColour);
+                        break;
+
+                    case Owner.Player2:
+                        new_player.AssignRingColour(Player2RingColour);
+                        new_player.AssignUIColour(Player2RingColour);
+                        break;
+
+                    default:
+                        new_player.AssignRingColour(DefaultPlayerRingColour);
+                        new_player.AssignUIColour(Color.white);
+                        break;
+                }
             }
+
+            new_player.AssignMaterial(PlayerMaterials[i]);
 
             players.Add(new_player);
             current_player_score.Add(0);
@@ -234,6 +270,10 @@ public class GameplayController : MonoBehaviour
         if (input_config != null)
         {
             input_config.gameObject.SetActive(false);
+        }
+        else
+        {
+            player_skin_caches.Clear();
         }
     }
 
@@ -356,14 +396,22 @@ public class GameplayController : MonoBehaviour
             return;
         Debug.Log("Search phase STARTED");
 
-        AsyncOperation loadOp = SceneManager.LoadSceneAsync(SearchPhaseScene, LoadSceneMode.Additive);
-        loadOp.completed += Search_OnSceneLoad;
+        StartCoroutine(LoadSearchScene());
+    }
 
-
+    private IEnumerator LoadSearchScene() 
+    {
         if (SceneManager.GetSceneByName(DestroyPhaseScene).isLoaded)
         {
             AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+
+            if (!unloadOp.isDone)
+                yield return null;
         }
+
+        AsyncOperation loadOp = SceneManager.LoadSceneAsync(SearchPhaseScene, LoadSceneMode.Additive);
+        loadOp.completed += Search_OnSceneLoad;
+
     }
 
     // Setting up the scene at the start of the Search phase
@@ -372,6 +420,7 @@ public class GameplayController : MonoBehaviour
         CurrentGameplayState = GameplayStates.Search;
 
         SceneManager.SetActiveScene(GetActiveScene);
+        DynamicGI.UpdateEnvironment();
 
         search_level_info = FindFirstObjectByType<SearchLevelInfo>();
 
@@ -381,7 +430,7 @@ public class GameplayController : MonoBehaviour
         search_level_info.InitialiseIntro(players);
 
         // Data/variable updates
-        UpdatePause(true);
+        UpdatePause(false, true);
         current_game_round++;
         current_game_time = Search_MaxTime;
         is_phase_transitioning = false;
@@ -425,13 +474,18 @@ public class GameplayController : MonoBehaviour
 
         is_phase_transitioning = true;
         DisableAllPlayers();
-        UpdatePause(true);
+        UpdatePause(false, true);
         search_level_info.InitialiseOutro();
         search_level_info.DisableSpawner();
 
         m_SearchPhaseEnded.Invoke();
 
         Search_UI.DisablePlayerIcons();
+
+        if (!SearchPhaseEndSound.IsNull)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(SearchPhaseEndSound);
+        }
 
         TransitionComplete = Destroy_IntroTransition;
         anim.SetTrigger("SearchOutro");
@@ -444,13 +498,21 @@ public class GameplayController : MonoBehaviour
             return;
         Debug.Log("Destroy phase STARTED");
 
-        AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
-        loadOP.completed += Destroy_OnSceneLoad;
 
+        StartCoroutine(LoadDestroyScene());
+    }
+
+    private IEnumerator LoadDestroyScene()
+    {
         if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
         {
             AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+            if (!unloadOp.isDone)
+                yield return null;
         }
+
+        AsyncOperation loadOP = SceneManager.LoadSceneAsync(DestroyPhaseScene, LoadSceneMode.Additive);
+        loadOP.completed += Destroy_OnSceneLoad;
     }
 
     // Setting up the scene for the start of the Destroy phase
@@ -463,7 +525,7 @@ public class GameplayController : MonoBehaviour
         destroy_level_info = FindFirstObjectByType<DestroyLevelInfo>();
 
         // Data/variable updates
-        UpdatePause(true);
+        UpdatePause(false, true);
         current_game_time = Destroy_MaxTime;
         DisableAllPlayers();
         PlayerInvincibilityOff();
@@ -484,6 +546,8 @@ public class GameplayController : MonoBehaviour
         m_DestroyPhaseStarted.Invoke();
 
         anim.SetTrigger("DestroyIntro");
+
+        DynamicGI.UpdateEnvironment();
     }
 
     // End of the Destroy phase
@@ -493,7 +557,7 @@ public class GameplayController : MonoBehaviour
 
         is_phase_transitioning = true;
         DisableAllPlayers();
-        UpdatePause(true);
+        UpdatePause(false, true);
         Destroy_UI.DisablePlayerIcons();
         destroy_level_info.InitialiseOutro();
 
@@ -516,22 +580,27 @@ public class GameplayController : MonoBehaviour
     public void Results_IntroTransition()
     {
         Debug.Log("Results screen has been loaded");
+        if (CurrentGameplayState == GameplayStates.Inactive)
+            return;
 
-        AsyncOperation unloadOp;
-        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
+        StartCoroutine(LoadResultsScene());
+    }
+
+    private IEnumerator LoadResultsScene() 
+    {
+        AsyncOperation unloadOP;
+        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded) 
         {
-            unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+            unloadOP = SceneManager.UnloadSceneAsync(SearchPhaseScene);
         }
         else
         {
-            unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+            unloadOP = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
         }
 
-        unloadOp.completed += Results_OnPrevSceneUnload;
-    }
+        if (!unloadOP.isDone)
+            yield return null;
 
-    private void Results_OnPrevSceneUnload(AsyncOperation operation)
-    {
         AsyncOperation loadOp = SceneManager.LoadSceneAsync(ResultsScreenScene, LoadSceneMode.Additive);
         loadOp.completed += Results_OnSceneLoad;
     }
@@ -544,7 +613,7 @@ public class GameplayController : MonoBehaviour
         SceneManager.SetActiveScene(GetActiveScene);
 
         // Data/variable updates
-        UpdatePause(true);
+        UpdatePause(false, true);
         is_phase_transitioning = false;
 
         // Object updates
@@ -557,7 +626,7 @@ public class GameplayController : MonoBehaviour
         }
 
         ResultsScreenManager results = FindFirstObjectByType<ResultsScreenManager>();
-        results.Initialise(players);
+        results.Initialise(players, winning_player_id);
 
         // UI updates
         Destroy_UI.DisablePlayerIcons();
@@ -570,29 +639,66 @@ public class GameplayController : MonoBehaviour
         anim.SetTrigger("Results");
     }
 
+    private void TitlescreenSceneUnload()
+    {
+        AsyncOperation unloadOp;
+        if (SceneManager.GetSceneByName(SearchPhaseScene).isLoaded)
+        {
+            unloadOp = SceneManager.UnloadSceneAsync(SearchPhaseScene);
+        }
+        else
+        {
+            unloadOp = SceneManager.UnloadSceneAsync(DestroyPhaseScene);
+        }
+
+        unloadOp.completed += TitlescreenSceneLoad;
+    }
+
+    private void TitlescreenSceneLoad(AsyncOperation operation)
+    {
+        SceneManager.LoadScene(TitlescreenScene);
+    }
+
     // ---------------------------
     //
     // Public game event functions
     //
     // ---------------------------
 
-    public void UpdatePause(bool force_unpause = false)
+    public void UpdatePause(bool quit_game, bool force_unpause = false)
     {
-        if (!force_unpause)
+        if (CurrentGameplayState == GameplayStates.Search || CurrentGameplayState == GameplayStates.Destroy)
         {
-            IsGamePaused = !IsGamePaused;
-
-            if (IsGamePaused)
+            if (!force_unpause)
             {
-                time_scale_cache = Time.timeScale;
-                Time.timeScale = 0;
+                IsGamePaused = !IsGamePaused;
 
-                Pause_UI.SetActive(true);
+                if (IsGamePaused)
+                {
+                    time_scale_cache = Time.timeScale;
+                    Time.timeScale = 0;
+
+                    Pause_UI.SetActive(true);
+                }
+                else
+                {
+                    if (quit_game)
+                    {
+                        // WIP - put players back into player select and then let them back into the titlescreen from there
+                        Time.timeScale = 1;
+                        TitlescreenSceneUnload();
+                    }
+                    else
+                    {
+                        Time.timeScale = time_scale_cache;
+                        Pause_UI.SetActive(false);
+                    }
+                }
             }
             else
             {
-                Time.timeScale = time_scale_cache;
-
+                time_scale_cache = 1;
+                Time.timeScale = 1;
                 Pause_UI.SetActive(false);
             }
         }
@@ -614,12 +720,14 @@ public class GameplayController : MonoBehaviour
                 player.IsActive = true;
                 player.IsMovementActive = true;
                 player.IsPlayerInvincible = false;
+                player.IsPlayerBeingPushed = false;
                 player.EnableCollision(true);
                 player._nodeManager.RefreshNodes();
                 player._nodeManager.EnableCornerUI();
                 player.health.enabled = true;
                 player.health.ResetHealth();
                 player.RemoveAllPlayerStates();
+                player.HighlightRingMesh.enabled = true;
             }
             catch (System.Exception ex)
             {
@@ -642,6 +750,7 @@ public class GameplayController : MonoBehaviour
             player._nodeManager.DisableCornerUI();
             player._nodeManager.DisableNodeUI();
             player.RemoveAllPlayerStates();
+            player.HighlightRingMesh.enabled = false;
         }
     }
 
@@ -660,6 +769,9 @@ public class GameplayController : MonoBehaviour
         {
             player.health.CanReceiveDamage = false;
         }
+
+        players[0].ToggleCollisionWithOtherPlayer("Player2", true);
+        players[1].ToggleCollisionWithOtherPlayer("Player1", true);
     }
 
     public void PlayerInvincibilityOff()
@@ -668,6 +780,9 @@ public class GameplayController : MonoBehaviour
         {
             player.health.CanReceiveDamage = true;
         }
+
+        players[0].ToggleCollisionWithOtherPlayer("Player2", false);
+        players[1].ToggleCollisionWithOtherPlayer("Player1", false);
     }
 
     public void PlayerKnockbackOn()

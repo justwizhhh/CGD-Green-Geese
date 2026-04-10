@@ -18,15 +18,20 @@ public class PlayerController : MonoBehaviour
     public bool IsMovementActive = true;
     public bool movementAbility = false;
     public bool IsPlayerInvincible = false;
+    public bool IsPlayerBeingPushed = false;
 
     [Space()]
     [Header("REQUIRED")]
     public AttachNodeManager _nodeManager;
+    public MeshRenderer MainBodyMesh;
+    public MeshRenderer HighlightRingMesh;
     public Owner _owner;
 
     [Space]
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference weldEvent;
+
+    [HideInInspector] public string LayerNameCache;
 
     // Component/child references
     [HideInInspector] public LocalUser user;
@@ -41,7 +46,9 @@ public class PlayerController : MonoBehaviour
 
     [HideInInspector] public Animator anim;
 
-    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>(); 
+    [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>();
+
+    [HideInInspector] public Color nodeUIColour;
 
     private void Awake()
     {
@@ -83,7 +90,7 @@ public class PlayerController : MonoBehaviour
 
     private void OnPause(bool value)
     {
-        GameplayController.instance.UpdatePause();
+        GameplayController.instance.UpdatePause(user.GameplayInput_PauseQuitLeft && user.GameplayInput_PauseQuitRight);
     }
 
     private void Update()
@@ -168,9 +175,80 @@ public class PlayerController : MonoBehaviour
         nodeManager.UpdateCameraRef();
     }
 
+    public void AssignRingColour(Color new_colour)
+    {
+        // Assign the player's highlight ring a unique colour if they are Player 1 or 2
+        if (HighlightRingMesh != null)
+            HighlightRingMesh.material.SetColor("_BaseColor", new_colour);
+    }
+
+    public void AssignRingFlashSpeed(float new_speed)
+    {
+        if (HighlightRingMesh != null)
+            HighlightRingMesh.material.SetFloat("_FlashSpeed", new_speed);
+    }
+
+    public void AssignUIColour(Color new_colour)
+    {
+        nodeUIColour = new_colour;
+    }
+
     public void AssignMaterial(Material new_material)
     {
-        transform.GetChild(0).GetComponent<MeshRenderer>().materials.Append(new_material);
+        MainBodyMesh.materials.Append(new_material);
+
+        MeshRenderer[] meshes = GetComponentsInChildren<MeshRenderer>(true);
+        UpdateMaterialID(meshes);
+    }
+
+    public void AssignCollisionLayer(string layer_name)
+    {
+        var colliders = transform.GetComponentsInChildren<Collider>();
+
+        foreach (var col in colliders)
+        {
+            col.gameObject.layer = LayerMask.NameToLayer(layer_name);
+        }
+
+        LayerNameCache = layer_name;
+    }
+
+    public void ToggleCollisionWithOtherPlayer(string opponent_player_layer, bool ignore)
+    {
+        var colliders = transform.GetComponentsInChildren<Collider>();
+        int layer = LayerMask.GetMask(opponent_player_layer);
+
+        foreach (var col in colliders)
+        {
+            if (ignore)
+                col.excludeLayers |= layer;
+            else
+                col.excludeLayers &= ~layer;
+        }
+    }
+
+    public void UpdateMaterialID(MeshRenderer[] meshes) 
+    {
+        foreach (MeshRenderer mesh in meshes)
+        {
+            Material[] materials = mesh.materials;
+            foreach(Material mat in materials) 
+            {
+                mat.SetFloat("_LocalPlayerID", (int)_owner);
+            }            
+        }
+    }
+
+    public void RemoveMaterialID(MeshRenderer[] meshes) 
+    {
+        foreach (MeshRenderer mesh in meshes)
+        {
+            Material[] materials = mesh.materials;
+            foreach (Material mat in materials)
+            {
+                mat.SetFloat("_LocalPlayerID", (int)Owner.None);
+            }
+        }
     }
 
     // ------------------------------------
@@ -182,7 +260,6 @@ public class PlayerController : MonoBehaviour
     public void SwitchMovementNode(BasePlayerMovementNode new_node)
     {
         _nodeManager.SwitchMovementNode(new_node);
-        health.CacheMeshMaterials();
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
@@ -191,7 +268,6 @@ public class PlayerController : MonoBehaviour
     {
         _nodeManager.owningPlayer = gameObject;
         _nodeManager.SwitchAttackNode(new_node, number);
-        health.CacheMeshMaterials();
         FMODUnity.RuntimeManager.PlayOneShotAttached(weldEvent, gameObject);
     }
 
@@ -223,7 +299,13 @@ public class PlayerController : MonoBehaviour
                 col.enabled = true;
             }
         }
+        rb.linearDamping = 1;
         rb.useGravity = true;
+    }
+
+    private void ToggleDamping()
+    {
+        rb.linearDamping = 100;
     }
 
     public void DisableCollision()
@@ -234,8 +316,10 @@ public class PlayerController : MonoBehaviour
             {
                 col.enabled = false;
             }
-        } 
+        }
+        Invoke("ToggleDamping", 0.1f);
         rb.useGravity = false;
+        Debug.Log(rb.linearDamping);
     }
 
     /// <summary>
@@ -243,30 +327,22 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     /// <param name="state_type"> The state object you want to attach to the player. </param>
     /// <param name="duration"> How long the state affects the player for. Set to 0 to make state remain on the player permanently. </param>
-    public void AssignPlayerState(BasePlayerState state_type, float duration)
+    public void AssignPlayerState(BasePlayerState state_type, float duration, float stack_time)
     {
-        // To-do: add bool for being able to add multiple states of the same type
-        if (states.Find(x => x.GetType() == state_type.GetType()) == null)
+        var current_state = states.Find(x => x.GetType() == state_type.GetType());
+        if (current_state == null)
         {
             var new_state = Instantiate(state_type, transform);
             states.Add(new_state);
-            new_state.Activate();
-
-            if (duration != 0)
-            {
-                StartCoroutine(PlayerStateTimer(state_type, duration));
-            }
+            new_state.Activate(duration);
         }
         else
         {
-            //Debug.LogWarning("Player state of type: " + state_type.GetType().Name + " already exists on player!");
+            if (current_state.IsEffectStackable)
+            {
+                current_state.StackExistingEffect(stack_time);
+            }
         }
-    }
-
-    private IEnumerator PlayerStateTimer(BasePlayerState tracked_state, float duration)
-    {
-        yield return new WaitForSeconds(duration);
-        RemovePlayerState(tracked_state);
     }
 
     /// <summary>

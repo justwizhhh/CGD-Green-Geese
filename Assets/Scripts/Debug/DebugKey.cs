@@ -52,5 +52,9 @@ public class DebugKey : MonoBehaviour
                 controller.Results_IntroTransition();
             }
         }
+        else if (Input.GetKeyDown(toggleFullScreen))
+        {
+            Screen.fullScreen = !Screen.fullScreen;
+        }
     }
 }

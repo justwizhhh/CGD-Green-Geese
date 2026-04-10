@@ -35,7 +35,10 @@ public class FlamethrowerTrigger : MonoBehaviour
         {
             if (GetPlayer(other) != null)
             {
-                GetPlayer(other).AssignPlayerState(flamethrower.fireStatePrefab, flamethrower.fireStateDuration);
+                GetPlayer(other).AssignPlayerState(
+                    flamethrower.fireStatePrefab, 
+                    flamethrower.fireStateDuration,
+                    flamethrower.fireStateStackTime);
             }
         }
     }

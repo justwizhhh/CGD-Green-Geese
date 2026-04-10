@@ -14,10 +14,13 @@ public class PopcornGun : BasePlayerAttackNode
         base.Awake();
     }
 
-    public override void OnAttack(bool input)
+    public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
+        {
+            base.OnAttack(input);
             StartCoroutine("AttackWait");
+        }
     }
 
     IEnumerator AttackWait()

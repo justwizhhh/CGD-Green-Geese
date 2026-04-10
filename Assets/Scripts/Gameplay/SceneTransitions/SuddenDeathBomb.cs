@@ -3,10 +3,20 @@ using UnityEngine;
 public class SuddenDeathBomb : MonoBehaviour
 {
     public float ExplosionTime;
-    
+    public float RandomSpinSpeed;
+    public float AdditionalGravityForce;
+    [SerializeField] FMODUnity.EventReference ExplosionEvent;
+
     [HideInInspector] public Rigidbody Rb;
     private Collider col;
     private MeshRenderer mesh;
+
+    [SerializeField]
+    private MeshRenderer Fuse;
+    [SerializeField]
+    private ParticleSystem explosionSystem;
+
+
 
     private DamageTrigger explosion;
 
@@ -26,6 +36,13 @@ public class SuddenDeathBomb : MonoBehaviour
         Rb.constraints = RigidbodyConstraints.None;
         col.enabled = true;
         mesh.enabled = true;
+        Fuse.enabled = true;
+        explosionSystem.Stop();
+
+        Rb.angularVelocity = new Vector3(
+            Random.Range(0, RandomSpinSpeed),
+            Random.Range(0, RandomSpinSpeed),
+            Random.Range(0, RandomSpinSpeed));
 
         transform.GetChild(0).gameObject.SetActive(false);
     }
@@ -35,6 +52,8 @@ public class SuddenDeathBomb : MonoBehaviour
         Rb.constraints = RigidbodyConstraints.FreezePosition;
         col.enabled = false;
         mesh.enabled = false;
+        Fuse.enabled = false;
+        explosionSystem.Play();
 
         explosion.canAttack = true;
         explosion.doOnce = true;
@@ -53,7 +72,19 @@ public class SuddenDeathBomb : MonoBehaviour
         if (collision.gameObject.layer == LayerMask.NameToLayer("Foreground")
             && !collision.gameObject.CompareTag("ForegroundWall"))
         {
+            if (mesh.enabled)
+            {
+                FMODUnity.RuntimeManager.PlayOneShot(ExplosionEvent);
+            }
             ExplodeBomb();
+        }
+    }
+
+    private void Update()
+    {
+        if (AdditionalGravityForce != 0)
+        {
+            Rb.AddForce(Vector3.down * AdditionalGravityForce * Time.deltaTime, ForceMode.Force);
         }
     }
 }

@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3662740802418854327
+--- !u!1 &1338579393205173035
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,63 +8,71 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 7002747699044124061}
-  - component: {fileID: 733087395137347353}
-  - component: {fileID: 526020972980255056}
-  - component: {fileID: 6897746844717786700}
-  - component: {fileID: 8988646367979314881}
+  - component: {fileID: 6470857944087485162}
+  - component: {fileID: 1086645552081806436}
+  - component: {fileID: 2751102109632192751}
+  - component: {fileID: 8255671175852757659}
+  - component: {fileID: 7079689974741822266}
   m_Layer: 0
-  m_Name: PetrolPuddle_Oil
+  m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &7002747699044124061
+--- !u!4 &6470857944087485162
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3662740802418854327}
+  m_GameObject: {fileID: 1338579393205173035}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 8.298569, y: -6.917501, z: 5.083344}
-  m_LocalScale: {x: 8, y: 0.01, z: 8}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 7002747699044124061}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &733087395137347353
+--- !u!114 &1086645552081806436
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3662740802418854327}
+  m_GameObject: {fileID: 1338579393205173035}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 96bf1f93574f056479d81510fe673d6c, type: 3}
+  m_Script: {fileID: 11500000, guid: a9d357874cd6e6b41ad6023a7c264966, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ShrinkDelay: 1.75
-  ShrinkSpeed: 0.5
-  SlipSpinSpeed: 2
---- !u!33 &526020972980255056
+  ShrinkDelay: 2.5
+  ShrinkSpeed: 1
+  splatevent:
+    Guid:
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
+  SlipperyEffectPrefab: {fileID: 9031645222479987779, guid: ba7a8ced845596046b3fc3a54f0bdba8, type: 3}
+  SlipperyEffectTime: 5
+--- !u!33 &2751102109632192751
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3662740802418854327}
+  m_GameObject: {fileID: 1338579393205173035}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &6897746844717786700
+--- !u!23 &8255671175852757659
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3662740802418854327}
+  m_GameObject: {fileID: 1338579393205173035}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -81,7 +89,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 04af31be2d96b534aa9e18e31a11e158, type: 2}
+  - {fileID: 2100000, guid: 0357a0d8416516e4a900da3267ae1a4c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -103,14 +111,14 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &8988646367979314881
+--- !u!65 &7079689974741822266
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3662740802418854327}
-  m_Material: {fileID: 13400000, guid: a4c1af86e265305448f057be7c25000a, type: 2}
+  m_GameObject: {fileID: 1338579393205173035}
+  m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -118,9 +126,59 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.8, y: 0.8, z: 0.8}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.7, y: 56.302666, z: 0.7}
+  m_Center: {x: 0, y: 27.151335, z: 0}
+--- !u!1 &3662740802418854327
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7002747699044124061}
+  - component: {fileID: 8568007279986715769}
+  m_Layer: 0
+  m_Name: PetrolPuddle_Oil
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7002747699044124061
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3662740802418854327}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.298569, y: -6.917501, z: 5.083344}
+  m_LocalScale: {x: 8, y: 0.01, z: 8}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6470857944087485162}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!111 &8568007279986715769
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3662740802418854327}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 222594bdfdc1ee74b82d58eb457dea89, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0

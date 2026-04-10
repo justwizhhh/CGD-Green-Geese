@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,14 +12,22 @@ public class BasePlayerNode : MonoBehaviour
     //
     // -----------------------------
 
+    private string PickupableLayer = "Pickable";
+
     public string NodeName;
     public Sprite NodeIconUI;
+    public bool DetachBehind = true;
+    public ParticleSystem CooldownRechargeParticles;
+    public FMODUnity.EventReference F_CooldownRechargeEvent;
 
     [Space(10)]
     [HideInInspector] public float chargeStartTime;
     [HideInInspector] public float cooldownStartTime;
 
+    protected bool attached = false;
+    protected bool swing_activated = true;
     [HideInInspector] public bool charge_activated;
+    protected bool cooldown_started;
 
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
@@ -70,6 +80,9 @@ public class BasePlayerNode : MonoBehaviour
         }
 
         nodeAttachPoint = pointAttachedTo;
+
+        attached = true;
+        SetLayer(player.LayerNameCache);
     }
 
     /// <summary>
@@ -103,6 +116,55 @@ public class BasePlayerNode : MonoBehaviour
         {
             Rigidbody new_rb = gameObject.AddComponent<Rigidbody>();
             rb_cache.AssignCachedValuesToRigidbody(new_rb);
+        }
+
+        // Remove flashing effect material on the weapon if it somehow stays on while detached
+        if (player != null)
+        {
+            List<MeshRenderer> meshes = GetComponentsInChildren<MeshRenderer>(true).ToList();
+            foreach (var mesh in meshes)
+            {
+                List<Material> new_materials = mesh.materials.ToList();
+                var flash_material = new_materials.Find(x => x.name.Contains(player.health.HitFlashMaterial.name));
+                var invinc_material = new_materials.Find(x => x.name.Contains(player.health.InvincibilityMaterial.name));
+
+                if (flash_material != null)
+                    new_materials.Remove(flash_material);
+                if (invinc_material != null)
+                    new_materials.Remove(invinc_material);
+
+                mesh.materials = new_materials.ToArray();
+            }
+        }
+
+        attached = false;
+        SetLayer(PickupableLayer);
+    }
+
+    public void PlayRechargeAnimation()
+    {
+        if (CooldownRechargeParticles != null && attached)
+        {
+            CooldownRechargeParticles.Play();
+            if (!F_CooldownRechargeEvent.IsNull)
+            {
+                FMOD.Studio.EventInstance rechargeSound = FMODUnity.RuntimeManager.CreateInstance(F_CooldownRechargeEvent);
+                rechargeSound.start();
+            }
+        }
+    }
+
+    private void SetLayer(string layer_name)
+    {
+        gameObject.layer = LayerMask.NameToLayer(layer_name);
+
+        var children = GetComponentsInChildren<Transform>(true);
+        foreach (var child in children)
+        {
+            if (child.gameObject.layer != LayerMask.NameToLayer(layer_name))
+            {
+                child.gameObject.layer = LayerMask.NameToLayer(layer_name);
+            }
         }
     }
 }

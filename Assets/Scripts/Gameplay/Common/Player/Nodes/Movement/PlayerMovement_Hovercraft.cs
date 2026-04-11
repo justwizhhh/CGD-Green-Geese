@@ -6,12 +6,6 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
 
     private float cacheLinearDamping = 1.0f;
 
-    private Quaternion RotationFromInput(Vector2 input)
-    {
-        Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
-        return Quaternion.LookRotation(dir, Vector3.up);
-    }
-
 
     private Quaternion TankRotationFromInput(Vector2 input)
     {

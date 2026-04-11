@@ -15,6 +15,9 @@ public class BaseShooterNode : BasePlayerAttackNode
     public Transform ProjectileSpawnPosition;
     public int ProjectilePoolSize;
 
+    [Space(10)]
+    [SerializeField] private float shootKickbackForce;
+
     protected bool is_in_cool_down;
 
     protected List<GameObject> pooled_projectiles = new List<GameObject>();
@@ -70,6 +73,7 @@ public class BaseShooterNode : BasePlayerAttackNode
     IEnumerator AttackAction()
     {
         IsAttacking = true;
+        player.rb.AddForce(-transform.forward * shootKickbackForce, ForceMode.Impulse);
         anim.SetTrigger("Shoot");
         yield return new WaitForSeconds(attackDuration);
 

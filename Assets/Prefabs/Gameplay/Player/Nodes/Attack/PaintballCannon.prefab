@@ -300,7 +300,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: bce32739db90b6843ac7f0179bcaa6b7, type: 2}
     - target: {fileID: 919132149155446097, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_Name
-      value: Cannon
+      value: PaintballCannon
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: c7dbd9b8616fd5b45b676708b413fb0b, type: 3}
       propertyPath: m_Layer
@@ -440,6 +440,7 @@ MonoBehaviour:
   ProjectilePrefab: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}
   ProjectileSpawnPosition: {fileID: 3180325815881280175}
   ProjectilePoolSize: 2
+  shootKickbackForce: 20
 --- !u!114 &8650546999946159759
 MonoBehaviour:
   m_ObjectHideFlags: 0

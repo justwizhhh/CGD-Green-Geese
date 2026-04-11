@@ -77,11 +77,11 @@ MonoBehaviour:
   internalNodeOffsets:
   - position_offset: {x: 0, y: 0, z: 0}
     rotation_offset: {x: 0, y: 0, z: 0}
-  - position_offset: {x: 0, y: 0, z: 0}
+  - position_offset: {x: 0, y: -0.5, z: 0.15}
     rotation_offset: {x: 0, y: 0, z: 0}
-  - position_offset: {x: 0, y: 0, z: 0}
+  - position_offset: {x: 0, y: -0.5, z: 0.15}
     rotation_offset: {x: 0, y: 0, z: 0}
-  - position_offset: {x: 0, y: -0.1, z: 0.25}
+  - position_offset: {x: 0, y: -0.1, z: 0.2}
     rotation_offset: {x: 0, y: 0, z: 0}
   F_WpnUseEvent:
     Guid:
@@ -320,7 +320,7 @@ Transform:
   m_GameObject: {fileID: 5956731517212691430}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.17479984, y: 1.239, z: 1.606}
+  m_LocalPosition: {x: -0.17479984, y: 1.239, z: 1.776}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -386,6 +386,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -75
       objectReference: {fileID: 0}
+    - target: {fileID: -2691447693167941540, guid: 0112079c3e63cd2498950164cbd9a5f9, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.79
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0112079c3e63cd2498950164cbd9a5f9, type: 3}
       propertyPath: m_Name
       value: petrolgun
@@ -427,7 +431,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 9, y: 12, z: 3}
+  m_Size: {x: 12.11, y: 16.58, z: 5}
   m_Center: {x: -1, y: -2, z: 0}
 --- !u!1001 &3772393763825258641
 PrefabInstance:
@@ -519,7 +523,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7383460845110029027, guid: a83a50b37b73a234aa1bc38843bdae2f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 7383460845110029027, guid: a83a50b37b73a234aa1bc38843bdae2f, type: 3}
       propertyPath: m_AnchoredPosition.y

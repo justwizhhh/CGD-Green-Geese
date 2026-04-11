@@ -127542,6 +127542,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1201924436831386743, guid: cae00d54755bdcd45be872b3a8e3e7a9, type: 3}
+      propertyPath: coolDownDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2283530693999138773, guid: cae00d54755bdcd45be872b3a8e3e7a9, type: 3}
       propertyPath: m_Name
       value: PetrolPump_Oil
@@ -127552,7 +127556,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8350261676599155248, guid: cae00d54755bdcd45be872b3a8e3e7a9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.930001
+      value: -6.449
       objectReference: {fileID: 0}
     - target: {fileID: 8350261676599155248, guid: cae00d54755bdcd45be872b3a8e3e7a9, type: 3}
       propertyPath: m_LocalPosition.z
@@ -127601,7 +127605,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 238837320720551192, guid: e775e487f6d8c0b459de1188aa5749e6, type: 3}
       propertyPath: m_Name
-      value: PetrolPump_Mud
+      value: GlueGun
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488469544788915326, guid: e775e487f6d8c0b459de1188aa5749e6, type: 3}
+      propertyPath: coolDownDuration
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8929935732409962369, guid: e775e487f6d8c0b459de1188aa5749e6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -127609,7 +127617,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8929935732409962369, guid: e775e487f6d8c0b459de1188aa5749e6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -6.799
+      value: -6.21
       objectReference: {fileID: 0}
     - target: {fileID: 8929935732409962369, guid: e775e487f6d8c0b459de1188aa5749e6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -127816,15 +127824,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2088456997843040002, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.77
+      value: 18.32
       objectReference: {fileID: 0}
     - target: {fileID: 2088456997843040002, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.713
+      value: -5.005
       objectReference: {fileID: 0}
     - target: {fileID: 2088456997843040002, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.622
+      value: 7.527
       objectReference: {fileID: 0}
     - target: {fileID: 2088456997843040002, guid: 2ea36f1468b6bbc4188067284672c8af, type: 3}
       propertyPath: m_LocalRotation.w

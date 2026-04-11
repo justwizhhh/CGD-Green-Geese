@@ -4936,8 +4936,9 @@ GameObject:
   - component: {fileID: 596020238934995711}
   - component: {fileID: 7502702115855438732}
   - component: {fileID: 7218604804724005538}
+  - component: {fileID: 1661912132457398660}
   m_Layer: 0
-  m_Name: PetrolPumpProjectile
+  m_Name: OilProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4972,10 +4973,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4b2fbbca7a646344a703ed93a67938f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MaxSpawnDistance: 18
+  MaxSpawnDistance: 24
   ShootForce: 130
   CollisionPool: {fileID: 3662740802418854327, guid: dfccc7da8567acd49800819e00368aee, type: 3}
   ForceSpawnCollisionPool: 0
+  PoolSpawnDelayTime: 0.1
   ConstantPoolSpawnTime: 0.1
 --- !u!33 &6920503349278340659
 MeshFilter:
@@ -5078,3 +5080,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 2
+--- !u!111 &1661912132457398660
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6950208937164659960}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: cde37fcc0a720b74b8bb9289040e9fd2, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: cde37fcc0a720b74b8bb9289040e9fd2, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_UpdateMode: 0
+  m_CullingType: 0

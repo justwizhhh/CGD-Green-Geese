@@ -100,7 +100,7 @@ public class MainMenuUI : BaseMenuUI
         SceneManager.LoadScene("PlayerSelect");
     }
 
-    // Load options screen (WIP)
+    // Load options screen
 
     public void LoadOptionsScreen()
     {

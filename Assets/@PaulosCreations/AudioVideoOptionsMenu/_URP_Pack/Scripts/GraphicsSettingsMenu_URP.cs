@@ -403,14 +403,16 @@ namespace PaulosVideoMenu_URP
                 anisoFilteringModeText.text = "Disabled";
 
                 anisoLevelObj.SetActive(false);
-                Texture.SetGlobalAnisotropicFilteringLimits(-1, -1);
+                    menu_controller.is_anisotropic_level_hidden = true;
+                    Texture.SetGlobalAnisotropicFilteringLimits(-1, -1);
                 break;
             case 1:
                 QualitySettings.anisotropicFiltering = AnisotropicFiltering.Enable;
                 anisoFilteringModeText.text = "Enabled";
 
                 anisoLevelObj.SetActive(false);
-                Texture.SetGlobalAnisotropicFilteringLimits(-1, -1);
+                    menu_controller.is_anisotropic_level_hidden = true;
+                    Texture.SetGlobalAnisotropicFilteringLimits(-1, -1);
                 break;
             case 2:
                 QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
@@ -419,7 +421,8 @@ namespace PaulosVideoMenu_URP
                 Texture.SetGlobalAnisotropicFilteringLimits(CurrentSettings.AnisotropicLevel, CurrentSettings.AnisotropicLevel);
                 anisoFilteringLevelText.SetText("{0}x", CurrentSettings.AnisotropicLevel);
                 anisoLevelObj.SetActive(true);
-                break;
+                    menu_controller.is_anisotropic_level_hidden = false;
+                    break;
         }
     }
 
@@ -700,7 +703,8 @@ namespace PaulosVideoMenu_URP
         {           
             Texture.SetGlobalAnisotropicFilteringLimits(_varsLoaded.AnisotropicLevel, _varsLoaded.AnisotropicLevel);
             anisoFilteringLevelText.SetText("{0}x", _varsLoaded.AnisotropicLevel);
-        }
+                menu_controller.is_anisotropic_level_hidden = false;
+            }
 
         CurrentSettings.Qualitylevel = _varsLoaded.Qualitylevel;
         CurrentSettings.ResolutionX = _varsLoaded.ResolutionX;

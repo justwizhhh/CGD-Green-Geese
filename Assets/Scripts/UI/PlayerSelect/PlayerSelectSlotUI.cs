@@ -50,6 +50,7 @@ public class PlayerSelectSlotUI : MonoBehaviour
 
     private void Start()
     {
+        robot_body_index = Random.Range(0, RobotBodyTypes.Length);
         UpdatePlayerPreview();
     }
 

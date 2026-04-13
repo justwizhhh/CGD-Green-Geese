@@ -11,6 +11,7 @@ public class BaseShooterNode : BasePlayerAttackNode
     //
     // -----------------------------
 
+    public FMODUnity.EventReference F_ChargeSoundEvent;
     public GameObject ProjectilePrefab;
     public Transform ProjectileSpawnPosition;
     public int ProjectilePoolSize;
@@ -63,6 +64,7 @@ public class BaseShooterNode : BasePlayerAttackNode
             if (charge_activated)
             {
                 ui_sprite.gameObject.SetActive(true);
+                FMODUnity.RuntimeManager.PlayOneShot(F_ChargeSoundEvent);
             }
 
             if (current_throw_timer >= chargeDuration)

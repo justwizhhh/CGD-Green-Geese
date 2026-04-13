@@ -337,8 +337,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         Debug.Log("Starting Slow Motion");
         if (!SlowSound.IsNull)
         {
-            FMOD.Studio.EventInstance slow = FMODUnity.RuntimeManager.CreateInstance(SlowSound);
-            slow.start();
+            FMODUnity.RuntimeManager.PlayOneShot(SlowSound);
         }
 
         StartCoroutine(SlowMotionRoutine());

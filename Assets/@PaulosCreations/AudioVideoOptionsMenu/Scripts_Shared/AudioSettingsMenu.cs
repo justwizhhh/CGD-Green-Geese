@@ -31,7 +31,7 @@ namespace PaulosAudioMenu
         private GameMenuController menu_controller;
 
         //default values
-        private float currentFXsVolume = 1, currentMusicVolume = 1;
+        private float currentFXsVolume = 1, currentMusicVolume = 0.7f;
 
     private bool initiated = false, isApplying;
 
@@ -87,7 +87,7 @@ namespace PaulosAudioMenu
             if (isApplying)
                 return;
 
-            currentMusicVolume = 1;
+            currentMusicVolume = 0.7f;
             currentFXsVolume = 1;
             ApplySettings();
         }

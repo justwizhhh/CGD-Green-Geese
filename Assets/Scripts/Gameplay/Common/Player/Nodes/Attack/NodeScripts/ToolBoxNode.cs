@@ -51,7 +51,10 @@ public class ToolBoxNode : BasePlayerAttackNode
     public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
+        {
+            base.OnAttack(input, updateChargeTime);
             StartCoroutine("AttackWait");
+        }
     }
 
     IEnumerator AttackWait()

@@ -78,7 +78,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private Rigidbody rb;
 
     float fixedDeltaTime;
-    private float current_health;
+    [HideInInspector] public float current_health;
     private bool is_player_flashing;
     private Dictionary<BasePlayerAttackNode, float> node_last_hit = new Dictionary<BasePlayerAttackNode, float>();
     private float last_slowMo = -100; // allow first slowmo frame 1
@@ -179,7 +179,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 {
                     force = attack.direction * attack.knockback * KnockbackMultiplier;
                 }
-                
+
                 // Don't force the opponent player downwards if you're already on the ground 
                 if (controller != null && controller._nodeManager._movement_node.IsGrounded)
                 {

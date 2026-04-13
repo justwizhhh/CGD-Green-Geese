@@ -122,6 +122,7 @@ MonoBehaviour:
   IsMovementActive: 1
   movementAbility: 1
   IsPlayerInvincible: 0
+  IsPlayerBeingPushed: 0
   _nodeManager: {fileID: 6485382955152939188}
   MainBodyMesh: {fileID: 8247795675993690518}
   HighlightRingMesh: {fileID: 901575687508612542}
@@ -212,7 +213,7 @@ MonoBehaviour:
       m_Calls: []
   KnockbackMultiplier: 0
   knockback_per_velocity: 5
-  invincibility_time: 0.2
+  invincibility_time: 0.3
   InvincibilityMaterial: {fileID: 2100000, guid: 68ee5a4ea82325d4ebb108470d28a1eb, type: 2}
   _slowMotionCamera: {fileID: 9075700928456933111}
   slowMotionCooldown: 4
@@ -480,6 +481,7 @@ MonoBehaviour:
       Data3: 1302206366
       Data4: -1930661220
     Path: event:/Player/Weapons/CriticalHit
+  current_health: 0
 --- !u!114 &4086866233786241274
 MonoBehaviour:
   m_ObjectHideFlags: 0

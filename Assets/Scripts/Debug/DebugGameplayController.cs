@@ -11,6 +11,7 @@ public class DebugGameplayController : MonoBehaviour
 
     [Space(10)]
     [Header("Prefab Settings")]
+    public bool Invincible;
     public GameObject PlayerPrefab;
 
     public CinemachineTargetGroup CameraTargets;
@@ -53,6 +54,8 @@ public class DebugGameplayController : MonoBehaviour
 
             PlayerController new_player = Instantiate(PlayerPrefab, users[i].transform).GetComponent<PlayerController>();
             new_player.GetComponent<PlayerHealth>().CanReceiveDamage = true;
+            if (Invincible)
+                new_player.GetComponent<PlayerHealth>().current_health = 999999;
 
             if (i <= 2)
             {

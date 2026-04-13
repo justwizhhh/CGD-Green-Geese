@@ -461,13 +461,6 @@ namespace PaulosVideoMenu_URP
         ApplySettings(DefaultSettingsConverted);       
     }
 
-#if UNITY_EDITOR
-        private void OnDisable()
-        {
-            ApplySettings(DefaultSettingsConverted);
-        }
-#endif
-
         //called when GraphicsMenu UIPanel is disabled or the menu is closed
         public void UI_SaveSettings()
     {

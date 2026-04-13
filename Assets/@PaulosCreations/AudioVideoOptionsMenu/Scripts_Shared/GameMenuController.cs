@@ -18,13 +18,30 @@ namespace PaulosMenuController
         public Button[] RenderScaleButtons;
         public Slider RenderScaleSlider;
 
+        [Space(10)]
+        public int MusicVolumeIndex;
+        public Button[] MusicVolumeButtons;
+        public Slider MusicVolumeSlider;
+        public int SoundVolumeIndex;
+        public Button[] SoundVolumeButtons;
+        public Slider SoundVolumeSlider;
+
         public int AnisotropicLevelIndex;
         [HideInInspector] public bool is_anisotropic_level_hidden = true;
+
+        private void Start()
+        {
+            // Enable menu canvas but disable itself, just so default settings can be applied when the game boots
+            // without automatically displaying the settings menu first
+            transform.GetChild(0).gameObject.SetActive(true);
+            gameObject.SetActive(false);
+        }
 
         public override void OnEnable()
         {
             base.OnEnable();
-            
+
+            current_selection = 0;
             MenuButtons[current_selection].Select();
             GetButtonScrollRect();
         }
@@ -46,6 +63,16 @@ namespace PaulosMenuController
                         else if (current_selection == RenderScaleIndex)
                         {
                             RenderScaleButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
+                            StartCoroutine(InputDelayTimer());
+                        }
+                        else if (current_selection == MusicVolumeIndex)
+                        {
+                            MusicVolumeButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
+                            StartCoroutine(InputDelayTimer());
+                        }
+                        else if (current_selection == SoundVolumeIndex)
+                        {
+                            SoundVolumeButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
                     }
@@ -133,9 +160,19 @@ namespace PaulosMenuController
             }
         }
 
-        public void UpdateSlider(float change)
+        public void UpdateRenderSlider(float change)
         {
             RenderScaleSlider.value += change;
+        }
+
+        public void UpdateMusicVolumeSlider(float change)
+        {
+            MusicVolumeSlider.value += change;
+        }
+
+        public void UpdateSoundVolumeSlider(float change)
+        {
+            SoundVolumeSlider.value += change;
         }
 
         public void LoadMenuScreen()
@@ -147,6 +184,11 @@ namespace PaulosMenuController
         {
             gameObject.SetActive(false);
             MainMenuUI.SetActive(true);
+        }
+
+        public void ForcePlayMoveSound()
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
         }
     }
 }

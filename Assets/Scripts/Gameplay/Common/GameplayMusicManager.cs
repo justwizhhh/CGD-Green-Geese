@@ -21,24 +21,12 @@ public class GameplayMusicManager : MonoBehaviour
     FMOD.Studio.EventInstance DestroyMusic;
     [SerializeField] FMODUnity.EventReference SearchMusicEvent;
     FMOD.Studio.EventInstance SearchMusic;
-    [SerializeField] string musicBusString = "Bus:/Music";
-    FMOD.Studio.Bus musicBus;
-    [Range(0f, 1f)] public float musicVolume;
 
     private GameplayController gameplay;
-
-    private void Update()
-    {
-        musicBus.setVolume(musicVolume);
-    }
-
-
 
     private void OnEnable()
     {
         gameplay = GetComponent<GameplayController>();
-
-        musicBus = FMODUnity.RuntimeManager.GetBus(musicBusString);
 
         DestroyMusic = FMODUnity.RuntimeManager.CreateInstance(DestroyMusicEvent);
         SearchMusic = FMODUnity.RuntimeManager.CreateInstance(SearchMusicEvent);

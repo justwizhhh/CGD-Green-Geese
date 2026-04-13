@@ -96,9 +96,12 @@ public class AttachNodeManager : MonoBehaviour
     private float movementAttachValue = 0;
 
     // Internal
+    private System.Tuple<BasePlayerNode, float>[] closestNodes;
     private bool isInPickUpRange = false;
     private bool isAttachDelayed = false;
     private int delayedButton = -1;
+    MaterialPropertyBlock outlineColorBlock;
+
     private PlayerController playerController;
     private Transform nodeUIAnchor;
 
@@ -518,13 +521,13 @@ public class AttachNodeManager : MonoBehaviour
     {
         DisableNodeUI();
 
-        System.Tuple<BasePlayerNode, float>[] nodes = CastForClosestNodes();
+        closestNodes = CastForClosestNodes();
 
         selectedAttackNode = null;
         selectedMovementNode = null;
         isInPickUpRange = false;
 
-        foreach (var item in nodes)
+        foreach (var item in closestNodes)
         {
             DisplayControllerUI(item.Item1);
         }
@@ -798,14 +801,14 @@ public class AttachNodeManager : MonoBehaviour
 
             if (outline != null)
             {
-                outline.OutlineColor = selected ? SelectedOutlineColour : UnselectedOutlineColour;
+                outlineColorBlock = new MaterialPropertyBlock();
 
-                MaterialPropertyBlock block = new MaterialPropertyBlock();
+                outline.OutlineColor = selected ? SelectedOutlineColour : UnselectedOutlineColour;
                 foreach (Renderer r in outline.GetComponentsInChildren<Renderer>())
                 {
-                    r.GetPropertyBlock(block);
-                    block.SetColor("_OutlineColor", outline.OutlineColor);
-                    r.SetPropertyBlock(block);
+                    r.GetPropertyBlock(outlineColorBlock);
+                    outlineColorBlock.SetColor("_OutlineColor", outline.OutlineColor);
+                    r.SetPropertyBlock(outlineColorBlock);
                 }
             }
         }

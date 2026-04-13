@@ -18,8 +18,6 @@ public class MainMenuUI : BaseMenuUI
     [Header("Music")]
     [SerializeField] FMODUnity.EventReference MainMusicEvent;
     FMOD.Studio.EventInstance MainMusic;
-    [SerializeField] string musicBusString = "Bus:/Music";
-    FMOD.Studio.Bus musicBus;
     [Range(0f, 1f)] public float musicVolume = 1.0f;
 
     public override void OnEnable()
@@ -38,12 +36,6 @@ public class MainMenuUI : BaseMenuUI
 
             Destroy(MainMenuResetter.instance.gameObject);
         }
-    }
-
-
-    public void Update()
-    {
-        musicBus.setVolume(musicVolume);
     }
 
     public override void MenuNavigate(int user_id, Vector2 direction)

@@ -40,8 +40,6 @@ public class InputConfigurator : MonoBehaviour
     [Header("Music")]
     [SerializeField] FMODUnity.EventReference PSMusicEvent;
     [HideInInspector] public FMOD.Studio.EventInstance PSMusic;
-    [SerializeField] string musicBusString = "Bus:/Music";
-    FMOD.Studio.Bus musicBus;
     [Range(0f, 1f)] public float musicVolume = 1.0f;
 
     private void Awake()
@@ -170,8 +168,6 @@ public class InputConfigurator : MonoBehaviour
 
     private void Update()
     {
-        musicBus.setVolume(musicVolume);
-
         // If all players are ready, load the next scene
         if (is_input_allowed)
         {

@@ -28,7 +28,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private CinemachineCamera _slowMotionDeathCamera;
     [SerializeField] private float slowMotionCooldown = 10;
     [SerializeField] private float slowMotionMinimumDamageStateChange = 5;
-    [SerializeField] private float slowMotionDamageThreshold = 33;
     [SerializeField] private float slowMotionHitAmount = 0.5f;
     [SerializeField] private float slowMotionDeathAmount = 0.5f;
     [SerializeField] private float slowMotionHitTime = 1f;

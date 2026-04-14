@@ -11,6 +11,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public bool CanReceiveDamage;
     public bool CanReceiveKnockback;
     [SerializeField] private float max_health = 100;
+    [SerializeField] private float deathDelayTime;
 
     [HideInInspector] public UnityEvent<Owner> m_PlayerAttacked = new UnityEvent<Owner>();
 
@@ -23,12 +24,19 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     public Material InvincibilityMaterial;
 
     [Header("Slow Motion Parameters")]
-    [SerializeField] private CinemachineCamera _slowMotionCamera;
+    [SerializeField] private CinemachineCamera _slowMotionHitCamera;
+    [SerializeField] private CinemachineCamera _slowMotionDeathCamera;
     [SerializeField] private float slowMotionCooldown = 10;
     [SerializeField] private float slowMotionMinimumDamageStateChange = 5;
     [SerializeField] private float slowMotionDamageThreshold = 33;
-    [SerializeField] private float slowMotionAmount = 0.5f;
-    [SerializeField] private float slowMotionRealtime = 1f;
+    [SerializeField] private float slowMotionHitAmount = 0.5f;
+    [SerializeField] private float slowMotionDeathAmount = 0.5f;
+    [SerializeField] private float slowMotionHitTime = 1f;
+    [SerializeField] private float slowMotionDeathTime = 1f;
+    [SerializeField] private float slowMotionKnockbackMass = 2f;
+    [SerializeField] private float slowMotionKnockbackMultiplier = 1.5f;
+
+    private Vector3 knockbackForceCache;
 
     [Space]
     [Header("Hit Flash Parameters")]
@@ -85,12 +93,14 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     void Start()
     {
-        _slowMotionCamera.enabled = false;
+        _slowMotionHitCamera.enabled = false;
+        _slowMotionDeathCamera.enabled = false;
         current_health = max_health;
         controller = GetComponent<PlayerController>();
         rb = GetComponentInParent<Rigidbody>();
 
-        controller.AssignRingFlashSpeed(0);
+        if (controller != null)
+            controller.AssignRingFlashSpeed(0);
     }
 
     // ------------------------------------
@@ -136,18 +146,12 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         if (CanReceiveDamage)
         {
-            // Damage logging temporarily disables for audio logging purposes
-            Debug.Log($"Attack: {attack.node} Dealt: {attack.damage} (Knockback: {attack.knockback})");
+            //Debug.Log($"Attack: {attack.node} Dealt: {attack.damage} (Knockback: {attack.knockback})");
             current_health -= attack.damage;
-
-            if (attack.damage > slowMotionDamageThreshold) 
-            {
-                DramaticSlowMotion(attack); 
-            }
 
             UpdateHealthVisuals(attack);
 
-            if (controller != null) 
+            if (controller != null)
                 controller.anim.SetTrigger("Damage");
         }
 
@@ -157,8 +161,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void TakeKnockback(Attack attack, bool is_damage_dependent = true)
     {
-        // This could maybe be replaced with a separate sound event?
-        if (! attack.soundPath.IsNull)
+        if (!attack.soundPath.IsNull)
         {
             FMODUnity.RuntimeManager.PlayOneShot(attack.soundPath, attack.position);
         }
@@ -189,6 +192,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 {
                     rb.AddForce(force, ForceMode.Impulse);
                 }
+
+                knockbackForceCache = force * slowMotionKnockbackMultiplier;
             }
         }
     }
@@ -264,7 +269,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         if (current_health < 0)
         {
             //die
-            Die();
+            death_event.InvokeSafe(transform.position);
+            //controller.rb.
+            DramaticSlowMotion(attack, true);
+            Invoke("Die", deathDelayTime);
         }
         else
         {
@@ -282,10 +290,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 {
                     if (IsStateChangeIsDramaticEnough(attack)) 
                     {
-                        DramaticSlowMotion(attack);
+                        DramaticSlowMotion(attack, false);
                     }
                     major_damage_event.Invoke();
                     major_damage_event_triggered = true;
+                    controller.anim.SetTrigger("Hitstun");
                 }
             }
             else if (current_health <= minor_damage_threshold)
@@ -294,10 +303,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 {
                     if (IsStateChangeIsDramaticEnough(attack))
                     {
-                        DramaticSlowMotion(attack);
+                        DramaticSlowMotion(attack, false);
                     }
                     minor_damage_event.Invoke();
                     minor_damage_event_triggered = true;
+                    controller.anim.SetTrigger("Hitstun");
                 }
             }
             else if (current_health <= signs_of_damage_threshold)
@@ -306,11 +316,16 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 {
                     if (IsStateChangeIsDramaticEnough(attack))
                     {
-                        DramaticSlowMotion(attack);
+                        DramaticSlowMotion(attack, false);
                     }
                     signs_of_damage_event.Invoke();
                     signs_of_damage_event_triggered = true;
+                    controller.anim.SetTrigger("Hitstun");
                 }
+            }
+            else
+            {
+                controller.anim.SetTrigger("Damage");
             }
         }
     }
@@ -320,12 +335,12 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         return attack.damage > slowMotionMinimumDamageStateChange;
     }
 
-    public void DramaticSlowMotion(Attack attack) 
+    public void DramaticSlowMotion(Attack attack, bool is_death) 
     {
-        DramaticSlowMotion(attack.position);
+        DramaticSlowMotion(attack.position, is_death);
     }
 
-    public void DramaticSlowMotion(Vector3 dramaticPoint, float slowMoTimeModifier = 1) 
+    public void DramaticSlowMotion(Vector3 dramaticPoint, bool is_death, float slowMoTimeModifier = 1) 
     {
         if (Time.time < last_slowMo + slowMotionCooldown) 
         {
@@ -340,19 +355,43 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             FMODUnity.RuntimeManager.PlayOneShot(SlowSound);
         }
 
-        StartCoroutine(SlowMotionRoutine());
+        StartCoroutine(SlowMotionRoutine(is_death));
     }
 
-    private IEnumerator SlowMotionRoutine() 
+    private IEnumerator SlowMotionRoutine(bool is_death) 
     {
-        _slowMotionCamera.enabled = true;
-        Time.timeScale = slowMotionAmount;
-        fixedDeltaTime = Time.fixedDeltaTime;
-        Time.fixedDeltaTime = Time.fixedDeltaTime * slowMotionAmount;
-        yield return new WaitForSecondsRealtime(slowMotionRealtime);
-        _slowMotionCamera.enabled = false;  
-        Time.fixedDeltaTime = fixedDeltaTime;
-        Time.timeScale = 1;
+        if (is_death)
+        {
+            _slowMotionDeathCamera.enabled = true;
+            Time.timeScale = slowMotionDeathAmount;
+            fixedDeltaTime = Time.fixedDeltaTime;
+            Time.fixedDeltaTime = Time.fixedDeltaTime * slowMotionDeathAmount;
+            controller.rb.mass = slowMotionKnockbackMass;
+            yield return new WaitForSecondsRealtime(slowMotionDeathTime);
+            _slowMotionDeathCamera.enabled = false;
+            Time.fixedDeltaTime = fixedDeltaTime;
+            Time.timeScale = 1;
+            controller.rb.mass = 2;
+        }
+        else
+        {
+            _slowMotionHitCamera.enabled = true;
+            Time.timeScale = slowMotionHitAmount;
+            fixedDeltaTime = Time.fixedDeltaTime;
+            Time.fixedDeltaTime = Time.fixedDeltaTime * slowMotionHitAmount;
+            controller.rb.mass = slowMotionKnockbackMass;
+            yield return new WaitForSecondsRealtime(slowMotionHitTime);
+            _slowMotionHitCamera.enabled = false;
+            Time.fixedDeltaTime = fixedDeltaTime;
+            Time.timeScale = 1;
+            controller.rb.mass = 2;
+
+            if (knockbackForceCache != Vector3.zero)
+            {
+                controller.rb.AddForce(knockbackForceCache, ForceMode.Impulse);
+                knockbackForceCache = Vector3.zero;
+            }
+        }
     }
 
     private IEnumerator HitFlashTimer()
@@ -417,8 +456,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     private void Die()
     {
-        death_event.InvokeSafe(transform.position);
-
         if (destroy_on_death)
         {
             if (fixedDeltaTime != 0) //Handle slow-mo deaths

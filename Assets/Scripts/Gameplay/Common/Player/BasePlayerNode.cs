@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,9 +12,27 @@ public class BasePlayerNode : MonoBehaviour
     //
     // -----------------------------
 
-    //public DescriptionData nodeData;
+    private string PickupableLayer = "Pickable";
+
+    public string NodeName;
+    public Sprite NodeIconUI;
+    public bool DetachBehind = true;
+    public ParticleSystem CooldownRechargeParticles;
+    public FMODUnity.EventReference F_CooldownRechargeEvent;
+
+    [Space(10)]
+    [HideInInspector] public float chargeStartTime;
+    [HideInInspector] public float cooldownStartTime;
+
+    protected bool attached = false;
+    protected bool swing_activated = true;
+    [HideInInspector] public bool charge_activated;
+    protected bool cooldown_started;
+
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
+
+    private NodeRigidbodyCache rb_cache;
 
     protected virtual void OnEnable()
     {
@@ -37,18 +57,32 @@ public class BasePlayerNode : MonoBehaviour
     }
 
     /// <summary>
+    /// Returns the formal name of the current node, for UI display purposes for example
+    /// </summary>
+    public string GetNodeName()
+    {
+        return NodeName == null ? "ERROR" : NodeName;
+    }
+
+    /// <summary>
     /// Called when the node is attached and being used by the player
     /// </summary>
     /// <param name="pointAttachedTo"> Which part of the player robot this node has been ATTACHED TO </param>
     public virtual void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
     {
+        player = GetComponentInParent<PlayerController>();
+
         Rigidbody rb = GetComponent<Rigidbody>();
         if (rb != null)
         {
+            rb_cache.SetCachedValues(rb);
             Destroy(rb);
         }
 
         nodeAttachPoint = pointAttachedTo;
+
+        attached = true;
+        SetLayer(player.LayerNameCache);
     }
 
     /// <summary>
@@ -68,7 +102,8 @@ public class BasePlayerNode : MonoBehaviour
             }
             else
             {
-                SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
+                if (GameplayController.GetCurrentScene().isLoaded)
+                    SceneManager.MoveGameObjectToScene(gameObject, GameplayController.GetCurrentScene());
             }
         }
 
@@ -79,7 +114,57 @@ public class BasePlayerNode : MonoBehaviour
         }
         else
         {
-            gameObject.AddComponent<Rigidbody>();
+            Rigidbody new_rb = gameObject.AddComponent<Rigidbody>();
+            rb_cache.AssignCachedValuesToRigidbody(new_rb);
+        }
+
+        // Remove flashing effect material on the weapon if it somehow stays on while detached
+        if (player != null)
+        {
+            List<MeshRenderer> meshes = GetComponentsInChildren<MeshRenderer>(true).ToList();
+            foreach (var mesh in meshes)
+            {
+                List<Material> new_materials = mesh.materials.ToList();
+                var flash_material = new_materials.Find(x => x.name.Contains(player.health.HitFlashMaterial.name));
+                var invinc_material = new_materials.Find(x => x.name.Contains(player.health.InvincibilityMaterial.name));
+
+                if (flash_material != null)
+                    new_materials.Remove(flash_material);
+                if (invinc_material != null)
+                    new_materials.Remove(invinc_material);
+
+                mesh.materials = new_materials.ToArray();
+            }
+        }
+
+        attached = false;
+        SetLayer(PickupableLayer);
+    }
+
+    public void PlayRechargeAnimation()
+    {
+        if (CooldownRechargeParticles != null && attached)
+        {
+            CooldownRechargeParticles.Play();
+            if (!F_CooldownRechargeEvent.IsNull)
+            {
+                FMOD.Studio.EventInstance rechargeSound = FMODUnity.RuntimeManager.CreateInstance(F_CooldownRechargeEvent);
+                rechargeSound.start();
+            }
+        }
+    }
+
+    private void SetLayer(string layer_name)
+    {
+        gameObject.layer = LayerMask.NameToLayer(layer_name);
+
+        var children = GetComponentsInChildren<Transform>(true);
+        foreach (var child in children)
+        {
+            if (child.gameObject.layer != LayerMask.NameToLayer(layer_name))
+            {
+                child.gameObject.layer = LayerMask.NameToLayer(layer_name);
+            }
         }
     }
 }

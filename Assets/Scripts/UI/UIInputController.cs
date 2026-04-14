@@ -9,15 +9,19 @@ public class UIInputController : MonoBehaviour
     //
     // -----------------------------
 
-    public UnityEvent<int, Vector2> OnNavigateEvent = new UnityEvent<int, Vector2>();
-    public UnityEvent<int> OnConfirmEvent = new UnityEvent<int>();
-    public UnityEvent<int> OnCancelEvent = new UnityEvent<int>();
-    public UnityEvent<int> OnAnyEvent = new UnityEvent<int>();
+    public float TransitionInputDelay;
+    [HideInInspector] public UnityEvent<int, Vector2> OnNavigateEvent = new UnityEvent<int, Vector2>();
+    [HideInInspector] public UnityEvent<int> OnConfirmEvent = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int> OnCancelEvent = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int> OnAnyEvent = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int> OnViewerEvent = new UnityEvent<int>();
+    [HideInInspector] public UnityEvent<int, Vector2> OnRotateEvent = new UnityEvent<int, Vector2>();
 
     private int navigate_input_time;
     private int confirm_input_time;
     private int cancel_input_time;
     private int any_input_time;
+    private int viewer_input_time;
 
     private LocalUser user;
 
@@ -86,6 +90,29 @@ public class UIInputController : MonoBehaviour
         else
         {
             any_input_time = 0;
+        }
+
+        if (user.MenuInput_ArmouryInspect)
+        {
+            if (viewer_input_time == 0)
+            {
+                OnViewerEvent.Invoke(user.input.user.index);
+                user.MenuInput_ArmouryInspect = false;
+            }
+            viewer_input_time++;
+        }
+        else
+        {
+            viewer_input_time = 0;
+        }
+
+        if (user.MenuInput_ArmouryRotate != Vector2.zero)
+        {
+            OnRotateEvent.Invoke(user.input.user.index, user.MenuInput_ArmouryRotate);
+        }
+        else
+        {
+
         }
     }
 }

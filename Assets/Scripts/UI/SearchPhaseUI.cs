@@ -3,7 +3,6 @@ using System.Linq;
 using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class SearchPhaseUI : MonoBehaviour
 {
@@ -14,9 +13,16 @@ public class SearchPhaseUI : MonoBehaviour
     // -----------------------------
 
     public TMP_Text TimerUI;
+    public TMP_Text RoundUI;
+
+    [Space(10)]
+    public RectTransform Player1ScoreUI;
+    public RectTransform Player2ScoreUI;
 
     [Space(10)]
     public PlayerIconUI PlayerIconUIPrefab;
+
+    private float player_score_width;
 
     private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
     private GameplayController gameplay;
@@ -24,20 +30,29 @@ public class SearchPhaseUI : MonoBehaviour
     private void Awake()
     {
         gameplay = transform.parent.GetComponentInParent<GameplayController>();
+
+        player_score_width = Player1ScoreUI.sizeDelta.x;
+
+        Player1ScoreUI.sizeDelta = new Vector2(0, Player1ScoreUI.sizeDelta.y);
+        Player2ScoreUI.sizeDelta = new Vector2(0, Player2ScoreUI.sizeDelta.y);
     }
 
     private void OnEnable()
     {
         gameplay.m_UpdateTimeUI.AddListener(UpdateTimeUI);
+        gameplay.m_UpdateRoundUI.AddListener(UpdateRoundUI);
 
         gameplay.m_SearchPhaseStarted.AddListener(CreatePlayerIconUI);
+        gameplay.m_RoundStarted.AddListener(UpdatePlayerScoreUI);
     }
 
     private void OnDisable()
     {
         gameplay.m_UpdateTimeUI.RemoveListener(UpdateTimeUI);
+        gameplay.m_UpdateRoundUI.RemoveListener(UpdateRoundUI);
 
         gameplay.m_SearchPhaseStarted.RemoveListener(CreatePlayerIconUI);
+        gameplay.m_RoundStarted.RemoveListener(UpdatePlayerScoreUI);
     }
 
     // ---------------------------
@@ -61,6 +76,15 @@ public class SearchPhaseUI : MonoBehaviour
         }
     }
 
+    public void DeletePlayerIcons()
+    {
+        foreach (var icon in player_icons)
+        {
+            Destroy(icon.gameObject);
+        }
+        player_icons.Clear();
+    }
+
     // ---------------------------
     //
     // UI-updating events
@@ -79,12 +103,26 @@ public class SearchPhaseUI : MonoBehaviour
         }
     }
 
+    private void UpdateRoundUI(int new_round)
+    {
+        RoundUI.text = new_round.ToString();
+    }
+
+    private void UpdatePlayerScoreUI(List<int> player_scores)
+    {
+        float width_chunk = player_score_width / gameplay.MaxPlayerPoints;
+        
+        Player1ScoreUI.sizeDelta = new Vector2(player_scores[0] * width_chunk, Player1ScoreUI.sizeDelta.y);
+        Player2ScoreUI.sizeDelta = new Vector2(player_scores[1] * width_chunk, Player2ScoreUI.sizeDelta.y);
+    }
+
     private void CreatePlayerIconUI(List<PlayerController> players, List<CinemachineCamera> player_cameras)
     {
+        player_icons.Clear();
         for (int i = 0; i < players.Count; i++)
         {
             var new_icon = Instantiate(PlayerIconUIPrefab, transform.parent);
-            new_icon.AssignPlayer(players[i]._owner, player_cameras[i]);
+            new_icon.AssignPlayer(players[i]._owner, player_cameras[i], gameplay);
 
             player_icons.Add(new_icon);
         }

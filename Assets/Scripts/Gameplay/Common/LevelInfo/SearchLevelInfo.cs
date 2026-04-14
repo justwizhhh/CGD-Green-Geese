@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public class SearchLevelInfo : MonoBehaviour
 {
@@ -10,7 +12,20 @@ public class SearchLevelInfo : MonoBehaviour
     //
     // -----------------------------
 
-    public List<Transform> PlayerSpawnPoints = new List<Transform>();
+    public Transform[] PlayerSpawnPoints 
+    {
+        get 
+        {
+            return currentArenaVarient.spawn_player_positions;
+        }
+    }
+
+    //public List<Transform> PlayerSpawnPoints = new List<Transform>();
+    public List<SearchPhaseVariant> searchArenaVariants = new List<SearchPhaseVariant>();
+
+    [HideInInspector] public SearchPhaseVariant currentArenaVarient;
+    
+
 
     [Space(15)]
     [Header("Camera Settings")]
@@ -23,12 +38,18 @@ public class SearchLevelInfo : MonoBehaviour
     public CinemachineCamera OutroCamera;
     public CinemachineBrain OutroCameraBrain;
 
+    private RandomSpawner spawner;
+
     [HideInInspector] public List<CinemachineCamera> cameras = new List<CinemachineCamera>();
     [HideInInspector] public List<CinemachineBrain> brains = new List<CinemachineBrain>();
 
     public void InitialiseIntro(List<PlayerController> players)
     {
         OutroCamera.gameObject.SetActive(false);
+
+        spawner = FindFirstObjectByType<RandomSpawner>();
+
+        GenerateRandomLevel();
 
         for (int i = 0; i < players.Count; i++)
         {
@@ -48,6 +69,7 @@ public class SearchLevelInfo : MonoBehaviour
                 new_brain.ChannelMask = OutputChannels.Channel01;
                 new_cam.OutputChannel = OutputChannels.Channel01;
                 new_brain.OutputCamera.rect = new Rect(-0.5f, 0, 1, 1);
+                new_brain.GetComponent<PlayerSplitScreenTransparency>().playerID = (int)Owner.Player1;
             }
             else
             {
@@ -55,8 +77,11 @@ public class SearchLevelInfo : MonoBehaviour
                 new_brain.ChannelMask = OutputChannels.Channel02;
                 new_cam.OutputChannel = OutputChannels.Channel02;
                 new_brain.OutputCamera.rect = new Rect(0.5f, 0, 1, 1);
+                new_brain.GetComponent<PlayerSplitScreenTransparency>().playerID = (int)Owner.Player2;
                 //new_brain.GetComponent<AudioListener>().enabled = false;
             }
+
+            Shader.SetGlobalInteger("_GlobalSeachArena", 1);
 
             cameras.Add(new_cam);
             brains.Add(new_brain);
@@ -74,6 +99,17 @@ public class SearchLevelInfo : MonoBehaviour
         OutroCameraBrain.gameObject.SetActive(false);
     }
 
+    public void GenerateRandomLevel() 
+    {
+        foreach(SearchPhaseVariant variant in searchArenaVariants) 
+        {
+            variant.gameObject.SetActive(false);
+        }
+
+        currentArenaVarient = searchArenaVariants[Random.Range(0, searchArenaVariants.Count)];
+        currentArenaVarient.gameObject.SetActive(true);
+    }
+
     public void InitialiseOutro()
     {
         foreach (CinemachineBrain cam in brains)
@@ -81,7 +117,21 @@ public class SearchLevelInfo : MonoBehaviour
             cam.gameObject.SetActive(false);
         }
 
+        Shader.SetGlobalInteger("_GlobalSeachArena", 0);
+
         OutroCamera.gameObject.SetActive(true);
+        OutroCamera.transform.position = currentArenaVarient.end_phase_camera.position;
+        OutroCamera.transform.rotation = currentArenaVarient.end_phase_camera.rotation;
         OutroCameraBrain.gameObject.SetActive(true);
+    }
+
+    public void EnableSpawner()
+    {
+        spawner.gameObject.SetActive(true);
+    }
+    public void DisableSpawner()
+    {
+        spawner.StopAllCoroutines();
+        spawner.gameObject.SetActive(false);
     }
 }

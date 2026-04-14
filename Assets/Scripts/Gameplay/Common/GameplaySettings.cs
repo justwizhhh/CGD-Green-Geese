@@ -12,9 +12,27 @@ public class GameplaySettings : MonoBehaviour
 
     public bool CanPlayerTakeKnockback;
 
+    public static GameplaySettings instance { get; private set; }
+
     private void Awake()
     {
-        DontDestroyOnLoad(this);
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(this);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
+        }
     }
 
     public void TogglePlayerKnockback(TMP_Text button_text)

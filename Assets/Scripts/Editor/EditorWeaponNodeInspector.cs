@@ -4,6 +4,10 @@ using UnityEditor;
 [CustomEditor(typeof(BasePlayerAttackNode), true)]
 public class EditorWeaponNodeInspector : Editor
 {
+    
+
+    
+
     public override void OnInspectorGUI()
     {
         BasePlayerAttackNode node = (BasePlayerAttackNode)target;

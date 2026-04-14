@@ -2,6 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class BaseMenuUI : MonoBehaviour
 {
@@ -14,21 +17,49 @@ public class BaseMenuUI : MonoBehaviour
     // -----------------------------
 
     [Header("Generic Menu Settings")]
+    public LocalUser UserPrefab;
     public UIInputController InputPrefab;
     public bool IsUsedByAllUsers;
+    public bool PersistentButtonSelection;
     public float InputDelayTime;
 
-    protected bool is_input_allowed = false;
+    [Space(10)]
+    public List<Button> MenuButtons = new List<Button>();
 
-    private List<UIInputController> user_inputs = new List<UIInputController>();
+    protected bool is_input_allowed = false;
+    [HideInInspector] public int current_selection;
+
+    protected FadeUIAnimator fade_animator;
+    protected List<UIInputController> user_inputs = new List<UIInputController>();
+
+    private int MaxPlayerCount = 2;
+
+    [Space(10)]
+
+    [SerializeField] protected FMODUnity.EventReference MenuSelectEvent;
+    [SerializeField] protected FMODUnity.EventReference MenuReturnEvent;
+    [SerializeField] protected FMODUnity.EventReference MenuMoveEvent;
     
     public virtual void OnEnable()
     {
         // Assign users to control the current menu
         user_inputs.Clear();
+
         List<LocalUser> users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+        if (IsUsedByAllUsers && users.Count == 0)
+        {
+            for (int i = 0; i < InputSystem.devices.Count; i++)
+            {
+                if (i < MaxPlayerCount)
+                    Instantiate(UserPrefab);
+            }
+
+            users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+        }
+        
         foreach (var user in users)
         {
+            user.SwitchActionMap("UI");
             var input = user.GetComponentInChildren<UIInputController>();
             if (input == null)
             {
@@ -43,10 +74,25 @@ public class BaseMenuUI : MonoBehaviour
             user.OnConfirmEvent.AddListener(MenuConfirm);
             user.OnCancelEvent.AddListener(MenuCancel);
             user.OnAnyEvent.AddListener(MenuAny);
+            user.OnViewerEvent.AddListener(MenuNorth);
+            user.OnRotateEvent.AddListener(MenuRotate);
+        }
+
+        // Mark specific buttons as already selected upon load
+        if (!PersistentButtonSelection)
+        {
+            current_selection = 0;
+        }
+
+        if (MenuButtons.Count > 0)
+        {
+            MenuButtons[current_selection].Select();
         }
 
         // Wait a short bit of time before allowing the player to interact with the menu
         StartCoroutine(InputDelayTimer());
+
+        fade_animator = FindFirstObjectByType<FadeUIAnimator>();
     }
 
     public virtual void OnDisable()
@@ -57,6 +103,7 @@ public class BaseMenuUI : MonoBehaviour
             user.OnConfirmEvent.RemoveListener(MenuConfirm);
             user.OnCancelEvent.RemoveListener(MenuCancel);
             user.OnAnyEvent.RemoveListener(MenuAny);
+            user.OnViewerEvent.RemoveListener(MenuNorth);
         }
     }
 
@@ -74,7 +121,9 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
+                FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
+
+                //Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
             }
         }
     }
@@ -85,7 +134,8 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
+                FMODUnity.RuntimeManager.PlayOneShot(MenuSelectEvent);
+                //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
             }
         }
     }
@@ -96,7 +146,8 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed)
             {
-                Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
+                FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
+                //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
             }
         }
     }
@@ -110,5 +161,42 @@ public class BaseMenuUI : MonoBehaviour
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Any.");
             }
         }
+    }
+
+    public virtual void MenuNorth(int user_id)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                
+            }
+        }
+    }
+
+    public virtual void MenuRotate(int user_id, Vector2 rotation)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                
+            }
+        }
+    }
+
+    public void SetButtonSelection(int i)
+    {
+        current_selection = i;
+    }
+
+    public void PlayFadeAnim(UnityAction action)
+    {
+        if (fade_animator != null)
+        {
+            fade_animator.PlayFadeOutAnimation(action);
+        }
+        else
+            action.DynamicInvoke();
     }
 }

@@ -6,20 +6,25 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
 
     private float cacheLinearDamping = 1.0f;
 
-    private Quaternion RotationFromInput(Vector2 input)
+
+    private Quaternion TankRotationFromInput(Vector2 input)
     {
         Vector3 dir = new Vector3(input.x, 0f, input.y).normalized;
         return Quaternion.LookRotation(dir, Vector3.up);
     }
 
-
     public override void OnMove(Vector2 input)
     {
         if (input.magnitude > 0.3f)
         {
-            Quaternion targetRotation = RotationFromInput(input);
+            Quaternion targetRotation = TankRotationFromInput(input);
 
-            float targetAngleDifference = Quaternion.Angle(player.rb.rotation, targetRotation);
+            // Get target angle, relative to the player's forward facing direction, ignoring pitch and roll (slope compatibility)
+            float targetAngleDifference = Vector3.Angle(
+                Vector3.ProjectOnPlane(
+                    player.rb.rotation * Vector3.forward, Vector3.up).normalized,
+                Vector3.ProjectOnPlane(
+                    targetRotation * Vector3.forward, Vector3.up).normalized);
 
             if (targetAngleDifference > 3f)
             {
@@ -44,7 +49,8 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
 
             // TO DO ADD BACKWARDS CABALITIES WHEN INPUT PERFECTLY BACKWARD
 
-            Vector3 forward = new Vector3(input.x, 0f, input.y).normalized * input.magnitude;
+            
+            Vector3 forward = (Vector3.ProjectOnPlane(new Vector3(input.x, 0f, input.y), player.transform.up) * input.magnitude);
 
             if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)
             {

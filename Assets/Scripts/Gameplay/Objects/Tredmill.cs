@@ -1,32 +1,127 @@
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem.Controls;
 using System.Collections.Generic;
 
 public class Tredmill : MonoBehaviour
 {
     [SerializeField]
-    //Force to throw object
-    public int forceAmmount;
+    bool isJumpPad;
+
+    //
+    //Public variables
+    //  
+    [HideInInspector] public int SpeedIndex = 0;
+
+    [HideInInspector] public int forceAmount;
+
+    [HideInInspector] public int DirectionIndex = 0;
+
+    //
+    //Private variables
+    //
+
+    //stores what is currently on the tredmil
+    private List<Rigidbody> whatOnTreadmill = new List<Rigidbody>();
+    //is this activated or not?
+    private bool activated = true;
+    private Vector3 matOffset;
+    private Vector3 offsetAdd = new Vector3(0,0,0);
+    private float trednum = 2.4f;
+    private float tredSpeed = 0.01f;
+
+    private bool bounceOnce = true;
+    private Animator anim;
+
+
+
+    //
+    //Hidden variables
+    //
 
     [SerializeField]
     //To say if it should turn on and off again
-    public bool onOffTimer;
+    public bool TurnsOnOff;
     //Rate it should turn on and off
-    public float repeatRate;
+    [HideInInspector] public float repeatRate = 1;
+    [HideInInspector] public Material material;
 
-    private List<Rigidbody> whatOnTreadmill = new List<Rigidbody>(); 
-
-    //is this activated or not?
-    public bool activated = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        //set tred speed and force amount
+        if (SpeedIndex == 0)
+        {
+            tredSpeed = 0.005f;
+            forceAmount = 100;
+        }
+        else if (SpeedIndex == 1)
+        {
+            tredSpeed = 0.01f;
+            forceAmount = 50;
+        }
+        else if (SpeedIndex == 2)
+        {
+            tredSpeed = 0.02f;
+            forceAmount = 25;
+        }
+
+        //if not jump pad set direction and speed
+        if (!isJumpPad)
+        {
+            InvokeRepeating("MoveTredmill", 0, tredSpeed);
+            if (DirectionIndex == 0)
+            {
+                transform.eulerAngles = new Vector3(0, 180, 0);
+                material.SetInt("_Rotation", 0);
+                offsetAdd = new Vector3(0, 0, 0.1f);
+            }
+            else if (DirectionIndex == 1)
+            {
+                transform.eulerAngles = new Vector3(0, 90, 0);
+                material.SetInt("_Rotation", 90);
+                offsetAdd = new Vector3(-0.1f, 0, 0);
+            }
+            else if (DirectionIndex == 2)
+            {
+                transform.eulerAngles = new Vector3(0, 0, 0);
+                material.SetInt("_Rotation", 180);
+                offsetAdd = new Vector3(0, 0, -0.1f);
+            }
+            else if (DirectionIndex == 3)
+            {
+                transform.eulerAngles = new Vector3(0, 270, 0);
+                material.SetInt("_Rotation", 270);
+                offsetAdd = new Vector3(0.1f, 0, 0);
+            }
+        }
+        else if (isJumpPad)
+        {
+            anim = GetComponentInChildren<Animator>();
+            if (anim == null)
+                anim = GetComponent<Animator>();
+        }
+
+
+
+
         //if onTimer is set to true, then calls TurnOnOff function every (repeatRate) seconds
-        if (onOffTimer)
+        if (TurnsOnOff)
         {
             InvokeRepeating("TurnOnOff", 0, repeatRate);
+        }
+    }
+
+    private void MoveTredmill()
+    {
+        if (activated)
+        {
+            matOffset = matOffset + offsetAdd;
+
+            if (matOffset.z > trednum || matOffset.x > trednum || matOffset.z < trednum * -1 || matOffset.x < trednum * -1)
+            {
+                matOffset = new Vector3(0, 0, 0);
+            }
+
+            material.SetVector("_AnimationOffset", matOffset);
         }
     }
 
@@ -34,43 +129,52 @@ public class Tredmill : MonoBehaviour
     void FixedUpdate()
     {
         //If whatOnTreadmill isnt null
-        if(whatOnTreadmill != null)
+        if (whatOnTreadmill != null)
         {
             //add force to the rigid bodies of the objects in the array
             foreach (Rigidbody current in whatOnTreadmill)
             {
-                current.AddForce(gameObject.transform.forward * forceAmmount, ForceMode.Force);
+                if(!isJumpPad)
+                {
+                    current.AddForce(gameObject.transform.forward * forceAmount, ForceMode.Force);
+                }
+                else if (bounceOnce && isJumpPad && activated)
+                {
+                    bounceOnce = false;
+                    current.AddForce(gameObject.transform.up * forceAmount, ForceMode.Impulse);
+                    anim.SetTrigger("Activate");
+                    UnityEngine.Debug.Log("JUMPPAD");
+
+                }
             }
         }
     }
 
-    //Sets activated to not activated
-    private void TurnOnOff()
+    private void OnTriggerStay(Collider other)
     {
-        activated = !activated;
-    }
-
-    private void OnTriggerEnter(Collider other)
-    {
-        //Gets rigidbody of the parent of colliding object
-        Rigidbody rb = other.GetComponentInParent<Rigidbody>();
-        //if the array isnt null, and doesnt contain the new object's rigidbody
-        if (whatOnTreadmill != null && !whatOnTreadmill.Contains(rb))
+        PlayerController player = other.GetComponent<PlayerController>();
+        if (player != null)
         {
-            //add rigidbody
-            whatOnTreadmill.Add(rb);
+            Rigidbody player_rb = other.GetComponentInParent<Rigidbody>();
+            if (whatOnTreadmill != null && !whatOnTreadmill.Contains(player_rb))
+            {
+                player.IsPlayerBeingPushed = true;
+                whatOnTreadmill.Add(player_rb);
+            }
         }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        //get rigid body of parent of colliding object
-        Rigidbody rb = other.GetComponentInParent<Rigidbody>();
-        //if list isnt null, and does contain collider rigid body
-        if (whatOnTreadmill != null && whatOnTreadmill.Contains(rb))
+        if (whatOnTreadmill != null && whatOnTreadmill.Contains(other.attachedRigidbody))
         {
-            //remove from list
-            whatOnTreadmill.Remove(rb);
+            whatOnTreadmill.Remove(other.attachedRigidbody);
+
+            PlayerController player = other.GetComponent<PlayerController>();
+            if (player != null)
+            {
+                player.IsPlayerBeingPushed = false;
+            }
         }
     }
 }

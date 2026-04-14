@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TitlescreenUI : BaseMenuUI
 {
@@ -9,27 +10,22 @@ public class TitlescreenUI : BaseMenuUI
     // -----------------------------
 
     [Space(10)]
-    public GameObject MenuCamera;
-    public GameObject MainMenuUI;
+    public MainMenuUI MainMenuUIObject;
 
-    public override void OnEnable()
+    public void Start()
     {
-        base.OnEnable();
-        MenuCamera.SetActive(true);
-    }
+        FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
-    public override void OnDisable()
-    {
-        base.OnDisable();
-
-#if UNITY_EDITOR
-        if (!Application.isPlaying)
-            return;
-#endif
-
-        if (MenuCamera != null)
+        if (MainMenuResetter.instance != null)
         {
-            MenuCamera.SetActive(false);
+            MainMenuUIObject.current_selection = 0;
+            LoadMainMenu();
+
+            Destroy(MainMenuResetter.instance.gameObject);
+        }
+        else
+        {
+            FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
         }
     }
 
@@ -39,9 +35,15 @@ public class TitlescreenUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-                gameObject.SetActive(false);
-                MainMenuUI.SetActive(true);
+
+                PlayFadeAnim(LoadMainMenu);
             }
         }
+    }
+
+    private void LoadMainMenu()
+    {
+        gameObject.SetActive(false);
+        MainMenuUIObject.gameObject.SetActive(true);
     }
 }

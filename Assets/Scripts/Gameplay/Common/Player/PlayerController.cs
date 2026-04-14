@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -49,6 +50,7 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>();
 
     [HideInInspector] public Color nodeUIColour;
+    [HideInInspector] public Gamepad thisController;
 
     private void Awake()
     {

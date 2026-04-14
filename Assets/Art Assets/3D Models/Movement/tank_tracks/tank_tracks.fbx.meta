@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 4979533cce7cf4b459254bb5a7ca9ccf
+guid: 4312e995143f88d428bf82a85dfa7624
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,53 +7,103 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: aiStandardSurface3
-    second: {fileID: 2100000, guid: 00273236481b28d42929fe9695d77698, type: 2}
+      name: big_wheelCLR
+    second: {fileID: 2100000, guid: 8d7d2384217503d49b5d324dfba49f7d, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: aiStandardSurface4
-    second: {fileID: 2100000, guid: a2a8b7ef98dea874ebfdf254cc410670, type: 2}
+      name: circlesCLR
+    second: {fileID: 2100000, guid: 60e30054249560e4590f68afbfd85f58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: connectorsCLR
+    second: {fileID: 2100000, guid: e6e177332ccba3a48b4ed9bf093c8763, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: small_wheelCLR
+    second: {fileID: 2100000, guid: 4a46b5eeb0741c246a860668fa196d9f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tracksCLR
+    second: {fileID: 2100000, guid: dba16dc8347670b4ab3dd723901d970a, type: 2}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: spring_coil_Height
-    second: {fileID: 2800000, guid: be274cf7dba55c54ca21194fd64083ac, type: 3}
+      name: treads_big_wheelCLR_BaseColor
+    second: {fileID: 2800000, guid: 27b439069e3010a429a93bc98300831f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: spring_coil_Metallic
-    second: {fileID: 2800000, guid: 644bb3804875aaa4a9237b08cbb191b0, type: 3}
+      name: treads_big_wheelCLR_Metallic
+    second: {fileID: 2800000, guid: 0485a68c3a51be64fa33f5485dc7740a, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: spring_coil_Normal
-    second: {fileID: 2800000, guid: 82c67ebea7376724f8a6b977bf94f578, type: 3}
+      name: treads_big_wheelCLR_Roughness
+    second: {fileID: 2800000, guid: 763167cd80b09da4a9f7e7f49ddcab7b, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: spring_coil_Roughness
-    second: {fileID: 2800000, guid: ba998c4958b1f52489d484b6ae718cba, type: 3}
+      name: treads_circlesCLR_BaseColor
+    second: {fileID: 2800000, guid: 7028fd43d763967489e77eb6d6d1b329, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: spring_top1_Height
-    second: {fileID: 2800000, guid: da46602a688b7f24a8515e5fc6027ed1, type: 3}
+      name: treads_circlesCLR_Metallic
+    second: {fileID: 2800000, guid: 0b5edb7132e826140af56cc99be7736f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: spring_top1_Metallic
-    second: {fileID: 2800000, guid: 934e23bf29a65d54f947958022f8038b, type: 3}
+      name: treads_circlesCLR_Roughness
+    second: {fileID: 2800000, guid: 04ff210b8dbb8b943b28199cf45c834f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: spring_top1_Normal
-    second: {fileID: 2800000, guid: 2299ff6e40571714ebd8c41ca33bcf1b, type: 3}
+      name: treads_connectorsCLR_BaseColor
+    second: {fileID: 2800000, guid: e7eace40f719abe42ac46baaa59ce0f3, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: spring_top1_Roughness
-    second: {fileID: 2800000, guid: 5b10f73cac18b1f418813233cc026889, type: 3}
+      name: treads_connectorsCLR_Metallic
+    second: {fileID: 2800000, guid: 8b0d5046ea308d04aaf0d31e8a39d39c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: treads_connectorsCLR_Roughness
+    second: {fileID: 2800000, guid: 8cf4eee6eef5c8b44a94dd564aadfc0c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: treads_small_wheelCLR_BaseColor
+    second: {fileID: 2800000, guid: 4ecd5b403f3b5b94685178fc92096fee, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: treads_small_wheelCLR_Metallic
+    second: {fileID: 2800000, guid: d18e202b773962e468cb17a2b8989596, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: treads_small_wheelCLR_Roughness
+    second: {fileID: 2800000, guid: e7b6635584d90c843bb1ccfb4103697d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: treads_tracksCLR_BaseColor
+    second: {fileID: 2800000, guid: 218668bcb8af1bf41b4a8db5cdd9d764, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: treads_tracksCLR_Metallic
+    second: {fileID: 2800000, guid: 16aaa43e5fc38ab458212cdb6b1b5a31, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: treads_tracksCLR_Roughness
+    second: {fileID: 2800000, guid: f0de74f33e96f674eb8b6e2699a01219, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -80,7 +130,7 @@ ModelImporter:
     extraExposedTransformPaths: []
     extraUserProperties: []
     clipAnimations: []
-    isReadable: 0
+    isReadable: 1
   meshes:
     lODScreenPercentages: []
     globalScale: 1

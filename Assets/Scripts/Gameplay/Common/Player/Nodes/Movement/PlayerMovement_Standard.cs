@@ -75,10 +75,13 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
 
             if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)
             {
-                float turningSpeedMod = Mathf.Lerp(1, speedModifierWhileTurning, Mathf.Clamp01((targetAngleDifference - 3) / 10));
-                player.rb.AddForce(
-                    forward * force * turningSpeedMod,
-                    ForceMode.Acceleration);
+                if (player.IsPlayerAbleToMove)
+                {
+                    float turningSpeedMod = Mathf.Lerp(1, speedModifierWhileTurning, Mathf.Clamp01((targetAngleDifference - 3) / 10));
+                    player.rb.AddForce(
+                        forward * force * turningSpeedMod,
+                        ForceMode.Acceleration);
+                }
             }
         }
         else
@@ -98,9 +101,11 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
                 Vector3 velocity = player.rb.linearVelocity;
                 if (new Vector3(velocity.x, 0, velocity.z).sqrMagnitude > 0.5f)
                 {
-                    Vector3 oppositeForce = (velocity * -1) * DecelerationTime * Time.fixedDeltaTime;
-
-                    player.rb.AddForce(new Vector3(oppositeForce.x, 0, oppositeForce.z), ForceMode.Acceleration);
+                    if (player.IsPlayerAbleToMove)
+                    {
+                        Vector3 oppositeForce = (velocity * -1) * DecelerationTime * Time.fixedDeltaTime;
+                        player.rb.AddForce(new Vector3(oppositeForce.x, 0, oppositeForce.z), ForceMode.Acceleration);
+                    }
                 }
             }
         }

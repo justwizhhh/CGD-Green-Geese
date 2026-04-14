@@ -35,6 +35,7 @@ public class PlayerState_Fire : BasePlayerState
         };
 
         player.health.TakeDamage(damage_tick_collision);
+        player.health.TakeKnockback(damage_tick_attack);
         StartCoroutine(DamageTickTimer());
 
         GetComponentInChildren<ParticleSystem>().Play();

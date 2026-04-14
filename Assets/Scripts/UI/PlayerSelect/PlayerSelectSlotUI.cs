@@ -1,6 +1,10 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.Switch;
+using UnityEngine.InputSystem.XInput;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -68,6 +72,28 @@ public class PlayerSelectSlotUI : MonoBehaviour
             ConnectedUI.SetActive(true);
 
             ConnectedMainText.SetText("Player " + (AssignedUser.input.user.index + 1) + " has connected!");
+            var _controller = AssignedUser.input.GetDevice<Gamepad>();
+            if (_controller is XInputController)
+            {
+                Debug.Log("XBOX controller detected.");
+                AssignedUser.controllerType = LocalUser.ControllerType.XBox;
+            }
+            else if (_controller is DualShockGamepad)
+            {
+                Debug.Log("PS controller detected.");
+                AssignedUser.controllerType = LocalUser.ControllerType.Playstation;
+            }
+            else if (_controller is SwitchProControllerHID)
+            {
+                Debug.Log("SWITCH controller detected.");
+                AssignedUser.controllerType = LocalUser.ControllerType.Switch;
+            }
+            else
+            {
+                Debug.Log("Unknown controller type detected.");
+                Debug.Log(_controller);
+                AssignedUser.controllerType = LocalUser.ControllerType.Default;
+            }
             ConnectedMainText.color = panel_image.color;
 
             Invoke("EnableConnectionInput", ConnectionInputDelay);

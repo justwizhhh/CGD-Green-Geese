@@ -1,4 +1,8 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.Switch;
+using UnityEngine.InputSystem.XInput;
 using UnityEngine.SceneManagement;
 
 public class DebugKey : MonoBehaviour
@@ -8,6 +12,7 @@ public class DebugKey : MonoBehaviour
     [SerializeField] private KeyCode startSearch;
     [SerializeField] private KeyCode loadResultsScreen;
     [SerializeField] private KeyCode toggleFullScreen;
+    [SerializeField] private KeyCode controllerInfo;
 
     private void Awake()
     {
@@ -55,6 +60,35 @@ public class DebugKey : MonoBehaviour
         else if (Input.GetKeyDown(toggleFullScreen))
         {
             Screen.fullScreen = !Screen.fullScreen;
+        }
+        else if (Input.GetKeyDown(controllerInfo))
+        {
+            /*var _devices = InputSystem.devices;
+            foreach (var _device in _devices)
+            {
+                Debug.Log(_device.description.manufacturer);
+            }*/
+
+            var _controllers = Gamepad.all;
+            foreach (var _controller in _controllers)
+            {
+                if (_controller is XInputController)
+                {
+                    Debug.Log("XBOX controller detected.");
+                }
+                else if (_controller is DualShockGamepad)
+                {
+                    Debug.Log("PS controller detected.");
+                }
+                else if (_controller is SwitchProControllerHID)
+                {
+                    Debug.Log("SWITCH controller detected.");
+                }
+                else
+                {
+                    Debug.Log("Unknown controller type detected.");
+                }
+            }
         }
     }
 }

@@ -34,6 +34,11 @@ public class LocalUser : MonoBehaviour
     public Action<bool> OnPauseButtonPressed;
 
     public PlayerInput input;
+    public enum ControllerType
+    {
+        Default, XBox, Playstation, Switch
+    };
+    public ControllerType controllerType;
 
     private void Awake()
     {

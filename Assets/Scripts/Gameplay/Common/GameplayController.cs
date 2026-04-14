@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
 using UnityEngine.SceneManagement;
+using FMOD.Studio;
 
 public class GameplayController : MonoBehaviour
 {
@@ -85,6 +86,9 @@ public class GameplayController : MonoBehaviour
     [Header("Misc.")]
     public ResultsScreenUI Results_UI;
     public GameObject Pause_UI;
+    public string F_MusicBusName;
+    public FMODUnity.EventReference F_PauseSoundEvent;
+    public FMODUnity.EventReference F_UnpauseSoundEvent;
 
     // Events
     [HideInInspector] public UnityEvent<List<PlayerController>, List<CinemachineCamera>> m_SearchPhaseStarted 
@@ -121,6 +125,8 @@ public class GameplayController : MonoBehaviour
 
     private bool is_phase_transitioning;
     private bool sudden_death_called;
+
+    private Bus musicBus;
 
     // Object references
     private SearchLevelInfo search_level_info;
@@ -161,6 +167,9 @@ public class GameplayController : MonoBehaviour
                 }
             }
         }
+
+        musicBus = FMODUnity.RuntimeManager.GetBus(F_MusicBusName);
+
         music_manager = GetComponent<GameplayMusicManager>();
         anim = GetComponentInChildren<Animator>();
         settings = FindFirstObjectByType<GameplaySettings>();
@@ -675,6 +684,14 @@ public class GameplayController : MonoBehaviour
 
                 if (IsGamePaused)
                 {
+                    float music_volume;
+                    musicBus.getVolume(out music_volume);
+                    if (music_volume > 0.1f)
+                    {
+                        musicBus.setVolume(music_volume / 3);
+                    }
+                    FMODUnity.RuntimeManager.PlayOneShot(F_PauseSoundEvent);
+
                     time_scale_cache = Time.timeScale;
                     Time.timeScale = 0;
 
@@ -690,6 +707,11 @@ public class GameplayController : MonoBehaviour
                     }
                     else
                     {
+                        float music_volume;
+                        musicBus.getVolume(out music_volume);
+                        musicBus.setVolume(music_volume * 3);
+                        FMODUnity.RuntimeManager.PlayOneShot(F_UnpauseSoundEvent);
+
                         Time.timeScale = time_scale_cache;
                         Pause_UI.SetActive(false);
                     }
@@ -708,6 +730,8 @@ public class GameplayController : MonoBehaviour
             Time.timeScale = 1;
             Pause_UI.SetActive(false);
         }
+
+        Pause_UI.transform.SetAsLastSibling();
     }
 
     public void EnableAllPlayers()
@@ -720,6 +744,7 @@ public class GameplayController : MonoBehaviour
                 player.IsActive = true;
                 player.IsMovementActive = true;
                 player.IsPlayerInvincible = false;
+                player.IsPlayerBeingPushed = false;
                 player.EnableCollision(true);
                 player._nodeManager.RefreshNodes();
                 player._nodeManager.EnableCornerUI();

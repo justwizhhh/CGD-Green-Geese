@@ -11,9 +11,13 @@ public class BaseShooterNode : BasePlayerAttackNode
     //
     // -----------------------------
 
+    public FMODUnity.EventReference F_ChargeSoundEvent;
     public GameObject ProjectilePrefab;
     public Transform ProjectileSpawnPosition;
     public int ProjectilePoolSize;
+
+    [Space(10)]
+    [SerializeField] private float shootKickbackForce;
 
     protected bool is_in_cool_down;
 
@@ -60,6 +64,7 @@ public class BaseShooterNode : BasePlayerAttackNode
             if (charge_activated)
             {
                 ui_sprite.gameObject.SetActive(true);
+                FMODUnity.RuntimeManager.PlayOneShot(F_ChargeSoundEvent);
             }
 
             if (current_throw_timer >= chargeDuration)
@@ -70,6 +75,7 @@ public class BaseShooterNode : BasePlayerAttackNode
     IEnumerator AttackAction()
     {
         IsAttacking = true;
+        player.rb.AddForce(-transform.forward * shootKickbackForce, ForceMode.Impulse);
         anim.SetTrigger("Shoot");
         yield return new WaitForSeconds(attackDuration);
 

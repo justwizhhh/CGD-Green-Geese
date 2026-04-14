@@ -65,6 +65,7 @@ public class SceneTransitionMagnet : MonoBehaviour
         }
 
         target_player.IsActive = false;
+        target_player.rb.useGravity = false;
         target_player.rb.isKinematic = true;
         target_player.rb.constraints = RigidbodyConstraints.None;
         target_player.main_col.enabled = false;
@@ -87,6 +88,7 @@ public class SceneTransitionMagnet : MonoBehaviour
     {
         target_player.transform.SetParent(target_player.user.transform, true);
         target_player.IsActive = true;
+        target_player.rb.useGravity = true;
         target_player.rb.isKinematic = false;
         target_player.rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
         target_player.transform.eulerAngles = new Vector3(0, target_player.transform.eulerAngles.y, 0);
@@ -97,11 +99,6 @@ public class SceneTransitionMagnet : MonoBehaviour
 
     private void Update()
     {
-        if (IsPulling)
-        {
-            PullPlayer();
-        }
-
         if (moving_in)
         {
             rb.position = Vector3.MoveTowards(
@@ -129,6 +126,14 @@ public class SceneTransitionMagnet : MonoBehaviour
         if (PullEffectRenderer != null)
         {
             PullEffectRenderer.material.SetFloat("_Transparency", EffectTransparency);
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        if (IsPulling)
+        {
+            PullPlayer();
         }
     }
 

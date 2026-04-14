@@ -6,7 +6,6 @@ public class FPSToggler : MonoBehaviour
 
     private void Start()
     {
-        QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = TargetFramerate;
     }
 }

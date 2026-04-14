@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class BaseMenuUI : MonoBehaviour
@@ -16,6 +17,7 @@ public class BaseMenuUI : MonoBehaviour
     // -----------------------------
 
     [Header("Generic Menu Settings")]
+    public LocalUser UserPrefab;
     public UIInputController InputPrefab;
     public bool IsUsedByAllUsers;
     public bool PersistentButtonSelection;
@@ -30,17 +32,31 @@ public class BaseMenuUI : MonoBehaviour
     protected FadeUIAnimator fade_animator;
     protected List<UIInputController> user_inputs = new List<UIInputController>();
 
+    private int MaxPlayerCount = 2;
+
     [Space(10)]
 
-    [SerializeField] FMODUnity.EventReference MenuSelectEvent;
-    [SerializeField] FMODUnity.EventReference MenuReturnEvent;
-    [SerializeField] FMODUnity.EventReference MenuMoveEvent;
+    [SerializeField] protected FMODUnity.EventReference MenuSelectEvent;
+    [SerializeField] protected FMODUnity.EventReference MenuReturnEvent;
+    [SerializeField] protected FMODUnity.EventReference MenuMoveEvent;
     
     public virtual void OnEnable()
     {
         // Assign users to control the current menu
         user_inputs.Clear();
+
         List<LocalUser> users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+        if (IsUsedByAllUsers && users.Count == 0)
+        {
+            for (int i = 0; i < InputSystem.devices.Count; i++)
+            {
+                if (i < MaxPlayerCount)
+                    Instantiate(UserPrefab);
+            }
+
+            users = FindObjectsByType<LocalUser>(FindObjectsSortMode.None).ToList();
+        }
+        
         foreach (var user in users)
         {
             user.SwitchActionMap("UI");

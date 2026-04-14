@@ -198,14 +198,13 @@ public class BasePlayerAttackNode : BasePlayerNode
             // use sound
             if (!F_WpnUseEvent.IsNull && swing_activated)
             {
-                FMOD.Studio.EventInstance usesound = FMODUnity.RuntimeManager.CreateInstance(F_WpnUseEvent);
-                usesound.start();
+                // inspect this
+                FMODUnity.RuntimeManager.PlayOneShot(F_WpnUseEvent);
             }
             
             if (!F_WpnCoolEvent.IsNull)
             {
-                FMOD.Studio.EventInstance coolsound = FMODUnity.RuntimeManager.CreateInstance(F_WpnCoolEvent);
-                coolsound.start();
+                FMODUnity.RuntimeManager.PlayOneShot(F_WpnCoolEvent);
             }
         }
     }

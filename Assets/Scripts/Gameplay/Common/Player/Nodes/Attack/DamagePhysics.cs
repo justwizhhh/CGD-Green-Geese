@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class DamagePhysics : MonoBehaviour, ITeamReciever
@@ -9,6 +10,14 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     [SerializeField] private float knockback;
     [SerializeField] private float minimumDamageVelocity;
     [SerializeField] private float maximumVelocity;
+    [SerializeField] private float maxOverlapDistance;
+
+    [Space(10)]
+    [SerializeField] private float skimCollisionMinDistance;
+    [SerializeField] private float skimCollisionForce;
+
+    [Space(10)]
+    [SerializeField] private bool flattenNormalY;
 
     [Space]
     [Header("Audio")]
@@ -49,6 +58,22 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
         Vector3 contactPosition = contactPoint.point;
         Vector3 normal = contactPoint.normal;
 
+        if (flattenNormalY)
+        {
+            contactPosition.y = collision.transform.position.y;
+            normal.y = 0;
+        }
+
+        // Move the player out of the collision to prevent overlaps
+        collision.rigidbody.position -= normal * maxOverlapDistance;
+
+        // if the player's collider is only skimming the other collider, still apply a minimum force to push them away
+        if (Vector3.Distance(contactPoint.otherCollider.transform.position, contactPosition) > skimCollisionMinDistance)
+        {
+            collision.rigidbody.AddForce(-normal * skimCollisionForce, ForceMode.Impulse);
+        }
+
+        // Deal damage/knockback
         Attack attack = new Attack
         {
             damage = damage,

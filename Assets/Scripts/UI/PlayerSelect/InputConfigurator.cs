@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class InputConfigurator : MonoBehaviour
 {
@@ -16,8 +17,8 @@ public class InputConfigurator : MonoBehaviour
     [Header("Menu Settings")]
     public List<PlayerSelectSlotUI> UserSlotsUI = new List<PlayerSelectSlotUI>();
     public float UserInputDelay;
-    public GameObject PlayerConfirmText;
     public string NextSceneName;
+    public float NextSceneLoadDelay;
     //[HideInInspector] 
     public List<PlayerController> PlayerSkins = new List<PlayerController>();
 
@@ -29,6 +30,7 @@ public class InputConfigurator : MonoBehaviour
 
     private bool is_input_allowed;
     private PlayerInputManager input_manager;
+    private FadeUIAnimator fade_animator;
 
     private Scene local_scene;
     private IEnumerator currentLoad;
@@ -38,13 +40,13 @@ public class InputConfigurator : MonoBehaviour
     [Header("Music")]
     [SerializeField] FMODUnity.EventReference PSMusicEvent;
     [HideInInspector] public FMOD.Studio.EventInstance PSMusic;
-    [SerializeField] string musicBusString = "Bus:/Music";
-    FMOD.Studio.Bus musicBus;
     [Range(0f, 1f)] public float musicVolume = 1.0f;
 
     private void Awake()
     {
         input_manager = GetComponent<PlayerInputManager>();
+        fade_animator = FindFirstObjectByType<FadeUIAnimator>();
+
         local_scene = SceneManager.GetActiveScene();
 
         DontDestroyOnLoad(gameObject);
@@ -52,9 +54,6 @@ public class InputConfigurator : MonoBehaviour
 
     private void Start()
     {
-        FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
-        ToggleContinueText();
-
         var menu_resetter = FindFirstObjectByType<MainMenuResetter>();
         if (menu_resetter != null)
             Destroy(menu_resetter);
@@ -62,6 +61,9 @@ public class InputConfigurator : MonoBehaviour
 
     private void OnEnable()
     {
+        FMODUnity.RuntimeManager.GetBus("Bus:/Music").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        FMODUnity.RuntimeManager.GetBus("Bus:/Sounds").stopAllEvents(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
         PSMusic = FMODUnity.RuntimeManager.CreateInstance(PSMusicEvent);
         PSMusic.start();
 
@@ -79,11 +81,6 @@ public class InputConfigurator : MonoBehaviour
         input_manager.onPlayerLeft -= GetDisconnectedPlayer;
 
         InputSystem.onDeviceChange -= CheckPlayerDevices;
-    }
-
-    private void ToggleContinueText()
-    {
-        PlayerConfirmText.SetActive(user_inputs.Count > 1);
     }
 
     public void CheckPlayerDevices(InputDevice device, InputDeviceChange change)
@@ -107,7 +104,7 @@ public class InputConfigurator : MonoBehaviour
             }
 
             user_inputs.Add(user);
-            ToggleContinueText();
+
 
             for (int i = 0; i < UserSlotsUI.Count; i++)
             {
@@ -133,7 +130,6 @@ public class InputConfigurator : MonoBehaviour
         if (user_inputs.Contains(user))
         {
             user_inputs.Remove(new_input.GetComponent<LocalUser>());
-            ToggleContinueText();
             for (int i = 0; i < UserSlotsUI.Count; i++)
             {
                 if (UserSlotsUI[i].AssignedUser == user)
@@ -172,26 +168,41 @@ public class InputConfigurator : MonoBehaviour
 
     private void Update()
     {
-        musicBus.setVolume(musicVolume);
-
-        // If all players are ready, player 1 can confirm to load the next scene
+        // If all players are ready, load the next scene
         if (is_input_allowed)
         {
             if (user_inputs.Count > 1)
             {
-                if (user_inputs[0].MenuInput_Submit)
+                int ready_num = 0;
+                foreach (var user in UserSlotsUI)
                 {
-                    if (currentLoad == null)
-                    {
-                        PSMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+                    if (user.IsReady)
+                        ready_num++;
+                }
 
-                        Debug.Log("Start game!");
-                        currentLoad = StartGame();
-                        StartCoroutine(currentLoad);
-                    }
+                if (ready_num >= 2)
+                {
+                    is_input_allowed = false;
+                    StartCoroutine(DelayStartGame());
                 }
             }
         }
+    }
+
+    private IEnumerator DelayStartGame()
+    {
+        yield return new WaitForSeconds(NextSceneLoadDelay);
+
+        fade_animator.PlayFadeOutAnimation(StartGameCoroutine);
+    }
+
+    private void StartGameCoroutine()
+    {
+        PSMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+
+        Debug.Log("Start game!");
+        currentLoad = StartGame();
+        StartCoroutine(currentLoad);
     }
 
     public IEnumerator StartGame()

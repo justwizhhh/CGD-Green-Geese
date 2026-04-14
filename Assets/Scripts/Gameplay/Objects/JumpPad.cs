@@ -27,13 +27,16 @@ public class JumpPad : MonoBehaviour
         if (rb == null)
             return;
 
-        var vel = rb.linearVelocity;
-        rb.linearVelocity = new Vector3(vel.x, 0, vel.y);
-        rb.position = new Vector3(transform.position.x, rb.position.y, transform.position.z);
-        rb.AddForce(gameObject.transform.up * jumpForce, ForceMode.VelocityChange);
+        if (rb.GetComponent<PlayerController>() != null)
+        {
+            var vel = rb.linearVelocity;
+            rb.linearVelocity = new Vector3(vel.x, 0, vel.y);
+            rb.position = new Vector3(transform.position.x, rb.position.y, transform.position.z);
+            rb.AddForce(gameObject.transform.up * jumpForce, ForceMode.VelocityChange);
 
-        bouncing = true;
-        StartCoroutine(BounceCooldown());
+            bouncing = true;
+            StartCoroutine(BounceCooldown());
+        }
     }
 
     private IEnumerator BounceCooldown()

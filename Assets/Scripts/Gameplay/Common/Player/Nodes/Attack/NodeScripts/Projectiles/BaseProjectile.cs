@@ -51,8 +51,9 @@ public class BaseProjectile : MonoBehaviour
 
     public virtual void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.layer == LayerMask.NameToLayer("Foreground") 
+        if ((other.gameObject.layer == LayerMask.NameToLayer("Foreground")
             || other.gameObject.GetComponent<IAttackReciever>() != null)
+            && other.gameObject.GetComponent<BaseProjectile>() != null)
         {
             SpawnCollisionPool();
 

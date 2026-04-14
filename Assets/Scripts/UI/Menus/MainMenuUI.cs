@@ -18,8 +18,6 @@ public class MainMenuUI : BaseMenuUI
     [Header("Music")]
     [SerializeField] FMODUnity.EventReference MainMusicEvent;
     FMOD.Studio.EventInstance MainMusic;
-    [SerializeField] string musicBusString = "Bus:/Music";
-    FMOD.Studio.Bus musicBus;
     [Range(0f, 1f)] public float musicVolume = 1.0f;
 
     public override void OnEnable()
@@ -31,14 +29,13 @@ public class MainMenuUI : BaseMenuUI
 
     public void Start()
     {
-        MainMusic = FMODUnity.RuntimeManager.CreateInstance(MainMusicEvent);
-        MainMusic.start();
-    }
+        if (MainMenuResetter.instance == null)
+        {
+            MainMusic = FMODUnity.RuntimeManager.CreateInstance(MainMusicEvent);
+            MainMusic.start();
 
-
-    public void Update()
-    {
-        musicBus.setVolume(musicVolume);
+            Destroy(MainMenuResetter.instance.gameObject);
+        }
     }
 
     public override void MenuNavigate(int user_id, Vector2 direction)
@@ -95,7 +92,7 @@ public class MainMenuUI : BaseMenuUI
         SceneManager.LoadScene("PlayerSelect");
     }
 
-    // Load options screen (WIP)
+    // Load options screen
 
     public void LoadOptionsScreen()
     {
@@ -117,7 +114,7 @@ public class MainMenuUI : BaseMenuUI
 
     private void LoadArmouryAnim()
     {
-        MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        //MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
 
         SceneManager.LoadScene("Armoury");
     }

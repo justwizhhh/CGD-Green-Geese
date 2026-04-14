@@ -3,7 +3,6 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-//using UnityEngine.UIElements;
 
 public class ArmouryMenuUI : BaseMenuUI
 {
@@ -12,19 +11,27 @@ public class ArmouryMenuUI : BaseMenuUI
     [Space]
     public int MenuRows;
     public int MenuColumns;
+    public float WeaponMoveSpeed;
+    public float WeaponRotationSpeed;
+    public float MenuMoveSpeed;
+    public float DescriptionMoveSpeed;
+
     [Space]
     public ScrollRect ScrollArea;
     public RectTransform ScrollButtonContainer;
+    public Vector3 NodeSpawnOffset;
     public TMP_Text NodeDescriptionText;
     public RectTransform DescriptionArea;
+
     [Space]
     public string MainMenuScene;
-    [SerializeField]
+    
     private bool isViewing;
     private bool isNodeMoving;
     private bool isSliderMoving;
     private bool isDescriptionMoving;
 
+    [Space]
     public RectTransform ScrollRect1;
     public RectTransform ScrollRect2;
     public RectTransform DescRect1;
@@ -50,7 +57,7 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             if (isNodeMoving)
             {
-                currentNode.transform.position = Vector3.MoveTowards(currentNode.transform.position, new Vector3(0,1,-7.5f), 3 * Time.fixedDeltaTime);
+                currentNode.transform.position = Vector3.MoveTowards(currentNode.transform.position, new Vector3(0,1,-7.5f), WeaponMoveSpeed * Time.deltaTime);
                 if (Vector3.Distance(currentNode.transform.position, new Vector3(0, 0, -7.5f)) < 0.001f)
                 {
                     currentNode.transform.position = new Vector3(0, 0, -7.5f);
@@ -59,7 +66,7 @@ public class ArmouryMenuUI : BaseMenuUI
             }
             if (isSliderMoving)
             {
-                ScrollArea.transform.localPosition = Vector3.MoveTowards(ScrollArea.transform.localPosition, ScrollRect1.localPosition , 200 * Time.fixedDeltaTime);
+                ScrollArea.transform.localPosition = Vector3.MoveTowards(ScrollArea.transform.localPosition, ScrollRect1.localPosition , MenuMoveSpeed * Time.deltaTime);
                 if (Vector3.Distance(currentNode.transform.localPosition, ScrollRect1.localPosition) < 0.001f)
                 {
                     ScrollArea.transform.localPosition = ScrollRect1.localPosition;
@@ -68,7 +75,7 @@ public class ArmouryMenuUI : BaseMenuUI
             }
             if (isDescriptionMoving)
             {
-                DescriptionArea.transform.localPosition = Vector3.MoveTowards(DescriptionArea.transform.localPosition, DescRect1.localPosition, 100 * Time.fixedDeltaTime);
+                DescriptionArea.transform.localPosition = Vector3.MoveTowards(DescriptionArea.transform.localPosition, DescRect1.localPosition, DescriptionMoveSpeed * Time.deltaTime);
                 if (Vector3.Distance(currentNode.transform.localPosition, DescRect1.localPosition) < 0.001f)
                 {
                     ScrollArea.transform.localPosition = DescRect1.localPosition;
@@ -80,16 +87,16 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             if (isNodeMoving)
             {
-                currentNode.transform.position = Vector3.MoveTowards(currentNode.transform.position, new Vector3(2.5f, 1.5f, -5), 3 * Time.fixedDeltaTime);
-                if (Vector3.Distance(currentNode.transform.position, new Vector3(2.5f, 1.5f, -5)) < 0.001f)
+                currentNode.transform.position = Vector3.MoveTowards(currentNode.transform.position, NodeSpawnOffset, WeaponMoveSpeed * Time.deltaTime);
+                if (Vector3.Distance(currentNode.transform.position, NodeSpawnOffset) < 0.001f)
                 {
-                    currentNode.transform.position = new Vector3(2.5f, 1.5f, -5);
+                    currentNode.transform.position = NodeSpawnOffset;
                     isNodeMoving = false;
                 }
             }
             if (isSliderMoving)
             {
-                ScrollArea.transform.localPosition = Vector3.MoveTowards(ScrollArea.transform.localPosition, ScrollRect2.localPosition, 200 * Time.fixedDeltaTime);
+                ScrollArea.transform.localPosition = Vector3.MoveTowards(ScrollArea.transform.localPosition, ScrollRect2.localPosition, MenuMoveSpeed * Time.deltaTime);
                 if (Vector3.Distance(currentNode.transform.localPosition, ScrollRect2.localPosition) < 0.001f)
                 {
                     ScrollArea.transform.localPosition = ScrollRect2.localPosition;
@@ -98,7 +105,7 @@ public class ArmouryMenuUI : BaseMenuUI
             }
             if (isDescriptionMoving)
             {
-                DescriptionArea.transform.localPosition = Vector3.MoveTowards(DescriptionArea.transform.localPosition, DescRect2.localPosition, 100 * Time.fixedDeltaTime);
+                DescriptionArea.transform.localPosition = Vector3.MoveTowards(DescriptionArea.transform.localPosition, DescRect2.localPosition, DescriptionMoveSpeed * Time.deltaTime);
                 if (Vector3.Distance(currentNode.transform.localPosition, DescRect2.localPosition) < 0.001f)
                 {
                     ScrollArea.transform.localPosition = DescRect2.localPosition;
@@ -204,6 +211,7 @@ public class ArmouryMenuUI : BaseMenuUI
 
     public void LoadMainMenuScreen()
     {
+        FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
         PlayFadeAnim(LoadMainMenuScreenAnim);
     }
 
@@ -230,7 +238,7 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             Destroy(currentNode.gameObject);
         }
-        currentNode = Instantiate(node, new Vector3(2.5f, 1.5f, -5), Quaternion.Euler(45, 0, 0));
+        currentNode = Instantiate(node, NodeSpawnOffset, Quaternion.Euler(45, 0, 0));
         currentNode.AddComponent<MenuSpinningDiorama>();
         currentNode.GetComponent<MenuSpinningDiorama>().SpinSpeed = 10;
         currentNode.GetComponent<MenuSpinningDiorama>().SetRandomRotation();
@@ -279,11 +287,11 @@ public class ArmouryMenuUI : BaseMenuUI
             {
                 if (is_input_allowed)
                 {
-                    currentNode.transform.Rotate(rotation.y * 0.5f, rotation.x * 0.5f, 0, Space.World);
+                    currentNode.transform.Rotate(
+                        rotation.y * WeaponRotationSpeed * Time.deltaTime, 
+                        rotation.x * WeaponRotationSpeed * Time.deltaTime, 0, Space.World);
                 }
             }
-
         }
-
     }
 }

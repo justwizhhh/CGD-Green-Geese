@@ -99,7 +99,10 @@ public class BasePlayerMovementNode : BasePlayerNode
         }
 
         action = GetComponentInChildren<BaseMovementAction>();
+    }
 
+    private void GetAnimator()
+    {
         anim = GetComponentInChildren<Animator>();
         if (anim == null)
             anim = GetComponent<Animator>();
@@ -117,6 +120,8 @@ public class BasePlayerMovementNode : BasePlayerNode
                 FMODUnity.RuntimeManager.AttachInstanceToGameObject(MovementSound, gameObject, player.rb);
                 MovementSound.start();
             }
+
+            GetAnimator();
         }
     }
 
@@ -151,7 +156,14 @@ public class BasePlayerMovementNode : BasePlayerNode
     {
         if (anim != null)
         {
-            anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+            if (!player.IsPlayerBeingPushed)
+            {
+                anim.SetInteger("Speed", Mathf.RoundToInt(speed));
+            }
+            else
+            {
+                anim.SetInteger("Speed", 0);
+            }
         }
     }
 

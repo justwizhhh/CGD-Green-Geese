@@ -19,6 +19,7 @@ public class PlayerController : MonoBehaviour
     public bool movementAbility = false;
     public bool IsPlayerInvincible = false;
     public bool IsPlayerBeingPushed = false;
+    public bool IsPlayerAbleToMove = true;
 
     [Space()]
     [Header("REQUIRED")]

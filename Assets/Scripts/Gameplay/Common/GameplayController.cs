@@ -634,7 +634,7 @@ public class GameplayController : MonoBehaviour
             player.nodeManager.DisableNodeUI();
 
             // Only let the player spin around and not move on the result screen
-            player.rb.linearDamping = 100;
+            player.IsPlayerAbleToMove = false;
         }
 
         ResultsScreenManager results = FindFirstObjectByType<ResultsScreenManager>();
@@ -748,6 +748,7 @@ public class GameplayController : MonoBehaviour
                 player.IsMovementActive = true;
                 player.IsPlayerInvincible = false;
                 player.IsPlayerBeingPushed = false;
+                player.IsPlayerAbleToMove = true;
                 player.rb.linearDamping = 1;
                 player.EnableCollision(true);
                 player._nodeManager.RefreshNodes();

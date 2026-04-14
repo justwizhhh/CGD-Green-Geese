@@ -844,6 +844,86 @@ Mesh:
     offset: 0
     size: 0
     path: 
+--- !u!1001 &233047865
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 23.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -20.490875
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179184857960531249, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4603589097570330654, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: end_phase_camera
+      value: 
+      objectReference: {fileID: 574453591}
+    - target: {fileID: 7338300489201629148, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_Name
+      value: Scrapyard Arena V2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7669184652729250117, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 8.760861
+      objectReference: {fileID: 0}
+    - target: {fileID: 7669184652729250117, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 5.231394
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+--- !u!114 &233047868 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4603589097570330654, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+  m_PrefabInstance: {fileID: 233047865}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: add488d5a6f53994287e46fac84ca572, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!43 &238141500
 Mesh:
   m_ObjectHideFlags: 0
@@ -1748,6 +1828,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4130396960001829296, guid: a7792b1c47d32434992771efbe98ebfd, type: 3}
   m_PrefabInstance: {fileID: 510467115}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &574453591 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5968571474967652606, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+  m_PrefabInstance: {fileID: 233047865}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &669114073
 Mesh:
   m_ObjectHideFlags: 0
@@ -2439,6 +2524,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   searchArenaVariants:
   - {fileID: 2060997625}
+  - {fileID: 233047868}
   currentArenaVarient: {fileID: 0}
   GameplayCameraPrefab: {fileID: 5472919124267282171, guid: bce84fcefdae7d44caa7da15093fcabe, type: 3}
   GameplayCameraBrainPrefab: {fileID: 6586346601190511726, guid: b4f84fd636d49024bbe9ebeda3b9e0e3, type: 3}
@@ -6539,3 +6625,4 @@ SceneRoots:
   - {fileID: 944995905}
   - {fileID: 2060997622}
   - {fileID: 8149525063588126695}
+  - {fileID: 233047865}

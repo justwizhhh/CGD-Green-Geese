@@ -49,7 +49,17 @@ If the settings look fine, Continue
 
 That should be it for set up!
 
+IF YOU WANT TO FILM FROM THE PLAYER CAMERA POV
+-----------------------------------------------
+Change Theis settings:
+        -Source (Game View) :)
+-and it should film from the player POV, you wont need an additional game tab, or second display, or any additional cameras
 
+SOMETHING YOU NEED TO BE AWARE OF!
+----------------------------------
+-Because FMOD is sort of rubbish, it doesn't work with the recorder, so you wont have sound :/
+BUT!
+-what you can do, is use OBS studio to record sound at the same time, that way you will have the sound and the video :)
 
 Cameras
 -------

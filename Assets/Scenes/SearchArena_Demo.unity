@@ -2028,6 +2028,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7338300489201629148, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7351358759527601650, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -2305,17 +2309,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
---- !u!114 &233047868 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4603589097570330654, guid: fe4f3bfd9d3a80040ad42af056a9fb63, type: 3}
-  m_PrefabInstance: {fileID: 233047865}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: add488d5a6f53994287e46fac84ca572, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!43 &238141500
 Mesh:
   m_ObjectHideFlags: 0
@@ -4081,7 +4074,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   searchArenaVariants:
   - {fileID: 2060997625}
-  - {fileID: 233047868}
   currentArenaVarient: {fileID: 0}
   GameplayCameraPrefab: {fileID: 5472919124267282171, guid: bce84fcefdae7d44caa7da15093fcabe, type: 3}
   GameplayCameraBrainPrefab: {fileID: 6586346601190511726, guid: b4f84fd636d49024bbe9ebeda3b9e0e3, type: 3}

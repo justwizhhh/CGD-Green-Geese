@@ -48,7 +48,7 @@ namespace PaulosVideoMenu_URP
         private GameMenuController menu_controller;
 
     private string saveFileDataPath;
-    private List<Resolution> availableResolutions = new List<Resolution>();
+    private List<Vector2> availableResolutions = new List<Vector2>();
     private int currentResolutionIndex;
 
     private bool initiated, isApplying;
@@ -66,24 +66,16 @@ namespace PaulosVideoMenu_URP
             saveFileDataPath = Application.dataPath + "/QualitySettings.ini";//puts the file in the games/applications folder.
         else saveFileDataPath = Application.persistentDataPath + "/QualitySettings.ini";
 
-        //get available resolutions and filter them.
-        Resolution[] availableResolutionsAll = Screen.resolutions;//checking the available resolution options.
+            float width = 1920;
+            float height = 1080;
+            availableResolutions.Add(new Vector2(width * 0.5f, height * 0.5f));
+            availableResolutions.Add(new Vector2(width * 0.75f, height * 0.75f));
+            availableResolutions.Add(new Vector2(width, height));
+            availableResolutions.Add(new Vector2(width * 1.25f, height * 1.25f));
+            availableResolutions.Add(new Vector2(width * 1.5f, height * 1.5f));
+            
 
-        //we get every resolution with every available refreshrate, we only need the resolution ones.
-        float resX = 0, resY= 0;
-        for (int i = 0; i < availableResolutionsAll.Length; i++)
-        {
-            if (resX != availableResolutionsAll[i].width && resY != availableResolutionsAll[i].height)
-            {
-                resX = availableResolutionsAll[i].width;
-                resY = availableResolutionsAll[i].height;
-
-                availableResolutions.Add(availableResolutionsAll[i]);
-            }
-        }
-        availableResolutionsAll = null;
-
-        ConvertDefaultSettings();
+            ConvertDefaultSettings();
         LoadMenuVariables();
         initiated = true;
     }
@@ -103,8 +95,6 @@ namespace PaulosVideoMenu_URP
             DefaultSettingsConverted.ResolutionX = DefaultSettings.Resolution.x;
             DefaultSettingsConverted.ResolutionY = DefaultSettings.Resolution.y;
         }
-
-        DefaultSettingsConverted.RenderScale = DefaultSettings.RenderScale;
 
         switch (DefaultSettings.WindowedMode)
         {
@@ -232,41 +222,10 @@ namespace PaulosVideoMenu_URP
         else if (currentResolutionIndex >= availableResolutions.Count)
             currentResolutionIndex = 0;
 
-        CurrentSettings.ResolutionX = availableResolutions[currentResolutionIndex].width;
-        CurrentSettings.ResolutionY = availableResolutions[currentResolutionIndex].height;
-
-        //can`t change resolution without setting FullScreenMode.
-        switch (CurrentSettings.WindowedMode)
-        {
-            case 0:
-                Screen.SetResolution(CurrentSettings.ResolutionX, CurrentSettings.ResolutionY, FullScreenMode.ExclusiveFullScreen);
-                break;                                                                 
-            case 1:                                                                    
-                Screen.SetResolution(CurrentSettings.ResolutionX, CurrentSettings.ResolutionY, FullScreenMode.FullScreenWindow);
-                break;
-            case 2:
-                Screen.SetResolution(CurrentSettings.ResolutionX, CurrentSettings.ResolutionY, FullScreenMode.MaximizedWindow);
-                break;
-            case 3:
-                Screen.SetResolution(CurrentSettings.ResolutionX, CurrentSettings.ResolutionY, FullScreenMode.Windowed);
-                break;
-        }
+        CurrentSettings.ResolutionX = (int)availableResolutions[currentResolutionIndex].x;
+        CurrentSettings.ResolutionY = (int)availableResolutions[currentResolutionIndex].y;
 
         resolutionText.SetText("{0}x{1}", CurrentSettings.ResolutionX, CurrentSettings.ResolutionY);
-    }
-
-    public void UI_SetRenderScale(Slider _slider)
-    {
-        if (renderScaleUsed == SettingsUsedState.notUsed || isApplying)
-            return;
-
-        CurrentSettings.RenderScale = _slider.value / 10;
-
-        UniversalRenderPipelineAsset URPAsset = QualitySettings.GetRenderPipelineAssetAt(QualitySettings.GetQualityLevel()) as UniversalRenderPipelineAsset;
-        URPAsset.renderScale = CurrentSettings.RenderScale;
-        URPAsset = null;
-
-        renderScaleText.text = CurrentSettings.RenderScale.ToString();
     }
 
     public void UI_SetWindowedMode(int _windowedMode)
@@ -277,29 +236,27 @@ namespace PaulosVideoMenu_URP
             int newMode = CurrentSettings.WindowedMode + _windowedMode;
             if (newMode > 3)
                 newMode = 0;
+            if (newMode < 0)
+                newMode = 3;
 
             CurrentSettings.WindowedMode = newMode;
 
-        switch (CurrentSettings.WindowedMode)
-        {
-            case 0:
-                Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
-                windowedModeText.text = "FullScreen";
-                break;
-            case 1:
-                Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-                windowedModeText.text = "FullScreen Windowed";
-                break;
-            case 2:
-                Screen.fullScreenMode = FullScreenMode.MaximizedWindow;
-                windowedModeText.text = "Maximized Windowed";
-                break;
-            case 3:
-                Screen.fullScreenMode = FullScreenMode.Windowed;
-                windowedModeText.text = "Windowed";
-                break;
+            switch (CurrentSettings.WindowedMode)
+            {
+                case 0:
+                    windowedModeText.text = "FullScreen";
+                    break;
+                case 1:
+                    windowedModeText.text = "FullScreen Windowed";
+                    break;
+                case 2:
+                    windowedModeText.text = "Maximized Windowed";
+                    break;
+                case 3:
+                    windowedModeText.text = "Windowed";
+                    break;
+            }
         }
-    }
 
     public void UI_SetVSync(int _vSync)
     {
@@ -312,21 +269,19 @@ namespace PaulosVideoMenu_URP
 
             CurrentSettings.VSync = newSetting;
 
-        QualitySettings.vSyncCount = CurrentSettings.VSync;
-
-        switch (CurrentSettings.VSync)
-        {
-            case 0:
-                vsyncText.text = "Off";
-                break;
-            case 1:
-                vsyncText.text = "Full";
-                break;
-            case 2:
-                vsyncText.text = "Half";
-                break;
+            switch (CurrentSettings.VSync)
+            {
+                case 0:
+                    vsyncText.text = "Off";
+                    break;
+                case 1:
+                    vsyncText.text = "Full";
+                    break;
+                case 2:
+                    vsyncText.text = "Half";
+                    break;
+            }
         }
-    }
 
     public void UI_SetAntiAliasing(int _antiAliaslevel)
     {
@@ -346,15 +301,10 @@ namespace PaulosVideoMenu_URP
                 case 3: CurrentSettings.AntiAliaslevel = 8; break;
             }
 
-        UniversalRenderPipelineAsset URPAsset = QualitySettings.GetRenderPipelineAssetAt(QualitySettings.GetQualityLevel()) as UniversalRenderPipelineAsset;
-        URPAsset.msaaSampleCount = CurrentSettings.AntiAliaslevel;
-
-        if (CurrentSettings.AntiAliaslevel != 0)
-            antiAliasingText.SetText("{0}x", CurrentSettings.AntiAliaslevel);
-        else antiAliasingText.text = "Off";
-
-        URPAsset = null;
-    }
+            if (CurrentSettings.AntiAliaslevel != 0)
+                antiAliasingText.SetText("{0}x", CurrentSettings.AntiAliaslevel);
+            else antiAliasingText.text = "Off";
+        }
 
     public void UI_SetTextureQuality(int _textureQuality)
     {
@@ -366,23 +316,6 @@ namespace PaulosVideoMenu_URP
                 newSetting = 0;
 
             CurrentSettings.TextureQuality = newSetting;
-        QualitySettings.globalTextureMipmapLimit = CurrentSettings.TextureQuality;
-
-        switch (CurrentSettings.TextureQuality)
-        {
-            case 0:
-                textureQualityText.text = "Full";
-                break;
-            case 1:
-                textureQualityText.text = "Half";
-                break;
-            case 2:
-                textureQualityText.text = "Quarter";
-                break;
-            case 3:
-                textureQualityText.text = "Eighth";
-                break;
-        }
     }
 
     public void UI_SetAnisotropicMode(int _anisotropicMode)
@@ -396,35 +329,42 @@ namespace PaulosVideoMenu_URP
 
             CurrentSettings.AnisotropicMode = newSetting;
 
-        switch (CurrentSettings.AnisotropicMode)
-        {
-            case 0:
-                QualitySettings.anisotropicFiltering = AnisotropicFiltering.Disable;
-                anisoFilteringModeText.text = "Disabled";
+            switch (CurrentSettings.TextureQuality)
+            {
+                case 0:
+                    textureQualityText.text = "Full";
+                    break;
+                case 1:
+                    textureQualityText.text = "Half";
+                    break;
+                case 2:
+                    textureQualityText.text = "Quarter";
+                    break;
+                case 3:
+                    textureQualityText.text = "Eighth";
+                    break;
+            }
 
-                anisoLevelObj.SetActive(false);
+            switch (CurrentSettings.AnisotropicMode)
+            {
+                case 0:
+                    anisoFilteringModeText.text = "Disabled";
+                    anisoLevelObj.SetActive(false);
                     menu_controller.is_anisotropic_level_hidden = true;
-                    Texture.SetGlobalAnisotropicFilteringLimits(-1, -1);
-                break;
-            case 1:
-                QualitySettings.anisotropicFiltering = AnisotropicFiltering.Enable;
-                anisoFilteringModeText.text = "Enabled";
-
-                anisoLevelObj.SetActive(false);
+                    break;
+                case 1:
+                    anisoFilteringModeText.text = "Enabled";
+                    anisoLevelObj.SetActive(false);
                     menu_controller.is_anisotropic_level_hidden = true;
-                    Texture.SetGlobalAnisotropicFilteringLimits(-1, -1);
-                break;
-            case 2:
-                QualitySettings.anisotropicFiltering = AnisotropicFiltering.ForceEnable;
-                anisoFilteringModeText.text = "Forced";
-
-                Texture.SetGlobalAnisotropicFilteringLimits(CurrentSettings.AnisotropicLevel, CurrentSettings.AnisotropicLevel);
-                anisoFilteringLevelText.SetText("{0}x", CurrentSettings.AnisotropicLevel);
-                anisoLevelObj.SetActive(true);
+                    break;
+                case 2:
+                    anisoFilteringModeText.text = "Forced";
+                    anisoFilteringLevelText.SetText("{0}x", CurrentSettings.AnisotropicLevel);
+                    anisoLevelObj.SetActive(true);
                     menu_controller.is_anisotropic_level_hidden = false;
                     break;
+            }
         }
-    }
 
     public void UI_SetAnisotropicLevel(int _anisotropicLevel)
     {
@@ -448,9 +388,8 @@ namespace PaulosVideoMenu_URP
             anisotropicLevelIndex = newSetting;
             CurrentSettings.AnisotropicLevel = _anisotropicLevel;
 
-        Texture.SetGlobalAnisotropicFilteringLimits(CurrentSettings.AnisotropicLevel, CurrentSettings.AnisotropicLevel);
-        anisoFilteringLevelText.SetText("{0}x", CurrentSettings.AnisotropicLevel);
-    }
+            anisoFilteringLevelText.SetText("{0}x", CurrentSettings.AnisotropicLevel);
+        }
 
         [ContextMenu("Reset Graphics Settings")]
     public void UI_ResetToDefault()
@@ -458,8 +397,9 @@ namespace PaulosVideoMenu_URP
         if (isApplying)
             return;
 
-        ApplySettings(DefaultSettingsConverted);       
-    }
+        ApplySettings(DefaultSettingsConverted);
+            SaveMenuVariables();
+        }
 
         //called when GraphicsMenu UIPanel is disabled or the menu is closed
         public void UI_SaveSettings()
@@ -467,6 +407,7 @@ namespace PaulosVideoMenu_URP
         if (!initiated || isApplying)
             return;
 
+            ApplySettings(CurrentSettings);
         SaveMenuVariables();
     }
     #endregion
@@ -536,11 +477,11 @@ namespace PaulosVideoMenu_URP
                 {
                     case 0:
                         Screen.SetResolution(_varsLoaded.ResolutionX, _varsLoaded.ResolutionY, FullScreenMode.ExclusiveFullScreen);
-                        windowedModeText.text = "FullScreen";
+                        windowedModeText.text = "Fullscreen";
                         break;
                     case 1:
                         Screen.SetResolution(_varsLoaded.ResolutionX, _varsLoaded.ResolutionY, FullScreenMode.FullScreenWindow);
-                        windowedModeText.text = "FullScreen Windowed";
+                        windowedModeText.text = "Fullscreen Windowed";
                         break;
                     case 2:
                         Screen.SetResolution(_varsLoaded.ResolutionX, _varsLoaded.ResolutionY, FullScreenMode.MaximizedWindow);
@@ -562,7 +503,7 @@ namespace PaulosVideoMenu_URP
             //finding the applied resolution index NR
             for (int i = 0; i < availableResolutions.Count; i++)
             {
-                if (availableResolutions[i].width == _varsLoaded.ResolutionX && availableResolutions[i].height == _varsLoaded.ResolutionY)
+                if (availableResolutions[i].x == _varsLoaded.ResolutionX && availableResolutions[i].y == _varsLoaded.ResolutionY)
                 {
                     currentResolutionIndex = i;
                     break;
@@ -575,11 +516,11 @@ namespace PaulosVideoMenu_URP
             {
                 case 0:
                     Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
-                    windowedModeText.text = "FullScreen";
+                    windowedModeText.text = "Fullscreen";
                     break;
                 case 1:
                     Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
-                    windowedModeText.text = "FullScreen Windowed";
+                    windowedModeText.text = "Fullscreen Windowed";
                     break;
                 case 2:
                     Screen.fullScreenMode = FullScreenMode.MaximizedWindow;

@@ -14,9 +14,8 @@ namespace PaulosMenuController
         public int ResolutionIndex;
         public Button[] ResolutionButtons;
 
-        public int RenderScaleIndex;
-        public Button[] RenderScaleButtons;
-        public Slider RenderScaleSlider;
+        public int WindowModeIndex;
+        public Button[] WindowModeButtons;
 
         [Space(10)]
         public int MusicVolumeIndex;
@@ -60,9 +59,9 @@ namespace PaulosMenuController
                             ResolutionButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
-                        else if (current_selection == RenderScaleIndex)
+                        else if (current_selection == WindowModeIndex)
                         {
-                            RenderScaleButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
+                            WindowModeButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
                         else if (current_selection == MusicVolumeIndex)
@@ -158,11 +157,6 @@ namespace PaulosMenuController
                     LoadMenuScreen();
                 }
             }
-        }
-
-        public void UpdateRenderSlider(float change)
-        {
-            RenderScaleSlider.value += change;
         }
 
         public void UpdateMusicVolumeSlider(float change)

@@ -98,6 +98,7 @@ namespace PaulosAudioMenu
         if (!initiated)
             return;
 
+            ApplySettings();
         SaveMenuVariables();
     }
 

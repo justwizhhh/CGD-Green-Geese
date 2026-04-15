@@ -33,7 +33,9 @@ public class MainMenuUI : BaseMenuUI
         {
             MainMusic = FMODUnity.RuntimeManager.CreateInstance(MainMusicEvent);
             MainMusic.start();
-
+        }
+        else
+        {
             Destroy(MainMenuResetter.instance.gameObject);
         }
     }

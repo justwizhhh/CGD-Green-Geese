@@ -160,11 +160,11 @@ MonoBehaviour:
   CooldownRechargeParticles: {fileID: 0}
   F_CooldownRechargeEvent:
     Guid:
-      Data1: 1125920519
-      Data2: 1302467332
-      Data3: -519868493
-      Data4: -1949796931
-    Path: event:/Blank
+      Data1: 1405409471
+      Data2: 1111906403
+      Data3: 318930838
+      Data4: 495131219
+    Path: event:/Player/Weapons/Weapon Recharge
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -230,6 +230,10 @@ MonoBehaviour:
   knockback: 35
   minimumDamageVelocity: 10
   maximumVelocity: 50
+  maxOverlapDistance: 0.2
+  skimCollisionMinDistance: 1.8
+  skimCollisionForce: 35
+  flattenNormalY: 1
   BallSound:
     Guid:
       Data1: -1567531854

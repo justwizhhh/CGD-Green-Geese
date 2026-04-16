@@ -23,12 +23,13 @@ public class MainMenuUI : BaseMenuUI
     public override void OnEnable()
     {
         base.OnEnable();
-        current_selection = 0;
         MenuButtons[current_selection].Select();
     }
 
     public void Start()
     {
+        current_selection = 0;
+
         if (MainMenuResetter.instance == null)
         {
             MainMusic = FMODUnity.RuntimeManager.CreateInstance(MainMusicEvent);

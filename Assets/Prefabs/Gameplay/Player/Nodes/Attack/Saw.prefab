@@ -292,6 +292,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7756121377406548973}
+  - {fileID: 231871897663281974}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!135 &3430526953627811684
@@ -330,14 +331,14 @@ MonoBehaviour:
   NodeName: Buzzsaw
   NodeIconUI: {fileID: 21300000, guid: dd01e1b355b16584da2a6335caf3098e, type: 3}
   DetachBehind: 1
-  CooldownRechargeParticles: {fileID: 0}
+  CooldownRechargeParticles: {fileID: 7613014672020423388}
   F_CooldownRechargeEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1405409471
+      Data2: 1111906403
+      Data3: 318930838
+      Data4: 495131219
+    Path: event:/Player/Weapons/Weapon Recharge
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -359,11 +360,11 @@ MonoBehaviour:
     rotation_offset: {x: 20, y: 0, z: 90}
   F_WpnUseEvent:
     Guid:
-      Data1: 1125920519
-      Data2: 1302467332
-      Data3: -519868493
-      Data4: -1949796931
-    Path: event:/Blank
+      Data1: -317160356
+      Data2: 1146851500
+      Data3: 1649636766
+      Data4: 1029602570
+    Path: event:/Player/Weapons/SawBlade/Saw Ambient
   F_WpnCoolEvent:
     Guid:
       Data1: 1125920519
@@ -373,11 +374,11 @@ MonoBehaviour:
     Path: event:/Blank
   F_AmbienceEvent:
     Guid:
-      Data1: -317160356
-      Data2: 1146851500
-      Data3: 1649636766
-      Data4: 1029602570
-    Path: event:/Player/Weapons/SawBlade/Saw Ambient
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   AttackSwingSpeed: 4
   AttackSwingScale: 3.5
   AttackTransitionSpeed: 10
@@ -481,3 +482,82 @@ Transform:
   - {fileID: 7734567138545048303}
   m_Father: {fileID: 7589617223809483821}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6498784650741841422
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7589617223809483821}
+    m_Modifications:
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.7224
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7059828575817164345, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+      propertyPath: m_Name
+      value: RechargeSparkles
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+--- !u!4 &231871897663281974 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+  m_PrefabInstance: {fileID: 6498784650741841422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &7613014672020423388 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3717315459216260306, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+  m_PrefabInstance: {fileID: 6498784650741841422}
+  m_PrefabAsset: {fileID: 0}

@@ -9,7 +9,7 @@ public class MainMenuCreditsUI : BaseMenuUI
     // -----------------------------
 
     [Space(10)]
-    public GameObject MainMenuUI;
+    public MainMenuUI MainMenuUIObj;
 
     [Space(10)]
     public GameObject[] CreditsTextBoxes;
@@ -72,7 +72,8 @@ public class MainMenuCreditsUI : BaseMenuUI
     private void LoadMainMenu()
     {
         gameObject.SetActive(false);
-        MainMenuUI.SetActive(true);
+        MainMenuUIObj.current_selection = 3;
+        MainMenuUIObj.gameObject.SetActive(true);
     }
 
     private void ToggleCreditsTextbox()

@@ -18,7 +18,7 @@ public class TitlescreenUI : BaseMenuUI
 
         if (MainMenuResetter.instance != null)
         {
-            MainMenuUIObject.current_selection = 0;
+            MainMenuUIObject.current_selection = MainMenuResetter.instance.MenuSelection;
             LoadMainMenu();
 
             Destroy(MainMenuResetter.instance.gameObject);

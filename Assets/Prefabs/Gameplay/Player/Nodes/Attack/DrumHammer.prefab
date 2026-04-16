@@ -943,14 +943,14 @@ MonoBehaviour:
   NodeName: Hammer
   NodeIconUI: {fileID: 21300000, guid: 72d0b4d6981c2a54497cb6b541f6dc9c, type: 3}
   DetachBehind: 1
-  CooldownRechargeParticles: {fileID: 0}
+  CooldownRechargeParticles: {fileID: 1232074604436824177}
   F_CooldownRechargeEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1405409471
+      Data2: 1111906403
+      Data3: 318930838
+      Data4: 495131219
+    Path: event:/Player/Weapons/Weapon Recharge
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -2935,6 +2935,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+--- !u!198 &1232074604436824177 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3717315459216260306, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+  m_PrefabInstance: {fileID: 2490415707533843619}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8901416968553003419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}

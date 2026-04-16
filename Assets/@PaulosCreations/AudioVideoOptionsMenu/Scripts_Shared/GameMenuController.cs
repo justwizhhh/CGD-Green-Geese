@@ -6,7 +6,7 @@ namespace PaulosMenuController
     public class GameMenuController : BaseMenuUI
     {
         [Space(10)]
-        public GameObject MainMenuUI;
+        public MainMenuUI MainMenuUIObj;
         public ScrollRect ScrollArea;
         public RectTransform ScrollButtonContainer;
 
@@ -177,7 +177,8 @@ namespace PaulosMenuController
         private void LoadMenuScreenAnim()
         {
             gameObject.SetActive(false);
-            MainMenuUI.SetActive(true);
+            MainMenuUIObj.current_selection = 2;
+            MainMenuUIObj.gameObject.SetActive(true);
         }
 
         public void ForcePlayMoveSound()

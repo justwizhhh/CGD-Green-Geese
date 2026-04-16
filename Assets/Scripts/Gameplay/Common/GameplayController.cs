@@ -755,6 +755,7 @@ public class GameplayController : MonoBehaviour
                 player._nodeManager.EnableCornerUI();
                 player.health.enabled = true;
                 player.health.ResetHealth();
+                player.health.ForceRemoveHitFlash();
                 player.RemoveAllPlayerStates();
                 player.HighlightRingMesh.enabled = true;
             }
@@ -778,6 +779,7 @@ public class GameplayController : MonoBehaviour
 
             player._nodeManager.DisableCornerUI();
             player._nodeManager.DisableNodeUI();
+            player.health.ForceRemoveHitFlash();
             player.RemoveAllPlayerStates();
             player.HighlightRingMesh.enabled = false;
         }

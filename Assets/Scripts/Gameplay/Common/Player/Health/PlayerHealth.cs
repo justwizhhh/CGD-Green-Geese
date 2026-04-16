@@ -435,6 +435,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
     public void ForceRemoveHitFlash()
     {
+        StopCoroutine(HitFlashTimer());
+        
         List<MeshRenderer> meshes = GetComponentsInChildren<MeshRenderer>(true).ToList();
         meshes.Remove(controller.HighlightRingMesh);
 

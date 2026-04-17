@@ -192,7 +192,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                     rb.AddForce(force, ForceMode.Impulse);
                 }
 
-                knockbackForceCache = force * slowMotionKnockbackMultiplier;
+                knockbackForceCache = new Vector3(
+                    force.x * slowMotionKnockbackMultiplier,
+                    force.y,
+                    force.x * slowMotionKnockbackMultiplier);
             }
         }
     }

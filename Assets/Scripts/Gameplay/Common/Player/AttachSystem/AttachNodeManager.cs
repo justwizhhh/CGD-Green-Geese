@@ -207,6 +207,7 @@ public class AttachNodeManager : MonoBehaviour
             if (value == node)
             {
                 BasePlayerNode oldNode = _attachedNodes[key];
+                DisplayOutline(oldNode, true);
                 ChangeOutlineColor(oldNode, false);
                 ChangeOutlineColor(node, false);
                 StartCoroutine(RemoveMaterialID(oldNode));

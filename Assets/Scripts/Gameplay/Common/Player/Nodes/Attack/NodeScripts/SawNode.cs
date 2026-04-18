@@ -10,7 +10,13 @@ public class SawNode : BasePlayerAttackNode
 
     private bool is_swinging;
     private Vector3 scale_cache;
-    
+
+    public override void Awake()
+    {
+        base.Awake();
+        scale_cache = transform.localScale;
+    }
+
     public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking)
@@ -68,7 +74,8 @@ public class SawNode : BasePlayerAttackNode
         main_damage_trigger.canAttack = true;
         main_damage_trigger.doOnce = false;
 
-        scale_cache = transform.localScale;
+        transform.localScale = scale_cache;
+
         anim.SetBool("Active", true);
     }
     public override void OnNodeDetatch(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -79,14 +86,8 @@ public class SawNode : BasePlayerAttackNode
         main_damage_trigger.canAttack = false;
         anim.SetBool("Active", false);
 
-        if (scale_cache != Vector3.zero)
-        {
-            transform.localScale = scale_cache;
-        }
-        else
-        {
-            transform.localScale = Vector3.one * 2;
-        }
+        StopAllCoroutines();
+        transform.localScale = scale_cache;
 
         enabled = false;
     }

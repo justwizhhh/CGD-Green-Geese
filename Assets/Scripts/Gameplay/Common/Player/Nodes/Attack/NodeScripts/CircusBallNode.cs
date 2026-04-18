@@ -121,7 +121,6 @@ public class CircusBallNode : BasePlayerAttackNode
     {
         nodeManager = GetComponentInParent<AttachNodeManager>();
         nodeManager.DetachNode(this);
-        //nodeManager.AttachNode(, Instantiate(dudArm), false);
 
         ui.enabled = false;
         ui_sprite.gameObject.SetActive(false);

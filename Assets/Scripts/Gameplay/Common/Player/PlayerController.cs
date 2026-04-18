@@ -320,7 +320,6 @@ public class PlayerController : MonoBehaviour
         }
         Invoke("ToggleDamping", 0.1f);
         rb.useGravity = false;
-        Debug.Log(rb.linearDamping);
     }
 
     /// <summary>

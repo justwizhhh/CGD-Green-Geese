@@ -123,16 +123,21 @@ public class GameplayAnimator : MonoBehaviour
     {
         if (Destroy_SuddenDeathActive)
         {
-            pp_volume = GetComponentInChildren<Volume>();
-            pp_volume.profile.TryGet<ColorAdjustments>(out color_adjustments);
+            if (color_adjustments != null)
+            {
+                pp_volume.enabled = false;
+                pp_volume.enabled = true;
 
-            pp_volume.enabled = false;
-            pp_volume.enabled = true;
-
-            color_adjustments.colorFilter.value = Color.Lerp(
-                Color.white, 
-                Destroy_SuddenDeathFlashColor,
-                Destroy_SuddenDeathFadeState);
+                color_adjustments.colorFilter.value = Color.Lerp(
+                    Color.white,
+                    Destroy_SuddenDeathFlashColor,
+                    Destroy_SuddenDeathFadeState);
+            }
+            else
+            {
+                pp_volume = GetComponentInChildren<Volume>();
+                pp_volume.profile.TryGet(out color_adjustments);
+            }
         }
     }
 }

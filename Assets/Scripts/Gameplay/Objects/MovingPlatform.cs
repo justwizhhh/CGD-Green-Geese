@@ -31,7 +31,6 @@ public class MovingPlatform : MonoBehaviour
     {
         while (true)
         {
-            Debug.Log("Moving");
             while ((checkpoint[currentTarget].transform.position - transform.position).sqrMagnitude > 0.01f)
             {
                 transform.position = Vector3.MoveTowards(transform.position, checkpoint[currentTarget].transform.position, moveSpeed * Time.deltaTime);

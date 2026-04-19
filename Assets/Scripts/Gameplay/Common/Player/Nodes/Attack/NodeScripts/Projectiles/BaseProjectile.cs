@@ -17,7 +17,7 @@ public class BaseProjectile : MonoBehaviour
 
     private Vector3 startPos;
 
-    private DamageTrigger damage_trigger;
+    [HideInInspector] public DamageTrigger damage_trigger;
     private ParticleSystem particles;
     private Rigidbody rb;
     

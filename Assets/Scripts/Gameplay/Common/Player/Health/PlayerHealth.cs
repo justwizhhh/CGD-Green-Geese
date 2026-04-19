@@ -5,6 +5,7 @@ using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Haptics;
 
 public class PlayerHealth : MonoBehaviour, IAttackReciever
 {
@@ -23,6 +24,13 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private float knockback_per_velocity = 2;
     [SerializeField] private float invincibility_time = 0.2f;
     public Material InvincibilityMaterial;
+
+    [Header("Rumble Parameters")]
+    public float RumbleHitTime;
+    public float RumbleHitIntensity;
+    public float RumbleHeavyHitTime;
+    public float RumbleDeathTime;
+    public float RumbleDeathIntensity;
 
     [Header("Slow Motion Parameters")]
     [SerializeField] private CinemachineCamera _slowMotionHitCamera;
@@ -68,6 +76,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private float major_damage_threshold;
     [SerializeField] private UltEvents.UltEvent major_damage_event;
     private bool major_damage_event_triggered = false;
+
+    private bool health_status_changed = false;
 
     [Space]
 
@@ -157,15 +167,44 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         m_PlayerAttacked.Invoke(attack.owner);
         damage_event.Invoke(attack.position, attack.direction);
-        StartCoroutine(Rumble(controller, attack));
+
+        // Trigger controller rumble if the input device allows for it
+        if (controller != null)
+        {
+            bool is_kill = current_health <= 0;
+
+            float time = is_kill ? RumbleDeathTime : health_status_changed ? RumbleHeavyHitTime : RumbleHitTime;
+            StartCoroutine(Rumble(controller, attack, time));
+        }
     }
 
-    private IEnumerator Rumble(PlayerController controller, Attack attack)
+    private IEnumerator Rumble(PlayerController controller, Attack attack, float rumble_time)
     {
-        controller.thisController = Gamepad.all[(int)attack.owner - 1];
-        controller.thisController.SetMotorSpeeds(0.25f, 0.5f);
-        yield return new WaitForSeconds(0.25f);
-        controller.thisController.SetMotorSpeeds(0f, 0f);
+        if (controller != null)
+        {
+            controller.thisController = Gamepad.all[Mathf.Clamp((int)attack.owner - 1, 0, 3)];
+
+            if (controller.thisController != null)
+            {
+                if (controller.thisController is IDualMotorRumble)
+                {
+                    float rumble_intensity = rumble_time == RumbleDeathTime ? RumbleDeathIntensity : RumbleHitIntensity;
+
+                    controller.thisController.SetMotorSpeeds(rumble_intensity, rumble_intensity * 2);
+                    yield return new WaitForSecondsRealtime(rumble_time);
+                    controller.thisController.SetMotorSpeeds(0f, 0f);
+                    health_status_changed = false;
+                }
+                else
+                {
+                    Debug.Log("No rumble detected for " + controller.thisController.displayName);
+                }
+            }
+            else
+            {
+                Debug.Log("No controller detected for rumble");
+            }
+        }
     }
 
 
@@ -265,6 +304,8 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         minor_damage_event_triggered = false;
         signs_of_damage_event_triggered = false;
 
+        health_status_changed = false;
+
         controller.AssignRingFlashSpeed(0);
 
         if (is_player_flashing)
@@ -307,6 +348,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                     }
                     major_damage_event.Invoke();
                     major_damage_event_triggered = true;
+                    health_status_changed = true;
                     controller.anim.SetTrigger("Hitstun");
                 }
             }
@@ -320,6 +362,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                     }
                     minor_damage_event.Invoke();
                     minor_damage_event_triggered = true;
+                    health_status_changed = true;
                     controller.anim.SetTrigger("Hitstun");
                 }
             }
@@ -333,6 +376,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                     }
                     signs_of_damage_event.Invoke();
                     signs_of_damage_event_triggered = true;
+                    health_status_changed = true;
                     controller.anim.SetTrigger("Hitstun");
                 }
             }

@@ -11,17 +11,18 @@ public class GlueGunNode : BaseShooterNode
 
         for (int i = 0; i < 2; i++)
         {
-            foreach (GameObject projectile in pooled_projectiles)
+            foreach (BaseProjectile projectile in pooled_projectiles)
             {
-                if (!projectile.activeSelf)
+                if (!projectile.gameObject.activeSelf)
                 {
-                    projectile.transform.parent = null;
-                    projectile.transform.position = ProjectileSpawnPosition.position;
-                    projectile.transform.rotation = ProjectileSpawnPosition.rotation;
+                    projectile.gameObject.transform.parent = null;
+                    projectile.gameObject.transform.position = ProjectileSpawnPosition.position;
+                    projectile.gameObject.transform.rotation = ProjectileSpawnPosition.rotation;
                     // Rotate some of the projectiles off to the side
                     projectile.transform.eulerAngles += new Vector3(
                         0, i == 0 ? -DiagonalProjectileAngle : DiagonalProjectileAngle, 0);
-                    projectile.SetActive(true);
+                    projectile.damage_trigger._Owner = player._owner;
+                    projectile.gameObject.SetActive(true);
 
                     break;
                 }

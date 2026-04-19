@@ -316,8 +316,11 @@ public class BasePlayerMovementNode : BasePlayerNode
                     Mathf.Infinity,
                     ForegroundLayer);
 
-                slope_hit_points[i] = slope_checks[i].point;
-                slope_hit_normals[i] = slope_checks[i].normal;
+                if (!slope_checks[i].collider.gameObject.CompareTag("ForegroundWall"))
+                {
+                    slope_hit_points[i] = slope_checks[i].point;
+                    slope_hit_normals[i] = slope_checks[i].normal;
+                }
 
                 Debug.DrawRay(slope_hit_points[i], slope_hit_normals[i], Color.red);
 
@@ -406,8 +409,9 @@ public class BasePlayerMovementNode : BasePlayerNode
                 int layer = LayerMask.NameToLayer("Foreground");
                 if (collision.gameObject.layer == layer)
                 {
-                    RaycastHit[] wall_check = Physics.RaycastAll(
+                    RaycastHit[] wall_check = Physics.SphereCastAll(
                         player.rb.position,
+                        GetPlayerBounds().size.x,
                         player.transform.forward,
                         Mathf.Infinity);
 
@@ -416,10 +420,12 @@ public class BasePlayerMovementNode : BasePlayerNode
                     {
                         if (hit.collider == collision.collider)
                         {
-                            if (hit.normal.y <= WallKnockbackAngleTolerance && hit.normal.y >= -WallKnockbackAngleTolerance)
+                            if (hit.collider.gameObject.CompareTag("ForegroundWall") || (hit.normal.y <= WallKnockbackAngleTolerance && hit.normal.y >= -WallKnockbackAngleTolerance))
                             {
-                                Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
-                                player.rb.AddForce(knockback_dir * WallKnockbackForce, ForceMode.Impulse);
+                                float vertical_offset = 1 + hit.normal.y;
+                                
+                                Vector3 knockback_dir = new Vector3(hit.normal.normalized.x + vertical_offset, 0, hit.normal.normalized.z + vertical_offset);
+                                player.rb.AddForce(knockback_dir.normalized * WallKnockbackForce, ForceMode.Impulse);
 
                                 StartCoroutine(StartBumpTimer());
                                 break;

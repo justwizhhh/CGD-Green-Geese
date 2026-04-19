@@ -39,7 +39,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 835812210457593396}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: def3bc7196ea6b8458f70a45c6463e84, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -255,7 +255,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5487242021657144907}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: def3bc7196ea6b8458f70a45c6463e84, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -400,9 +400,9 @@ MonoBehaviour:
   MidairMoveForce: 50
   PlayerKnockbackForce: 5
   PlayerKnockbackDamping: 0.025
-  WallKnockbackForce: 10
+  WallKnockbackForce: 15
   WallKnockbackAngleTolerance: 0.25
-  KnockbackDelayTime: 0.2
+  KnockbackDelayTime: 0.1
   AttachUpwardsForce: 5
   TurnSpeed: 60
   MaxTurnSpeed: 8

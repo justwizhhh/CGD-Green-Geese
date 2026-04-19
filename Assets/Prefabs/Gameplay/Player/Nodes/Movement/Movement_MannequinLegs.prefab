@@ -39,7 +39,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 536957324835679031}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: def3bc7196ea6b8458f70a45c6463e84, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -326,9 +326,9 @@ MonoBehaviour:
   MidairMoveForce: 40
   PlayerKnockbackForce: 5
   PlayerKnockbackDamping: 0.025
-  WallKnockbackForce: 10
+  WallKnockbackForce: 15
   WallKnockbackAngleTolerance: 0.25
-  KnockbackDelayTime: 0.2
+  KnockbackDelayTime: 0.1
   AttachUpwardsForce: 5
   TurnSpeed: 180
   MaxTurnSpeed: 15

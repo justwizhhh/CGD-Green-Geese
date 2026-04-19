@@ -43,6 +43,8 @@ public class CircusBallNode : BasePlayerAttackNode
 
         charge_activated = false;
         current_throw_timer = 0;
+
+        ui.enabled = true;
         ui_sprite.gameObject.SetActive(false);
     }
 
@@ -50,6 +52,8 @@ public class CircusBallNode : BasePlayerAttackNode
     {
         charge_activated = false;
         current_throw_timer = 0;
+
+        ui.enabled = false;
         ui_mask.sizeDelta = new Vector2(0, 0);
         ui_sprite.gameObject.SetActive(false);
 

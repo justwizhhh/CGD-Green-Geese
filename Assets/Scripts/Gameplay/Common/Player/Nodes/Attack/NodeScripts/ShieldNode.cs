@@ -65,6 +65,7 @@ public class ShieldNode : BasePlayerAttackNode
     public void Burst()
     {
         knockbackArea.gameObject.SetActive(true);
+        knockbackArea._Owner = player._owner;
         knockbackArea.canAttack = true;
         StartCoroutine(BurstWait());
         FMOD.Studio.EventInstance pop = FMODUnity.RuntimeManager.CreateInstance(PoppedEvent);

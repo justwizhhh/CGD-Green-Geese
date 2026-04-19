@@ -4,6 +4,7 @@ using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public class PlayerHealth : MonoBehaviour, IAttackReciever
 {
@@ -156,7 +157,17 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
 
         m_PlayerAttacked.Invoke(attack.owner);
         damage_event.Invoke(attack.position, attack.direction);
+        StartCoroutine(Rumble(controller, attack));
     }
+
+    private IEnumerator Rumble(PlayerController controller, Attack attack)
+    {
+        controller.thisController = Gamepad.all[(int)attack.owner - 1];
+        controller.thisController.SetMotorSpeeds(0.25f, 0.5f);
+        yield return new WaitForSeconds(0.25f);
+        controller.thisController.SetMotorSpeeds(0f, 0f);
+    }
+
 
     public void TakeKnockback(Attack attack, bool is_damage_dependent = true)
     {

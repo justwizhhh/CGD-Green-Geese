@@ -4284,6 +4284,71 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &895539469
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 895539471}
+  - component: {fileID: 895539470}
+  m_Layer: 6
+  m_Name: Cubemap (13)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!215 &895539470
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895539469}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 0
+  m_RefreshMode: 0
+  m_TimeSlicingMode: 0
+  m_Resolution: 128
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 40, y: 7.564069, z: 70.7}
+  m_BoxOffset: {x: -0.37687683, y: 1.5820346, z: -2.2029762}
+  m_NearClip: 0.3
+  m_FarClip: 1000
+  m_ShadowDistance: 100
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IntensityMultiplier: 1
+  m_BlendDistance: 1
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 0
+  m_UseOcclusionCulling: 1
+  m_Importance: 1
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!4 &895539471
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895539469}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.44340795, z: -0, w: 0.89632}
+  m_LocalPosition: {x: -1115.46, y: 4.32, z: 6.5}
+  m_LocalScale: {x: 1.4, y: 1, z: 1.4}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &897078998
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7565,6 +7630,214 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 16181649384799700, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 142291551837206543, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 146100766889809082, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 259321543969600586, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 284226434352436932, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 290409833558323127, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 294117040309028427, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 334774492775851583, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 381125375380298639, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573088669783058691, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 601541724590593841, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 645192760928036172, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 663273534848244034, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 866959377849328201, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 905218386520670971, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 962601741577066823, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1042972102363387511, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1136407861064965298, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1204430255690183825, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1226669230417711876, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1261759121233511712, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1288077432769239144, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1295707768158503081, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1399041988201728789, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1450298694669553354, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1472291566692330609, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1477087027146811663, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1496372827196818363, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1531698271133514725, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1535195009388375186, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1636580195316158364, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1747596709853116246, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1833811939822464485, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1895507212100919517, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2074068886521083484, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2144656734942874712, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2147723386304332623, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2164433410910897355, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2179188493814850256, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2460939506790907405, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2504305443608783044, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2517230474798440850, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646017094728168194, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2687724264228608709, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2704168300571330891, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 2728358665030617024, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3030254012306045133, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3088892781222268102, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3120538986903359148, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3138485867144624072, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3205874277132118270, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3249370135980792892, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 3475081527759405910, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
       propertyPath: m_LocalScale.x
       value: 7.662961
@@ -7576,6 +7849,50 @@ PrefabInstance:
     - target: {fileID: 3475081527759405910, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3718819705648661021, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3905765036604407318, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3992378679010952472, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4104611208014091035, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4295685660378868595, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4297985999135840175, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4367309318460395090, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4574285407548596506, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4641250354447412551, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4657070507974338319, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4687281687130675589, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 4768010794450554194, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
       propertyPath: end_phase_camera
@@ -7593,9 +7910,181 @@ PrefabInstance:
       propertyPath: 'spawn_player_positions.Array.data[1]'
       value: 
       objectReference: {fileID: 989536991}
+    - target: {fileID: 4787454644014676571, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4806266118020104313, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4899346977113065669, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5061902887999406039, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5156248496982538179, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5426959164155036395, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5457996061169486412, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5488932951851233033, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5647056750262198652, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5720514922370924387, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5789022266591145641, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 5829110854885400645, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
       propertyPath: m_Name
       value: DirtSearch
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829110854885400645, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5850622771006829770, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5902759892041498409, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6045049981228198050, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6227462460896707917, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6289950663765204056, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6361983956694962199, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6674658914937569782, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6793625894716588315, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6839554578920436582, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6902400288263959429, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6929567959656704060, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6972093106348458628, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6973098344849479694, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6983535666128277848, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7023665446368613170, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289084199000598090, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7403062302844175304, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7442419995221797391, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7451994084078798292, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7480415072520386254, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7483131791956293386, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7555224785970232332, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7589704687887376222, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7594746365160847152, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7604991196313929474, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7784488875075739340, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7991734186915546417, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8068883370231522739, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8226963318069574449, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8288607759696819258, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8334926551288422646, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8356880039876532465, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7637,9 +8126,69 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8362411165698061913, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 8380159719698183398, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
       propertyPath: m_LocalScale.y
       value: 4.2191
+      objectReference: {fileID: 0}
+    - target: {fileID: 8444717167507932717, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8449640103996920275, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8468153970972972781, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8616633921985572304, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725334870510106332, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8727902506243611914, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8744792971331632532, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8818989700358586068, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8864985324641831446, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 8982428413704911666, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 9029915645916469382, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 9047946640342489176, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 9089877596703146668, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 9195991405399056329, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7672,6 +8221,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2696312773655651930, guid: 8f40e013b6da91643a9be7c8991dca1c, type: 3}
   m_PrefabInstance: {fileID: 989536988}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1009656358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1009656360}
+  - component: {fileID: 1009656359}
+  m_Layer: 6
+  m_Name: Cubemap (14)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!215 &1009656359
+ReflectionProbe:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009656358}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Type: 0
+  m_Mode: 0
+  m_RefreshMode: 0
+  m_TimeSlicingMode: 0
+  m_Resolution: 128
+  m_UpdateFrequency: 0
+  m_BoxSize: {x: 40, y: 7.564069, z: 70.7}
+  m_BoxOffset: {x: -0.37687683, y: 1.5820346, z: -2.2029762}
+  m_NearClip: 0.3
+  m_FarClip: 1000
+  m_ShadowDistance: 100
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IntensityMultiplier: 1
+  m_BlendDistance: 1
+  m_HDR: 1
+  m_BoxProjection: 0
+  m_RenderDynamicObjects: 0
+  m_UseOcclusionCulling: 1
+  m_Importance: 1
+  m_CustomBakedTexture: {fileID: 0}
+--- !u!4 &1009656360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1009656358}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.44340795, z: -0, w: 0.89632}
+  m_LocalPosition: {x: -1073.75, y: 4.32, z: 6.5}
+  m_LocalScale: {x: 1.4, y: 1, z: 1.4}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1064348203
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7743,6 +8357,5355 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 126ddf65732a93c498cf45f04cab411e, type: 3}
+--- !u!1 &1157145215
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1157145217}
+  - component: {fileID: 1157145216}
+  m_Layer: 6
+  m_Name: LightPRobePlacer (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 2147483647
+  m_IsActive: 1
+--- !u!220 &1157145216
+LightProbeGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157145215}
+  m_Enabled: 1
+  m_SourcePositions:
+  - {x: -27, y: -3.5, z: -25}
+  - {x: -27, y: -3.5, z: -23.5}
+  - {x: -27, y: -3.5, z: -22}
+  - {x: -27, y: -3.5, z: -20.5}
+  - {x: -27, y: -3.5, z: -19}
+  - {x: -27, y: -3.5, z: -17.5}
+  - {x: -27, y: -3.5, z: -16}
+  - {x: -27, y: -3.5, z: -14.5}
+  - {x: -27, y: -3.5, z: -13}
+  - {x: -27, y: -3.5, z: -11.5}
+  - {x: -27, y: -3.5, z: -10}
+  - {x: -27, y: -3.5, z: -8.5}
+  - {x: -27, y: -3.5, z: -7}
+  - {x: -27, y: -3.5, z: -5.5}
+  - {x: -27, y: -3.5, z: -4}
+  - {x: -27, y: -3.5, z: -2.5}
+  - {x: -27, y: -3.5, z: -1}
+  - {x: -27, y: -3.5, z: 0.5}
+  - {x: -27, y: -3.5, z: 2}
+  - {x: -27, y: -3.5, z: 3.5}
+  - {x: -27, y: -3.5, z: 5}
+  - {x: -27, y: -3.5, z: 6.5}
+  - {x: -27, y: -3.5, z: 8}
+  - {x: -27, y: -3.5, z: 9.5}
+  - {x: -27, y: -3.5, z: 11}
+  - {x: -27, y: -3.5, z: 12.5}
+  - {x: -27, y: -3.5, z: 14}
+  - {x: -27, y: -3.5, z: 15.5}
+  - {x: -27, y: -3.5, z: 17}
+  - {x: -27, y: -3.5, z: 18.5}
+  - {x: -27, y: -3.5, z: 20}
+  - {x: -27, y: -3.5, z: 21.5}
+  - {x: -27, y: -3.5, z: 23}
+  - {x: -27, y: -2, z: -25}
+  - {x: -27, y: -2, z: -23.5}
+  - {x: -27, y: -2, z: -22}
+  - {x: -27, y: -2, z: -20.5}
+  - {x: -27, y: -2, z: -19}
+  - {x: -27, y: -2, z: -17.5}
+  - {x: -27, y: -2, z: -16}
+  - {x: -27, y: -2, z: -14.5}
+  - {x: -27, y: -2, z: -13}
+  - {x: -27, y: -2, z: -11.5}
+  - {x: -27, y: -2, z: -10}
+  - {x: -27, y: -2, z: -8.5}
+  - {x: -27, y: -2, z: -7}
+  - {x: -27, y: -2, z: -5.5}
+  - {x: -27, y: -2, z: -4}
+  - {x: -27, y: -2, z: -2.5}
+  - {x: -27, y: -2, z: -1}
+  - {x: -27, y: -2, z: 0.5}
+  - {x: -27, y: -2, z: 2}
+  - {x: -27, y: -2, z: 3.5}
+  - {x: -27, y: -2, z: 5}
+  - {x: -27, y: -2, z: 6.5}
+  - {x: -27, y: -2, z: 8}
+  - {x: -27, y: -2, z: 9.5}
+  - {x: -27, y: -2, z: 11}
+  - {x: -27, y: -2, z: 12.5}
+  - {x: -27, y: -2, z: 14}
+  - {x: -27, y: -2, z: 15.5}
+  - {x: -27, y: -2, z: 17}
+  - {x: -27, y: -2, z: 18.5}
+  - {x: -27, y: -2, z: 20}
+  - {x: -27, y: -2, z: 21.5}
+  - {x: -27, y: -2, z: 23}
+  - {x: -27, y: -0.5, z: -25}
+  - {x: -27, y: -0.5, z: -23.5}
+  - {x: -27, y: -0.5, z: -22}
+  - {x: -27, y: -0.5, z: -20.5}
+  - {x: -27, y: -0.5, z: -19}
+  - {x: -27, y: -0.5, z: -17.5}
+  - {x: -27, y: -0.5, z: -16}
+  - {x: -27, y: -0.5, z: -14.5}
+  - {x: -27, y: -0.5, z: -13}
+  - {x: -27, y: -0.5, z: -11.5}
+  - {x: -27, y: -0.5, z: -10}
+  - {x: -27, y: -0.5, z: -8.5}
+  - {x: -27, y: -0.5, z: -7}
+  - {x: -27, y: -0.5, z: -5.5}
+  - {x: -27, y: -0.5, z: -4}
+  - {x: -27, y: -0.5, z: -2.5}
+  - {x: -27, y: -0.5, z: -1}
+  - {x: -27, y: -0.5, z: 0.5}
+  - {x: -27, y: -0.5, z: 2}
+  - {x: -27, y: -0.5, z: 3.5}
+  - {x: -27, y: -0.5, z: 5}
+  - {x: -27, y: -0.5, z: 6.5}
+  - {x: -27, y: -0.5, z: 8}
+  - {x: -27, y: -0.5, z: 9.5}
+  - {x: -27, y: -0.5, z: 11}
+  - {x: -27, y: -0.5, z: 12.5}
+  - {x: -27, y: -0.5, z: 14}
+  - {x: -27, y: -0.5, z: 15.5}
+  - {x: -27, y: -0.5, z: 17}
+  - {x: -27, y: -0.5, z: 18.5}
+  - {x: -27, y: -0.5, z: 20}
+  - {x: -27, y: -0.5, z: 21.5}
+  - {x: -27, y: -0.5, z: 23}
+  - {x: -27, y: 1, z: -25}
+  - {x: -27, y: 1, z: -23.5}
+  - {x: -27, y: 1, z: -22}
+  - {x: -27, y: 1, z: -20.5}
+  - {x: -27, y: 1, z: -19}
+  - {x: -27, y: 1, z: -17.5}
+  - {x: -27, y: 1, z: -16}
+  - {x: -27, y: 1, z: -14.5}
+  - {x: -27, y: 1, z: -13}
+  - {x: -27, y: 1, z: -11.5}
+  - {x: -27, y: 1, z: -10}
+  - {x: -27, y: 1, z: -8.5}
+  - {x: -27, y: 1, z: -7}
+  - {x: -27, y: 1, z: -5.5}
+  - {x: -27, y: 1, z: -4}
+  - {x: -27, y: 1, z: -2.5}
+  - {x: -27, y: 1, z: -1}
+  - {x: -27, y: 1, z: 0.5}
+  - {x: -27, y: 1, z: 2}
+  - {x: -27, y: 1, z: 3.5}
+  - {x: -27, y: 1, z: 5}
+  - {x: -27, y: 1, z: 6.5}
+  - {x: -27, y: 1, z: 8}
+  - {x: -27, y: 1, z: 9.5}
+  - {x: -27, y: 1, z: 11}
+  - {x: -27, y: 1, z: 12.5}
+  - {x: -27, y: 1, z: 14}
+  - {x: -27, y: 1, z: 15.5}
+  - {x: -27, y: 1, z: 17}
+  - {x: -27, y: 1, z: 18.5}
+  - {x: -27, y: 1, z: 20}
+  - {x: -27, y: 1, z: 21.5}
+  - {x: -27, y: 1, z: 23}
+  - {x: -27, y: 2.5, z: -25}
+  - {x: -27, y: 2.5, z: -23.5}
+  - {x: -27, y: 2.5, z: -22}
+  - {x: -27, y: 2.5, z: -20.5}
+  - {x: -27, y: 2.5, z: -19}
+  - {x: -27, y: 2.5, z: -17.5}
+  - {x: -27, y: 2.5, z: -16}
+  - {x: -27, y: 2.5, z: -14.5}
+  - {x: -27, y: 2.5, z: -13}
+  - {x: -27, y: 2.5, z: -11.5}
+  - {x: -27, y: 2.5, z: -10}
+  - {x: -27, y: 2.5, z: -8.5}
+  - {x: -27, y: 2.5, z: -7}
+  - {x: -27, y: 2.5, z: -5.5}
+  - {x: -27, y: 2.5, z: -4}
+  - {x: -27, y: 2.5, z: -2.5}
+  - {x: -27, y: 2.5, z: -1}
+  - {x: -27, y: 2.5, z: 0.5}
+  - {x: -27, y: 2.5, z: 2}
+  - {x: -27, y: 2.5, z: 3.5}
+  - {x: -27, y: 2.5, z: 5}
+  - {x: -27, y: 2.5, z: 6.5}
+  - {x: -27, y: 2.5, z: 8}
+  - {x: -27, y: 2.5, z: 9.5}
+  - {x: -27, y: 2.5, z: 11}
+  - {x: -27, y: 2.5, z: 12.5}
+  - {x: -27, y: 2.5, z: 14}
+  - {x: -27, y: 2.5, z: 15.5}
+  - {x: -27, y: 2.5, z: 17}
+  - {x: -27, y: 2.5, z: 18.5}
+  - {x: -27, y: 2.5, z: 20}
+  - {x: -27, y: 2.5, z: 21.5}
+  - {x: -27, y: 2.5, z: 23}
+  - {x: -25.5, y: -3.5, z: -25}
+  - {x: -25.5, y: -3.5, z: -23.5}
+  - {x: -25.5, y: -3.5, z: -22}
+  - {x: -25.5, y: -3.5, z: -20.5}
+  - {x: -25.5, y: -3.5, z: -19}
+  - {x: -25.5, y: -3.5, z: -17.5}
+  - {x: -25.5, y: -3.5, z: -16}
+  - {x: -25.5, y: -3.5, z: -14.5}
+  - {x: -25.5, y: -3.5, z: -13}
+  - {x: -25.5, y: -3.5, z: -11.5}
+  - {x: -25.5, y: -3.5, z: -10}
+  - {x: -25.5, y: -3.5, z: -8.5}
+  - {x: -25.5, y: -3.5, z: -7}
+  - {x: -25.5, y: -3.5, z: -5.5}
+  - {x: -25.5, y: -3.5, z: -4}
+  - {x: -25.5, y: -3.5, z: -2.5}
+  - {x: -25.5, y: -3.5, z: -1}
+  - {x: -25.5, y: -3.5, z: 0.5}
+  - {x: -25.5, y: -3.5, z: 2}
+  - {x: -25.5, y: -3.5, z: 3.5}
+  - {x: -25.5, y: -3.5, z: 5}
+  - {x: -25.5, y: -3.5, z: 6.5}
+  - {x: -25.5, y: -3.5, z: 8}
+  - {x: -25.5, y: -3.5, z: 9.5}
+  - {x: -25.5, y: -3.5, z: 11}
+  - {x: -25.5, y: -3.5, z: 12.5}
+  - {x: -25.5, y: -3.5, z: 14}
+  - {x: -25.5, y: -3.5, z: 15.5}
+  - {x: -25.5, y: -3.5, z: 17}
+  - {x: -25.5, y: -3.5, z: 18.5}
+  - {x: -25.5, y: -3.5, z: 20}
+  - {x: -25.5, y: -3.5, z: 21.5}
+  - {x: -25.5, y: -3.5, z: 23}
+  - {x: -25.5, y: -2, z: -25}
+  - {x: -25.5, y: -2, z: -23.5}
+  - {x: -25.5, y: -2, z: -22}
+  - {x: -25.5, y: -2, z: -20.5}
+  - {x: -25.5, y: -2, z: -19}
+  - {x: -25.5, y: -2, z: -17.5}
+  - {x: -25.5, y: -2, z: -16}
+  - {x: -25.5, y: -2, z: -14.5}
+  - {x: -25.5, y: -2, z: -13}
+  - {x: -25.5, y: -2, z: -11.5}
+  - {x: -25.5, y: -2, z: -10}
+  - {x: -25.5, y: -2, z: -8.5}
+  - {x: -25.5, y: -2, z: -7}
+  - {x: -25.5, y: -2, z: -5.5}
+  - {x: -25.5, y: -2, z: -4}
+  - {x: -25.5, y: -2, z: -2.5}
+  - {x: -25.5, y: -2, z: -1}
+  - {x: -25.5, y: -2, z: 0.5}
+  - {x: -25.5, y: -2, z: 2}
+  - {x: -25.5, y: -2, z: 3.5}
+  - {x: -25.5, y: -2, z: 5}
+  - {x: -25.5, y: -2, z: 6.5}
+  - {x: -25.5, y: -2, z: 8}
+  - {x: -25.5, y: -2, z: 9.5}
+  - {x: -25.5, y: -2, z: 11}
+  - {x: -25.5, y: -2, z: 12.5}
+  - {x: -25.5, y: -2, z: 14}
+  - {x: -25.5, y: -2, z: 15.5}
+  - {x: -25.5, y: -2, z: 17}
+  - {x: -25.5, y: -2, z: 18.5}
+  - {x: -25.5, y: -2, z: 20}
+  - {x: -25.5, y: -2, z: 21.5}
+  - {x: -25.5, y: -2, z: 23}
+  - {x: -25.5, y: -0.5, z: -25}
+  - {x: -25.5, y: -0.5, z: -23.5}
+  - {x: -25.5, y: -0.5, z: -22}
+  - {x: -25.5, y: -0.5, z: -20.5}
+  - {x: -25.5, y: -0.5, z: -19}
+  - {x: -25.5, y: -0.5, z: -17.5}
+  - {x: -25.5, y: -0.5, z: -16}
+  - {x: -25.5, y: -0.5, z: -14.5}
+  - {x: -25.5, y: -0.5, z: -13}
+  - {x: -25.5, y: -0.5, z: -11.5}
+  - {x: -25.5, y: -0.5, z: -10}
+  - {x: -25.5, y: -0.5, z: -8.5}
+  - {x: -25.5, y: -0.5, z: -7}
+  - {x: -25.5, y: -0.5, z: -5.5}
+  - {x: -25.5, y: -0.5, z: -4}
+  - {x: -25.5, y: -0.5, z: -2.5}
+  - {x: -25.5, y: -0.5, z: -1}
+  - {x: -25.5, y: -0.5, z: 0.5}
+  - {x: -25.5, y: -0.5, z: 2}
+  - {x: -25.5, y: -0.5, z: 3.5}
+  - {x: -25.5, y: -0.5, z: 5}
+  - {x: -25.5, y: -0.5, z: 6.5}
+  - {x: -25.5, y: -0.5, z: 8}
+  - {x: -25.5, y: -0.5, z: 9.5}
+  - {x: -25.5, y: -0.5, z: 11}
+  - {x: -25.5, y: -0.5, z: 12.5}
+  - {x: -25.5, y: -0.5, z: 14}
+  - {x: -25.5, y: -0.5, z: 15.5}
+  - {x: -25.5, y: -0.5, z: 17}
+  - {x: -25.5, y: -0.5, z: 18.5}
+  - {x: -25.5, y: -0.5, z: 20}
+  - {x: -25.5, y: -0.5, z: 21.5}
+  - {x: -25.5, y: -0.5, z: 23}
+  - {x: -25.5, y: 1, z: -25}
+  - {x: -25.5, y: 1, z: -23.5}
+  - {x: -25.5, y: 1, z: -22}
+  - {x: -25.5, y: 1, z: -20.5}
+  - {x: -25.5, y: 1, z: -19}
+  - {x: -25.5, y: 1, z: -17.5}
+  - {x: -25.5, y: 1, z: -16}
+  - {x: -25.5, y: 1, z: -14.5}
+  - {x: -25.5, y: 1, z: -13}
+  - {x: -25.5, y: 1, z: -11.5}
+  - {x: -25.5, y: 1, z: -10}
+  - {x: -25.5, y: 1, z: -8.5}
+  - {x: -25.5, y: 1, z: -7}
+  - {x: -25.5, y: 1, z: -5.5}
+  - {x: -25.5, y: 1, z: -4}
+  - {x: -25.5, y: 1, z: -2.5}
+  - {x: -25.5, y: 1, z: -1}
+  - {x: -25.5, y: 1, z: 0.5}
+  - {x: -25.5, y: 1, z: 2}
+  - {x: -25.5, y: 1, z: 3.5}
+  - {x: -25.5, y: 1, z: 5}
+  - {x: -25.5, y: 1, z: 6.5}
+  - {x: -25.5, y: 1, z: 8}
+  - {x: -25.5, y: 1, z: 9.5}
+  - {x: -25.5, y: 1, z: 11}
+  - {x: -25.5, y: 1, z: 12.5}
+  - {x: -25.5, y: 1, z: 14}
+  - {x: -25.5, y: 1, z: 15.5}
+  - {x: -25.5, y: 1, z: 17}
+  - {x: -25.5, y: 1, z: 18.5}
+  - {x: -25.5, y: 1, z: 20}
+  - {x: -25.5, y: 1, z: 21.5}
+  - {x: -25.5, y: 1, z: 23}
+  - {x: -25.5, y: 2.5, z: -25}
+  - {x: -25.5, y: 2.5, z: -23.5}
+  - {x: -25.5, y: 2.5, z: -22}
+  - {x: -25.5, y: 2.5, z: -20.5}
+  - {x: -25.5, y: 2.5, z: -19}
+  - {x: -25.5, y: 2.5, z: -17.5}
+  - {x: -25.5, y: 2.5, z: -16}
+  - {x: -25.5, y: 2.5, z: -14.5}
+  - {x: -25.5, y: 2.5, z: -13}
+  - {x: -25.5, y: 2.5, z: -11.5}
+  - {x: -25.5, y: 2.5, z: -10}
+  - {x: -25.5, y: 2.5, z: -8.5}
+  - {x: -25.5, y: 2.5, z: -7}
+  - {x: -25.5, y: 2.5, z: -5.5}
+  - {x: -25.5, y: 2.5, z: -4}
+  - {x: -25.5, y: 2.5, z: -2.5}
+  - {x: -25.5, y: 2.5, z: -1}
+  - {x: -25.5, y: 2.5, z: 0.5}
+  - {x: -25.5, y: 2.5, z: 2}
+  - {x: -25.5, y: 2.5, z: 3.5}
+  - {x: -25.5, y: 2.5, z: 5}
+  - {x: -25.5, y: 2.5, z: 6.5}
+  - {x: -25.5, y: 2.5, z: 8}
+  - {x: -25.5, y: 2.5, z: 9.5}
+  - {x: -25.5, y: 2.5, z: 11}
+  - {x: -25.5, y: 2.5, z: 12.5}
+  - {x: -25.5, y: 2.5, z: 14}
+  - {x: -25.5, y: 2.5, z: 15.5}
+  - {x: -25.5, y: 2.5, z: 17}
+  - {x: -25.5, y: 2.5, z: 18.5}
+  - {x: -25.5, y: 2.5, z: 20}
+  - {x: -25.5, y: 2.5, z: 21.5}
+  - {x: -25.5, y: 2.5, z: 23}
+  - {x: -24, y: -3.5, z: -25}
+  - {x: -24, y: -3.5, z: -23.5}
+  - {x: -24, y: -3.5, z: -22}
+  - {x: -24, y: -3.5, z: -20.5}
+  - {x: -24, y: -3.5, z: -19}
+  - {x: -24, y: -3.5, z: -17.5}
+  - {x: -24, y: -3.5, z: -16}
+  - {x: -24, y: -3.5, z: -14.5}
+  - {x: -24, y: -3.5, z: -13}
+  - {x: -24, y: -3.5, z: -11.5}
+  - {x: -24, y: -3.5, z: -10}
+  - {x: -24, y: -3.5, z: -8.5}
+  - {x: -24, y: -3.5, z: -7}
+  - {x: -24, y: -3.5, z: -5.5}
+  - {x: -24, y: -3.5, z: -4}
+  - {x: -24, y: -3.5, z: -2.5}
+  - {x: -24, y: -3.5, z: -1}
+  - {x: -24, y: -3.5, z: 0.5}
+  - {x: -24, y: -3.5, z: 2}
+  - {x: -24, y: -3.5, z: 3.5}
+  - {x: -24, y: -3.5, z: 5}
+  - {x: -24, y: -3.5, z: 6.5}
+  - {x: -24, y: -3.5, z: 8}
+  - {x: -24, y: -3.5, z: 9.5}
+  - {x: -24, y: -3.5, z: 11}
+  - {x: -24, y: -3.5, z: 12.5}
+  - {x: -24, y: -3.5, z: 14}
+  - {x: -24, y: -3.5, z: 15.5}
+  - {x: -24, y: -3.5, z: 17}
+  - {x: -24, y: -3.5, z: 18.5}
+  - {x: -24, y: -3.5, z: 20}
+  - {x: -24, y: -3.5, z: 21.5}
+  - {x: -24, y: -3.5, z: 23}
+  - {x: -24, y: -2, z: -25}
+  - {x: -24, y: -2, z: -23.5}
+  - {x: -24, y: -2, z: -22}
+  - {x: -24, y: -2, z: -20.5}
+  - {x: -24, y: -2, z: -19}
+  - {x: -24, y: -2, z: -17.5}
+  - {x: -24, y: -2, z: -16}
+  - {x: -24, y: -2, z: -14.5}
+  - {x: -24, y: -2, z: -13}
+  - {x: -24, y: -2, z: -11.5}
+  - {x: -24, y: -2, z: -10}
+  - {x: -24, y: -2, z: -8.5}
+  - {x: -24, y: -2, z: -7}
+  - {x: -24, y: -2, z: -5.5}
+  - {x: -24, y: -2, z: -4}
+  - {x: -24, y: -2, z: -2.5}
+  - {x: -24, y: -2, z: -1}
+  - {x: -24, y: -2, z: 0.5}
+  - {x: -24, y: -2, z: 2}
+  - {x: -24, y: -2, z: 3.5}
+  - {x: -24, y: -2, z: 5}
+  - {x: -24, y: -2, z: 6.5}
+  - {x: -24, y: -2, z: 8}
+  - {x: -24, y: -2, z: 9.5}
+  - {x: -24, y: -2, z: 11}
+  - {x: -24, y: -2, z: 12.5}
+  - {x: -24, y: -2, z: 14}
+  - {x: -24, y: -2, z: 15.5}
+  - {x: -24, y: -2, z: 17}
+  - {x: -24, y: -2, z: 18.5}
+  - {x: -24, y: -2, z: 20}
+  - {x: -24, y: -2, z: 21.5}
+  - {x: -24, y: -2, z: 23}
+  - {x: -24, y: -0.5, z: -25}
+  - {x: -24, y: -0.5, z: -23.5}
+  - {x: -24, y: -0.5, z: -22}
+  - {x: -24, y: -0.5, z: -20.5}
+  - {x: -24, y: -0.5, z: -19}
+  - {x: -24, y: -0.5, z: -17.5}
+  - {x: -24, y: -0.5, z: -16}
+  - {x: -24, y: -0.5, z: -14.5}
+  - {x: -24, y: -0.5, z: -13}
+  - {x: -24, y: -0.5, z: -11.5}
+  - {x: -24, y: -0.5, z: -10}
+  - {x: -24, y: -0.5, z: -8.5}
+  - {x: -24, y: -0.5, z: -7}
+  - {x: -24, y: -0.5, z: -5.5}
+  - {x: -24, y: -0.5, z: -4}
+  - {x: -24, y: -0.5, z: -2.5}
+  - {x: -24, y: -0.5, z: -1}
+  - {x: -24, y: -0.5, z: 0.5}
+  - {x: -24, y: -0.5, z: 2}
+  - {x: -24, y: -0.5, z: 3.5}
+  - {x: -24, y: -0.5, z: 5}
+  - {x: -24, y: -0.5, z: 6.5}
+  - {x: -24, y: -0.5, z: 8}
+  - {x: -24, y: -0.5, z: 9.5}
+  - {x: -24, y: -0.5, z: 11}
+  - {x: -24, y: -0.5, z: 12.5}
+  - {x: -24, y: -0.5, z: 14}
+  - {x: -24, y: -0.5, z: 15.5}
+  - {x: -24, y: -0.5, z: 17}
+  - {x: -24, y: -0.5, z: 18.5}
+  - {x: -24, y: -0.5, z: 20}
+  - {x: -24, y: -0.5, z: 21.5}
+  - {x: -24, y: -0.5, z: 23}
+  - {x: -24, y: 1, z: -25}
+  - {x: -24, y: 1, z: -23.5}
+  - {x: -24, y: 1, z: -22}
+  - {x: -24, y: 1, z: -20.5}
+  - {x: -24, y: 1, z: -19}
+  - {x: -24, y: 1, z: -17.5}
+  - {x: -24, y: 1, z: -16}
+  - {x: -24, y: 1, z: -14.5}
+  - {x: -24, y: 1, z: -13}
+  - {x: -24, y: 1, z: -11.5}
+  - {x: -24, y: 1, z: -10}
+  - {x: -24, y: 1, z: -8.5}
+  - {x: -24, y: 1, z: -7}
+  - {x: -24, y: 1, z: -5.5}
+  - {x: -24, y: 1, z: -4}
+  - {x: -24, y: 1, z: -2.5}
+  - {x: -24, y: 1, z: -1}
+  - {x: -24, y: 1, z: 0.5}
+  - {x: -24, y: 1, z: 2}
+  - {x: -24, y: 1, z: 3.5}
+  - {x: -24, y: 1, z: 5}
+  - {x: -24, y: 1, z: 6.5}
+  - {x: -24, y: 1, z: 8}
+  - {x: -24, y: 1, z: 9.5}
+  - {x: -24, y: 1, z: 11}
+  - {x: -24, y: 1, z: 12.5}
+  - {x: -24, y: 1, z: 14}
+  - {x: -24, y: 1, z: 15.5}
+  - {x: -24, y: 1, z: 17}
+  - {x: -24, y: 1, z: 18.5}
+  - {x: -24, y: 1, z: 20}
+  - {x: -24, y: 1, z: 21.5}
+  - {x: -24, y: 1, z: 23}
+  - {x: -24, y: 2.5, z: -25}
+  - {x: -24, y: 2.5, z: -23.5}
+  - {x: -24, y: 2.5, z: -22}
+  - {x: -24, y: 2.5, z: -20.5}
+  - {x: -24, y: 2.5, z: -19}
+  - {x: -24, y: 2.5, z: -17.5}
+  - {x: -24, y: 2.5, z: -16}
+  - {x: -24, y: 2.5, z: -14.5}
+  - {x: -24, y: 2.5, z: -13}
+  - {x: -24, y: 2.5, z: -11.5}
+  - {x: -24, y: 2.5, z: -10}
+  - {x: -24, y: 2.5, z: -8.5}
+  - {x: -24, y: 2.5, z: -7}
+  - {x: -24, y: 2.5, z: -5.5}
+  - {x: -24, y: 2.5, z: -4}
+  - {x: -24, y: 2.5, z: -2.5}
+  - {x: -24, y: 2.5, z: -1}
+  - {x: -24, y: 2.5, z: 0.5}
+  - {x: -24, y: 2.5, z: 2}
+  - {x: -24, y: 2.5, z: 3.5}
+  - {x: -24, y: 2.5, z: 5}
+  - {x: -24, y: 2.5, z: 6.5}
+  - {x: -24, y: 2.5, z: 8}
+  - {x: -24, y: 2.5, z: 9.5}
+  - {x: -24, y: 2.5, z: 11}
+  - {x: -24, y: 2.5, z: 12.5}
+  - {x: -24, y: 2.5, z: 14}
+  - {x: -24, y: 2.5, z: 15.5}
+  - {x: -24, y: 2.5, z: 17}
+  - {x: -24, y: 2.5, z: 18.5}
+  - {x: -24, y: 2.5, z: 20}
+  - {x: -24, y: 2.5, z: 21.5}
+  - {x: -24, y: 2.5, z: 23}
+  - {x: -22.5, y: -3.5, z: -25}
+  - {x: -22.5, y: -3.5, z: -23.5}
+  - {x: -22.5, y: -3.5, z: -22}
+  - {x: -22.5, y: -3.5, z: -20.5}
+  - {x: -22.5, y: -3.5, z: -19}
+  - {x: -22.5, y: -3.5, z: -17.5}
+  - {x: -22.5, y: -3.5, z: -16}
+  - {x: -22.5, y: -3.5, z: -14.5}
+  - {x: -22.5, y: -3.5, z: -13}
+  - {x: -22.5, y: -3.5, z: -11.5}
+  - {x: -22.5, y: -3.5, z: -10}
+  - {x: -22.5, y: -3.5, z: -8.5}
+  - {x: -22.5, y: -3.5, z: -7}
+  - {x: -22.5, y: -3.5, z: -5.5}
+  - {x: -22.5, y: -3.5, z: -4}
+  - {x: -22.5, y: -3.5, z: -2.5}
+  - {x: -22.5, y: -3.5, z: -1}
+  - {x: -22.5, y: -3.5, z: 0.5}
+  - {x: -22.5, y: -3.5, z: 2}
+  - {x: -22.5, y: -3.5, z: 3.5}
+  - {x: -22.5, y: -3.5, z: 5}
+  - {x: -22.5, y: -3.5, z: 6.5}
+  - {x: -22.5, y: -3.5, z: 8}
+  - {x: -22.5, y: -3.5, z: 9.5}
+  - {x: -22.5, y: -3.5, z: 11}
+  - {x: -22.5, y: -3.5, z: 12.5}
+  - {x: -22.5, y: -3.5, z: 14}
+  - {x: -22.5, y: -3.5, z: 15.5}
+  - {x: -22.5, y: -3.5, z: 17}
+  - {x: -22.5, y: -3.5, z: 18.5}
+  - {x: -22.5, y: -3.5, z: 20}
+  - {x: -22.5, y: -3.5, z: 21.5}
+  - {x: -22.5, y: -3.5, z: 23}
+  - {x: -22.5, y: -2, z: -25}
+  - {x: -22.5, y: -2, z: -23.5}
+  - {x: -22.5, y: -2, z: -22}
+  - {x: -22.5, y: -2, z: -20.5}
+  - {x: -22.5, y: -2, z: -19}
+  - {x: -22.5, y: -2, z: -17.5}
+  - {x: -22.5, y: -2, z: -16}
+  - {x: -22.5, y: -2, z: -14.5}
+  - {x: -22.5, y: -2, z: -13}
+  - {x: -22.5, y: -2, z: -11.5}
+  - {x: -22.5, y: -2, z: -10}
+  - {x: -22.5, y: -2, z: -8.5}
+  - {x: -22.5, y: -2, z: -7}
+  - {x: -22.5, y: -2, z: -5.5}
+  - {x: -22.5, y: -2, z: -4}
+  - {x: -22.5, y: -2, z: -2.5}
+  - {x: -22.5, y: -2, z: -1}
+  - {x: -22.5, y: -2, z: 0.5}
+  - {x: -22.5, y: -2, z: 2}
+  - {x: -22.5, y: -2, z: 3.5}
+  - {x: -22.5, y: -2, z: 5}
+  - {x: -22.5, y: -2, z: 6.5}
+  - {x: -22.5, y: -2, z: 8}
+  - {x: -22.5, y: -2, z: 9.5}
+  - {x: -22.5, y: -2, z: 11}
+  - {x: -22.5, y: -2, z: 12.5}
+  - {x: -22.5, y: -2, z: 14}
+  - {x: -22.5, y: -2, z: 15.5}
+  - {x: -22.5, y: -2, z: 17}
+  - {x: -22.5, y: -2, z: 18.5}
+  - {x: -22.5, y: -2, z: 20}
+  - {x: -22.5, y: -2, z: 21.5}
+  - {x: -22.5, y: -2, z: 23}
+  - {x: -22.5, y: -0.5, z: -25}
+  - {x: -22.5, y: -0.5, z: -23.5}
+  - {x: -22.5, y: -0.5, z: -22}
+  - {x: -22.5, y: -0.5, z: -20.5}
+  - {x: -22.5, y: -0.5, z: -19}
+  - {x: -22.5, y: -0.5, z: -17.5}
+  - {x: -22.5, y: -0.5, z: -16}
+  - {x: -22.5, y: -0.5, z: -14.5}
+  - {x: -22.5, y: -0.5, z: -13}
+  - {x: -22.5, y: -0.5, z: -11.5}
+  - {x: -22.5, y: -0.5, z: -10}
+  - {x: -22.5, y: -0.5, z: -8.5}
+  - {x: -22.5, y: -0.5, z: -7}
+  - {x: -22.5, y: -0.5, z: -5.5}
+  - {x: -22.5, y: -0.5, z: -4}
+  - {x: -22.5, y: -0.5, z: -2.5}
+  - {x: -22.5, y: -0.5, z: -1}
+  - {x: -22.5, y: -0.5, z: 0.5}
+  - {x: -22.5, y: -0.5, z: 2}
+  - {x: -22.5, y: -0.5, z: 3.5}
+  - {x: -22.5, y: -0.5, z: 5}
+  - {x: -22.5, y: -0.5, z: 6.5}
+  - {x: -22.5, y: -0.5, z: 8}
+  - {x: -22.5, y: -0.5, z: 9.5}
+  - {x: -22.5, y: -0.5, z: 11}
+  - {x: -22.5, y: -0.5, z: 12.5}
+  - {x: -22.5, y: -0.5, z: 14}
+  - {x: -22.5, y: -0.5, z: 15.5}
+  - {x: -22.5, y: -0.5, z: 17}
+  - {x: -22.5, y: -0.5, z: 18.5}
+  - {x: -22.5, y: -0.5, z: 20}
+  - {x: -22.5, y: -0.5, z: 21.5}
+  - {x: -22.5, y: -0.5, z: 23}
+  - {x: -22.5, y: 1, z: -25}
+  - {x: -22.5, y: 1, z: -23.5}
+  - {x: -22.5, y: 1, z: -22}
+  - {x: -22.5, y: 1, z: -20.5}
+  - {x: -22.5, y: 1, z: -19}
+  - {x: -22.5, y: 1, z: -17.5}
+  - {x: -22.5, y: 1, z: -16}
+  - {x: -22.5, y: 1, z: -14.5}
+  - {x: -22.5, y: 1, z: -13}
+  - {x: -22.5, y: 1, z: -11.5}
+  - {x: -22.5, y: 1, z: -10}
+  - {x: -22.5, y: 1, z: -8.5}
+  - {x: -22.5, y: 1, z: -7}
+  - {x: -22.5, y: 1, z: -5.5}
+  - {x: -22.5, y: 1, z: -4}
+  - {x: -22.5, y: 1, z: -2.5}
+  - {x: -22.5, y: 1, z: -1}
+  - {x: -22.5, y: 1, z: 0.5}
+  - {x: -22.5, y: 1, z: 2}
+  - {x: -22.5, y: 1, z: 3.5}
+  - {x: -22.5, y: 1, z: 5}
+  - {x: -22.5, y: 1, z: 6.5}
+  - {x: -22.5, y: 1, z: 8}
+  - {x: -22.5, y: 1, z: 9.5}
+  - {x: -22.5, y: 1, z: 11}
+  - {x: -22.5, y: 1, z: 12.5}
+  - {x: -22.5, y: 1, z: 14}
+  - {x: -22.5, y: 1, z: 15.5}
+  - {x: -22.5, y: 1, z: 17}
+  - {x: -22.5, y: 1, z: 18.5}
+  - {x: -22.5, y: 1, z: 20}
+  - {x: -22.5, y: 1, z: 21.5}
+  - {x: -22.5, y: 1, z: 23}
+  - {x: -22.5, y: 2.5, z: -25}
+  - {x: -22.5, y: 2.5, z: -23.5}
+  - {x: -22.5, y: 2.5, z: -22}
+  - {x: -22.5, y: 2.5, z: -20.5}
+  - {x: -22.5, y: 2.5, z: -19}
+  - {x: -22.5, y: 2.5, z: -17.5}
+  - {x: -22.5, y: 2.5, z: -16}
+  - {x: -22.5, y: 2.5, z: -14.5}
+  - {x: -22.5, y: 2.5, z: -13}
+  - {x: -22.5, y: 2.5, z: -11.5}
+  - {x: -22.5, y: 2.5, z: -10}
+  - {x: -22.5, y: 2.5, z: -8.5}
+  - {x: -22.5, y: 2.5, z: -7}
+  - {x: -22.5, y: 2.5, z: -5.5}
+  - {x: -22.5, y: 2.5, z: -4}
+  - {x: -22.5, y: 2.5, z: -2.5}
+  - {x: -22.5, y: 2.5, z: -1}
+  - {x: -22.5, y: 2.5, z: 0.5}
+  - {x: -22.5, y: 2.5, z: 2}
+  - {x: -22.5, y: 2.5, z: 3.5}
+  - {x: -22.5, y: 2.5, z: 5}
+  - {x: -22.5, y: 2.5, z: 6.5}
+  - {x: -22.5, y: 2.5, z: 8}
+  - {x: -22.5, y: 2.5, z: 9.5}
+  - {x: -22.5, y: 2.5, z: 11}
+  - {x: -22.5, y: 2.5, z: 12.5}
+  - {x: -22.5, y: 2.5, z: 14}
+  - {x: -22.5, y: 2.5, z: 15.5}
+  - {x: -22.5, y: 2.5, z: 17}
+  - {x: -22.5, y: 2.5, z: 18.5}
+  - {x: -22.5, y: 2.5, z: 20}
+  - {x: -22.5, y: 2.5, z: 21.5}
+  - {x: -22.5, y: 2.5, z: 23}
+  - {x: -21, y: -3.5, z: -25}
+  - {x: -21, y: -3.5, z: -23.5}
+  - {x: -21, y: -3.5, z: -22}
+  - {x: -21, y: -3.5, z: -20.5}
+  - {x: -21, y: -3.5, z: -19}
+  - {x: -21, y: -3.5, z: -17.5}
+  - {x: -21, y: -3.5, z: -14.5}
+  - {x: -21, y: -3.5, z: -13}
+  - {x: -21, y: -3.5, z: -11.5}
+  - {x: -21, y: -3.5, z: -10}
+  - {x: -21, y: -3.5, z: -8.5}
+  - {x: -21, y: -3.5, z: -7}
+  - {x: -21, y: -3.5, z: -5.5}
+  - {x: -21, y: -3.5, z: -4}
+  - {x: -21, y: -3.5, z: -2.5}
+  - {x: -21, y: -3.5, z: -1}
+  - {x: -21, y: -3.5, z: 0.5}
+  - {x: -21, y: -3.5, z: 2}
+  - {x: -21, y: -3.5, z: 3.5}
+  - {x: -21, y: -3.5, z: 5}
+  - {x: -21, y: -3.5, z: 6.5}
+  - {x: -21, y: -3.5, z: 8}
+  - {x: -21, y: -3.5, z: 9.5}
+  - {x: -21, y: -3.5, z: 11}
+  - {x: -21, y: -3.5, z: 12.5}
+  - {x: -21, y: -3.5, z: 14}
+  - {x: -21, y: -3.5, z: 15.5}
+  - {x: -21, y: -3.5, z: 17}
+  - {x: -21, y: -3.5, z: 18.5}
+  - {x: -21, y: -3.5, z: 20}
+  - {x: -21, y: -3.5, z: 21.5}
+  - {x: -21, y: -3.5, z: 23}
+  - {x: -21, y: -2, z: -25}
+  - {x: -21, y: -2, z: -23.5}
+  - {x: -21, y: -2, z: -22}
+  - {x: -21, y: -2, z: -20.5}
+  - {x: -21, y: -2, z: -19}
+  - {x: -21, y: -2, z: -17.5}
+  - {x: -21, y: -2, z: -16}
+  - {x: -21, y: -2, z: -14.5}
+  - {x: -21, y: -2, z: -13}
+  - {x: -21, y: -2, z: -11.5}
+  - {x: -21, y: -2, z: -10}
+  - {x: -21, y: -2, z: -8.5}
+  - {x: -21, y: -2, z: -7}
+  - {x: -21, y: -2, z: -5.5}
+  - {x: -21, y: -2, z: -4}
+  - {x: -21, y: -2, z: -2.5}
+  - {x: -21, y: -2, z: -1}
+  - {x: -21, y: -2, z: 0.5}
+  - {x: -21, y: -2, z: 2}
+  - {x: -21, y: -2, z: 3.5}
+  - {x: -21, y: -2, z: 5}
+  - {x: -21, y: -2, z: 6.5}
+  - {x: -21, y: -2, z: 8}
+  - {x: -21, y: -2, z: 9.5}
+  - {x: -21, y: -2, z: 11}
+  - {x: -21, y: -2, z: 12.5}
+  - {x: -21, y: -2, z: 14}
+  - {x: -21, y: -2, z: 15.5}
+  - {x: -21, y: -2, z: 17}
+  - {x: -21, y: -2, z: 18.5}
+  - {x: -21, y: -2, z: 20}
+  - {x: -21, y: -2, z: 21.5}
+  - {x: -21, y: -2, z: 23}
+  - {x: -21, y: -0.5, z: -25}
+  - {x: -21, y: -0.5, z: -23.5}
+  - {x: -21, y: -0.5, z: -22}
+  - {x: -21, y: -0.5, z: -20.5}
+  - {x: -21, y: -0.5, z: -19}
+  - {x: -21, y: -0.5, z: -17.5}
+  - {x: -21, y: -0.5, z: -16}
+  - {x: -21, y: -0.5, z: -14.5}
+  - {x: -21, y: -0.5, z: -13}
+  - {x: -21, y: -0.5, z: -11.5}
+  - {x: -21, y: -0.5, z: -10}
+  - {x: -21, y: -0.5, z: -8.5}
+  - {x: -21, y: -0.5, z: -7}
+  - {x: -21, y: -0.5, z: -5.5}
+  - {x: -21, y: -0.5, z: -4}
+  - {x: -21, y: -0.5, z: -2.5}
+  - {x: -21, y: -0.5, z: -1}
+  - {x: -21, y: -0.5, z: 0.5}
+  - {x: -21, y: -0.5, z: 2}
+  - {x: -21, y: -0.5, z: 3.5}
+  - {x: -21, y: -0.5, z: 5}
+  - {x: -21, y: -0.5, z: 6.5}
+  - {x: -21, y: -0.5, z: 8}
+  - {x: -21, y: -0.5, z: 9.5}
+  - {x: -21, y: -0.5, z: 11}
+  - {x: -21, y: -0.5, z: 12.5}
+  - {x: -21, y: -0.5, z: 14}
+  - {x: -21, y: -0.5, z: 15.5}
+  - {x: -21, y: -0.5, z: 17}
+  - {x: -21, y: -0.5, z: 18.5}
+  - {x: -21, y: -0.5, z: 20}
+  - {x: -21, y: -0.5, z: 21.5}
+  - {x: -21, y: -0.5, z: 23}
+  - {x: -21, y: 1, z: -25}
+  - {x: -21, y: 1, z: -23.5}
+  - {x: -21, y: 1, z: -22}
+  - {x: -21, y: 1, z: -20.5}
+  - {x: -21, y: 1, z: -19}
+  - {x: -21, y: 1, z: -17.5}
+  - {x: -21, y: 1, z: -16}
+  - {x: -21, y: 1, z: -14.5}
+  - {x: -21, y: 1, z: -13}
+  - {x: -21, y: 1, z: -11.5}
+  - {x: -21, y: 1, z: -10}
+  - {x: -21, y: 1, z: -8.5}
+  - {x: -21, y: 1, z: -7}
+  - {x: -21, y: 1, z: -5.5}
+  - {x: -21, y: 1, z: -4}
+  - {x: -21, y: 1, z: -2.5}
+  - {x: -21, y: 1, z: -1}
+  - {x: -21, y: 1, z: 0.5}
+  - {x: -21, y: 1, z: 2}
+  - {x: -21, y: 1, z: 3.5}
+  - {x: -21, y: 1, z: 5}
+  - {x: -21, y: 1, z: 6.5}
+  - {x: -21, y: 1, z: 8}
+  - {x: -21, y: 1, z: 9.5}
+  - {x: -21, y: 1, z: 11}
+  - {x: -21, y: 1, z: 12.5}
+  - {x: -21, y: 1, z: 14}
+  - {x: -21, y: 1, z: 15.5}
+  - {x: -21, y: 1, z: 17}
+  - {x: -21, y: 1, z: 18.5}
+  - {x: -21, y: 1, z: 20}
+  - {x: -21, y: 1, z: 21.5}
+  - {x: -21, y: 1, z: 23}
+  - {x: -21, y: 2.5, z: -25}
+  - {x: -21, y: 2.5, z: -23.5}
+  - {x: -21, y: 2.5, z: -22}
+  - {x: -21, y: 2.5, z: -20.5}
+  - {x: -21, y: 2.5, z: -19}
+  - {x: -21, y: 2.5, z: -17.5}
+  - {x: -21, y: 2.5, z: -16}
+  - {x: -21, y: 2.5, z: -14.5}
+  - {x: -21, y: 2.5, z: -13}
+  - {x: -21, y: 2.5, z: -11.5}
+  - {x: -21, y: 2.5, z: -10}
+  - {x: -21, y: 2.5, z: -8.5}
+  - {x: -21, y: 2.5, z: -7}
+  - {x: -21, y: 2.5, z: -5.5}
+  - {x: -21, y: 2.5, z: -4}
+  - {x: -21, y: 2.5, z: -2.5}
+  - {x: -21, y: 2.5, z: -1}
+  - {x: -21, y: 2.5, z: 0.5}
+  - {x: -21, y: 2.5, z: 2}
+  - {x: -21, y: 2.5, z: 3.5}
+  - {x: -21, y: 2.5, z: 5}
+  - {x: -21, y: 2.5, z: 6.5}
+  - {x: -21, y: 2.5, z: 8}
+  - {x: -21, y: 2.5, z: 9.5}
+  - {x: -21, y: 2.5, z: 11}
+  - {x: -21, y: 2.5, z: 12.5}
+  - {x: -21, y: 2.5, z: 14}
+  - {x: -21, y: 2.5, z: 15.5}
+  - {x: -21, y: 2.5, z: 17}
+  - {x: -21, y: 2.5, z: 18.5}
+  - {x: -21, y: 2.5, z: 20}
+  - {x: -21, y: 2.5, z: 21.5}
+  - {x: -21, y: 2.5, z: 23}
+  - {x: -19.5, y: -3.5, z: -25}
+  - {x: -19.5, y: -3.5, z: -23.5}
+  - {x: -19.5, y: -3.5, z: -22}
+  - {x: -19.5, y: -3.5, z: -20.5}
+  - {x: -19.5, y: -3.5, z: -19}
+  - {x: -19.5, y: -3.5, z: -11.5}
+  - {x: -19.5, y: -3.5, z: -10}
+  - {x: -19.5, y: -3.5, z: -8.5}
+  - {x: -19.5, y: -3.5, z: -7}
+  - {x: -19.5, y: -3.5, z: -5.5}
+  - {x: -19.5, y: -3.5, z: -4}
+  - {x: -19.5, y: -3.5, z: -2.5}
+  - {x: -19.5, y: -3.5, z: -1}
+  - {x: -19.5, y: -3.5, z: 0.5}
+  - {x: -19.5, y: -3.5, z: 2}
+  - {x: -19.5, y: -3.5, z: 3.5}
+  - {x: -19.5, y: -3.5, z: 5}
+  - {x: -19.5, y: -3.5, z: 6.5}
+  - {x: -19.5, y: -3.5, z: 8}
+  - {x: -19.5, y: -3.5, z: 9.5}
+  - {x: -19.5, y: -3.5, z: 11}
+  - {x: -19.5, y: -3.5, z: 12.5}
+  - {x: -19.5, y: -3.5, z: 14}
+  - {x: -19.5, y: -3.5, z: 15.5}
+  - {x: -19.5, y: -3.5, z: 17}
+  - {x: -19.5, y: -3.5, z: 18.5}
+  - {x: -19.5, y: -3.5, z: 20}
+  - {x: -19.5, y: -3.5, z: 21.5}
+  - {x: -19.5, y: -3.5, z: 23}
+  - {x: -19.5, y: -2, z: -25}
+  - {x: -19.5, y: -2, z: -23.5}
+  - {x: -19.5, y: -2, z: -22}
+  - {x: -19.5, y: -2, z: -20.5}
+  - {x: -19.5, y: -2, z: -19}
+  - {x: -19.5, y: -2, z: -17.5}
+  - {x: -19.5, y: -2, z: -14.5}
+  - {x: -19.5, y: -2, z: -13}
+  - {x: -19.5, y: -2, z: -11.5}
+  - {x: -19.5, y: -2, z: -10}
+  - {x: -19.5, y: -2, z: -8.5}
+  - {x: -19.5, y: -2, z: -7}
+  - {x: -19.5, y: -2, z: -5.5}
+  - {x: -19.5, y: -2, z: -4}
+  - {x: -19.5, y: -2, z: -2.5}
+  - {x: -19.5, y: -2, z: -1}
+  - {x: -19.5, y: -2, z: 0.5}
+  - {x: -19.5, y: -2, z: 2}
+  - {x: -19.5, y: -2, z: 3.5}
+  - {x: -19.5, y: -2, z: 5}
+  - {x: -19.5, y: -2, z: 6.5}
+  - {x: -19.5, y: -2, z: 8}
+  - {x: -19.5, y: -2, z: 9.5}
+  - {x: -19.5, y: -2, z: 11}
+  - {x: -19.5, y: -2, z: 12.5}
+  - {x: -19.5, y: -2, z: 14}
+  - {x: -19.5, y: -2, z: 15.5}
+  - {x: -19.5, y: -2, z: 17}
+  - {x: -19.5, y: -2, z: 18.5}
+  - {x: -19.5, y: -2, z: 20}
+  - {x: -19.5, y: -2, z: 21.5}
+  - {x: -19.5, y: -2, z: 23}
+  - {x: -19.5, y: -0.5, z: -25}
+  - {x: -19.5, y: -0.5, z: -23.5}
+  - {x: -19.5, y: -0.5, z: -22}
+  - {x: -19.5, y: -0.5, z: -20.5}
+  - {x: -19.5, y: -0.5, z: -19}
+  - {x: -19.5, y: -0.5, z: -17.5}
+  - {x: -19.5, y: -0.5, z: -16}
+  - {x: -19.5, y: -0.5, z: -14.5}
+  - {x: -19.5, y: -0.5, z: -13}
+  - {x: -19.5, y: -0.5, z: -11.5}
+  - {x: -19.5, y: -0.5, z: -10}
+  - {x: -19.5, y: -0.5, z: -8.5}
+  - {x: -19.5, y: -0.5, z: -7}
+  - {x: -19.5, y: -0.5, z: -5.5}
+  - {x: -19.5, y: -0.5, z: -4}
+  - {x: -19.5, y: -0.5, z: -2.5}
+  - {x: -19.5, y: -0.5, z: -1}
+  - {x: -19.5, y: -0.5, z: 0.5}
+  - {x: -19.5, y: -0.5, z: 2}
+  - {x: -19.5, y: -0.5, z: 3.5}
+  - {x: -19.5, y: -0.5, z: 5}
+  - {x: -19.5, y: -0.5, z: 6.5}
+  - {x: -19.5, y: -0.5, z: 8}
+  - {x: -19.5, y: -0.5, z: 9.5}
+  - {x: -19.5, y: -0.5, z: 11}
+  - {x: -19.5, y: -0.5, z: 12.5}
+  - {x: -19.5, y: -0.5, z: 14}
+  - {x: -19.5, y: -0.5, z: 15.5}
+  - {x: -19.5, y: -0.5, z: 17}
+  - {x: -19.5, y: -0.5, z: 18.5}
+  - {x: -19.5, y: -0.5, z: 20}
+  - {x: -19.5, y: -0.5, z: 21.5}
+  - {x: -19.5, y: -0.5, z: 23}
+  - {x: -19.5, y: 1, z: -25}
+  - {x: -19.5, y: 1, z: -23.5}
+  - {x: -19.5, y: 1, z: -22}
+  - {x: -19.5, y: 1, z: -20.5}
+  - {x: -19.5, y: 1, z: -19}
+  - {x: -19.5, y: 1, z: -17.5}
+  - {x: -19.5, y: 1, z: -16}
+  - {x: -19.5, y: 1, z: -14.5}
+  - {x: -19.5, y: 1, z: -13}
+  - {x: -19.5, y: 1, z: -11.5}
+  - {x: -19.5, y: 1, z: -10}
+  - {x: -19.5, y: 1, z: -8.5}
+  - {x: -19.5, y: 1, z: -7}
+  - {x: -19.5, y: 1, z: -5.5}
+  - {x: -19.5, y: 1, z: -4}
+  - {x: -19.5, y: 1, z: -2.5}
+  - {x: -19.5, y: 1, z: -1}
+  - {x: -19.5, y: 1, z: 0.5}
+  - {x: -19.5, y: 1, z: 2}
+  - {x: -19.5, y: 1, z: 3.5}
+  - {x: -19.5, y: 1, z: 5}
+  - {x: -19.5, y: 1, z: 6.5}
+  - {x: -19.5, y: 1, z: 8}
+  - {x: -19.5, y: 1, z: 9.5}
+  - {x: -19.5, y: 1, z: 11}
+  - {x: -19.5, y: 1, z: 12.5}
+  - {x: -19.5, y: 1, z: 14}
+  - {x: -19.5, y: 1, z: 15.5}
+  - {x: -19.5, y: 1, z: 17}
+  - {x: -19.5, y: 1, z: 18.5}
+  - {x: -19.5, y: 1, z: 20}
+  - {x: -19.5, y: 1, z: 21.5}
+  - {x: -19.5, y: 1, z: 23}
+  - {x: -19.5, y: 2.5, z: -25}
+  - {x: -19.5, y: 2.5, z: -23.5}
+  - {x: -19.5, y: 2.5, z: -22}
+  - {x: -19.5, y: 2.5, z: -20.5}
+  - {x: -19.5, y: 2.5, z: -19}
+  - {x: -19.5, y: 2.5, z: -17.5}
+  - {x: -19.5, y: 2.5, z: -16}
+  - {x: -19.5, y: 2.5, z: -14.5}
+  - {x: -19.5, y: 2.5, z: -13}
+  - {x: -19.5, y: 2.5, z: -11.5}
+  - {x: -19.5, y: 2.5, z: -10}
+  - {x: -19.5, y: 2.5, z: -8.5}
+  - {x: -19.5, y: 2.5, z: -7}
+  - {x: -19.5, y: 2.5, z: -5.5}
+  - {x: -19.5, y: 2.5, z: -4}
+  - {x: -19.5, y: 2.5, z: -2.5}
+  - {x: -19.5, y: 2.5, z: -1}
+  - {x: -19.5, y: 2.5, z: 0.5}
+  - {x: -19.5, y: 2.5, z: 2}
+  - {x: -19.5, y: 2.5, z: 3.5}
+  - {x: -19.5, y: 2.5, z: 5}
+  - {x: -19.5, y: 2.5, z: 6.5}
+  - {x: -19.5, y: 2.5, z: 8}
+  - {x: -19.5, y: 2.5, z: 9.5}
+  - {x: -19.5, y: 2.5, z: 11}
+  - {x: -19.5, y: 2.5, z: 12.5}
+  - {x: -19.5, y: 2.5, z: 14}
+  - {x: -19.5, y: 2.5, z: 15.5}
+  - {x: -19.5, y: 2.5, z: 17}
+  - {x: -19.5, y: 2.5, z: 18.5}
+  - {x: -19.5, y: 2.5, z: 20}
+  - {x: -19.5, y: 2.5, z: 21.5}
+  - {x: -19.5, y: 2.5, z: 23}
+  - {x: -18, y: -3.5, z: -25}
+  - {x: -18, y: -3.5, z: -23.5}
+  - {x: -18, y: -3.5, z: -22}
+  - {x: -18, y: -3.5, z: -20.5}
+  - {x: -18, y: -3.5, z: -19}
+  - {x: -18, y: -3.5, z: -11.5}
+  - {x: -18, y: -3.5, z: -10}
+  - {x: -18, y: -3.5, z: -8.5}
+  - {x: -18, y: -3.5, z: -7}
+  - {x: -18, y: -3.5, z: -5.5}
+  - {x: -18, y: -3.5, z: -4}
+  - {x: -18, y: -3.5, z: -2.5}
+  - {x: -18, y: -3.5, z: -1}
+  - {x: -18, y: -3.5, z: 0.5}
+  - {x: -18, y: -3.5, z: 2}
+  - {x: -18, y: -3.5, z: 3.5}
+  - {x: -18, y: -3.5, z: 5}
+  - {x: -18, y: -3.5, z: 6.5}
+  - {x: -18, y: -3.5, z: 8}
+  - {x: -18, y: -3.5, z: 9.5}
+  - {x: -18, y: -3.5, z: 11}
+  - {x: -18, y: -3.5, z: 12.5}
+  - {x: -18, y: -3.5, z: 14}
+  - {x: -18, y: -3.5, z: 15.5}
+  - {x: -18, y: -3.5, z: 17}
+  - {x: -18, y: -3.5, z: 18.5}
+  - {x: -18, y: -3.5, z: 20}
+  - {x: -18, y: -3.5, z: 21.5}
+  - {x: -18, y: -3.5, z: 23}
+  - {x: -18, y: -2, z: -25}
+  - {x: -18, y: -2, z: -23.5}
+  - {x: -18, y: -2, z: -22}
+  - {x: -18, y: -2, z: -20.5}
+  - {x: -18, y: -2, z: -19}
+  - {x: -18, y: -2, z: -14.5}
+  - {x: -18, y: -2, z: -13}
+  - {x: -18, y: -2, z: -11.5}
+  - {x: -18, y: -2, z: -10}
+  - {x: -18, y: -2, z: -8.5}
+  - {x: -18, y: -2, z: -7}
+  - {x: -18, y: -2, z: -5.5}
+  - {x: -18, y: -2, z: -4}
+  - {x: -18, y: -2, z: -2.5}
+  - {x: -18, y: -2, z: -1}
+  - {x: -18, y: -2, z: 0.5}
+  - {x: -18, y: -2, z: 2}
+  - {x: -18, y: -2, z: 3.5}
+  - {x: -18, y: -2, z: 5}
+  - {x: -18, y: -2, z: 6.5}
+  - {x: -18, y: -2, z: 8}
+  - {x: -18, y: -2, z: 9.5}
+  - {x: -18, y: -2, z: 11}
+  - {x: -18, y: -2, z: 12.5}
+  - {x: -18, y: -2, z: 14}
+  - {x: -18, y: -2, z: 15.5}
+  - {x: -18, y: -2, z: 17}
+  - {x: -18, y: -2, z: 18.5}
+  - {x: -18, y: -2, z: 20}
+  - {x: -18, y: -2, z: 21.5}
+  - {x: -18, y: -2, z: 23}
+  - {x: -18, y: -0.5, z: -25}
+  - {x: -18, y: -0.5, z: -23.5}
+  - {x: -18, y: -0.5, z: -22}
+  - {x: -18, y: -0.5, z: -20.5}
+  - {x: -18, y: -0.5, z: -19}
+  - {x: -18, y: -0.5, z: -17.5}
+  - {x: -18, y: -0.5, z: -16}
+  - {x: -18, y: -0.5, z: -14.5}
+  - {x: -18, y: -0.5, z: -13}
+  - {x: -18, y: -0.5, z: -11.5}
+  - {x: -18, y: -0.5, z: -10}
+  - {x: -18, y: -0.5, z: -8.5}
+  - {x: -18, y: -0.5, z: -7}
+  - {x: -18, y: -0.5, z: -5.5}
+  - {x: -18, y: -0.5, z: -4}
+  - {x: -18, y: -0.5, z: -2.5}
+  - {x: -18, y: -0.5, z: -1}
+  - {x: -18, y: -0.5, z: 0.5}
+  - {x: -18, y: -0.5, z: 2}
+  - {x: -18, y: -0.5, z: 3.5}
+  - {x: -18, y: -0.5, z: 5}
+  - {x: -18, y: -0.5, z: 6.5}
+  - {x: -18, y: -0.5, z: 8}
+  - {x: -18, y: -0.5, z: 9.5}
+  - {x: -18, y: -0.5, z: 11}
+  - {x: -18, y: -0.5, z: 12.5}
+  - {x: -18, y: -0.5, z: 14}
+  - {x: -18, y: -0.5, z: 15.5}
+  - {x: -18, y: -0.5, z: 17}
+  - {x: -18, y: -0.5, z: 18.5}
+  - {x: -18, y: -0.5, z: 20}
+  - {x: -18, y: -0.5, z: 21.5}
+  - {x: -18, y: -0.5, z: 23}
+  - {x: -18, y: 1, z: -25}
+  - {x: -18, y: 1, z: -23.5}
+  - {x: -18, y: 1, z: -22}
+  - {x: -18, y: 1, z: -20.5}
+  - {x: -18, y: 1, z: -19}
+  - {x: -18, y: 1, z: -17.5}
+  - {x: -18, y: 1, z: -16}
+  - {x: -18, y: 1, z: -14.5}
+  - {x: -18, y: 1, z: -13}
+  - {x: -18, y: 1, z: -11.5}
+  - {x: -18, y: 1, z: -10}
+  - {x: -18, y: 1, z: -8.5}
+  - {x: -18, y: 1, z: -7}
+  - {x: -18, y: 1, z: -5.5}
+  - {x: -18, y: 1, z: -4}
+  - {x: -18, y: 1, z: -2.5}
+  - {x: -18, y: 1, z: -1}
+  - {x: -18, y: 1, z: 0.5}
+  - {x: -18, y: 1, z: 2}
+  - {x: -18, y: 1, z: 3.5}
+  - {x: -18, y: 1, z: 5}
+  - {x: -18, y: 1, z: 6.5}
+  - {x: -18, y: 1, z: 8}
+  - {x: -18, y: 1, z: 9.5}
+  - {x: -18, y: 1, z: 11}
+  - {x: -18, y: 1, z: 12.5}
+  - {x: -18, y: 1, z: 14}
+  - {x: -18, y: 1, z: 15.5}
+  - {x: -18, y: 1, z: 17}
+  - {x: -18, y: 1, z: 18.5}
+  - {x: -18, y: 1, z: 20}
+  - {x: -18, y: 1, z: 21.5}
+  - {x: -18, y: 1, z: 23}
+  - {x: -18, y: 2.5, z: -25}
+  - {x: -18, y: 2.5, z: -23.5}
+  - {x: -18, y: 2.5, z: -22}
+  - {x: -18, y: 2.5, z: -20.5}
+  - {x: -18, y: 2.5, z: -19}
+  - {x: -18, y: 2.5, z: -17.5}
+  - {x: -18, y: 2.5, z: -16}
+  - {x: -18, y: 2.5, z: -14.5}
+  - {x: -18, y: 2.5, z: -13}
+  - {x: -18, y: 2.5, z: -11.5}
+  - {x: -18, y: 2.5, z: -10}
+  - {x: -18, y: 2.5, z: -8.5}
+  - {x: -18, y: 2.5, z: -7}
+  - {x: -18, y: 2.5, z: -5.5}
+  - {x: -18, y: 2.5, z: -4}
+  - {x: -18, y: 2.5, z: -2.5}
+  - {x: -18, y: 2.5, z: -1}
+  - {x: -18, y: 2.5, z: 0.5}
+  - {x: -18, y: 2.5, z: 2}
+  - {x: -18, y: 2.5, z: 3.5}
+  - {x: -18, y: 2.5, z: 5}
+  - {x: -18, y: 2.5, z: 6.5}
+  - {x: -18, y: 2.5, z: 8}
+  - {x: -18, y: 2.5, z: 9.5}
+  - {x: -18, y: 2.5, z: 11}
+  - {x: -18, y: 2.5, z: 12.5}
+  - {x: -18, y: 2.5, z: 14}
+  - {x: -18, y: 2.5, z: 15.5}
+  - {x: -18, y: 2.5, z: 17}
+  - {x: -18, y: 2.5, z: 18.5}
+  - {x: -18, y: 2.5, z: 20}
+  - {x: -18, y: 2.5, z: 21.5}
+  - {x: -18, y: 2.5, z: 23}
+  - {x: -16.5, y: -3.5, z: -23.5}
+  - {x: -16.5, y: -3.5, z: -22}
+  - {x: -16.5, y: -3.5, z: -20.5}
+  - {x: -16.5, y: -3.5, z: -19}
+  - {x: -16.5, y: -3.5, z: -13}
+  - {x: -16.5, y: -3.5, z: -11.5}
+  - {x: -16.5, y: -3.5, z: -10}
+  - {x: -16.5, y: -3.5, z: -8.5}
+  - {x: -16.5, y: -3.5, z: -7}
+  - {x: -16.5, y: -3.5, z: -5.5}
+  - {x: -16.5, y: -3.5, z: -4}
+  - {x: -16.5, y: -3.5, z: -2.5}
+  - {x: -16.5, y: -3.5, z: -1}
+  - {x: -16.5, y: -3.5, z: 0.5}
+  - {x: -16.5, y: -3.5, z: 2}
+  - {x: -16.5, y: -3.5, z: 3.5}
+  - {x: -16.5, y: -3.5, z: 5}
+  - {x: -16.5, y: -3.5, z: 6.5}
+  - {x: -16.5, y: -3.5, z: 8}
+  - {x: -16.5, y: -3.5, z: 9.5}
+  - {x: -16.5, y: -3.5, z: 11}
+  - {x: -16.5, y: -3.5, z: 12.5}
+  - {x: -16.5, y: -3.5, z: 14}
+  - {x: -16.5, y: -3.5, z: 15.5}
+  - {x: -16.5, y: -3.5, z: 17}
+  - {x: -16.5, y: -3.5, z: 18.5}
+  - {x: -16.5, y: -3.5, z: 20}
+  - {x: -16.5, y: -3.5, z: 21.5}
+  - {x: -16.5, y: -3.5, z: 23}
+  - {x: -16.5, y: -2, z: -23.5}
+  - {x: -16.5, y: -2, z: -22}
+  - {x: -16.5, y: -2, z: -20.5}
+  - {x: -16.5, y: -2, z: -19}
+  - {x: -16.5, y: -2, z: -17.5}
+  - {x: -16.5, y: -2, z: -16}
+  - {x: -16.5, y: -2, z: -14.5}
+  - {x: -16.5, y: -2, z: -13}
+  - {x: -16.5, y: -2, z: -11.5}
+  - {x: -16.5, y: -2, z: -10}
+  - {x: -16.5, y: -2, z: -8.5}
+  - {x: -16.5, y: -2, z: -7}
+  - {x: -16.5, y: -2, z: -5.5}
+  - {x: -16.5, y: -2, z: -4}
+  - {x: -16.5, y: -2, z: -2.5}
+  - {x: -16.5, y: -2, z: -1}
+  - {x: -16.5, y: -2, z: 0.5}
+  - {x: -16.5, y: -2, z: 2}
+  - {x: -16.5, y: -2, z: 3.5}
+  - {x: -16.5, y: -2, z: 5}
+  - {x: -16.5, y: -2, z: 6.5}
+  - {x: -16.5, y: -2, z: 8}
+  - {x: -16.5, y: -2, z: 9.5}
+  - {x: -16.5, y: -2, z: 11}
+  - {x: -16.5, y: -2, z: 12.5}
+  - {x: -16.5, y: -2, z: 14}
+  - {x: -16.5, y: -2, z: 15.5}
+  - {x: -16.5, y: -2, z: 17}
+  - {x: -16.5, y: -2, z: 18.5}
+  - {x: -16.5, y: -2, z: 20}
+  - {x: -16.5, y: -2, z: 21.5}
+  - {x: -16.5, y: -2, z: 23}
+  - {x: -16.5, y: -0.5, z: -25}
+  - {x: -16.5, y: -0.5, z: -23.5}
+  - {x: -16.5, y: -0.5, z: -22}
+  - {x: -16.5, y: -0.5, z: -20.5}
+  - {x: -16.5, y: -0.5, z: -19}
+  - {x: -16.5, y: -0.5, z: -17.5}
+  - {x: -16.5, y: -0.5, z: -16}
+  - {x: -16.5, y: -0.5, z: -14.5}
+  - {x: -16.5, y: -0.5, z: -13}
+  - {x: -16.5, y: -0.5, z: -11.5}
+  - {x: -16.5, y: -0.5, z: -10}
+  - {x: -16.5, y: -0.5, z: -8.5}
+  - {x: -16.5, y: -0.5, z: -7}
+  - {x: -16.5, y: -0.5, z: -5.5}
+  - {x: -16.5, y: -0.5, z: -4}
+  - {x: -16.5, y: -0.5, z: -2.5}
+  - {x: -16.5, y: -0.5, z: -1}
+  - {x: -16.5, y: -0.5, z: 0.5}
+  - {x: -16.5, y: -0.5, z: 2}
+  - {x: -16.5, y: -0.5, z: 3.5}
+  - {x: -16.5, y: -0.5, z: 5}
+  - {x: -16.5, y: -0.5, z: 6.5}
+  - {x: -16.5, y: -0.5, z: 8}
+  - {x: -16.5, y: -0.5, z: 9.5}
+  - {x: -16.5, y: -0.5, z: 11}
+  - {x: -16.5, y: -0.5, z: 12.5}
+  - {x: -16.5, y: -0.5, z: 14}
+  - {x: -16.5, y: -0.5, z: 15.5}
+  - {x: -16.5, y: -0.5, z: 17}
+  - {x: -16.5, y: -0.5, z: 18.5}
+  - {x: -16.5, y: -0.5, z: 20}
+  - {x: -16.5, y: -0.5, z: 21.5}
+  - {x: -16.5, y: -0.5, z: 23}
+  - {x: -16.5, y: 1, z: -25}
+  - {x: -16.5, y: 1, z: -23.5}
+  - {x: -16.5, y: 1, z: -22}
+  - {x: -16.5, y: 1, z: -20.5}
+  - {x: -16.5, y: 1, z: -19}
+  - {x: -16.5, y: 1, z: -17.5}
+  - {x: -16.5, y: 1, z: -16}
+  - {x: -16.5, y: 1, z: -14.5}
+  - {x: -16.5, y: 1, z: -13}
+  - {x: -16.5, y: 1, z: -11.5}
+  - {x: -16.5, y: 1, z: -10}
+  - {x: -16.5, y: 1, z: -8.5}
+  - {x: -16.5, y: 1, z: -7}
+  - {x: -16.5, y: 1, z: -5.5}
+  - {x: -16.5, y: 1, z: -4}
+  - {x: -16.5, y: 1, z: -2.5}
+  - {x: -16.5, y: 1, z: -1}
+  - {x: -16.5, y: 1, z: 0.5}
+  - {x: -16.5, y: 1, z: 2}
+  - {x: -16.5, y: 1, z: 3.5}
+  - {x: -16.5, y: 1, z: 5}
+  - {x: -16.5, y: 1, z: 6.5}
+  - {x: -16.5, y: 1, z: 8}
+  - {x: -16.5, y: 1, z: 9.5}
+  - {x: -16.5, y: 1, z: 11}
+  - {x: -16.5, y: 1, z: 12.5}
+  - {x: -16.5, y: 1, z: 14}
+  - {x: -16.5, y: 1, z: 15.5}
+  - {x: -16.5, y: 1, z: 17}
+  - {x: -16.5, y: 1, z: 18.5}
+  - {x: -16.5, y: 1, z: 20}
+  - {x: -16.5, y: 1, z: 21.5}
+  - {x: -16.5, y: 1, z: 23}
+  - {x: -16.5, y: 2.5, z: -25}
+  - {x: -16.5, y: 2.5, z: -23.5}
+  - {x: -16.5, y: 2.5, z: -22}
+  - {x: -16.5, y: 2.5, z: -20.5}
+  - {x: -16.5, y: 2.5, z: -19}
+  - {x: -16.5, y: 2.5, z: -17.5}
+  - {x: -16.5, y: 2.5, z: -16}
+  - {x: -16.5, y: 2.5, z: -14.5}
+  - {x: -16.5, y: 2.5, z: -13}
+  - {x: -16.5, y: 2.5, z: -11.5}
+  - {x: -16.5, y: 2.5, z: -10}
+  - {x: -16.5, y: 2.5, z: -8.5}
+  - {x: -16.5, y: 2.5, z: -7}
+  - {x: -16.5, y: 2.5, z: -5.5}
+  - {x: -16.5, y: 2.5, z: -4}
+  - {x: -16.5, y: 2.5, z: -2.5}
+  - {x: -16.5, y: 2.5, z: -1}
+  - {x: -16.5, y: 2.5, z: 0.5}
+  - {x: -16.5, y: 2.5, z: 2}
+  - {x: -16.5, y: 2.5, z: 3.5}
+  - {x: -16.5, y: 2.5, z: 5}
+  - {x: -16.5, y: 2.5, z: 6.5}
+  - {x: -16.5, y: 2.5, z: 8}
+  - {x: -16.5, y: 2.5, z: 9.5}
+  - {x: -16.5, y: 2.5, z: 11}
+  - {x: -16.5, y: 2.5, z: 12.5}
+  - {x: -16.5, y: 2.5, z: 14}
+  - {x: -16.5, y: 2.5, z: 15.5}
+  - {x: -16.5, y: 2.5, z: 17}
+  - {x: -16.5, y: 2.5, z: 18.5}
+  - {x: -16.5, y: 2.5, z: 20}
+  - {x: -16.5, y: 2.5, z: 21.5}
+  - {x: -16.5, y: 2.5, z: 23}
+  - {x: -15, y: -3.5, z: -23.5}
+  - {x: -15, y: -3.5, z: -22}
+  - {x: -15, y: -3.5, z: -20.5}
+  - {x: -15, y: -3.5, z: -19}
+  - {x: -15, y: -3.5, z: -17.5}
+  - {x: -15, y: -3.5, z: -16}
+  - {x: -15, y: -3.5, z: -14.5}
+  - {x: -15, y: -3.5, z: -13}
+  - {x: -15, y: -3.5, z: -11.5}
+  - {x: -15, y: -3.5, z: -10}
+  - {x: -15, y: -3.5, z: -8.5}
+  - {x: -15, y: -3.5, z: -7}
+  - {x: -15, y: -3.5, z: -5.5}
+  - {x: -15, y: -3.5, z: -4}
+  - {x: -15, y: -3.5, z: -2.5}
+  - {x: -15, y: -3.5, z: -1}
+  - {x: -15, y: -3.5, z: 0.5}
+  - {x: -15, y: -3.5, z: 2}
+  - {x: -15, y: -3.5, z: 3.5}
+  - {x: -15, y: -3.5, z: 5}
+  - {x: -15, y: -3.5, z: 8}
+  - {x: -15, y: -3.5, z: 9.5}
+  - {x: -15, y: -3.5, z: 11}
+  - {x: -15, y: -3.5, z: 12.5}
+  - {x: -15, y: -3.5, z: 14}
+  - {x: -15, y: -3.5, z: 15.5}
+  - {x: -15, y: -3.5, z: 17}
+  - {x: -15, y: -3.5, z: 18.5}
+  - {x: -15, y: -3.5, z: 20}
+  - {x: -15, y: -3.5, z: 21.5}
+  - {x: -15, y: -3.5, z: 23}
+  - {x: -15, y: -2, z: -23.5}
+  - {x: -15, y: -2, z: -22}
+  - {x: -15, y: -2, z: -20.5}
+  - {x: -15, y: -2, z: -19}
+  - {x: -15, y: -2, z: -17.5}
+  - {x: -15, y: -2, z: -16}
+  - {x: -15, y: -2, z: -14.5}
+  - {x: -15, y: -2, z: -13}
+  - {x: -15, y: -2, z: -11.5}
+  - {x: -15, y: -2, z: -10}
+  - {x: -15, y: -2, z: -8.5}
+  - {x: -15, y: -2, z: -7}
+  - {x: -15, y: -2, z: -5.5}
+  - {x: -15, y: -2, z: -4}
+  - {x: -15, y: -2, z: -2.5}
+  - {x: -15, y: -2, z: -1}
+  - {x: -15, y: -2, z: 0.5}
+  - {x: -15, y: -2, z: 2}
+  - {x: -15, y: -2, z: 3.5}
+  - {x: -15, y: -2, z: 5}
+  - {x: -15, y: -2, z: 8}
+  - {x: -15, y: -2, z: 9.5}
+  - {x: -15, y: -2, z: 11}
+  - {x: -15, y: -2, z: 12.5}
+  - {x: -15, y: -2, z: 14}
+  - {x: -15, y: -2, z: 15.5}
+  - {x: -15, y: -2, z: 17}
+  - {x: -15, y: -2, z: 18.5}
+  - {x: -15, y: -2, z: 20}
+  - {x: -15, y: -2, z: 21.5}
+  - {x: -15, y: -2, z: 23}
+  - {x: -15, y: -0.5, z: -25}
+  - {x: -15, y: -0.5, z: -23.5}
+  - {x: -15, y: -0.5, z: -22}
+  - {x: -15, y: -0.5, z: -20.5}
+  - {x: -15, y: -0.5, z: -19}
+  - {x: -15, y: -0.5, z: -17.5}
+  - {x: -15, y: -0.5, z: -16}
+  - {x: -15, y: -0.5, z: -14.5}
+  - {x: -15, y: -0.5, z: -13}
+  - {x: -15, y: -0.5, z: -11.5}
+  - {x: -15, y: -0.5, z: -10}
+  - {x: -15, y: -0.5, z: -8.5}
+  - {x: -15, y: -0.5, z: -7}
+  - {x: -15, y: -0.5, z: -5.5}
+  - {x: -15, y: -0.5, z: -4}
+  - {x: -15, y: -0.5, z: -2.5}
+  - {x: -15, y: -0.5, z: -1}
+  - {x: -15, y: -0.5, z: 0.5}
+  - {x: -15, y: -0.5, z: 2}
+  - {x: -15, y: -0.5, z: 3.5}
+  - {x: -15, y: -0.5, z: 5}
+  - {x: -15, y: -0.5, z: 8}
+  - {x: -15, y: -0.5, z: 9.5}
+  - {x: -15, y: -0.5, z: 11}
+  - {x: -15, y: -0.5, z: 12.5}
+  - {x: -15, y: -0.5, z: 14}
+  - {x: -15, y: -0.5, z: 15.5}
+  - {x: -15, y: -0.5, z: 17}
+  - {x: -15, y: -0.5, z: 18.5}
+  - {x: -15, y: -0.5, z: 20}
+  - {x: -15, y: -0.5, z: 21.5}
+  - {x: -15, y: -0.5, z: 23}
+  - {x: -15, y: 1, z: -25}
+  - {x: -15, y: 1, z: -23.5}
+  - {x: -15, y: 1, z: -22}
+  - {x: -15, y: 1, z: -20.5}
+  - {x: -15, y: 1, z: -19}
+  - {x: -15, y: 1, z: -17.5}
+  - {x: -15, y: 1, z: -16}
+  - {x: -15, y: 1, z: -14.5}
+  - {x: -15, y: 1, z: -13}
+  - {x: -15, y: 1, z: -11.5}
+  - {x: -15, y: 1, z: -10}
+  - {x: -15, y: 1, z: -8.5}
+  - {x: -15, y: 1, z: -7}
+  - {x: -15, y: 1, z: -5.5}
+  - {x: -15, y: 1, z: -4}
+  - {x: -15, y: 1, z: -2.5}
+  - {x: -15, y: 1, z: -1}
+  - {x: -15, y: 1, z: 0.5}
+  - {x: -15, y: 1, z: 2}
+  - {x: -15, y: 1, z: 3.5}
+  - {x: -15, y: 1, z: 5}
+  - {x: -15, y: 1, z: 6.5}
+  - {x: -15, y: 1, z: 8}
+  - {x: -15, y: 1, z: 9.5}
+  - {x: -15, y: 1, z: 11}
+  - {x: -15, y: 1, z: 12.5}
+  - {x: -15, y: 1, z: 14}
+  - {x: -15, y: 1, z: 15.5}
+  - {x: -15, y: 1, z: 17}
+  - {x: -15, y: 1, z: 18.5}
+  - {x: -15, y: 1, z: 20}
+  - {x: -15, y: 1, z: 21.5}
+  - {x: -15, y: 1, z: 23}
+  - {x: -15, y: 2.5, z: -25}
+  - {x: -15, y: 2.5, z: -23.5}
+  - {x: -15, y: 2.5, z: -22}
+  - {x: -15, y: 2.5, z: -20.5}
+  - {x: -15, y: 2.5, z: -19}
+  - {x: -15, y: 2.5, z: -17.5}
+  - {x: -15, y: 2.5, z: -16}
+  - {x: -15, y: 2.5, z: -14.5}
+  - {x: -15, y: 2.5, z: -13}
+  - {x: -15, y: 2.5, z: -11.5}
+  - {x: -15, y: 2.5, z: -10}
+  - {x: -15, y: 2.5, z: -8.5}
+  - {x: -15, y: 2.5, z: -7}
+  - {x: -15, y: 2.5, z: -5.5}
+  - {x: -15, y: 2.5, z: -4}
+  - {x: -15, y: 2.5, z: -2.5}
+  - {x: -15, y: 2.5, z: -1}
+  - {x: -15, y: 2.5, z: 0.5}
+  - {x: -15, y: 2.5, z: 2}
+  - {x: -15, y: 2.5, z: 3.5}
+  - {x: -15, y: 2.5, z: 5}
+  - {x: -15, y: 2.5, z: 6.5}
+  - {x: -15, y: 2.5, z: 8}
+  - {x: -15, y: 2.5, z: 9.5}
+  - {x: -15, y: 2.5, z: 11}
+  - {x: -15, y: 2.5, z: 12.5}
+  - {x: -15, y: 2.5, z: 14}
+  - {x: -15, y: 2.5, z: 15.5}
+  - {x: -15, y: 2.5, z: 17}
+  - {x: -15, y: 2.5, z: 18.5}
+  - {x: -15, y: 2.5, z: 20}
+  - {x: -15, y: 2.5, z: 21.5}
+  - {x: -15, y: 2.5, z: 23}
+  - {x: -13.5, y: -3.5, z: -25}
+  - {x: -13.5, y: -3.5, z: -23.5}
+  - {x: -13.5, y: -3.5, z: -22}
+  - {x: -13.5, y: -3.5, z: -20.5}
+  - {x: -13.5, y: -3.5, z: -19}
+  - {x: -13.5, y: -3.5, z: -17.5}
+  - {x: -13.5, y: -3.5, z: -16}
+  - {x: -13.5, y: -3.5, z: -14.5}
+  - {x: -13.5, y: -3.5, z: -13}
+  - {x: -13.5, y: -3.5, z: -11.5}
+  - {x: -13.5, y: -3.5, z: -7}
+  - {x: -13.5, y: -3.5, z: -5.5}
+  - {x: -13.5, y: -3.5, z: -4}
+  - {x: -13.5, y: -3.5, z: -2.5}
+  - {x: -13.5, y: -3.5, z: -1}
+  - {x: -13.5, y: -3.5, z: 0.5}
+  - {x: -13.5, y: -3.5, z: 2}
+  - {x: -13.5, y: -3.5, z: 3.5}
+  - {x: -13.5, y: -3.5, z: 9.5}
+  - {x: -13.5, y: -3.5, z: 11}
+  - {x: -13.5, y: -3.5, z: 12.5}
+  - {x: -13.5, y: -3.5, z: 14}
+  - {x: -13.5, y: -3.5, z: 15.5}
+  - {x: -13.5, y: -3.5, z: 17}
+  - {x: -13.5, y: -3.5, z: 18.5}
+  - {x: -13.5, y: -3.5, z: 20}
+  - {x: -13.5, y: -3.5, z: 21.5}
+  - {x: -13.5, y: -3.5, z: 23}
+  - {x: -13.5, y: -2, z: -23.5}
+  - {x: -13.5, y: -2, z: -22}
+  - {x: -13.5, y: -2, z: -20.5}
+  - {x: -13.5, y: -2, z: -19}
+  - {x: -13.5, y: -2, z: -17.5}
+  - {x: -13.5, y: -2, z: -16}
+  - {x: -13.5, y: -2, z: -14.5}
+  - {x: -13.5, y: -2, z: -13}
+  - {x: -13.5, y: -2, z: -11.5}
+  - {x: -13.5, y: -2, z: -7}
+  - {x: -13.5, y: -2, z: -5.5}
+  - {x: -13.5, y: -2, z: -4}
+  - {x: -13.5, y: -2, z: -2.5}
+  - {x: -13.5, y: -2, z: -1}
+  - {x: -13.5, y: -2, z: 0.5}
+  - {x: -13.5, y: -2, z: 2}
+  - {x: -13.5, y: -2, z: 3.5}
+  - {x: -13.5, y: -2, z: 9.5}
+  - {x: -13.5, y: -2, z: 11}
+  - {x: -13.5, y: -2, z: 12.5}
+  - {x: -13.5, y: -2, z: 14}
+  - {x: -13.5, y: -2, z: 15.5}
+  - {x: -13.5, y: -2, z: 17}
+  - {x: -13.5, y: -2, z: 18.5}
+  - {x: -13.5, y: -2, z: 20}
+  - {x: -13.5, y: -2, z: 21.5}
+  - {x: -13.5, y: -2, z: 23}
+  - {x: -13.5, y: -0.5, z: -25}
+  - {x: -13.5, y: -0.5, z: -23.5}
+  - {x: -13.5, y: -0.5, z: -22}
+  - {x: -13.5, y: -0.5, z: -20.5}
+  - {x: -13.5, y: -0.5, z: -19}
+  - {x: -13.5, y: -0.5, z: -17.5}
+  - {x: -13.5, y: -0.5, z: -16}
+  - {x: -13.5, y: -0.5, z: -14.5}
+  - {x: -13.5, y: -0.5, z: -13}
+  - {x: -13.5, y: -0.5, z: -11.5}
+  - {x: -13.5, y: -0.5, z: -7}
+  - {x: -13.5, y: -0.5, z: -5.5}
+  - {x: -13.5, y: -0.5, z: -4}
+  - {x: -13.5, y: -0.5, z: -2.5}
+  - {x: -13.5, y: -0.5, z: -1}
+  - {x: -13.5, y: -0.5, z: 0.5}
+  - {x: -13.5, y: -0.5, z: 2}
+  - {x: -13.5, y: -0.5, z: 3.5}
+  - {x: -13.5, y: -0.5, z: 9.5}
+  - {x: -13.5, y: -0.5, z: 11}
+  - {x: -13.5, y: -0.5, z: 12.5}
+  - {x: -13.5, y: -0.5, z: 14}
+  - {x: -13.5, y: -0.5, z: 15.5}
+  - {x: -13.5, y: -0.5, z: 17}
+  - {x: -13.5, y: -0.5, z: 18.5}
+  - {x: -13.5, y: -0.5, z: 20}
+  - {x: -13.5, y: -0.5, z: 21.5}
+  - {x: -13.5, y: -0.5, z: 23}
+  - {x: -13.5, y: 1, z: -25}
+  - {x: -13.5, y: 1, z: -23.5}
+  - {x: -13.5, y: 1, z: -22}
+  - {x: -13.5, y: 1, z: -20.5}
+  - {x: -13.5, y: 1, z: -19}
+  - {x: -13.5, y: 1, z: -17.5}
+  - {x: -13.5, y: 1, z: -16}
+  - {x: -13.5, y: 1, z: -14.5}
+  - {x: -13.5, y: 1, z: -13}
+  - {x: -13.5, y: 1, z: -11.5}
+  - {x: -13.5, y: 1, z: -10}
+  - {x: -13.5, y: 1, z: -8.5}
+  - {x: -13.5, y: 1, z: -7}
+  - {x: -13.5, y: 1, z: -5.5}
+  - {x: -13.5, y: 1, z: -4}
+  - {x: -13.5, y: 1, z: -2.5}
+  - {x: -13.5, y: 1, z: -1}
+  - {x: -13.5, y: 1, z: 0.5}
+  - {x: -13.5, y: 1, z: 2}
+  - {x: -13.5, y: 1, z: 3.5}
+  - {x: -13.5, y: 1, z: 5}
+  - {x: -13.5, y: 1, z: 6.5}
+  - {x: -13.5, y: 1, z: 8}
+  - {x: -13.5, y: 1, z: 9.5}
+  - {x: -13.5, y: 1, z: 11}
+  - {x: -13.5, y: 1, z: 12.5}
+  - {x: -13.5, y: 1, z: 14}
+  - {x: -13.5, y: 1, z: 15.5}
+  - {x: -13.5, y: 1, z: 17}
+  - {x: -13.5, y: 1, z: 18.5}
+  - {x: -13.5, y: 1, z: 20}
+  - {x: -13.5, y: 1, z: 21.5}
+  - {x: -13.5, y: 1, z: 23}
+  - {x: -13.5, y: 2.5, z: -25}
+  - {x: -13.5, y: 2.5, z: -23.5}
+  - {x: -13.5, y: 2.5, z: -22}
+  - {x: -13.5, y: 2.5, z: -20.5}
+  - {x: -13.5, y: 2.5, z: -19}
+  - {x: -13.5, y: 2.5, z: -17.5}
+  - {x: -13.5, y: 2.5, z: -16}
+  - {x: -13.5, y: 2.5, z: -14.5}
+  - {x: -13.5, y: 2.5, z: -13}
+  - {x: -13.5, y: 2.5, z: -11.5}
+  - {x: -13.5, y: 2.5, z: -10}
+  - {x: -13.5, y: 2.5, z: -8.5}
+  - {x: -13.5, y: 2.5, z: -7}
+  - {x: -13.5, y: 2.5, z: -5.5}
+  - {x: -13.5, y: 2.5, z: -4}
+  - {x: -13.5, y: 2.5, z: -2.5}
+  - {x: -13.5, y: 2.5, z: -1}
+  - {x: -13.5, y: 2.5, z: 0.5}
+  - {x: -13.5, y: 2.5, z: 2}
+  - {x: -13.5, y: 2.5, z: 3.5}
+  - {x: -13.5, y: 2.5, z: 5}
+  - {x: -13.5, y: 2.5, z: 6.5}
+  - {x: -13.5, y: 2.5, z: 8}
+  - {x: -13.5, y: 2.5, z: 9.5}
+  - {x: -13.5, y: 2.5, z: 11}
+  - {x: -13.5, y: 2.5, z: 12.5}
+  - {x: -13.5, y: 2.5, z: 14}
+  - {x: -13.5, y: 2.5, z: 15.5}
+  - {x: -13.5, y: 2.5, z: 17}
+  - {x: -13.5, y: 2.5, z: 18.5}
+  - {x: -13.5, y: 2.5, z: 20}
+  - {x: -13.5, y: 2.5, z: 21.5}
+  - {x: -13.5, y: 2.5, z: 23}
+  - {x: -12, y: -3.5, z: -25}
+  - {x: -12, y: -3.5, z: -23.5}
+  - {x: -12, y: -3.5, z: -22}
+  - {x: -12, y: -3.5, z: -20.5}
+  - {x: -12, y: -3.5, z: -19}
+  - {x: -12, y: -3.5, z: -17.5}
+  - {x: -12, y: -3.5, z: -16}
+  - {x: -12, y: -3.5, z: -14.5}
+  - {x: -12, y: -3.5, z: -13}
+  - {x: -12, y: -3.5, z: -5.5}
+  - {x: -12, y: -3.5, z: -4}
+  - {x: -12, y: -3.5, z: -2.5}
+  - {x: -12, y: -3.5, z: 0.5}
+  - {x: -12, y: -3.5, z: 2}
+  - {x: -12, y: -3.5, z: 11}
+  - {x: -12, y: -3.5, z: 12.5}
+  - {x: -12, y: -3.5, z: 14}
+  - {x: -12, y: -3.5, z: 15.5}
+  - {x: -12, y: -3.5, z: 17}
+  - {x: -12, y: -3.5, z: 18.5}
+  - {x: -12, y: -3.5, z: 20}
+  - {x: -12, y: -3.5, z: 21.5}
+  - {x: -12, y: -3.5, z: 23}
+  - {x: -12, y: -2, z: -23.5}
+  - {x: -12, y: -2, z: -22}
+  - {x: -12, y: -2, z: -20.5}
+  - {x: -12, y: -2, z: -19}
+  - {x: -12, y: -2, z: -17.5}
+  - {x: -12, y: -2, z: -16}
+  - {x: -12, y: -2, z: -14.5}
+  - {x: -12, y: -2, z: -13}
+  - {x: -12, y: -2, z: -5.5}
+  - {x: -12, y: -2, z: -4}
+  - {x: -12, y: -2, z: -2.5}
+  - {x: -12, y: -2, z: -1}
+  - {x: -12, y: -2, z: 0.5}
+  - {x: -12, y: -2, z: 2}
+  - {x: -12, y: -2, z: 11}
+  - {x: -12, y: -2, z: 12.5}
+  - {x: -12, y: -2, z: 14}
+  - {x: -12, y: -2, z: 15.5}
+  - {x: -12, y: -2, z: 17}
+  - {x: -12, y: -2, z: 18.5}
+  - {x: -12, y: -2, z: 20}
+  - {x: -12, y: -2, z: 21.5}
+  - {x: -12, y: -2, z: 23}
+  - {x: -12, y: -0.5, z: -25}
+  - {x: -12, y: -0.5, z: -23.5}
+  - {x: -12, y: -0.5, z: -22}
+  - {x: -12, y: -0.5, z: -20.5}
+  - {x: -12, y: -0.5, z: -19}
+  - {x: -12, y: -0.5, z: -17.5}
+  - {x: -12, y: -0.5, z: -16}
+  - {x: -12, y: -0.5, z: -14.5}
+  - {x: -12, y: -0.5, z: -13}
+  - {x: -12, y: -0.5, z: -5.5}
+  - {x: -12, y: -0.5, z: -4}
+  - {x: -12, y: -0.5, z: -2.5}
+  - {x: -12, y: -0.5, z: -1}
+  - {x: -12, y: -0.5, z: 0.5}
+  - {x: -12, y: -0.5, z: 2}
+  - {x: -12, y: -0.5, z: 11}
+  - {x: -12, y: -0.5, z: 12.5}
+  - {x: -12, y: -0.5, z: 14}
+  - {x: -12, y: -0.5, z: 15.5}
+  - {x: -12, y: -0.5, z: 17}
+  - {x: -12, y: -0.5, z: 18.5}
+  - {x: -12, y: -0.5, z: 20}
+  - {x: -12, y: -0.5, z: 21.5}
+  - {x: -12, y: -0.5, z: 23}
+  - {x: -12, y: 1, z: -25}
+  - {x: -12, y: 1, z: -23.5}
+  - {x: -12, y: 1, z: -22}
+  - {x: -12, y: 1, z: -20.5}
+  - {x: -12, y: 1, z: -19}
+  - {x: -12, y: 1, z: -17.5}
+  - {x: -12, y: 1, z: -16}
+  - {x: -12, y: 1, z: -14.5}
+  - {x: -12, y: 1, z: -13}
+  - {x: -12, y: 1, z: -11.5}
+  - {x: -12, y: 1, z: -10}
+  - {x: -12, y: 1, z: -8.5}
+  - {x: -12, y: 1, z: -7}
+  - {x: -12, y: 1, z: -5.5}
+  - {x: -12, y: 1, z: -4}
+  - {x: -12, y: 1, z: -2.5}
+  - {x: -12, y: 1, z: -1}
+  - {x: -12, y: 1, z: 0.5}
+  - {x: -12, y: 1, z: 2}
+  - {x: -12, y: 1, z: 3.5}
+  - {x: -12, y: 1, z: 5}
+  - {x: -12, y: 1, z: 6.5}
+  - {x: -12, y: 1, z: 8}
+  - {x: -12, y: 1, z: 9.5}
+  - {x: -12, y: 1, z: 11}
+  - {x: -12, y: 1, z: 12.5}
+  - {x: -12, y: 1, z: 14}
+  - {x: -12, y: 1, z: 15.5}
+  - {x: -12, y: 1, z: 17}
+  - {x: -12, y: 1, z: 18.5}
+  - {x: -12, y: 1, z: 20}
+  - {x: -12, y: 1, z: 21.5}
+  - {x: -12, y: 1, z: 23}
+  - {x: -12, y: 2.5, z: -25}
+  - {x: -12, y: 2.5, z: -23.5}
+  - {x: -12, y: 2.5, z: -22}
+  - {x: -12, y: 2.5, z: -20.5}
+  - {x: -12, y: 2.5, z: -19}
+  - {x: -12, y: 2.5, z: -17.5}
+  - {x: -12, y: 2.5, z: -16}
+  - {x: -12, y: 2.5, z: -14.5}
+  - {x: -12, y: 2.5, z: -13}
+  - {x: -12, y: 2.5, z: -11.5}
+  - {x: -12, y: 2.5, z: -10}
+  - {x: -12, y: 2.5, z: -8.5}
+  - {x: -12, y: 2.5, z: -7}
+  - {x: -12, y: 2.5, z: -5.5}
+  - {x: -12, y: 2.5, z: -4}
+  - {x: -12, y: 2.5, z: -2.5}
+  - {x: -12, y: 2.5, z: -1}
+  - {x: -12, y: 2.5, z: 0.5}
+  - {x: -12, y: 2.5, z: 2}
+  - {x: -12, y: 2.5, z: 3.5}
+  - {x: -12, y: 2.5, z: 5}
+  - {x: -12, y: 2.5, z: 6.5}
+  - {x: -12, y: 2.5, z: 8}
+  - {x: -12, y: 2.5, z: 9.5}
+  - {x: -12, y: 2.5, z: 11}
+  - {x: -12, y: 2.5, z: 12.5}
+  - {x: -12, y: 2.5, z: 14}
+  - {x: -12, y: 2.5, z: 15.5}
+  - {x: -12, y: 2.5, z: 17}
+  - {x: -12, y: 2.5, z: 18.5}
+  - {x: -12, y: 2.5, z: 20}
+  - {x: -12, y: 2.5, z: 21.5}
+  - {x: -12, y: 2.5, z: 23}
+  - {x: -10.5, y: -3.5, z: -25}
+  - {x: -10.5, y: -3.5, z: -23.5}
+  - {x: -10.5, y: -3.5, z: -22}
+  - {x: -10.5, y: -3.5, z: -20.5}
+  - {x: -10.5, y: -3.5, z: -19}
+  - {x: -10.5, y: -3.5, z: -17.5}
+  - {x: -10.5, y: -3.5, z: -16}
+  - {x: -10.5, y: -3.5, z: -14.5}
+  - {x: -10.5, y: -3.5, z: -4}
+  - {x: -10.5, y: -3.5, z: -2.5}
+  - {x: -10.5, y: -3.5, z: 0.5}
+  - {x: -10.5, y: -3.5, z: 12.5}
+  - {x: -10.5, y: -3.5, z: 14}
+  - {x: -10.5, y: -3.5, z: 15.5}
+  - {x: -10.5, y: -3.5, z: 17}
+  - {x: -10.5, y: -3.5, z: 18.5}
+  - {x: -10.5, y: -3.5, z: 20}
+  - {x: -10.5, y: -3.5, z: 21.5}
+  - {x: -10.5, y: -3.5, z: 23}
+  - {x: -10.5, y: -2, z: -23.5}
+  - {x: -10.5, y: -2, z: -22}
+  - {x: -10.5, y: -2, z: -20.5}
+  - {x: -10.5, y: -2, z: -19}
+  - {x: -10.5, y: -2, z: -17.5}
+  - {x: -10.5, y: -2, z: -16}
+  - {x: -10.5, y: -2, z: -14.5}
+  - {x: -10.5, y: -2, z: -4}
+  - {x: -10.5, y: -2, z: -2.5}
+  - {x: -10.5, y: -2, z: -1}
+  - {x: -10.5, y: -2, z: 0.5}
+  - {x: -10.5, y: -2, z: 12.5}
+  - {x: -10.5, y: -2, z: 14}
+  - {x: -10.5, y: -2, z: 15.5}
+  - {x: -10.5, y: -2, z: 17}
+  - {x: -10.5, y: -2, z: 18.5}
+  - {x: -10.5, y: -2, z: 20}
+  - {x: -10.5, y: -2, z: 21.5}
+  - {x: -10.5, y: -2, z: 23}
+  - {x: -10.5, y: -0.5, z: -25}
+  - {x: -10.5, y: -0.5, z: -23.5}
+  - {x: -10.5, y: -0.5, z: -22}
+  - {x: -10.5, y: -0.5, z: -20.5}
+  - {x: -10.5, y: -0.5, z: -19}
+  - {x: -10.5, y: -0.5, z: -17.5}
+  - {x: -10.5, y: -0.5, z: -16}
+  - {x: -10.5, y: -0.5, z: -14.5}
+  - {x: -10.5, y: -0.5, z: -4}
+  - {x: -10.5, y: -0.5, z: -2.5}
+  - {x: -10.5, y: -0.5, z: -1}
+  - {x: -10.5, y: -0.5, z: 0.5}
+  - {x: -10.5, y: -0.5, z: 12.5}
+  - {x: -10.5, y: -0.5, z: 14}
+  - {x: -10.5, y: -0.5, z: 15.5}
+  - {x: -10.5, y: -0.5, z: 17}
+  - {x: -10.5, y: -0.5, z: 18.5}
+  - {x: -10.5, y: -0.5, z: 20}
+  - {x: -10.5, y: -0.5, z: 21.5}
+  - {x: -10.5, y: -0.5, z: 23}
+  - {x: -10.5, y: 1, z: -25}
+  - {x: -10.5, y: 1, z: -23.5}
+  - {x: -10.5, y: 1, z: -22}
+  - {x: -10.5, y: 1, z: -20.5}
+  - {x: -10.5, y: 1, z: -19}
+  - {x: -10.5, y: 1, z: -17.5}
+  - {x: -10.5, y: 1, z: -16}
+  - {x: -10.5, y: 1, z: -14.5}
+  - {x: -10.5, y: 1, z: -13}
+  - {x: -10.5, y: 1, z: -11.5}
+  - {x: -10.5, y: 1, z: -10}
+  - {x: -10.5, y: 1, z: -8.5}
+  - {x: -10.5, y: 1, z: -7}
+  - {x: -10.5, y: 1, z: -5.5}
+  - {x: -10.5, y: 1, z: -4}
+  - {x: -10.5, y: 1, z: -2.5}
+  - {x: -10.5, y: 1, z: -1}
+  - {x: -10.5, y: 1, z: 0.5}
+  - {x: -10.5, y: 1, z: 2}
+  - {x: -10.5, y: 1, z: 3.5}
+  - {x: -10.5, y: 1, z: 5}
+  - {x: -10.5, y: 1, z: 6.5}
+  - {x: -10.5, y: 1, z: 8}
+  - {x: -10.5, y: 1, z: 9.5}
+  - {x: -10.5, y: 1, z: 11}
+  - {x: -10.5, y: 1, z: 12.5}
+  - {x: -10.5, y: 1, z: 14}
+  - {x: -10.5, y: 1, z: 15.5}
+  - {x: -10.5, y: 1, z: 17}
+  - {x: -10.5, y: 1, z: 18.5}
+  - {x: -10.5, y: 1, z: 20}
+  - {x: -10.5, y: 1, z: 21.5}
+  - {x: -10.5, y: 1, z: 23}
+  - {x: -10.5, y: 2.5, z: -25}
+  - {x: -10.5, y: 2.5, z: -23.5}
+  - {x: -10.5, y: 2.5, z: -22}
+  - {x: -10.5, y: 2.5, z: -20.5}
+  - {x: -10.5, y: 2.5, z: -19}
+  - {x: -10.5, y: 2.5, z: -17.5}
+  - {x: -10.5, y: 2.5, z: -16}
+  - {x: -10.5, y: 2.5, z: -14.5}
+  - {x: -10.5, y: 2.5, z: -13}
+  - {x: -10.5, y: 2.5, z: -11.5}
+  - {x: -10.5, y: 2.5, z: -10}
+  - {x: -10.5, y: 2.5, z: -8.5}
+  - {x: -10.5, y: 2.5, z: -7}
+  - {x: -10.5, y: 2.5, z: -5.5}
+  - {x: -10.5, y: 2.5, z: -4}
+  - {x: -10.5, y: 2.5, z: -2.5}
+  - {x: -10.5, y: 2.5, z: -1}
+  - {x: -10.5, y: 2.5, z: 0.5}
+  - {x: -10.5, y: 2.5, z: 2}
+  - {x: -10.5, y: 2.5, z: 3.5}
+  - {x: -10.5, y: 2.5, z: 5}
+  - {x: -10.5, y: 2.5, z: 6.5}
+  - {x: -10.5, y: 2.5, z: 8}
+  - {x: -10.5, y: 2.5, z: 9.5}
+  - {x: -10.5, y: 2.5, z: 11}
+  - {x: -10.5, y: 2.5, z: 12.5}
+  - {x: -10.5, y: 2.5, z: 14}
+  - {x: -10.5, y: 2.5, z: 15.5}
+  - {x: -10.5, y: 2.5, z: 17}
+  - {x: -10.5, y: 2.5, z: 18.5}
+  - {x: -10.5, y: 2.5, z: 20}
+  - {x: -10.5, y: 2.5, z: 21.5}
+  - {x: -10.5, y: 2.5, z: 23}
+  - {x: -9, y: -3.5, z: -25}
+  - {x: -9, y: -3.5, z: -23.5}
+  - {x: -9, y: -3.5, z: -22}
+  - {x: -9, y: -3.5, z: -20.5}
+  - {x: -9, y: -3.5, z: -19}
+  - {x: -9, y: -3.5, z: -17.5}
+  - {x: -9, y: -3.5, z: -16}
+  - {x: -9, y: -3.5, z: -2.5}
+  - {x: -9, y: -3.5, z: -1}
+  - {x: -9, y: -3.5, z: 14}
+  - {x: -9, y: -3.5, z: 15.5}
+  - {x: -9, y: -3.5, z: 17}
+  - {x: -9, y: -3.5, z: 18.5}
+  - {x: -9, y: -3.5, z: 20}
+  - {x: -9, y: -3.5, z: 21.5}
+  - {x: -9, y: -3.5, z: 23}
+  - {x: -9, y: -2, z: -25}
+  - {x: -9, y: -2, z: -23.5}
+  - {x: -9, y: -2, z: -22}
+  - {x: -9, y: -2, z: -20.5}
+  - {x: -9, y: -2, z: -19}
+  - {x: -9, y: -2, z: -17.5}
+  - {x: -9, y: -2, z: -16}
+  - {x: -9, y: -2, z: -2.5}
+  - {x: -9, y: -2, z: -1}
+  - {x: -9, y: -2, z: 14}
+  - {x: -9, y: -2, z: 15.5}
+  - {x: -9, y: -2, z: 17}
+  - {x: -9, y: -2, z: 18.5}
+  - {x: -9, y: -2, z: 20}
+  - {x: -9, y: -2, z: 21.5}
+  - {x: -9, y: -2, z: 23}
+  - {x: -9, y: -0.5, z: -25}
+  - {x: -9, y: -0.5, z: -23.5}
+  - {x: -9, y: -0.5, z: -22}
+  - {x: -9, y: -0.5, z: -20.5}
+  - {x: -9, y: -0.5, z: -19}
+  - {x: -9, y: -0.5, z: -17.5}
+  - {x: -9, y: -0.5, z: -16}
+  - {x: -9, y: -0.5, z: -2.5}
+  - {x: -9, y: -0.5, z: -1}
+  - {x: -9, y: -0.5, z: 14}
+  - {x: -9, y: -0.5, z: 15.5}
+  - {x: -9, y: -0.5, z: 17}
+  - {x: -9, y: -0.5, z: 18.5}
+  - {x: -9, y: -0.5, z: 20}
+  - {x: -9, y: -0.5, z: 21.5}
+  - {x: -9, y: -0.5, z: 23}
+  - {x: -9, y: 1, z: -25}
+  - {x: -9, y: 1, z: -23.5}
+  - {x: -9, y: 1, z: -22}
+  - {x: -9, y: 1, z: -20.5}
+  - {x: -9, y: 1, z: -19}
+  - {x: -9, y: 1, z: -17.5}
+  - {x: -9, y: 1, z: -16}
+  - {x: -9, y: 1, z: -14.5}
+  - {x: -9, y: 1, z: -13}
+  - {x: -9, y: 1, z: -11.5}
+  - {x: -9, y: 1, z: -10}
+  - {x: -9, y: 1, z: -8.5}
+  - {x: -9, y: 1, z: -7}
+  - {x: -9, y: 1, z: -5.5}
+  - {x: -9, y: 1, z: -4}
+  - {x: -9, y: 1, z: -2.5}
+  - {x: -9, y: 1, z: -1}
+  - {x: -9, y: 1, z: 0.5}
+  - {x: -9, y: 1, z: 2}
+  - {x: -9, y: 1, z: 3.5}
+  - {x: -9, y: 1, z: 5}
+  - {x: -9, y: 1, z: 6.5}
+  - {x: -9, y: 1, z: 8}
+  - {x: -9, y: 1, z: 9.5}
+  - {x: -9, y: 1, z: 11}
+  - {x: -9, y: 1, z: 12.5}
+  - {x: -9, y: 1, z: 14}
+  - {x: -9, y: 1, z: 15.5}
+  - {x: -9, y: 1, z: 17}
+  - {x: -9, y: 1, z: 18.5}
+  - {x: -9, y: 1, z: 20}
+  - {x: -9, y: 1, z: 21.5}
+  - {x: -9, y: 1, z: 23}
+  - {x: -9, y: 2.5, z: -25}
+  - {x: -9, y: 2.5, z: -23.5}
+  - {x: -9, y: 2.5, z: -22}
+  - {x: -9, y: 2.5, z: -20.5}
+  - {x: -9, y: 2.5, z: -19}
+  - {x: -9, y: 2.5, z: -17.5}
+  - {x: -9, y: 2.5, z: -16}
+  - {x: -9, y: 2.5, z: -14.5}
+  - {x: -9, y: 2.5, z: -13}
+  - {x: -9, y: 2.5, z: -11.5}
+  - {x: -9, y: 2.5, z: -10}
+  - {x: -9, y: 2.5, z: -8.5}
+  - {x: -9, y: 2.5, z: -7}
+  - {x: -9, y: 2.5, z: -5.5}
+  - {x: -9, y: 2.5, z: -4}
+  - {x: -9, y: 2.5, z: -2.5}
+  - {x: -9, y: 2.5, z: -1}
+  - {x: -9, y: 2.5, z: 0.5}
+  - {x: -9, y: 2.5, z: 2}
+  - {x: -9, y: 2.5, z: 3.5}
+  - {x: -9, y: 2.5, z: 5}
+  - {x: -9, y: 2.5, z: 6.5}
+  - {x: -9, y: 2.5, z: 8}
+  - {x: -9, y: 2.5, z: 9.5}
+  - {x: -9, y: 2.5, z: 11}
+  - {x: -9, y: 2.5, z: 12.5}
+  - {x: -9, y: 2.5, z: 14}
+  - {x: -9, y: 2.5, z: 15.5}
+  - {x: -9, y: 2.5, z: 17}
+  - {x: -9, y: 2.5, z: 18.5}
+  - {x: -9, y: 2.5, z: 20}
+  - {x: -9, y: 2.5, z: 21.5}
+  - {x: -9, y: 2.5, z: 23}
+  - {x: -7.5, y: -3.5, z: -23.5}
+  - {x: -7.5, y: -3.5, z: -22}
+  - {x: -7.5, y: -3.5, z: -20.5}
+  - {x: -7.5, y: -3.5, z: -19}
+  - {x: -7.5, y: -3.5, z: -17.5}
+  - {x: -7.5, y: -3.5, z: 15.5}
+  - {x: -7.5, y: -3.5, z: 17}
+  - {x: -7.5, y: -3.5, z: 18.5}
+  - {x: -7.5, y: -3.5, z: 20}
+  - {x: -7.5, y: -3.5, z: 21.5}
+  - {x: -7.5, y: -3.5, z: 23}
+  - {x: -7.5, y: -2, z: -23.5}
+  - {x: -7.5, y: -2, z: -22}
+  - {x: -7.5, y: -2, z: -20.5}
+  - {x: -7.5, y: -2, z: -19}
+  - {x: -7.5, y: -2, z: -17.5}
+  - {x: -7.5, y: -2, z: 15.5}
+  - {x: -7.5, y: -2, z: 17}
+  - {x: -7.5, y: -2, z: 18.5}
+  - {x: -7.5, y: -2, z: 20}
+  - {x: -7.5, y: -2, z: 21.5}
+  - {x: -7.5, y: -2, z: 23}
+  - {x: -7.5, y: -0.5, z: -25}
+  - {x: -7.5, y: -0.5, z: -23.5}
+  - {x: -7.5, y: -0.5, z: -22}
+  - {x: -7.5, y: -0.5, z: -20.5}
+  - {x: -7.5, y: -0.5, z: -19}
+  - {x: -7.5, y: -0.5, z: -17.5}
+  - {x: -7.5, y: -0.5, z: 15.5}
+  - {x: -7.5, y: -0.5, z: 17}
+  - {x: -7.5, y: -0.5, z: 18.5}
+  - {x: -7.5, y: -0.5, z: 20}
+  - {x: -7.5, y: -0.5, z: 21.5}
+  - {x: -7.5, y: -0.5, z: 23}
+  - {x: -7.5, y: 1, z: -25}
+  - {x: -7.5, y: 1, z: -23.5}
+  - {x: -7.5, y: 1, z: -22}
+  - {x: -7.5, y: 1, z: -20.5}
+  - {x: -7.5, y: 1, z: -19}
+  - {x: -7.5, y: 1, z: -17.5}
+  - {x: -7.5, y: 1, z: -16}
+  - {x: -7.5, y: 1, z: -14.5}
+  - {x: -7.5, y: 1, z: -13}
+  - {x: -7.5, y: 1, z: -11.5}
+  - {x: -7.5, y: 1, z: -10}
+  - {x: -7.5, y: 1, z: -8.5}
+  - {x: -7.5, y: 1, z: -7}
+  - {x: -7.5, y: 1, z: -5.5}
+  - {x: -7.5, y: 1, z: -4}
+  - {x: -7.5, y: 1, z: -2.5}
+  - {x: -7.5, y: 1, z: -1}
+  - {x: -7.5, y: 1, z: 0.5}
+  - {x: -7.5, y: 1, z: 2}
+  - {x: -7.5, y: 1, z: 3.5}
+  - {x: -7.5, y: 1, z: 5}
+  - {x: -7.5, y: 1, z: 6.5}
+  - {x: -7.5, y: 1, z: 8}
+  - {x: -7.5, y: 1, z: 9.5}
+  - {x: -7.5, y: 1, z: 11}
+  - {x: -7.5, y: 1, z: 12.5}
+  - {x: -7.5, y: 1, z: 14}
+  - {x: -7.5, y: 1, z: 15.5}
+  - {x: -7.5, y: 1, z: 17}
+  - {x: -7.5, y: 1, z: 18.5}
+  - {x: -7.5, y: 1, z: 20}
+  - {x: -7.5, y: 1, z: 21.5}
+  - {x: -7.5, y: 1, z: 23}
+  - {x: -7.5, y: 2.5, z: -25}
+  - {x: -7.5, y: 2.5, z: -23.5}
+  - {x: -7.5, y: 2.5, z: -22}
+  - {x: -7.5, y: 2.5, z: -20.5}
+  - {x: -7.5, y: 2.5, z: -19}
+  - {x: -7.5, y: 2.5, z: -17.5}
+  - {x: -7.5, y: 2.5, z: -16}
+  - {x: -7.5, y: 2.5, z: -14.5}
+  - {x: -7.5, y: 2.5, z: -13}
+  - {x: -7.5, y: 2.5, z: -11.5}
+  - {x: -7.5, y: 2.5, z: -10}
+  - {x: -7.5, y: 2.5, z: -8.5}
+  - {x: -7.5, y: 2.5, z: -7}
+  - {x: -7.5, y: 2.5, z: -5.5}
+  - {x: -7.5, y: 2.5, z: -4}
+  - {x: -7.5, y: 2.5, z: -2.5}
+  - {x: -7.5, y: 2.5, z: -1}
+  - {x: -7.5, y: 2.5, z: 0.5}
+  - {x: -7.5, y: 2.5, z: 2}
+  - {x: -7.5, y: 2.5, z: 3.5}
+  - {x: -7.5, y: 2.5, z: 5}
+  - {x: -7.5, y: 2.5, z: 6.5}
+  - {x: -7.5, y: 2.5, z: 8}
+  - {x: -7.5, y: 2.5, z: 9.5}
+  - {x: -7.5, y: 2.5, z: 11}
+  - {x: -7.5, y: 2.5, z: 12.5}
+  - {x: -7.5, y: 2.5, z: 14}
+  - {x: -7.5, y: 2.5, z: 15.5}
+  - {x: -7.5, y: 2.5, z: 17}
+  - {x: -7.5, y: 2.5, z: 18.5}
+  - {x: -7.5, y: 2.5, z: 20}
+  - {x: -7.5, y: 2.5, z: 21.5}
+  - {x: -7.5, y: 2.5, z: 23}
+  - {x: -6, y: -3.5, z: -23.5}
+  - {x: -6, y: -3.5, z: -22}
+  - {x: -6, y: -3.5, z: -20.5}
+  - {x: -6, y: -3.5, z: -19}
+  - {x: -6, y: -3.5, z: -17.5}
+  - {x: -6, y: -3.5, z: -16}
+  - {x: -6, y: -3.5, z: 14}
+  - {x: -6, y: -3.5, z: 15.5}
+  - {x: -6, y: -3.5, z: 17}
+  - {x: -6, y: -3.5, z: 18.5}
+  - {x: -6, y: -3.5, z: 20}
+  - {x: -6, y: -3.5, z: 21.5}
+  - {x: -6, y: -3.5, z: 23}
+  - {x: -6, y: -2, z: -23.5}
+  - {x: -6, y: -2, z: -22}
+  - {x: -6, y: -2, z: -20.5}
+  - {x: -6, y: -2, z: -19}
+  - {x: -6, y: -2, z: -17.5}
+  - {x: -6, y: -2, z: -16}
+  - {x: -6, y: -2, z: 14}
+  - {x: -6, y: -2, z: 15.5}
+  - {x: -6, y: -2, z: 17}
+  - {x: -6, y: -2, z: 18.5}
+  - {x: -6, y: -2, z: 20}
+  - {x: -6, y: -2, z: 21.5}
+  - {x: -6, y: -2, z: 23}
+  - {x: -6, y: -0.5, z: -23.5}
+  - {x: -6, y: -0.5, z: -22}
+  - {x: -6, y: -0.5, z: -20.5}
+  - {x: -6, y: -0.5, z: -19}
+  - {x: -6, y: -0.5, z: -17.5}
+  - {x: -6, y: -0.5, z: -16}
+  - {x: -6, y: -0.5, z: 14}
+  - {x: -6, y: -0.5, z: 15.5}
+  - {x: -6, y: -0.5, z: 17}
+  - {x: -6, y: -0.5, z: 18.5}
+  - {x: -6, y: -0.5, z: 20}
+  - {x: -6, y: -0.5, z: 21.5}
+  - {x: -6, y: -0.5, z: 23}
+  - {x: -6, y: 1, z: -25}
+  - {x: -6, y: 1, z: -23.5}
+  - {x: -6, y: 1, z: -22}
+  - {x: -6, y: 1, z: -20.5}
+  - {x: -6, y: 1, z: -19}
+  - {x: -6, y: 1, z: -17.5}
+  - {x: -6, y: 1, z: -16}
+  - {x: -6, y: 1, z: -14.5}
+  - {x: -6, y: 1, z: -13}
+  - {x: -6, y: 1, z: -11.5}
+  - {x: -6, y: 1, z: -10}
+  - {x: -6, y: 1, z: -8.5}
+  - {x: -6, y: 1, z: -7}
+  - {x: -6, y: 1, z: -5.5}
+  - {x: -6, y: 1, z: -4}
+  - {x: -6, y: 1, z: -2.5}
+  - {x: -6, y: 1, z: -1}
+  - {x: -6, y: 1, z: 0.5}
+  - {x: -6, y: 1, z: 2}
+  - {x: -6, y: 1, z: 3.5}
+  - {x: -6, y: 1, z: 5}
+  - {x: -6, y: 1, z: 6.5}
+  - {x: -6, y: 1, z: 8}
+  - {x: -6, y: 1, z: 9.5}
+  - {x: -6, y: 1, z: 11}
+  - {x: -6, y: 1, z: 12.5}
+  - {x: -6, y: 1, z: 14}
+  - {x: -6, y: 1, z: 15.5}
+  - {x: -6, y: 1, z: 17}
+  - {x: -6, y: 1, z: 18.5}
+  - {x: -6, y: 1, z: 20}
+  - {x: -6, y: 1, z: 21.5}
+  - {x: -6, y: 1, z: 23}
+  - {x: -6, y: 2.5, z: -25}
+  - {x: -6, y: 2.5, z: -23.5}
+  - {x: -6, y: 2.5, z: -22}
+  - {x: -6, y: 2.5, z: -20.5}
+  - {x: -6, y: 2.5, z: -19}
+  - {x: -6, y: 2.5, z: -17.5}
+  - {x: -6, y: 2.5, z: -16}
+  - {x: -6, y: 2.5, z: -14.5}
+  - {x: -6, y: 2.5, z: -13}
+  - {x: -6, y: 2.5, z: -11.5}
+  - {x: -6, y: 2.5, z: -10}
+  - {x: -6, y: 2.5, z: -8.5}
+  - {x: -6, y: 2.5, z: -7}
+  - {x: -6, y: 2.5, z: -5.5}
+  - {x: -6, y: 2.5, z: -4}
+  - {x: -6, y: 2.5, z: -2.5}
+  - {x: -6, y: 2.5, z: -1}
+  - {x: -6, y: 2.5, z: 0.5}
+  - {x: -6, y: 2.5, z: 2}
+  - {x: -6, y: 2.5, z: 3.5}
+  - {x: -6, y: 2.5, z: 5}
+  - {x: -6, y: 2.5, z: 6.5}
+  - {x: -6, y: 2.5, z: 8}
+  - {x: -6, y: 2.5, z: 9.5}
+  - {x: -6, y: 2.5, z: 11}
+  - {x: -6, y: 2.5, z: 12.5}
+  - {x: -6, y: 2.5, z: 14}
+  - {x: -6, y: 2.5, z: 15.5}
+  - {x: -6, y: 2.5, z: 17}
+  - {x: -6, y: 2.5, z: 18.5}
+  - {x: -6, y: 2.5, z: 20}
+  - {x: -6, y: 2.5, z: 21.5}
+  - {x: -6, y: 2.5, z: 23}
+  - {x: -4.5, y: -3.5, z: -23.5}
+  - {x: -4.5, y: -3.5, z: -22}
+  - {x: -4.5, y: -3.5, z: -20.5}
+  - {x: -4.5, y: -3.5, z: -19}
+  - {x: -4.5, y: -3.5, z: -17.5}
+  - {x: -4.5, y: -3.5, z: -16}
+  - {x: -4.5, y: -3.5, z: -14.5}
+  - {x: -4.5, y: -3.5, z: 12.5}
+  - {x: -4.5, y: -3.5, z: 14}
+  - {x: -4.5, y: -3.5, z: 15.5}
+  - {x: -4.5, y: -3.5, z: 17}
+  - {x: -4.5, y: -3.5, z: 18.5}
+  - {x: -4.5, y: -3.5, z: 20}
+  - {x: -4.5, y: -3.5, z: 21.5}
+  - {x: -4.5, y: -3.5, z: 23}
+  - {x: -4.5, y: -2, z: -23.5}
+  - {x: -4.5, y: -2, z: -22}
+  - {x: -4.5, y: -2, z: -20.5}
+  - {x: -4.5, y: -2, z: -19}
+  - {x: -4.5, y: -2, z: -17.5}
+  - {x: -4.5, y: -2, z: -16}
+  - {x: -4.5, y: -2, z: -14.5}
+  - {x: -4.5, y: -2, z: 12.5}
+  - {x: -4.5, y: -2, z: 14}
+  - {x: -4.5, y: -2, z: 15.5}
+  - {x: -4.5, y: -2, z: 17}
+  - {x: -4.5, y: -2, z: 18.5}
+  - {x: -4.5, y: -2, z: 20}
+  - {x: -4.5, y: -2, z: 21.5}
+  - {x: -4.5, y: -2, z: 23}
+  - {x: -4.5, y: -0.5, z: -23.5}
+  - {x: -4.5, y: -0.5, z: -22}
+  - {x: -4.5, y: -0.5, z: -20.5}
+  - {x: -4.5, y: -0.5, z: -19}
+  - {x: -4.5, y: -0.5, z: -17.5}
+  - {x: -4.5, y: -0.5, z: -16}
+  - {x: -4.5, y: -0.5, z: -14.5}
+  - {x: -4.5, y: -0.5, z: 12.5}
+  - {x: -4.5, y: -0.5, z: 14}
+  - {x: -4.5, y: -0.5, z: 15.5}
+  - {x: -4.5, y: -0.5, z: 17}
+  - {x: -4.5, y: -0.5, z: 18.5}
+  - {x: -4.5, y: -0.5, z: 20}
+  - {x: -4.5, y: -0.5, z: 21.5}
+  - {x: -4.5, y: -0.5, z: 23}
+  - {x: -4.5, y: 1, z: -25}
+  - {x: -4.5, y: 1, z: -23.5}
+  - {x: -4.5, y: 1, z: -22}
+  - {x: -4.5, y: 1, z: -20.5}
+  - {x: -4.5, y: 1, z: -19}
+  - {x: -4.5, y: 1, z: -17.5}
+  - {x: -4.5, y: 1, z: -16}
+  - {x: -4.5, y: 1, z: -14.5}
+  - {x: -4.5, y: 1, z: -13}
+  - {x: -4.5, y: 1, z: -11.5}
+  - {x: -4.5, y: 1, z: -10}
+  - {x: -4.5, y: 1, z: -8.5}
+  - {x: -4.5, y: 1, z: -7}
+  - {x: -4.5, y: 1, z: -5.5}
+  - {x: -4.5, y: 1, z: -4}
+  - {x: -4.5, y: 1, z: -2.5}
+  - {x: -4.5, y: 1, z: -1}
+  - {x: -4.5, y: 1, z: 0.5}
+  - {x: -4.5, y: 1, z: 2}
+  - {x: -4.5, y: 1, z: 3.5}
+  - {x: -4.5, y: 1, z: 5}
+  - {x: -4.5, y: 1, z: 6.5}
+  - {x: -4.5, y: 1, z: 8}
+  - {x: -4.5, y: 1, z: 9.5}
+  - {x: -4.5, y: 1, z: 11}
+  - {x: -4.5, y: 1, z: 12.5}
+  - {x: -4.5, y: 1, z: 14}
+  - {x: -4.5, y: 1, z: 15.5}
+  - {x: -4.5, y: 1, z: 17}
+  - {x: -4.5, y: 1, z: 18.5}
+  - {x: -4.5, y: 1, z: 20}
+  - {x: -4.5, y: 1, z: 21.5}
+  - {x: -4.5, y: 1, z: 23}
+  - {x: -4.5, y: 2.5, z: -25}
+  - {x: -4.5, y: 2.5, z: -23.5}
+  - {x: -4.5, y: 2.5, z: -22}
+  - {x: -4.5, y: 2.5, z: -20.5}
+  - {x: -4.5, y: 2.5, z: -19}
+  - {x: -4.5, y: 2.5, z: -17.5}
+  - {x: -4.5, y: 2.5, z: -16}
+  - {x: -4.5, y: 2.5, z: -14.5}
+  - {x: -4.5, y: 2.5, z: -13}
+  - {x: -4.5, y: 2.5, z: -11.5}
+  - {x: -4.5, y: 2.5, z: -10}
+  - {x: -4.5, y: 2.5, z: -8.5}
+  - {x: -4.5, y: 2.5, z: -7}
+  - {x: -4.5, y: 2.5, z: -5.5}
+  - {x: -4.5, y: 2.5, z: -4}
+  - {x: -4.5, y: 2.5, z: -2.5}
+  - {x: -4.5, y: 2.5, z: -1}
+  - {x: -4.5, y: 2.5, z: 0.5}
+  - {x: -4.5, y: 2.5, z: 2}
+  - {x: -4.5, y: 2.5, z: 3.5}
+  - {x: -4.5, y: 2.5, z: 5}
+  - {x: -4.5, y: 2.5, z: 6.5}
+  - {x: -4.5, y: 2.5, z: 8}
+  - {x: -4.5, y: 2.5, z: 9.5}
+  - {x: -4.5, y: 2.5, z: 11}
+  - {x: -4.5, y: 2.5, z: 12.5}
+  - {x: -4.5, y: 2.5, z: 14}
+  - {x: -4.5, y: 2.5, z: 15.5}
+  - {x: -4.5, y: 2.5, z: 17}
+  - {x: -4.5, y: 2.5, z: 18.5}
+  - {x: -4.5, y: 2.5, z: 20}
+  - {x: -4.5, y: 2.5, z: 21.5}
+  - {x: -4.5, y: 2.5, z: 23}
+  - {x: -3, y: -3.5, z: -23.5}
+  - {x: -3, y: -3.5, z: -22}
+  - {x: -3, y: -3.5, z: -20.5}
+  - {x: -3, y: -3.5, z: -19}
+  - {x: -3, y: -3.5, z: -17.5}
+  - {x: -3, y: -3.5, z: -16}
+  - {x: -3, y: -3.5, z: -14.5}
+  - {x: -3, y: -3.5, z: -13}
+  - {x: -3, y: -3.5, z: 11}
+  - {x: -3, y: -3.5, z: 12.5}
+  - {x: -3, y: -3.5, z: 14}
+  - {x: -3, y: -3.5, z: 15.5}
+  - {x: -3, y: -3.5, z: 17}
+  - {x: -3, y: -3.5, z: 18.5}
+  - {x: -3, y: -3.5, z: 20}
+  - {x: -3, y: -3.5, z: 21.5}
+  - {x: -3, y: -3.5, z: 23}
+  - {x: -3, y: -2, z: -25}
+  - {x: -3, y: -2, z: -23.5}
+  - {x: -3, y: -2, z: -22}
+  - {x: -3, y: -2, z: -20.5}
+  - {x: -3, y: -2, z: -19}
+  - {x: -3, y: -2, z: -17.5}
+  - {x: -3, y: -2, z: -16}
+  - {x: -3, y: -2, z: -14.5}
+  - {x: -3, y: -2, z: -13}
+  - {x: -3, y: -2, z: 11}
+  - {x: -3, y: -2, z: 12.5}
+  - {x: -3, y: -2, z: 14}
+  - {x: -3, y: -2, z: 15.5}
+  - {x: -3, y: -2, z: 17}
+  - {x: -3, y: -2, z: 18.5}
+  - {x: -3, y: -2, z: 20}
+  - {x: -3, y: -2, z: 21.5}
+  - {x: -3, y: -2, z: 23}
+  - {x: -3, y: -0.5, z: -25}
+  - {x: -3, y: -0.5, z: -23.5}
+  - {x: -3, y: -0.5, z: -22}
+  - {x: -3, y: -0.5, z: -20.5}
+  - {x: -3, y: -0.5, z: -19}
+  - {x: -3, y: -0.5, z: -17.5}
+  - {x: -3, y: -0.5, z: -16}
+  - {x: -3, y: -0.5, z: -14.5}
+  - {x: -3, y: -0.5, z: -13}
+  - {x: -3, y: -0.5, z: 11}
+  - {x: -3, y: -0.5, z: 12.5}
+  - {x: -3, y: -0.5, z: 14}
+  - {x: -3, y: -0.5, z: 15.5}
+  - {x: -3, y: -0.5, z: 17}
+  - {x: -3, y: -0.5, z: 18.5}
+  - {x: -3, y: -0.5, z: 20}
+  - {x: -3, y: -0.5, z: 21.5}
+  - {x: -3, y: -0.5, z: 23}
+  - {x: -3, y: 1, z: -25}
+  - {x: -3, y: 1, z: -23.5}
+  - {x: -3, y: 1, z: -22}
+  - {x: -3, y: 1, z: -20.5}
+  - {x: -3, y: 1, z: -19}
+  - {x: -3, y: 1, z: -17.5}
+  - {x: -3, y: 1, z: -16}
+  - {x: -3, y: 1, z: -14.5}
+  - {x: -3, y: 1, z: -13}
+  - {x: -3, y: 1, z: -11.5}
+  - {x: -3, y: 1, z: -10}
+  - {x: -3, y: 1, z: -8.5}
+  - {x: -3, y: 1, z: -7}
+  - {x: -3, y: 1, z: 3.5}
+  - {x: -3, y: 1, z: 5}
+  - {x: -3, y: 1, z: 6.5}
+  - {x: -3, y: 1, z: 8}
+  - {x: -3, y: 1, z: 9.5}
+  - {x: -3, y: 1, z: 11}
+  - {x: -3, y: 1, z: 12.5}
+  - {x: -3, y: 1, z: 14}
+  - {x: -3, y: 1, z: 15.5}
+  - {x: -3, y: 1, z: 17}
+  - {x: -3, y: 1, z: 18.5}
+  - {x: -3, y: 1, z: 20}
+  - {x: -3, y: 1, z: 21.5}
+  - {x: -3, y: 1, z: 23}
+  - {x: -3, y: 2.5, z: -25}
+  - {x: -3, y: 2.5, z: -23.5}
+  - {x: -3, y: 2.5, z: -22}
+  - {x: -3, y: 2.5, z: -20.5}
+  - {x: -3, y: 2.5, z: -19}
+  - {x: -3, y: 2.5, z: -17.5}
+  - {x: -3, y: 2.5, z: -16}
+  - {x: -3, y: 2.5, z: -14.5}
+  - {x: -3, y: 2.5, z: -13}
+  - {x: -3, y: 2.5, z: -11.5}
+  - {x: -3, y: 2.5, z: -10}
+  - {x: -3, y: 2.5, z: -8.5}
+  - {x: -3, y: 2.5, z: -7}
+  - {x: -3, y: 2.5, z: 3.5}
+  - {x: -3, y: 2.5, z: 5}
+  - {x: -3, y: 2.5, z: 6.5}
+  - {x: -3, y: 2.5, z: 8}
+  - {x: -3, y: 2.5, z: 9.5}
+  - {x: -3, y: 2.5, z: 11}
+  - {x: -3, y: 2.5, z: 12.5}
+  - {x: -3, y: 2.5, z: 14}
+  - {x: -3, y: 2.5, z: 15.5}
+  - {x: -3, y: 2.5, z: 17}
+  - {x: -3, y: 2.5, z: 18.5}
+  - {x: -3, y: 2.5, z: 20}
+  - {x: -3, y: 2.5, z: 21.5}
+  - {x: -3, y: 2.5, z: 23}
+  - {x: -1.5, y: -3.5, z: -25}
+  - {x: -1.5, y: -3.5, z: -23.5}
+  - {x: -1.5, y: -3.5, z: -22}
+  - {x: -1.5, y: -3.5, z: -20.5}
+  - {x: -1.5, y: -3.5, z: -19}
+  - {x: -1.5, y: -3.5, z: -17.5}
+  - {x: -1.5, y: -3.5, z: -16}
+  - {x: -1.5, y: -3.5, z: -14.5}
+  - {x: -1.5, y: -3.5, z: -13}
+  - {x: -1.5, y: -3.5, z: -11.5}
+  - {x: -1.5, y: -3.5, z: 9.5}
+  - {x: -1.5, y: -3.5, z: 11}
+  - {x: -1.5, y: -3.5, z: 12.5}
+  - {x: -1.5, y: -3.5, z: 14}
+  - {x: -1.5, y: -3.5, z: 15.5}
+  - {x: -1.5, y: -3.5, z: 17}
+  - {x: -1.5, y: -3.5, z: 18.5}
+  - {x: -1.5, y: -3.5, z: 20}
+  - {x: -1.5, y: -3.5, z: 21.5}
+  - {x: -1.5, y: -3.5, z: 23}
+  - {x: -1.5, y: -2, z: -25}
+  - {x: -1.5, y: -2, z: -23.5}
+  - {x: -1.5, y: -2, z: -22}
+  - {x: -1.5, y: -2, z: -20.5}
+  - {x: -1.5, y: -2, z: -19}
+  - {x: -1.5, y: -2, z: -17.5}
+  - {x: -1.5, y: -2, z: -16}
+  - {x: -1.5, y: -2, z: -14.5}
+  - {x: -1.5, y: -2, z: -13}
+  - {x: -1.5, y: -2, z: -11.5}
+  - {x: -1.5, y: -2, z: 9.5}
+  - {x: -1.5, y: -2, z: 11}
+  - {x: -1.5, y: -2, z: 12.5}
+  - {x: -1.5, y: -2, z: 14}
+  - {x: -1.5, y: -2, z: 15.5}
+  - {x: -1.5, y: -2, z: 17}
+  - {x: -1.5, y: -2, z: 18.5}
+  - {x: -1.5, y: -2, z: 20}
+  - {x: -1.5, y: -2, z: 21.5}
+  - {x: -1.5, y: -2, z: 23}
+  - {x: -1.5, y: -0.5, z: -25}
+  - {x: -1.5, y: -0.5, z: -23.5}
+  - {x: -1.5, y: -0.5, z: -22}
+  - {x: -1.5, y: -0.5, z: -20.5}
+  - {x: -1.5, y: -0.5, z: -19}
+  - {x: -1.5, y: -0.5, z: -17.5}
+  - {x: -1.5, y: -0.5, z: -16}
+  - {x: -1.5, y: -0.5, z: -14.5}
+  - {x: -1.5, y: -0.5, z: -13}
+  - {x: -1.5, y: -0.5, z: -11.5}
+  - {x: -1.5, y: -0.5, z: 9.5}
+  - {x: -1.5, y: -0.5, z: 11}
+  - {x: -1.5, y: -0.5, z: 12.5}
+  - {x: -1.5, y: -0.5, z: 14}
+  - {x: -1.5, y: -0.5, z: 15.5}
+  - {x: -1.5, y: -0.5, z: 17}
+  - {x: -1.5, y: -0.5, z: 18.5}
+  - {x: -1.5, y: -0.5, z: 20}
+  - {x: -1.5, y: -0.5, z: 21.5}
+  - {x: -1.5, y: -0.5, z: 23}
+  - {x: -1.5, y: 1, z: -25}
+  - {x: -1.5, y: 1, z: -23.5}
+  - {x: -1.5, y: 1, z: -22}
+  - {x: -1.5, y: 1, z: -20.5}
+  - {x: -1.5, y: 1, z: -19}
+  - {x: -1.5, y: 1, z: -17.5}
+  - {x: -1.5, y: 1, z: -16}
+  - {x: -1.5, y: 1, z: -14.5}
+  - {x: -1.5, y: 1, z: -13}
+  - {x: -1.5, y: 1, z: -11.5}
+  - {x: -1.5, y: 1, z: -10}
+  - {x: -1.5, y: 1, z: -8.5}
+  - {x: -1.5, y: 1, z: -7}
+  - {x: -1.5, y: 1, z: 3.5}
+  - {x: -1.5, y: 1, z: 5}
+  - {x: -1.5, y: 1, z: 6.5}
+  - {x: -1.5, y: 1, z: 8}
+  - {x: -1.5, y: 1, z: 9.5}
+  - {x: -1.5, y: 1, z: 11}
+  - {x: -1.5, y: 1, z: 12.5}
+  - {x: -1.5, y: 1, z: 14}
+  - {x: -1.5, y: 1, z: 15.5}
+  - {x: -1.5, y: 1, z: 17}
+  - {x: -1.5, y: 1, z: 18.5}
+  - {x: -1.5, y: 1, z: 20}
+  - {x: -1.5, y: 1, z: 21.5}
+  - {x: -1.5, y: 1, z: 23}
+  - {x: -1.5, y: 2.5, z: -25}
+  - {x: -1.5, y: 2.5, z: -23.5}
+  - {x: -1.5, y: 2.5, z: -22}
+  - {x: -1.5, y: 2.5, z: -20.5}
+  - {x: -1.5, y: 2.5, z: -19}
+  - {x: -1.5, y: 2.5, z: -17.5}
+  - {x: -1.5, y: 2.5, z: -16}
+  - {x: -1.5, y: 2.5, z: -14.5}
+  - {x: -1.5, y: 2.5, z: -13}
+  - {x: -1.5, y: 2.5, z: -11.5}
+  - {x: -1.5, y: 2.5, z: -10}
+  - {x: -1.5, y: 2.5, z: -8.5}
+  - {x: -1.5, y: 2.5, z: -7}
+  - {x: -1.5, y: 2.5, z: 3.5}
+  - {x: -1.5, y: 2.5, z: 5}
+  - {x: -1.5, y: 2.5, z: 6.5}
+  - {x: -1.5, y: 2.5, z: 8}
+  - {x: -1.5, y: 2.5, z: 9.5}
+  - {x: -1.5, y: 2.5, z: 11}
+  - {x: -1.5, y: 2.5, z: 12.5}
+  - {x: -1.5, y: 2.5, z: 14}
+  - {x: -1.5, y: 2.5, z: 15.5}
+  - {x: -1.5, y: 2.5, z: 17}
+  - {x: -1.5, y: 2.5, z: 18.5}
+  - {x: -1.5, y: 2.5, z: 20}
+  - {x: -1.5, y: 2.5, z: 21.5}
+  - {x: -1.5, y: 2.5, z: 23}
+  - {x: 0, y: -3.5, z: -25}
+  - {x: 0, y: -3.5, z: -23.5}
+  - {x: 0, y: -3.5, z: -22}
+  - {x: 0, y: -3.5, z: -20.5}
+  - {x: 0, y: -3.5, z: -19}
+  - {x: 0, y: -3.5, z: -17.5}
+  - {x: 0, y: -3.5, z: -16}
+  - {x: 0, y: -3.5, z: -14.5}
+  - {x: 0, y: -3.5, z: -11.5}
+  - {x: 0, y: -3.5, z: 8}
+  - {x: 0, y: -3.5, z: 9.5}
+  - {x: 0, y: -3.5, z: 12.5}
+  - {x: 0, y: -3.5, z: 14}
+  - {x: 0, y: -3.5, z: 15.5}
+  - {x: 0, y: -3.5, z: 17}
+  - {x: 0, y: -3.5, z: 18.5}
+  - {x: 0, y: -3.5, z: 20}
+  - {x: 0, y: -3.5, z: 21.5}
+  - {x: 0, y: -3.5, z: 23}
+  - {x: 0, y: -2, z: -25}
+  - {x: 0, y: -2, z: -23.5}
+  - {x: 0, y: -2, z: -22}
+  - {x: 0, y: -2, z: -20.5}
+  - {x: 0, y: -2, z: -19}
+  - {x: 0, y: -2, z: -17.5}
+  - {x: 0, y: -2, z: -16}
+  - {x: 0, y: -2, z: -14.5}
+  - {x: 0, y: -2, z: -13}
+  - {x: 0, y: -2, z: -11.5}
+  - {x: 0, y: -2, z: 8}
+  - {x: 0, y: -2, z: 9.5}
+  - {x: 0, y: -2, z: 11}
+  - {x: 0, y: -2, z: 12.5}
+  - {x: 0, y: -2, z: 14}
+  - {x: 0, y: -2, z: 15.5}
+  - {x: 0, y: -2, z: 17}
+  - {x: 0, y: -2, z: 18.5}
+  - {x: 0, y: -2, z: 20}
+  - {x: 0, y: -2, z: 21.5}
+  - {x: 0, y: -2, z: 23}
+  - {x: 0, y: -0.5, z: -25}
+  - {x: 0, y: -0.5, z: -23.5}
+  - {x: 0, y: -0.5, z: -22}
+  - {x: 0, y: -0.5, z: -20.5}
+  - {x: 0, y: -0.5, z: -19}
+  - {x: 0, y: -0.5, z: -17.5}
+  - {x: 0, y: -0.5, z: -16}
+  - {x: 0, y: -0.5, z: -14.5}
+  - {x: 0, y: -0.5, z: -13}
+  - {x: 0, y: -0.5, z: -11.5}
+  - {x: 0, y: -0.5, z: 8}
+  - {x: 0, y: -0.5, z: 9.5}
+  - {x: 0, y: -0.5, z: 11}
+  - {x: 0, y: -0.5, z: 12.5}
+  - {x: 0, y: -0.5, z: 14}
+  - {x: 0, y: -0.5, z: 15.5}
+  - {x: 0, y: -0.5, z: 17}
+  - {x: 0, y: -0.5, z: 18.5}
+  - {x: 0, y: -0.5, z: 20}
+  - {x: 0, y: -0.5, z: 21.5}
+  - {x: 0, y: -0.5, z: 23}
+  - {x: 0, y: 1, z: -25}
+  - {x: 0, y: 1, z: -23.5}
+  - {x: 0, y: 1, z: -22}
+  - {x: 0, y: 1, z: -20.5}
+  - {x: 0, y: 1, z: -19}
+  - {x: 0, y: 1, z: -17.5}
+  - {x: 0, y: 1, z: -16}
+  - {x: 0, y: 1, z: -14.5}
+  - {x: 0, y: 1, z: -13}
+  - {x: 0, y: 1, z: -11.5}
+  - {x: 0, y: 1, z: -10}
+  - {x: 0, y: 1, z: -8.5}
+  - {x: 0, y: 1, z: -7}
+  - {x: 0, y: 1, z: 3.5}
+  - {x: 0, y: 1, z: 5}
+  - {x: 0, y: 1, z: 6.5}
+  - {x: 0, y: 1, z: 8}
+  - {x: 0, y: 1, z: 9.5}
+  - {x: 0, y: 1, z: 11}
+  - {x: 0, y: 1, z: 12.5}
+  - {x: 0, y: 1, z: 14}
+  - {x: 0, y: 1, z: 15.5}
+  - {x: 0, y: 1, z: 17}
+  - {x: 0, y: 1, z: 18.5}
+  - {x: 0, y: 1, z: 20}
+  - {x: 0, y: 1, z: 21.5}
+  - {x: 0, y: 1, z: 23}
+  - {x: 0, y: 2.5, z: -25}
+  - {x: 0, y: 2.5, z: -23.5}
+  - {x: 0, y: 2.5, z: -22}
+  - {x: 0, y: 2.5, z: -20.5}
+  - {x: 0, y: 2.5, z: -19}
+  - {x: 0, y: 2.5, z: -17.5}
+  - {x: 0, y: 2.5, z: -16}
+  - {x: 0, y: 2.5, z: -14.5}
+  - {x: 0, y: 2.5, z: -13}
+  - {x: 0, y: 2.5, z: -11.5}
+  - {x: 0, y: 2.5, z: -10}
+  - {x: 0, y: 2.5, z: -8.5}
+  - {x: 0, y: 2.5, z: -7}
+  - {x: 0, y: 2.5, z: 3.5}
+  - {x: 0, y: 2.5, z: 5}
+  - {x: 0, y: 2.5, z: 6.5}
+  - {x: 0, y: 2.5, z: 8}
+  - {x: 0, y: 2.5, z: 9.5}
+  - {x: 0, y: 2.5, z: 11}
+  - {x: 0, y: 2.5, z: 12.5}
+  - {x: 0, y: 2.5, z: 14}
+  - {x: 0, y: 2.5, z: 15.5}
+  - {x: 0, y: 2.5, z: 17}
+  - {x: 0, y: 2.5, z: 18.5}
+  - {x: 0, y: 2.5, z: 20}
+  - {x: 0, y: 2.5, z: 21.5}
+  - {x: 0, y: 2.5, z: 23}
+  - {x: 1.5, y: -3.5, z: -23.5}
+  - {x: 1.5, y: -3.5, z: -22}
+  - {x: 1.5, y: -3.5, z: -20.5}
+  - {x: 1.5, y: -3.5, z: -19}
+  - {x: 1.5, y: -3.5, z: -17.5}
+  - {x: 1.5, y: -3.5, z: -16}
+  - {x: 1.5, y: -3.5, z: -14.5}
+  - {x: 1.5, y: -3.5, z: -11.5}
+  - {x: 1.5, y: -3.5, z: 8}
+  - {x: 1.5, y: -3.5, z: 9.5}
+  - {x: 1.5, y: -3.5, z: 11}
+  - {x: 1.5, y: -3.5, z: 12.5}
+  - {x: 1.5, y: -3.5, z: 14}
+  - {x: 1.5, y: -3.5, z: 15.5}
+  - {x: 1.5, y: -3.5, z: 17}
+  - {x: 1.5, y: -3.5, z: 18.5}
+  - {x: 1.5, y: -3.5, z: 20}
+  - {x: 1.5, y: -3.5, z: 21.5}
+  - {x: 1.5, y: -3.5, z: 23}
+  - {x: 1.5, y: -2, z: -25}
+  - {x: 1.5, y: -2, z: -23.5}
+  - {x: 1.5, y: -2, z: -22}
+  - {x: 1.5, y: -2, z: -20.5}
+  - {x: 1.5, y: -2, z: -19}
+  - {x: 1.5, y: -2, z: -17.5}
+  - {x: 1.5, y: -2, z: -16}
+  - {x: 1.5, y: -2, z: -14.5}
+  - {x: 1.5, y: -2, z: -13}
+  - {x: 1.5, y: -2, z: -11.5}
+  - {x: 1.5, y: -2, z: 8}
+  - {x: 1.5, y: -2, z: 9.5}
+  - {x: 1.5, y: -2, z: 11}
+  - {x: 1.5, y: -2, z: 12.5}
+  - {x: 1.5, y: -2, z: 14}
+  - {x: 1.5, y: -2, z: 15.5}
+  - {x: 1.5, y: -2, z: 17}
+  - {x: 1.5, y: -2, z: 18.5}
+  - {x: 1.5, y: -2, z: 20}
+  - {x: 1.5, y: -2, z: 21.5}
+  - {x: 1.5, y: -2, z: 23}
+  - {x: 1.5, y: -0.5, z: -25}
+  - {x: 1.5, y: -0.5, z: -23.5}
+  - {x: 1.5, y: -0.5, z: -22}
+  - {x: 1.5, y: -0.5, z: -20.5}
+  - {x: 1.5, y: -0.5, z: -19}
+  - {x: 1.5, y: -0.5, z: -17.5}
+  - {x: 1.5, y: -0.5, z: -16}
+  - {x: 1.5, y: -0.5, z: -14.5}
+  - {x: 1.5, y: -0.5, z: -13}
+  - {x: 1.5, y: -0.5, z: -11.5}
+  - {x: 1.5, y: -0.5, z: 8}
+  - {x: 1.5, y: -0.5, z: 9.5}
+  - {x: 1.5, y: -0.5, z: 11}
+  - {x: 1.5, y: -0.5, z: 12.5}
+  - {x: 1.5, y: -0.5, z: 14}
+  - {x: 1.5, y: -0.5, z: 15.5}
+  - {x: 1.5, y: -0.5, z: 17}
+  - {x: 1.5, y: -0.5, z: 18.5}
+  - {x: 1.5, y: -0.5, z: 20}
+  - {x: 1.5, y: -0.5, z: 21.5}
+  - {x: 1.5, y: -0.5, z: 23}
+  - {x: 1.5, y: 1, z: -25}
+  - {x: 1.5, y: 1, z: -23.5}
+  - {x: 1.5, y: 1, z: -22}
+  - {x: 1.5, y: 1, z: -20.5}
+  - {x: 1.5, y: 1, z: -19}
+  - {x: 1.5, y: 1, z: -17.5}
+  - {x: 1.5, y: 1, z: -16}
+  - {x: 1.5, y: 1, z: -14.5}
+  - {x: 1.5, y: 1, z: -13}
+  - {x: 1.5, y: 1, z: -11.5}
+  - {x: 1.5, y: 1, z: -10}
+  - {x: 1.5, y: 1, z: -8.5}
+  - {x: 1.5, y: 1, z: -7}
+  - {x: 1.5, y: 1, z: 3.5}
+  - {x: 1.5, y: 1, z: 5}
+  - {x: 1.5, y: 1, z: 6.5}
+  - {x: 1.5, y: 1, z: 8}
+  - {x: 1.5, y: 1, z: 9.5}
+  - {x: 1.5, y: 1, z: 11}
+  - {x: 1.5, y: 1, z: 12.5}
+  - {x: 1.5, y: 1, z: 14}
+  - {x: 1.5, y: 1, z: 15.5}
+  - {x: 1.5, y: 1, z: 17}
+  - {x: 1.5, y: 1, z: 18.5}
+  - {x: 1.5, y: 1, z: 20}
+  - {x: 1.5, y: 1, z: 21.5}
+  - {x: 1.5, y: 1, z: 23}
+  - {x: 1.5, y: 2.5, z: -25}
+  - {x: 1.5, y: 2.5, z: -23.5}
+  - {x: 1.5, y: 2.5, z: -22}
+  - {x: 1.5, y: 2.5, z: -20.5}
+  - {x: 1.5, y: 2.5, z: -19}
+  - {x: 1.5, y: 2.5, z: -17.5}
+  - {x: 1.5, y: 2.5, z: -16}
+  - {x: 1.5, y: 2.5, z: -14.5}
+  - {x: 1.5, y: 2.5, z: -13}
+  - {x: 1.5, y: 2.5, z: -11.5}
+  - {x: 1.5, y: 2.5, z: -10}
+  - {x: 1.5, y: 2.5, z: -8.5}
+  - {x: 1.5, y: 2.5, z: -7}
+  - {x: 1.5, y: 2.5, z: 3.5}
+  - {x: 1.5, y: 2.5, z: 5}
+  - {x: 1.5, y: 2.5, z: 6.5}
+  - {x: 1.5, y: 2.5, z: 8}
+  - {x: 1.5, y: 2.5, z: 9.5}
+  - {x: 1.5, y: 2.5, z: 11}
+  - {x: 1.5, y: 2.5, z: 12.5}
+  - {x: 1.5, y: 2.5, z: 14}
+  - {x: 1.5, y: 2.5, z: 15.5}
+  - {x: 1.5, y: 2.5, z: 17}
+  - {x: 1.5, y: 2.5, z: 18.5}
+  - {x: 1.5, y: 2.5, z: 20}
+  - {x: 1.5, y: 2.5, z: 21.5}
+  - {x: 1.5, y: 2.5, z: 23}
+  - {x: 3, y: -3.5, z: -23.5}
+  - {x: 3, y: -3.5, z: -22}
+  - {x: 3, y: -3.5, z: -20.5}
+  - {x: 3, y: -3.5, z: -19}
+  - {x: 3, y: -3.5, z: -17.5}
+  - {x: 3, y: -3.5, z: -16}
+  - {x: 3, y: -3.5, z: -14.5}
+  - {x: 3, y: -3.5, z: -13}
+  - {x: 3, y: -3.5, z: 9.5}
+  - {x: 3, y: -3.5, z: 11}
+  - {x: 3, y: -3.5, z: 12.5}
+  - {x: 3, y: -3.5, z: 14}
+  - {x: 3, y: -3.5, z: 15.5}
+  - {x: 3, y: -3.5, z: 17}
+  - {x: 3, y: -3.5, z: 18.5}
+  - {x: 3, y: -3.5, z: 20}
+  - {x: 3, y: -3.5, z: 21.5}
+  - {x: 3, y: -3.5, z: 23}
+  - {x: 3, y: -2, z: -23.5}
+  - {x: 3, y: -2, z: -22}
+  - {x: 3, y: -2, z: -20.5}
+  - {x: 3, y: -2, z: -19}
+  - {x: 3, y: -2, z: -17.5}
+  - {x: 3, y: -2, z: -16}
+  - {x: 3, y: -2, z: -14.5}
+  - {x: 3, y: -2, z: -13}
+  - {x: 3, y: -2, z: 9.5}
+  - {x: 3, y: -2, z: 11}
+  - {x: 3, y: -2, z: 12.5}
+  - {x: 3, y: -2, z: 14}
+  - {x: 3, y: -2, z: 15.5}
+  - {x: 3, y: -2, z: 17}
+  - {x: 3, y: -2, z: 18.5}
+  - {x: 3, y: -2, z: 20}
+  - {x: 3, y: -2, z: 21.5}
+  - {x: 3, y: -2, z: 23}
+  - {x: 3, y: -0.5, z: -23.5}
+  - {x: 3, y: -0.5, z: -22}
+  - {x: 3, y: -0.5, z: -20.5}
+  - {x: 3, y: -0.5, z: -19}
+  - {x: 3, y: -0.5, z: -17.5}
+  - {x: 3, y: -0.5, z: -16}
+  - {x: 3, y: -0.5, z: -14.5}
+  - {x: 3, y: -0.5, z: -13}
+  - {x: 3, y: -0.5, z: 9.5}
+  - {x: 3, y: -0.5, z: 11}
+  - {x: 3, y: -0.5, z: 12.5}
+  - {x: 3, y: -0.5, z: 14}
+  - {x: 3, y: -0.5, z: 15.5}
+  - {x: 3, y: -0.5, z: 17}
+  - {x: 3, y: -0.5, z: 18.5}
+  - {x: 3, y: -0.5, z: 20}
+  - {x: 3, y: -0.5, z: 21.5}
+  - {x: 3, y: -0.5, z: 23}
+  - {x: 3, y: 1, z: -25}
+  - {x: 3, y: 1, z: -23.5}
+  - {x: 3, y: 1, z: -22}
+  - {x: 3, y: 1, z: -20.5}
+  - {x: 3, y: 1, z: -19}
+  - {x: 3, y: 1, z: -17.5}
+  - {x: 3, y: 1, z: -16}
+  - {x: 3, y: 1, z: -14.5}
+  - {x: 3, y: 1, z: -13}
+  - {x: 3, y: 1, z: -11.5}
+  - {x: 3, y: 1, z: -10}
+  - {x: 3, y: 1, z: -8.5}
+  - {x: 3, y: 1, z: -7}
+  - {x: 3, y: 1, z: 3.5}
+  - {x: 3, y: 1, z: 5}
+  - {x: 3, y: 1, z: 6.5}
+  - {x: 3, y: 1, z: 8}
+  - {x: 3, y: 1, z: 9.5}
+  - {x: 3, y: 1, z: 11}
+  - {x: 3, y: 1, z: 12.5}
+  - {x: 3, y: 1, z: 14}
+  - {x: 3, y: 1, z: 15.5}
+  - {x: 3, y: 1, z: 17}
+  - {x: 3, y: 1, z: 18.5}
+  - {x: 3, y: 1, z: 20}
+  - {x: 3, y: 1, z: 21.5}
+  - {x: 3, y: 1, z: 23}
+  - {x: 3, y: 2.5, z: -25}
+  - {x: 3, y: 2.5, z: -23.5}
+  - {x: 3, y: 2.5, z: -22}
+  - {x: 3, y: 2.5, z: -20.5}
+  - {x: 3, y: 2.5, z: -19}
+  - {x: 3, y: 2.5, z: -17.5}
+  - {x: 3, y: 2.5, z: -16}
+  - {x: 3, y: 2.5, z: -14.5}
+  - {x: 3, y: 2.5, z: -13}
+  - {x: 3, y: 2.5, z: -11.5}
+  - {x: 3, y: 2.5, z: -10}
+  - {x: 3, y: 2.5, z: -8.5}
+  - {x: 3, y: 2.5, z: -7}
+  - {x: 3, y: 2.5, z: 3.5}
+  - {x: 3, y: 2.5, z: 5}
+  - {x: 3, y: 2.5, z: 6.5}
+  - {x: 3, y: 2.5, z: 8}
+  - {x: 3, y: 2.5, z: 9.5}
+  - {x: 3, y: 2.5, z: 11}
+  - {x: 3, y: 2.5, z: 12.5}
+  - {x: 3, y: 2.5, z: 14}
+  - {x: 3, y: 2.5, z: 15.5}
+  - {x: 3, y: 2.5, z: 17}
+  - {x: 3, y: 2.5, z: 18.5}
+  - {x: 3, y: 2.5, z: 20}
+  - {x: 3, y: 2.5, z: 21.5}
+  - {x: 3, y: 2.5, z: 23}
+  - {x: 4.5, y: -3.5, z: -23.5}
+  - {x: 4.5, y: -3.5, z: -22}
+  - {x: 4.5, y: -3.5, z: -20.5}
+  - {x: 4.5, y: -3.5, z: -19}
+  - {x: 4.5, y: -3.5, z: -17.5}
+  - {x: 4.5, y: -3.5, z: -16}
+  - {x: 4.5, y: -3.5, z: -14.5}
+  - {x: 4.5, y: -3.5, z: 11}
+  - {x: 4.5, y: -3.5, z: 12.5}
+  - {x: 4.5, y: -3.5, z: 14}
+  - {x: 4.5, y: -3.5, z: 15.5}
+  - {x: 4.5, y: -3.5, z: 17}
+  - {x: 4.5, y: -3.5, z: 18.5}
+  - {x: 4.5, y: -3.5, z: 20}
+  - {x: 4.5, y: -3.5, z: 21.5}
+  - {x: 4.5, y: -3.5, z: 23}
+  - {x: 4.5, y: -2, z: -23.5}
+  - {x: 4.5, y: -2, z: -22}
+  - {x: 4.5, y: -2, z: -20.5}
+  - {x: 4.5, y: -2, z: -19}
+  - {x: 4.5, y: -2, z: -17.5}
+  - {x: 4.5, y: -2, z: -16}
+  - {x: 4.5, y: -2, z: -14.5}
+  - {x: 4.5, y: -2, z: 11}
+  - {x: 4.5, y: -2, z: 12.5}
+  - {x: 4.5, y: -2, z: 14}
+  - {x: 4.5, y: -2, z: 15.5}
+  - {x: 4.5, y: -2, z: 17}
+  - {x: 4.5, y: -2, z: 18.5}
+  - {x: 4.5, y: -2, z: 20}
+  - {x: 4.5, y: -2, z: 21.5}
+  - {x: 4.5, y: -2, z: 23}
+  - {x: 4.5, y: -0.5, z: -25}
+  - {x: 4.5, y: -0.5, z: -23.5}
+  - {x: 4.5, y: -0.5, z: -22}
+  - {x: 4.5, y: -0.5, z: -20.5}
+  - {x: 4.5, y: -0.5, z: -19}
+  - {x: 4.5, y: -0.5, z: -17.5}
+  - {x: 4.5, y: -0.5, z: -16}
+  - {x: 4.5, y: -0.5, z: -14.5}
+  - {x: 4.5, y: -0.5, z: 11}
+  - {x: 4.5, y: -0.5, z: 12.5}
+  - {x: 4.5, y: -0.5, z: 14}
+  - {x: 4.5, y: -0.5, z: 15.5}
+  - {x: 4.5, y: -0.5, z: 17}
+  - {x: 4.5, y: -0.5, z: 18.5}
+  - {x: 4.5, y: -0.5, z: 20}
+  - {x: 4.5, y: -0.5, z: 21.5}
+  - {x: 4.5, y: -0.5, z: 23}
+  - {x: 4.5, y: 1, z: -25}
+  - {x: 4.5, y: 1, z: -23.5}
+  - {x: 4.5, y: 1, z: -22}
+  - {x: 4.5, y: 1, z: -20.5}
+  - {x: 4.5, y: 1, z: -19}
+  - {x: 4.5, y: 1, z: -17.5}
+  - {x: 4.5, y: 1, z: -16}
+  - {x: 4.5, y: 1, z: -14.5}
+  - {x: 4.5, y: 1, z: -13}
+  - {x: 4.5, y: 1, z: -11.5}
+  - {x: 4.5, y: 1, z: -10}
+  - {x: 4.5, y: 1, z: -8.5}
+  - {x: 4.5, y: 1, z: -7}
+  - {x: 4.5, y: 1, z: -5.5}
+  - {x: 4.5, y: 1, z: -4}
+  - {x: 4.5, y: 1, z: -2.5}
+  - {x: 4.5, y: 1, z: -1}
+  - {x: 4.5, y: 1, z: 0.5}
+  - {x: 4.5, y: 1, z: 2}
+  - {x: 4.5, y: 1, z: 3.5}
+  - {x: 4.5, y: 1, z: 5}
+  - {x: 4.5, y: 1, z: 6.5}
+  - {x: 4.5, y: 1, z: 8}
+  - {x: 4.5, y: 1, z: 9.5}
+  - {x: 4.5, y: 1, z: 11}
+  - {x: 4.5, y: 1, z: 12.5}
+  - {x: 4.5, y: 1, z: 14}
+  - {x: 4.5, y: 1, z: 15.5}
+  - {x: 4.5, y: 1, z: 17}
+  - {x: 4.5, y: 1, z: 18.5}
+  - {x: 4.5, y: 1, z: 20}
+  - {x: 4.5, y: 1, z: 21.5}
+  - {x: 4.5, y: 1, z: 23}
+  - {x: 4.5, y: 2.5, z: -25}
+  - {x: 4.5, y: 2.5, z: -23.5}
+  - {x: 4.5, y: 2.5, z: -22}
+  - {x: 4.5, y: 2.5, z: -20.5}
+  - {x: 4.5, y: 2.5, z: -19}
+  - {x: 4.5, y: 2.5, z: -17.5}
+  - {x: 4.5, y: 2.5, z: -16}
+  - {x: 4.5, y: 2.5, z: -14.5}
+  - {x: 4.5, y: 2.5, z: -13}
+  - {x: 4.5, y: 2.5, z: -11.5}
+  - {x: 4.5, y: 2.5, z: -10}
+  - {x: 4.5, y: 2.5, z: -8.5}
+  - {x: 4.5, y: 2.5, z: -7}
+  - {x: 4.5, y: 2.5, z: -5.5}
+  - {x: 4.5, y: 2.5, z: -4}
+  - {x: 4.5, y: 2.5, z: -2.5}
+  - {x: 4.5, y: 2.5, z: -1}
+  - {x: 4.5, y: 2.5, z: 0.5}
+  - {x: 4.5, y: 2.5, z: 2}
+  - {x: 4.5, y: 2.5, z: 3.5}
+  - {x: 4.5, y: 2.5, z: 5}
+  - {x: 4.5, y: 2.5, z: 6.5}
+  - {x: 4.5, y: 2.5, z: 8}
+  - {x: 4.5, y: 2.5, z: 9.5}
+  - {x: 4.5, y: 2.5, z: 11}
+  - {x: 4.5, y: 2.5, z: 12.5}
+  - {x: 4.5, y: 2.5, z: 14}
+  - {x: 4.5, y: 2.5, z: 15.5}
+  - {x: 4.5, y: 2.5, z: 17}
+  - {x: 4.5, y: 2.5, z: 18.5}
+  - {x: 4.5, y: 2.5, z: 20}
+  - {x: 4.5, y: 2.5, z: 21.5}
+  - {x: 4.5, y: 2.5, z: 23}
+  - {x: 6, y: -3.5, z: -23.5}
+  - {x: 6, y: -3.5, z: -22}
+  - {x: 6, y: -3.5, z: -20.5}
+  - {x: 6, y: -3.5, z: -19}
+  - {x: 6, y: -3.5, z: -17.5}
+  - {x: 6, y: -3.5, z: -16}
+  - {x: 6, y: -3.5, z: 12.5}
+  - {x: 6, y: -3.5, z: 14}
+  - {x: 6, y: -3.5, z: 15.5}
+  - {x: 6, y: -3.5, z: 17}
+  - {x: 6, y: -3.5, z: 18.5}
+  - {x: 6, y: -3.5, z: 20}
+  - {x: 6, y: -3.5, z: 21.5}
+  - {x: 6, y: -3.5, z: 23}
+  - {x: 6, y: -2, z: -23.5}
+  - {x: 6, y: -2, z: -22}
+  - {x: 6, y: -2, z: -20.5}
+  - {x: 6, y: -2, z: -19}
+  - {x: 6, y: -2, z: -17.5}
+  - {x: 6, y: -2, z: -16}
+  - {x: 6, y: -2, z: 12.5}
+  - {x: 6, y: -2, z: 14}
+  - {x: 6, y: -2, z: 15.5}
+  - {x: 6, y: -2, z: 17}
+  - {x: 6, y: -2, z: 18.5}
+  - {x: 6, y: -2, z: 20}
+  - {x: 6, y: -2, z: 21.5}
+  - {x: 6, y: -2, z: 23}
+  - {x: 6, y: -0.5, z: -25}
+  - {x: 6, y: -0.5, z: -23.5}
+  - {x: 6, y: -0.5, z: -22}
+  - {x: 6, y: -0.5, z: -20.5}
+  - {x: 6, y: -0.5, z: -19}
+  - {x: 6, y: -0.5, z: -17.5}
+  - {x: 6, y: -0.5, z: -16}
+  - {x: 6, y: -0.5, z: 12.5}
+  - {x: 6, y: -0.5, z: 14}
+  - {x: 6, y: -0.5, z: 15.5}
+  - {x: 6, y: -0.5, z: 17}
+  - {x: 6, y: -0.5, z: 18.5}
+  - {x: 6, y: -0.5, z: 20}
+  - {x: 6, y: -0.5, z: 21.5}
+  - {x: 6, y: -0.5, z: 23}
+  - {x: 6, y: 1, z: -25}
+  - {x: 6, y: 1, z: -23.5}
+  - {x: 6, y: 1, z: -22}
+  - {x: 6, y: 1, z: -20.5}
+  - {x: 6, y: 1, z: -19}
+  - {x: 6, y: 1, z: -17.5}
+  - {x: 6, y: 1, z: -16}
+  - {x: 6, y: 1, z: -14.5}
+  - {x: 6, y: 1, z: -13}
+  - {x: 6, y: 1, z: -11.5}
+  - {x: 6, y: 1, z: -10}
+  - {x: 6, y: 1, z: -8.5}
+  - {x: 6, y: 1, z: -7}
+  - {x: 6, y: 1, z: -5.5}
+  - {x: 6, y: 1, z: -4}
+  - {x: 6, y: 1, z: -2.5}
+  - {x: 6, y: 1, z: -1}
+  - {x: 6, y: 1, z: 0.5}
+  - {x: 6, y: 1, z: 2}
+  - {x: 6, y: 1, z: 3.5}
+  - {x: 6, y: 1, z: 5}
+  - {x: 6, y: 1, z: 6.5}
+  - {x: 6, y: 1, z: 8}
+  - {x: 6, y: 1, z: 9.5}
+  - {x: 6, y: 1, z: 11}
+  - {x: 6, y: 1, z: 12.5}
+  - {x: 6, y: 1, z: 14}
+  - {x: 6, y: 1, z: 15.5}
+  - {x: 6, y: 1, z: 17}
+  - {x: 6, y: 1, z: 18.5}
+  - {x: 6, y: 1, z: 20}
+  - {x: 6, y: 1, z: 21.5}
+  - {x: 6, y: 1, z: 23}
+  - {x: 6, y: 2.5, z: -25}
+  - {x: 6, y: 2.5, z: -23.5}
+  - {x: 6, y: 2.5, z: -22}
+  - {x: 6, y: 2.5, z: -20.5}
+  - {x: 6, y: 2.5, z: -19}
+  - {x: 6, y: 2.5, z: -17.5}
+  - {x: 6, y: 2.5, z: -16}
+  - {x: 6, y: 2.5, z: -14.5}
+  - {x: 6, y: 2.5, z: -13}
+  - {x: 6, y: 2.5, z: -11.5}
+  - {x: 6, y: 2.5, z: -10}
+  - {x: 6, y: 2.5, z: -8.5}
+  - {x: 6, y: 2.5, z: -7}
+  - {x: 6, y: 2.5, z: -5.5}
+  - {x: 6, y: 2.5, z: -4}
+  - {x: 6, y: 2.5, z: -2.5}
+  - {x: 6, y: 2.5, z: -1}
+  - {x: 6, y: 2.5, z: 0.5}
+  - {x: 6, y: 2.5, z: 2}
+  - {x: 6, y: 2.5, z: 3.5}
+  - {x: 6, y: 2.5, z: 5}
+  - {x: 6, y: 2.5, z: 6.5}
+  - {x: 6, y: 2.5, z: 8}
+  - {x: 6, y: 2.5, z: 9.5}
+  - {x: 6, y: 2.5, z: 11}
+  - {x: 6, y: 2.5, z: 12.5}
+  - {x: 6, y: 2.5, z: 14}
+  - {x: 6, y: 2.5, z: 15.5}
+  - {x: 6, y: 2.5, z: 17}
+  - {x: 6, y: 2.5, z: 18.5}
+  - {x: 6, y: 2.5, z: 20}
+  - {x: 6, y: 2.5, z: 21.5}
+  - {x: 6, y: 2.5, z: 23}
+  - {x: 7.5, y: -3.5, z: -23.5}
+  - {x: 7.5, y: -3.5, z: -22}
+  - {x: 7.5, y: -3.5, z: -20.5}
+  - {x: 7.5, y: -3.5, z: -19}
+  - {x: 7.5, y: -3.5, z: -17.5}
+  - {x: 7.5, y: -3.5, z: 14}
+  - {x: 7.5, y: -3.5, z: 15.5}
+  - {x: 7.5, y: -3.5, z: 17}
+  - {x: 7.5, y: -3.5, z: 18.5}
+  - {x: 7.5, y: -3.5, z: 20}
+  - {x: 7.5, y: -3.5, z: 21.5}
+  - {x: 7.5, y: -3.5, z: 23}
+  - {x: 7.5, y: -2, z: -23.5}
+  - {x: 7.5, y: -2, z: -22}
+  - {x: 7.5, y: -2, z: -20.5}
+  - {x: 7.5, y: -2, z: -19}
+  - {x: 7.5, y: -2, z: -17.5}
+  - {x: 7.5, y: -2, z: 14}
+  - {x: 7.5, y: -2, z: 15.5}
+  - {x: 7.5, y: -2, z: 17}
+  - {x: 7.5, y: -2, z: 18.5}
+  - {x: 7.5, y: -2, z: 20}
+  - {x: 7.5, y: -2, z: 21.5}
+  - {x: 7.5, y: -2, z: 23}
+  - {x: 7.5, y: -0.5, z: -25}
+  - {x: 7.5, y: -0.5, z: -23.5}
+  - {x: 7.5, y: -0.5, z: -22}
+  - {x: 7.5, y: -0.5, z: -20.5}
+  - {x: 7.5, y: -0.5, z: -19}
+  - {x: 7.5, y: -0.5, z: -17.5}
+  - {x: 7.5, y: -0.5, z: 14}
+  - {x: 7.5, y: -0.5, z: 15.5}
+  - {x: 7.5, y: -0.5, z: 17}
+  - {x: 7.5, y: -0.5, z: 18.5}
+  - {x: 7.5, y: -0.5, z: 20}
+  - {x: 7.5, y: -0.5, z: 21.5}
+  - {x: 7.5, y: -0.5, z: 23}
+  - {x: 7.5, y: 1, z: -25}
+  - {x: 7.5, y: 1, z: -23.5}
+  - {x: 7.5, y: 1, z: -22}
+  - {x: 7.5, y: 1, z: -20.5}
+  - {x: 7.5, y: 1, z: -19}
+  - {x: 7.5, y: 1, z: -17.5}
+  - {x: 7.5, y: 1, z: -16}
+  - {x: 7.5, y: 1, z: -14.5}
+  - {x: 7.5, y: 1, z: -13}
+  - {x: 7.5, y: 1, z: -11.5}
+  - {x: 7.5, y: 1, z: -10}
+  - {x: 7.5, y: 1, z: -8.5}
+  - {x: 7.5, y: 1, z: -7}
+  - {x: 7.5, y: 1, z: -5.5}
+  - {x: 7.5, y: 1, z: -4}
+  - {x: 7.5, y: 1, z: -2.5}
+  - {x: 7.5, y: 1, z: -1}
+  - {x: 7.5, y: 1, z: 0.5}
+  - {x: 7.5, y: 1, z: 2}
+  - {x: 7.5, y: 1, z: 3.5}
+  - {x: 7.5, y: 1, z: 5}
+  - {x: 7.5, y: 1, z: 6.5}
+  - {x: 7.5, y: 1, z: 8}
+  - {x: 7.5, y: 1, z: 9.5}
+  - {x: 7.5, y: 1, z: 11}
+  - {x: 7.5, y: 1, z: 12.5}
+  - {x: 7.5, y: 1, z: 14}
+  - {x: 7.5, y: 1, z: 15.5}
+  - {x: 7.5, y: 1, z: 17}
+  - {x: 7.5, y: 1, z: 18.5}
+  - {x: 7.5, y: 1, z: 20}
+  - {x: 7.5, y: 1, z: 21.5}
+  - {x: 7.5, y: 1, z: 23}
+  - {x: 7.5, y: 2.5, z: -25}
+  - {x: 7.5, y: 2.5, z: -23.5}
+  - {x: 7.5, y: 2.5, z: -22}
+  - {x: 7.5, y: 2.5, z: -20.5}
+  - {x: 7.5, y: 2.5, z: -19}
+  - {x: 7.5, y: 2.5, z: -17.5}
+  - {x: 7.5, y: 2.5, z: -16}
+  - {x: 7.5, y: 2.5, z: -14.5}
+  - {x: 7.5, y: 2.5, z: -13}
+  - {x: 7.5, y: 2.5, z: -11.5}
+  - {x: 7.5, y: 2.5, z: -10}
+  - {x: 7.5, y: 2.5, z: -8.5}
+  - {x: 7.5, y: 2.5, z: -7}
+  - {x: 7.5, y: 2.5, z: -5.5}
+  - {x: 7.5, y: 2.5, z: -4}
+  - {x: 7.5, y: 2.5, z: -2.5}
+  - {x: 7.5, y: 2.5, z: -1}
+  - {x: 7.5, y: 2.5, z: 0.5}
+  - {x: 7.5, y: 2.5, z: 2}
+  - {x: 7.5, y: 2.5, z: 3.5}
+  - {x: 7.5, y: 2.5, z: 5}
+  - {x: 7.5, y: 2.5, z: 6.5}
+  - {x: 7.5, y: 2.5, z: 8}
+  - {x: 7.5, y: 2.5, z: 9.5}
+  - {x: 7.5, y: 2.5, z: 11}
+  - {x: 7.5, y: 2.5, z: 12.5}
+  - {x: 7.5, y: 2.5, z: 14}
+  - {x: 7.5, y: 2.5, z: 15.5}
+  - {x: 7.5, y: 2.5, z: 17}
+  - {x: 7.5, y: 2.5, z: 18.5}
+  - {x: 7.5, y: 2.5, z: 20}
+  - {x: 7.5, y: 2.5, z: 21.5}
+  - {x: 7.5, y: 2.5, z: 23}
+  - {x: 9, y: -3.5, z: -23.5}
+  - {x: 9, y: -3.5, z: -22}
+  - {x: 9, y: -3.5, z: -20.5}
+  - {x: 9, y: -3.5, z: -19}
+  - {x: 9, y: -3.5, z: -17.5}
+  - {x: 9, y: -3.5, z: -16}
+  - {x: 9, y: -3.5, z: 14}
+  - {x: 9, y: -3.5, z: 15.5}
+  - {x: 9, y: -3.5, z: 17}
+  - {x: 9, y: -3.5, z: 18.5}
+  - {x: 9, y: -3.5, z: 20}
+  - {x: 9, y: -3.5, z: 21.5}
+  - {x: 9, y: -3.5, z: 23}
+  - {x: 9, y: -2, z: -25}
+  - {x: 9, y: -2, z: -23.5}
+  - {x: 9, y: -2, z: -22}
+  - {x: 9, y: -2, z: -20.5}
+  - {x: 9, y: -2, z: -19}
+  - {x: 9, y: -2, z: -17.5}
+  - {x: 9, y: -2, z: -16}
+  - {x: 9, y: -2, z: 14}
+  - {x: 9, y: -2, z: 15.5}
+  - {x: 9, y: -2, z: 17}
+  - {x: 9, y: -2, z: 18.5}
+  - {x: 9, y: -2, z: 20}
+  - {x: 9, y: -2, z: 21.5}
+  - {x: 9, y: -2, z: 23}
+  - {x: 9, y: -0.5, z: -25}
+  - {x: 9, y: -0.5, z: -23.5}
+  - {x: 9, y: -0.5, z: -22}
+  - {x: 9, y: -0.5, z: -20.5}
+  - {x: 9, y: -0.5, z: -19}
+  - {x: 9, y: -0.5, z: -17.5}
+  - {x: 9, y: -0.5, z: -16}
+  - {x: 9, y: -0.5, z: 14}
+  - {x: 9, y: -0.5, z: 15.5}
+  - {x: 9, y: -0.5, z: 17}
+  - {x: 9, y: -0.5, z: 18.5}
+  - {x: 9, y: -0.5, z: 20}
+  - {x: 9, y: -0.5, z: 21.5}
+  - {x: 9, y: -0.5, z: 23}
+  - {x: 9, y: 1, z: -25}
+  - {x: 9, y: 1, z: -23.5}
+  - {x: 9, y: 1, z: -22}
+  - {x: 9, y: 1, z: -20.5}
+  - {x: 9, y: 1, z: -19}
+  - {x: 9, y: 1, z: -17.5}
+  - {x: 9, y: 1, z: -16}
+  - {x: 9, y: 1, z: -14.5}
+  - {x: 9, y: 1, z: -13}
+  - {x: 9, y: 1, z: -11.5}
+  - {x: 9, y: 1, z: -10}
+  - {x: 9, y: 1, z: -8.5}
+  - {x: 9, y: 1, z: -7}
+  - {x: 9, y: 1, z: -5.5}
+  - {x: 9, y: 1, z: -4}
+  - {x: 9, y: 1, z: -2.5}
+  - {x: 9, y: 1, z: -1}
+  - {x: 9, y: 1, z: 0.5}
+  - {x: 9, y: 1, z: 2}
+  - {x: 9, y: 1, z: 3.5}
+  - {x: 9, y: 1, z: 5}
+  - {x: 9, y: 1, z: 6.5}
+  - {x: 9, y: 1, z: 8}
+  - {x: 9, y: 1, z: 9.5}
+  - {x: 9, y: 1, z: 11}
+  - {x: 9, y: 1, z: 12.5}
+  - {x: 9, y: 1, z: 14}
+  - {x: 9, y: 1, z: 15.5}
+  - {x: 9, y: 1, z: 17}
+  - {x: 9, y: 1, z: 18.5}
+  - {x: 9, y: 1, z: 20}
+  - {x: 9, y: 1, z: 21.5}
+  - {x: 9, y: 1, z: 23}
+  - {x: 9, y: 2.5, z: -25}
+  - {x: 9, y: 2.5, z: -23.5}
+  - {x: 9, y: 2.5, z: -22}
+  - {x: 9, y: 2.5, z: -20.5}
+  - {x: 9, y: 2.5, z: -19}
+  - {x: 9, y: 2.5, z: -17.5}
+  - {x: 9, y: 2.5, z: -16}
+  - {x: 9, y: 2.5, z: -14.5}
+  - {x: 9, y: 2.5, z: -13}
+  - {x: 9, y: 2.5, z: -11.5}
+  - {x: 9, y: 2.5, z: -10}
+  - {x: 9, y: 2.5, z: -8.5}
+  - {x: 9, y: 2.5, z: -7}
+  - {x: 9, y: 2.5, z: -5.5}
+  - {x: 9, y: 2.5, z: -4}
+  - {x: 9, y: 2.5, z: -2.5}
+  - {x: 9, y: 2.5, z: -1}
+  - {x: 9, y: 2.5, z: 0.5}
+  - {x: 9, y: 2.5, z: 2}
+  - {x: 9, y: 2.5, z: 3.5}
+  - {x: 9, y: 2.5, z: 5}
+  - {x: 9, y: 2.5, z: 6.5}
+  - {x: 9, y: 2.5, z: 8}
+  - {x: 9, y: 2.5, z: 9.5}
+  - {x: 9, y: 2.5, z: 11}
+  - {x: 9, y: 2.5, z: 12.5}
+  - {x: 9, y: 2.5, z: 14}
+  - {x: 9, y: 2.5, z: 15.5}
+  - {x: 9, y: 2.5, z: 17}
+  - {x: 9, y: 2.5, z: 18.5}
+  - {x: 9, y: 2.5, z: 20}
+  - {x: 9, y: 2.5, z: 21.5}
+  - {x: 9, y: 2.5, z: 23}
+  - {x: 10.5, y: -3.5, z: -23.5}
+  - {x: 10.5, y: -3.5, z: -22}
+  - {x: 10.5, y: -3.5, z: -20.5}
+  - {x: 10.5, y: -3.5, z: -19}
+  - {x: 10.5, y: -3.5, z: -17.5}
+  - {x: 10.5, y: -3.5, z: -16}
+  - {x: 10.5, y: -3.5, z: -14.5}
+  - {x: 10.5, y: -3.5, z: -2.5}
+  - {x: 10.5, y: -3.5, z: -1}
+  - {x: 10.5, y: -3.5, z: 0.5}
+  - {x: 10.5, y: -3.5, z: 12.5}
+  - {x: 10.5, y: -3.5, z: 14}
+  - {x: 10.5, y: -3.5, z: 15.5}
+  - {x: 10.5, y: -3.5, z: 17}
+  - {x: 10.5, y: -3.5, z: 18.5}
+  - {x: 10.5, y: -3.5, z: 20}
+  - {x: 10.5, y: -3.5, z: 21.5}
+  - {x: 10.5, y: -3.5, z: 23}
+  - {x: 10.5, y: -2, z: -25}
+  - {x: 10.5, y: -2, z: -23.5}
+  - {x: 10.5, y: -2, z: -22}
+  - {x: 10.5, y: -2, z: -20.5}
+  - {x: 10.5, y: -2, z: -19}
+  - {x: 10.5, y: -2, z: -17.5}
+  - {x: 10.5, y: -2, z: -16}
+  - {x: 10.5, y: -2, z: -14.5}
+  - {x: 10.5, y: -2, z: -2.5}
+  - {x: 10.5, y: -2, z: -1}
+  - {x: 10.5, y: -2, z: 0.5}
+  - {x: 10.5, y: -2, z: 12.5}
+  - {x: 10.5, y: -2, z: 14}
+  - {x: 10.5, y: -2, z: 15.5}
+  - {x: 10.5, y: -2, z: 17}
+  - {x: 10.5, y: -2, z: 18.5}
+  - {x: 10.5, y: -2, z: 20}
+  - {x: 10.5, y: -2, z: 21.5}
+  - {x: 10.5, y: -2, z: 23}
+  - {x: 10.5, y: -0.5, z: -25}
+  - {x: 10.5, y: -0.5, z: -23.5}
+  - {x: 10.5, y: -0.5, z: -22}
+  - {x: 10.5, y: -0.5, z: -20.5}
+  - {x: 10.5, y: -0.5, z: -19}
+  - {x: 10.5, y: -0.5, z: -17.5}
+  - {x: 10.5, y: -0.5, z: -16}
+  - {x: 10.5, y: -0.5, z: -14.5}
+  - {x: 10.5, y: -0.5, z: -2.5}
+  - {x: 10.5, y: -0.5, z: -1}
+  - {x: 10.5, y: -0.5, z: 0.5}
+  - {x: 10.5, y: -0.5, z: 12.5}
+  - {x: 10.5, y: -0.5, z: 14}
+  - {x: 10.5, y: -0.5, z: 15.5}
+  - {x: 10.5, y: -0.5, z: 17}
+  - {x: 10.5, y: -0.5, z: 18.5}
+  - {x: 10.5, y: -0.5, z: 20}
+  - {x: 10.5, y: -0.5, z: 21.5}
+  - {x: 10.5, y: -0.5, z: 23}
+  - {x: 10.5, y: 1, z: -25}
+  - {x: 10.5, y: 1, z: -23.5}
+  - {x: 10.5, y: 1, z: -22}
+  - {x: 10.5, y: 1, z: -20.5}
+  - {x: 10.5, y: 1, z: -19}
+  - {x: 10.5, y: 1, z: -17.5}
+  - {x: 10.5, y: 1, z: -16}
+  - {x: 10.5, y: 1, z: -14.5}
+  - {x: 10.5, y: 1, z: -13}
+  - {x: 10.5, y: 1, z: -11.5}
+  - {x: 10.5, y: 1, z: -10}
+  - {x: 10.5, y: 1, z: -8.5}
+  - {x: 10.5, y: 1, z: -7}
+  - {x: 10.5, y: 1, z: -5.5}
+  - {x: 10.5, y: 1, z: -4}
+  - {x: 10.5, y: 1, z: -2.5}
+  - {x: 10.5, y: 1, z: -1}
+  - {x: 10.5, y: 1, z: 0.5}
+  - {x: 10.5, y: 1, z: 2}
+  - {x: 10.5, y: 1, z: 3.5}
+  - {x: 10.5, y: 1, z: 5}
+  - {x: 10.5, y: 1, z: 6.5}
+  - {x: 10.5, y: 1, z: 8}
+  - {x: 10.5, y: 1, z: 9.5}
+  - {x: 10.5, y: 1, z: 11}
+  - {x: 10.5, y: 1, z: 12.5}
+  - {x: 10.5, y: 1, z: 14}
+  - {x: 10.5, y: 1, z: 15.5}
+  - {x: 10.5, y: 1, z: 17}
+  - {x: 10.5, y: 1, z: 18.5}
+  - {x: 10.5, y: 1, z: 20}
+  - {x: 10.5, y: 1, z: 21.5}
+  - {x: 10.5, y: 1, z: 23}
+  - {x: 10.5, y: 2.5, z: -25}
+  - {x: 10.5, y: 2.5, z: -23.5}
+  - {x: 10.5, y: 2.5, z: -22}
+  - {x: 10.5, y: 2.5, z: -20.5}
+  - {x: 10.5, y: 2.5, z: -19}
+  - {x: 10.5, y: 2.5, z: -17.5}
+  - {x: 10.5, y: 2.5, z: -16}
+  - {x: 10.5, y: 2.5, z: -14.5}
+  - {x: 10.5, y: 2.5, z: -13}
+  - {x: 10.5, y: 2.5, z: -11.5}
+  - {x: 10.5, y: 2.5, z: -10}
+  - {x: 10.5, y: 2.5, z: -8.5}
+  - {x: 10.5, y: 2.5, z: -7}
+  - {x: 10.5, y: 2.5, z: -5.5}
+  - {x: 10.5, y: 2.5, z: -4}
+  - {x: 10.5, y: 2.5, z: -2.5}
+  - {x: 10.5, y: 2.5, z: -1}
+  - {x: 10.5, y: 2.5, z: 0.5}
+  - {x: 10.5, y: 2.5, z: 2}
+  - {x: 10.5, y: 2.5, z: 3.5}
+  - {x: 10.5, y: 2.5, z: 5}
+  - {x: 10.5, y: 2.5, z: 6.5}
+  - {x: 10.5, y: 2.5, z: 8}
+  - {x: 10.5, y: 2.5, z: 9.5}
+  - {x: 10.5, y: 2.5, z: 11}
+  - {x: 10.5, y: 2.5, z: 12.5}
+  - {x: 10.5, y: 2.5, z: 14}
+  - {x: 10.5, y: 2.5, z: 15.5}
+  - {x: 10.5, y: 2.5, z: 17}
+  - {x: 10.5, y: 2.5, z: 18.5}
+  - {x: 10.5, y: 2.5, z: 20}
+  - {x: 10.5, y: 2.5, z: 21.5}
+  - {x: 10.5, y: 2.5, z: 23}
+  - {x: 12, y: -3.5, z: -23.5}
+  - {x: 12, y: -3.5, z: -22}
+  - {x: 12, y: -3.5, z: -20.5}
+  - {x: 12, y: -3.5, z: -19}
+  - {x: 12, y: -3.5, z: -17.5}
+  - {x: 12, y: -3.5, z: -16}
+  - {x: 12, y: -3.5, z: -14.5}
+  - {x: 12, y: -3.5, z: -13}
+  - {x: 12, y: -3.5, z: -4}
+  - {x: 12, y: -3.5, z: -2.5}
+  - {x: 12, y: -3.5, z: 0.5}
+  - {x: 12, y: -3.5, z: 2}
+  - {x: 12, y: -3.5, z: 11}
+  - {x: 12, y: -3.5, z: 12.5}
+  - {x: 12, y: -3.5, z: 14}
+  - {x: 12, y: -3.5, z: 15.5}
+  - {x: 12, y: -3.5, z: 17}
+  - {x: 12, y: -3.5, z: 18.5}
+  - {x: 12, y: -3.5, z: 20}
+  - {x: 12, y: -3.5, z: 21.5}
+  - {x: 12, y: -3.5, z: 23}
+  - {x: 12, y: -2, z: -25}
+  - {x: 12, y: -2, z: -23.5}
+  - {x: 12, y: -2, z: -22}
+  - {x: 12, y: -2, z: -20.5}
+  - {x: 12, y: -2, z: -19}
+  - {x: 12, y: -2, z: -17.5}
+  - {x: 12, y: -2, z: -16}
+  - {x: 12, y: -2, z: -14.5}
+  - {x: 12, y: -2, z: -13}
+  - {x: 12, y: -2, z: -4}
+  - {x: 12, y: -2, z: -2.5}
+  - {x: 12, y: -2, z: -1}
+  - {x: 12, y: -2, z: 0.5}
+  - {x: 12, y: -2, z: 2}
+  - {x: 12, y: -2, z: 11}
+  - {x: 12, y: -2, z: 12.5}
+  - {x: 12, y: -2, z: 14}
+  - {x: 12, y: -2, z: 15.5}
+  - {x: 12, y: -2, z: 17}
+  - {x: 12, y: -2, z: 18.5}
+  - {x: 12, y: -2, z: 20}
+  - {x: 12, y: -2, z: 21.5}
+  - {x: 12, y: -2, z: 23}
+  - {x: 12, y: -0.5, z: -25}
+  - {x: 12, y: -0.5, z: -23.5}
+  - {x: 12, y: -0.5, z: -22}
+  - {x: 12, y: -0.5, z: -20.5}
+  - {x: 12, y: -0.5, z: -19}
+  - {x: 12, y: -0.5, z: -17.5}
+  - {x: 12, y: -0.5, z: -16}
+  - {x: 12, y: -0.5, z: -14.5}
+  - {x: 12, y: -0.5, z: -13}
+  - {x: 12, y: -0.5, z: -4}
+  - {x: 12, y: -0.5, z: -2.5}
+  - {x: 12, y: -0.5, z: -1}
+  - {x: 12, y: -0.5, z: 0.5}
+  - {x: 12, y: -0.5, z: 2}
+  - {x: 12, y: -0.5, z: 11}
+  - {x: 12, y: -0.5, z: 12.5}
+  - {x: 12, y: -0.5, z: 14}
+  - {x: 12, y: -0.5, z: 15.5}
+  - {x: 12, y: -0.5, z: 17}
+  - {x: 12, y: -0.5, z: 18.5}
+  - {x: 12, y: -0.5, z: 20}
+  - {x: 12, y: -0.5, z: 21.5}
+  - {x: 12, y: -0.5, z: 23}
+  - {x: 12, y: 1, z: -25}
+  - {x: 12, y: 1, z: -23.5}
+  - {x: 12, y: 1, z: -22}
+  - {x: 12, y: 1, z: -20.5}
+  - {x: 12, y: 1, z: -19}
+  - {x: 12, y: 1, z: -17.5}
+  - {x: 12, y: 1, z: -16}
+  - {x: 12, y: 1, z: -14.5}
+  - {x: 12, y: 1, z: -13}
+  - {x: 12, y: 1, z: -11.5}
+  - {x: 12, y: 1, z: -10}
+  - {x: 12, y: 1, z: -8.5}
+  - {x: 12, y: 1, z: -7}
+  - {x: 12, y: 1, z: -5.5}
+  - {x: 12, y: 1, z: -4}
+  - {x: 12, y: 1, z: -2.5}
+  - {x: 12, y: 1, z: -1}
+  - {x: 12, y: 1, z: 0.5}
+  - {x: 12, y: 1, z: 2}
+  - {x: 12, y: 1, z: 3.5}
+  - {x: 12, y: 1, z: 5}
+  - {x: 12, y: 1, z: 6.5}
+  - {x: 12, y: 1, z: 8}
+  - {x: 12, y: 1, z: 9.5}
+  - {x: 12, y: 1, z: 11}
+  - {x: 12, y: 1, z: 12.5}
+  - {x: 12, y: 1, z: 14}
+  - {x: 12, y: 1, z: 15.5}
+  - {x: 12, y: 1, z: 17}
+  - {x: 12, y: 1, z: 18.5}
+  - {x: 12, y: 1, z: 20}
+  - {x: 12, y: 1, z: 21.5}
+  - {x: 12, y: 1, z: 23}
+  - {x: 12, y: 2.5, z: -25}
+  - {x: 12, y: 2.5, z: -23.5}
+  - {x: 12, y: 2.5, z: -22}
+  - {x: 12, y: 2.5, z: -20.5}
+  - {x: 12, y: 2.5, z: -19}
+  - {x: 12, y: 2.5, z: -17.5}
+  - {x: 12, y: 2.5, z: -16}
+  - {x: 12, y: 2.5, z: -14.5}
+  - {x: 12, y: 2.5, z: -13}
+  - {x: 12, y: 2.5, z: -11.5}
+  - {x: 12, y: 2.5, z: -10}
+  - {x: 12, y: 2.5, z: -8.5}
+  - {x: 12, y: 2.5, z: -7}
+  - {x: 12, y: 2.5, z: -5.5}
+  - {x: 12, y: 2.5, z: -4}
+  - {x: 12, y: 2.5, z: -2.5}
+  - {x: 12, y: 2.5, z: -1}
+  - {x: 12, y: 2.5, z: 0.5}
+  - {x: 12, y: 2.5, z: 2}
+  - {x: 12, y: 2.5, z: 3.5}
+  - {x: 12, y: 2.5, z: 5}
+  - {x: 12, y: 2.5, z: 6.5}
+  - {x: 12, y: 2.5, z: 8}
+  - {x: 12, y: 2.5, z: 9.5}
+  - {x: 12, y: 2.5, z: 11}
+  - {x: 12, y: 2.5, z: 12.5}
+  - {x: 12, y: 2.5, z: 14}
+  - {x: 12, y: 2.5, z: 15.5}
+  - {x: 12, y: 2.5, z: 17}
+  - {x: 12, y: 2.5, z: 18.5}
+  - {x: 12, y: 2.5, z: 20}
+  - {x: 12, y: 2.5, z: 21.5}
+  - {x: 12, y: 2.5, z: 23}
+  - {x: 13.5, y: -3.5, z: -25}
+  - {x: 13.5, y: -3.5, z: -23.5}
+  - {x: 13.5, y: -3.5, z: -22}
+  - {x: 13.5, y: -3.5, z: -20.5}
+  - {x: 13.5, y: -3.5, z: -19}
+  - {x: 13.5, y: -3.5, z: -17.5}
+  - {x: 13.5, y: -3.5, z: -16}
+  - {x: 13.5, y: -3.5, z: -14.5}
+  - {x: 13.5, y: -3.5, z: -13}
+  - {x: 13.5, y: -3.5, z: -11.5}
+  - {x: 13.5, y: -3.5, z: -5.5}
+  - {x: 13.5, y: -3.5, z: -4}
+  - {x: 13.5, y: -3.5, z: -2.5}
+  - {x: 13.5, y: -3.5, z: -1}
+  - {x: 13.5, y: -3.5, z: 0.5}
+  - {x: 13.5, y: -3.5, z: 2}
+  - {x: 13.5, y: -3.5, z: 3.5}
+  - {x: 13.5, y: -3.5, z: 9.5}
+  - {x: 13.5, y: -3.5, z: 11}
+  - {x: 13.5, y: -3.5, z: 12.5}
+  - {x: 13.5, y: -3.5, z: 14}
+  - {x: 13.5, y: -3.5, z: 15.5}
+  - {x: 13.5, y: -3.5, z: 17}
+  - {x: 13.5, y: -3.5, z: 18.5}
+  - {x: 13.5, y: -3.5, z: 20}
+  - {x: 13.5, y: -3.5, z: 21.5}
+  - {x: 13.5, y: -3.5, z: 23}
+  - {x: 13.5, y: -2, z: -25}
+  - {x: 13.5, y: -2, z: -23.5}
+  - {x: 13.5, y: -2, z: -22}
+  - {x: 13.5, y: -2, z: -20.5}
+  - {x: 13.5, y: -2, z: -19}
+  - {x: 13.5, y: -2, z: -17.5}
+  - {x: 13.5, y: -2, z: -16}
+  - {x: 13.5, y: -2, z: -14.5}
+  - {x: 13.5, y: -2, z: -13}
+  - {x: 13.5, y: -2, z: -11.5}
+  - {x: 13.5, y: -2, z: -5.5}
+  - {x: 13.5, y: -2, z: -4}
+  - {x: 13.5, y: -2, z: -2.5}
+  - {x: 13.5, y: -2, z: -1}
+  - {x: 13.5, y: -2, z: 0.5}
+  - {x: 13.5, y: -2, z: 2}
+  - {x: 13.5, y: -2, z: 3.5}
+  - {x: 13.5, y: -2, z: 9.5}
+  - {x: 13.5, y: -2, z: 11}
+  - {x: 13.5, y: -2, z: 12.5}
+  - {x: 13.5, y: -2, z: 14}
+  - {x: 13.5, y: -2, z: 15.5}
+  - {x: 13.5, y: -2, z: 17}
+  - {x: 13.5, y: -2, z: 18.5}
+  - {x: 13.5, y: -2, z: 20}
+  - {x: 13.5, y: -2, z: 21.5}
+  - {x: 13.5, y: -2, z: 23}
+  - {x: 13.5, y: -0.5, z: -25}
+  - {x: 13.5, y: -0.5, z: -23.5}
+  - {x: 13.5, y: -0.5, z: -22}
+  - {x: 13.5, y: -0.5, z: -20.5}
+  - {x: 13.5, y: -0.5, z: -19}
+  - {x: 13.5, y: -0.5, z: -17.5}
+  - {x: 13.5, y: -0.5, z: -16}
+  - {x: 13.5, y: -0.5, z: -14.5}
+  - {x: 13.5, y: -0.5, z: -13}
+  - {x: 13.5, y: -0.5, z: -11.5}
+  - {x: 13.5, y: -0.5, z: -5.5}
+  - {x: 13.5, y: -0.5, z: -4}
+  - {x: 13.5, y: -0.5, z: -2.5}
+  - {x: 13.5, y: -0.5, z: -1}
+  - {x: 13.5, y: -0.5, z: 0.5}
+  - {x: 13.5, y: -0.5, z: 2}
+  - {x: 13.5, y: -0.5, z: 3.5}
+  - {x: 13.5, y: -0.5, z: 9.5}
+  - {x: 13.5, y: -0.5, z: 11}
+  - {x: 13.5, y: -0.5, z: 12.5}
+  - {x: 13.5, y: -0.5, z: 14}
+  - {x: 13.5, y: -0.5, z: 15.5}
+  - {x: 13.5, y: -0.5, z: 17}
+  - {x: 13.5, y: -0.5, z: 18.5}
+  - {x: 13.5, y: -0.5, z: 20}
+  - {x: 13.5, y: -0.5, z: 21.5}
+  - {x: 13.5, y: -0.5, z: 23}
+  - {x: 13.5, y: 1, z: -25}
+  - {x: 13.5, y: 1, z: -23.5}
+  - {x: 13.5, y: 1, z: -22}
+  - {x: 13.5, y: 1, z: -20.5}
+  - {x: 13.5, y: 1, z: -19}
+  - {x: 13.5, y: 1, z: -17.5}
+  - {x: 13.5, y: 1, z: -16}
+  - {x: 13.5, y: 1, z: -14.5}
+  - {x: 13.5, y: 1, z: -13}
+  - {x: 13.5, y: 1, z: -11.5}
+  - {x: 13.5, y: 1, z: -10}
+  - {x: 13.5, y: 1, z: -8.5}
+  - {x: 13.5, y: 1, z: -7}
+  - {x: 13.5, y: 1, z: -5.5}
+  - {x: 13.5, y: 1, z: -4}
+  - {x: 13.5, y: 1, z: -2.5}
+  - {x: 13.5, y: 1, z: -1}
+  - {x: 13.5, y: 1, z: 0.5}
+  - {x: 13.5, y: 1, z: 2}
+  - {x: 13.5, y: 1, z: 3.5}
+  - {x: 13.5, y: 1, z: 5}
+  - {x: 13.5, y: 1, z: 6.5}
+  - {x: 13.5, y: 1, z: 8}
+  - {x: 13.5, y: 1, z: 9.5}
+  - {x: 13.5, y: 1, z: 11}
+  - {x: 13.5, y: 1, z: 12.5}
+  - {x: 13.5, y: 1, z: 14}
+  - {x: 13.5, y: 1, z: 15.5}
+  - {x: 13.5, y: 1, z: 17}
+  - {x: 13.5, y: 1, z: 18.5}
+  - {x: 13.5, y: 1, z: 20}
+  - {x: 13.5, y: 1, z: 21.5}
+  - {x: 13.5, y: 1, z: 23}
+  - {x: 13.5, y: 2.5, z: -25}
+  - {x: 13.5, y: 2.5, z: -23.5}
+  - {x: 13.5, y: 2.5, z: -22}
+  - {x: 13.5, y: 2.5, z: -20.5}
+  - {x: 13.5, y: 2.5, z: -19}
+  - {x: 13.5, y: 2.5, z: -17.5}
+  - {x: 13.5, y: 2.5, z: -16}
+  - {x: 13.5, y: 2.5, z: -14.5}
+  - {x: 13.5, y: 2.5, z: -13}
+  - {x: 13.5, y: 2.5, z: -11.5}
+  - {x: 13.5, y: 2.5, z: -10}
+  - {x: 13.5, y: 2.5, z: -8.5}
+  - {x: 13.5, y: 2.5, z: -7}
+  - {x: 13.5, y: 2.5, z: -5.5}
+  - {x: 13.5, y: 2.5, z: -4}
+  - {x: 13.5, y: 2.5, z: -2.5}
+  - {x: 13.5, y: 2.5, z: -1}
+  - {x: 13.5, y: 2.5, z: 0.5}
+  - {x: 13.5, y: 2.5, z: 2}
+  - {x: 13.5, y: 2.5, z: 3.5}
+  - {x: 13.5, y: 2.5, z: 5}
+  - {x: 13.5, y: 2.5, z: 6.5}
+  - {x: 13.5, y: 2.5, z: 8}
+  - {x: 13.5, y: 2.5, z: 9.5}
+  - {x: 13.5, y: 2.5, z: 11}
+  - {x: 13.5, y: 2.5, z: 12.5}
+  - {x: 13.5, y: 2.5, z: 14}
+  - {x: 13.5, y: 2.5, z: 15.5}
+  - {x: 13.5, y: 2.5, z: 17}
+  - {x: 13.5, y: 2.5, z: 18.5}
+  - {x: 13.5, y: 2.5, z: 20}
+  - {x: 13.5, y: 2.5, z: 21.5}
+  - {x: 13.5, y: 2.5, z: 23}
+  - {x: 15, y: -3.5, z: -25}
+  - {x: 15, y: -3.5, z: -23.5}
+  - {x: 15, y: -3.5, z: -22}
+  - {x: 15, y: -3.5, z: -20.5}
+  - {x: 15, y: -3.5, z: -19}
+  - {x: 15, y: -3.5, z: -17.5}
+  - {x: 15, y: -3.5, z: -16}
+  - {x: 15, y: -3.5, z: -14.5}
+  - {x: 15, y: -3.5, z: -13}
+  - {x: 15, y: -3.5, z: -11.5}
+  - {x: 15, y: -3.5, z: -10}
+  - {x: 15, y: -3.5, z: -7}
+  - {x: 15, y: -3.5, z: -5.5}
+  - {x: 15, y: -3.5, z: -4}
+  - {x: 15, y: -3.5, z: -2.5}
+  - {x: 15, y: -3.5, z: -1}
+  - {x: 15, y: -3.5, z: 0.5}
+  - {x: 15, y: -3.5, z: 2}
+  - {x: 15, y: -3.5, z: 3.5}
+  - {x: 15, y: -3.5, z: 5}
+  - {x: 15, y: -3.5, z: 8}
+  - {x: 15, y: -3.5, z: 9.5}
+  - {x: 15, y: -3.5, z: 11}
+  - {x: 15, y: -3.5, z: 12.5}
+  - {x: 15, y: -3.5, z: 14}
+  - {x: 15, y: -3.5, z: 15.5}
+  - {x: 15, y: -3.5, z: 17}
+  - {x: 15, y: -3.5, z: 18.5}
+  - {x: 15, y: -3.5, z: 20}
+  - {x: 15, y: -3.5, z: 21.5}
+  - {x: 15, y: -3.5, z: 23}
+  - {x: 15, y: -2, z: -25}
+  - {x: 15, y: -2, z: -23.5}
+  - {x: 15, y: -2, z: -22}
+  - {x: 15, y: -2, z: -20.5}
+  - {x: 15, y: -2, z: -19}
+  - {x: 15, y: -2, z: -17.5}
+  - {x: 15, y: -2, z: -16}
+  - {x: 15, y: -2, z: -14.5}
+  - {x: 15, y: -2, z: -13}
+  - {x: 15, y: -2, z: -11.5}
+  - {x: 15, y: -2, z: -10}
+  - {x: 15, y: -2, z: -7}
+  - {x: 15, y: -2, z: -5.5}
+  - {x: 15, y: -2, z: -4}
+  - {x: 15, y: -2, z: -2.5}
+  - {x: 15, y: -2, z: -1}
+  - {x: 15, y: -2, z: 0.5}
+  - {x: 15, y: -2, z: 2}
+  - {x: 15, y: -2, z: 3.5}
+  - {x: 15, y: -2, z: 5}
+  - {x: 15, y: -2, z: 8}
+  - {x: 15, y: -2, z: 9.5}
+  - {x: 15, y: -2, z: 11}
+  - {x: 15, y: -2, z: 12.5}
+  - {x: 15, y: -2, z: 14}
+  - {x: 15, y: -2, z: 15.5}
+  - {x: 15, y: -2, z: 17}
+  - {x: 15, y: -2, z: 18.5}
+  - {x: 15, y: -2, z: 20}
+  - {x: 15, y: -2, z: 21.5}
+  - {x: 15, y: -2, z: 23}
+  - {x: 15, y: -0.5, z: -25}
+  - {x: 15, y: -0.5, z: -23.5}
+  - {x: 15, y: -0.5, z: -22}
+  - {x: 15, y: -0.5, z: -20.5}
+  - {x: 15, y: -0.5, z: -19}
+  - {x: 15, y: -0.5, z: -17.5}
+  - {x: 15, y: -0.5, z: -16}
+  - {x: 15, y: -0.5, z: -14.5}
+  - {x: 15, y: -0.5, z: -13}
+  - {x: 15, y: -0.5, z: -11.5}
+  - {x: 15, y: -0.5, z: -10}
+  - {x: 15, y: -0.5, z: -7}
+  - {x: 15, y: -0.5, z: -5.5}
+  - {x: 15, y: -0.5, z: -4}
+  - {x: 15, y: -0.5, z: -2.5}
+  - {x: 15, y: -0.5, z: -1}
+  - {x: 15, y: -0.5, z: 0.5}
+  - {x: 15, y: -0.5, z: 2}
+  - {x: 15, y: -0.5, z: 3.5}
+  - {x: 15, y: -0.5, z: 5}
+  - {x: 15, y: -0.5, z: 8}
+  - {x: 15, y: -0.5, z: 9.5}
+  - {x: 15, y: -0.5, z: 11}
+  - {x: 15, y: -0.5, z: 12.5}
+  - {x: 15, y: -0.5, z: 14}
+  - {x: 15, y: -0.5, z: 15.5}
+  - {x: 15, y: -0.5, z: 17}
+  - {x: 15, y: -0.5, z: 18.5}
+  - {x: 15, y: -0.5, z: 20}
+  - {x: 15, y: -0.5, z: 21.5}
+  - {x: 15, y: -0.5, z: 23}
+  - {x: 15, y: 1, z: -25}
+  - {x: 15, y: 1, z: -23.5}
+  - {x: 15, y: 1, z: -22}
+  - {x: 15, y: 1, z: -20.5}
+  - {x: 15, y: 1, z: -19}
+  - {x: 15, y: 1, z: -17.5}
+  - {x: 15, y: 1, z: -16}
+  - {x: 15, y: 1, z: -14.5}
+  - {x: 15, y: 1, z: -13}
+  - {x: 15, y: 1, z: -11.5}
+  - {x: 15, y: 1, z: -10}
+  - {x: 15, y: 1, z: -8.5}
+  - {x: 15, y: 1, z: -7}
+  - {x: 15, y: 1, z: -5.5}
+  - {x: 15, y: 1, z: -4}
+  - {x: 15, y: 1, z: -2.5}
+  - {x: 15, y: 1, z: -1}
+  - {x: 15, y: 1, z: 0.5}
+  - {x: 15, y: 1, z: 2}
+  - {x: 15, y: 1, z: 3.5}
+  - {x: 15, y: 1, z: 5}
+  - {x: 15, y: 1, z: 6.5}
+  - {x: 15, y: 1, z: 8}
+  - {x: 15, y: 1, z: 9.5}
+  - {x: 15, y: 1, z: 11}
+  - {x: 15, y: 1, z: 12.5}
+  - {x: 15, y: 1, z: 14}
+  - {x: 15, y: 1, z: 15.5}
+  - {x: 15, y: 1, z: 17}
+  - {x: 15, y: 1, z: 18.5}
+  - {x: 15, y: 1, z: 20}
+  - {x: 15, y: 1, z: 21.5}
+  - {x: 15, y: 1, z: 23}
+  - {x: 15, y: 2.5, z: -25}
+  - {x: 15, y: 2.5, z: -23.5}
+  - {x: 15, y: 2.5, z: -22}
+  - {x: 15, y: 2.5, z: -20.5}
+  - {x: 15, y: 2.5, z: -19}
+  - {x: 15, y: 2.5, z: -17.5}
+  - {x: 15, y: 2.5, z: -16}
+  - {x: 15, y: 2.5, z: -14.5}
+  - {x: 15, y: 2.5, z: -13}
+  - {x: 15, y: 2.5, z: -11.5}
+  - {x: 15, y: 2.5, z: -10}
+  - {x: 15, y: 2.5, z: -8.5}
+  - {x: 15, y: 2.5, z: -7}
+  - {x: 15, y: 2.5, z: -5.5}
+  - {x: 15, y: 2.5, z: -4}
+  - {x: 15, y: 2.5, z: -2.5}
+  - {x: 15, y: 2.5, z: -1}
+  - {x: 15, y: 2.5, z: 0.5}
+  - {x: 15, y: 2.5, z: 2}
+  - {x: 15, y: 2.5, z: 3.5}
+  - {x: 15, y: 2.5, z: 5}
+  - {x: 15, y: 2.5, z: 6.5}
+  - {x: 15, y: 2.5, z: 8}
+  - {x: 15, y: 2.5, z: 9.5}
+  - {x: 15, y: 2.5, z: 11}
+  - {x: 15, y: 2.5, z: 12.5}
+  - {x: 15, y: 2.5, z: 14}
+  - {x: 15, y: 2.5, z: 15.5}
+  - {x: 15, y: 2.5, z: 17}
+  - {x: 15, y: 2.5, z: 18.5}
+  - {x: 15, y: 2.5, z: 20}
+  - {x: 15, y: 2.5, z: 21.5}
+  - {x: 15, y: 2.5, z: 23}
+  - {x: 16.5, y: -3.5, z: -23.5}
+  - {x: 16.5, y: -3.5, z: -22}
+  - {x: 16.5, y: -3.5, z: -20.5}
+  - {x: 16.5, y: -3.5, z: -19}
+  - {x: 16.5, y: -3.5, z: -17.5}
+  - {x: 16.5, y: -3.5, z: -16}
+  - {x: 16.5, y: -3.5, z: -14.5}
+  - {x: 16.5, y: -3.5, z: -13}
+  - {x: 16.5, y: -3.5, z: -11.5}
+  - {x: 16.5, y: -3.5, z: -10}
+  - {x: 16.5, y: -3.5, z: -8.5}
+  - {x: 16.5, y: -3.5, z: -7}
+  - {x: 16.5, y: -3.5, z: -5.5}
+  - {x: 16.5, y: -3.5, z: -4}
+  - {x: 16.5, y: -3.5, z: -2.5}
+  - {x: 16.5, y: -3.5, z: -1}
+  - {x: 16.5, y: -3.5, z: 0.5}
+  - {x: 16.5, y: -3.5, z: 2}
+  - {x: 16.5, y: -3.5, z: 3.5}
+  - {x: 16.5, y: -3.5, z: 5}
+  - {x: 16.5, y: -3.5, z: 6.5}
+  - {x: 16.5, y: -3.5, z: 8}
+  - {x: 16.5, y: -3.5, z: 9.5}
+  - {x: 16.5, y: -3.5, z: 11}
+  - {x: 16.5, y: -3.5, z: 12.5}
+  - {x: 16.5, y: -3.5, z: 14}
+  - {x: 16.5, y: -3.5, z: 18.5}
+  - {x: 16.5, y: -3.5, z: 20}
+  - {x: 16.5, y: -3.5, z: 21.5}
+  - {x: 16.5, y: -3.5, z: 23}
+  - {x: 16.5, y: -2, z: -25}
+  - {x: 16.5, y: -2, z: -23.5}
+  - {x: 16.5, y: -2, z: -22}
+  - {x: 16.5, y: -2, z: -20.5}
+  - {x: 16.5, y: -2, z: -19}
+  - {x: 16.5, y: -2, z: -17.5}
+  - {x: 16.5, y: -2, z: -16}
+  - {x: 16.5, y: -2, z: -14.5}
+  - {x: 16.5, y: -2, z: -13}
+  - {x: 16.5, y: -2, z: -11.5}
+  - {x: 16.5, y: -2, z: -10}
+  - {x: 16.5, y: -2, z: -8.5}
+  - {x: 16.5, y: -2, z: -7}
+  - {x: 16.5, y: -2, z: -5.5}
+  - {x: 16.5, y: -2, z: -4}
+  - {x: 16.5, y: -2, z: -2.5}
+  - {x: 16.5, y: -2, z: -1}
+  - {x: 16.5, y: -2, z: 0.5}
+  - {x: 16.5, y: -2, z: 2}
+  - {x: 16.5, y: -2, z: 3.5}
+  - {x: 16.5, y: -2, z: 5}
+  - {x: 16.5, y: -2, z: 6.5}
+  - {x: 16.5, y: -2, z: 8}
+  - {x: 16.5, y: -2, z: 9.5}
+  - {x: 16.5, y: -2, z: 11}
+  - {x: 16.5, y: -2, z: 12.5}
+  - {x: 16.5, y: -2, z: 14}
+  - {x: 16.5, y: -2, z: 15.5}
+  - {x: 16.5, y: -2, z: 18.5}
+  - {x: 16.5, y: -2, z: 20}
+  - {x: 16.5, y: -2, z: 21.5}
+  - {x: 16.5, y: -2, z: 23}
+  - {x: 16.5, y: -0.5, z: -25}
+  - {x: 16.5, y: -0.5, z: -23.5}
+  - {x: 16.5, y: -0.5, z: -22}
+  - {x: 16.5, y: -0.5, z: -20.5}
+  - {x: 16.5, y: -0.5, z: -19}
+  - {x: 16.5, y: -0.5, z: -17.5}
+  - {x: 16.5, y: -0.5, z: -16}
+  - {x: 16.5, y: -0.5, z: -14.5}
+  - {x: 16.5, y: -0.5, z: -13}
+  - {x: 16.5, y: -0.5, z: -11.5}
+  - {x: 16.5, y: -0.5, z: -10}
+  - {x: 16.5, y: -0.5, z: -8.5}
+  - {x: 16.5, y: -0.5, z: -7}
+  - {x: 16.5, y: -0.5, z: -5.5}
+  - {x: 16.5, y: -0.5, z: -4}
+  - {x: 16.5, y: -0.5, z: -2.5}
+  - {x: 16.5, y: -0.5, z: -1}
+  - {x: 16.5, y: -0.5, z: 0.5}
+  - {x: 16.5, y: -0.5, z: 2}
+  - {x: 16.5, y: -0.5, z: 3.5}
+  - {x: 16.5, y: -0.5, z: 5}
+  - {x: 16.5, y: -0.5, z: 6.5}
+  - {x: 16.5, y: -0.5, z: 8}
+  - {x: 16.5, y: -0.5, z: 9.5}
+  - {x: 16.5, y: -0.5, z: 11}
+  - {x: 16.5, y: -0.5, z: 12.5}
+  - {x: 16.5, y: -0.5, z: 14}
+  - {x: 16.5, y: -0.5, z: 15.5}
+  - {x: 16.5, y: -0.5, z: 17}
+  - {x: 16.5, y: -0.5, z: 18.5}
+  - {x: 16.5, y: -0.5, z: 20}
+  - {x: 16.5, y: -0.5, z: 21.5}
+  - {x: 16.5, y: -0.5, z: 23}
+  - {x: 16.5, y: 1, z: -25}
+  - {x: 16.5, y: 1, z: -23.5}
+  - {x: 16.5, y: 1, z: -22}
+  - {x: 16.5, y: 1, z: -20.5}
+  - {x: 16.5, y: 1, z: -19}
+  - {x: 16.5, y: 1, z: -17.5}
+  - {x: 16.5, y: 1, z: -16}
+  - {x: 16.5, y: 1, z: -14.5}
+  - {x: 16.5, y: 1, z: -13}
+  - {x: 16.5, y: 1, z: -11.5}
+  - {x: 16.5, y: 1, z: -10}
+  - {x: 16.5, y: 1, z: -8.5}
+  - {x: 16.5, y: 1, z: -7}
+  - {x: 16.5, y: 1, z: -5.5}
+  - {x: 16.5, y: 1, z: -4}
+  - {x: 16.5, y: 1, z: -2.5}
+  - {x: 16.5, y: 1, z: -1}
+  - {x: 16.5, y: 1, z: 0.5}
+  - {x: 16.5, y: 1, z: 2}
+  - {x: 16.5, y: 1, z: 3.5}
+  - {x: 16.5, y: 1, z: 5}
+  - {x: 16.5, y: 1, z: 6.5}
+  - {x: 16.5, y: 1, z: 8}
+  - {x: 16.5, y: 1, z: 9.5}
+  - {x: 16.5, y: 1, z: 11}
+  - {x: 16.5, y: 1, z: 12.5}
+  - {x: 16.5, y: 1, z: 14}
+  - {x: 16.5, y: 1, z: 15.5}
+  - {x: 16.5, y: 1, z: 17}
+  - {x: 16.5, y: 1, z: 18.5}
+  - {x: 16.5, y: 1, z: 20}
+  - {x: 16.5, y: 1, z: 21.5}
+  - {x: 16.5, y: 1, z: 23}
+  - {x: 16.5, y: 2.5, z: -25}
+  - {x: 16.5, y: 2.5, z: -23.5}
+  - {x: 16.5, y: 2.5, z: -22}
+  - {x: 16.5, y: 2.5, z: -20.5}
+  - {x: 16.5, y: 2.5, z: -19}
+  - {x: 16.5, y: 2.5, z: -17.5}
+  - {x: 16.5, y: 2.5, z: -16}
+  - {x: 16.5, y: 2.5, z: -14.5}
+  - {x: 16.5, y: 2.5, z: -13}
+  - {x: 16.5, y: 2.5, z: -11.5}
+  - {x: 16.5, y: 2.5, z: -10}
+  - {x: 16.5, y: 2.5, z: -8.5}
+  - {x: 16.5, y: 2.5, z: -7}
+  - {x: 16.5, y: 2.5, z: -5.5}
+  - {x: 16.5, y: 2.5, z: -4}
+  - {x: 16.5, y: 2.5, z: -2.5}
+  - {x: 16.5, y: 2.5, z: -1}
+  - {x: 16.5, y: 2.5, z: 0.5}
+  - {x: 16.5, y: 2.5, z: 2}
+  - {x: 16.5, y: 2.5, z: 3.5}
+  - {x: 16.5, y: 2.5, z: 5}
+  - {x: 16.5, y: 2.5, z: 6.5}
+  - {x: 16.5, y: 2.5, z: 8}
+  - {x: 16.5, y: 2.5, z: 9.5}
+  - {x: 16.5, y: 2.5, z: 11}
+  - {x: 16.5, y: 2.5, z: 12.5}
+  - {x: 16.5, y: 2.5, z: 14}
+  - {x: 16.5, y: 2.5, z: 15.5}
+  - {x: 16.5, y: 2.5, z: 17}
+  - {x: 16.5, y: 2.5, z: 18.5}
+  - {x: 16.5, y: 2.5, z: 20}
+  - {x: 16.5, y: 2.5, z: 21.5}
+  - {x: 16.5, y: 2.5, z: 23}
+  - {x: 18, y: -3.5, z: -23.5}
+  - {x: 18, y: -3.5, z: -22}
+  - {x: 18, y: -3.5, z: -20.5}
+  - {x: 18, y: -3.5, z: -19}
+  - {x: 18, y: -3.5, z: -17.5}
+  - {x: 18, y: -3.5, z: -16}
+  - {x: 18, y: -3.5, z: -14.5}
+  - {x: 18, y: -3.5, z: -13}
+  - {x: 18, y: -3.5, z: -11.5}
+  - {x: 18, y: -3.5, z: -10}
+  - {x: 18, y: -3.5, z: -8.5}
+  - {x: 18, y: -3.5, z: -7}
+  - {x: 18, y: -3.5, z: -5.5}
+  - {x: 18, y: -3.5, z: -4}
+  - {x: 18, y: -3.5, z: -2.5}
+  - {x: 18, y: -3.5, z: -1}
+  - {x: 18, y: -3.5, z: 0.5}
+  - {x: 18, y: -3.5, z: 2}
+  - {x: 18, y: -3.5, z: 3.5}
+  - {x: 18, y: -3.5, z: 5}
+  - {x: 18, y: -3.5, z: 6.5}
+  - {x: 18, y: -3.5, z: 8}
+  - {x: 18, y: -3.5, z: 9.5}
+  - {x: 18, y: -3.5, z: 11}
+  - {x: 18, y: -3.5, z: 12.5}
+  - {x: 18, y: -3.5, z: 14}
+  - {x: 18, y: -3.5, z: 20}
+  - {x: 18, y: -3.5, z: 21.5}
+  - {x: 18, y: -3.5, z: 23}
+  - {x: 18, y: -2, z: -25}
+  - {x: 18, y: -2, z: -23.5}
+  - {x: 18, y: -2, z: -22}
+  - {x: 18, y: -2, z: -20.5}
+  - {x: 18, y: -2, z: -19}
+  - {x: 18, y: -2, z: -17.5}
+  - {x: 18, y: -2, z: -16}
+  - {x: 18, y: -2, z: -14.5}
+  - {x: 18, y: -2, z: -13}
+  - {x: 18, y: -2, z: -11.5}
+  - {x: 18, y: -2, z: -10}
+  - {x: 18, y: -2, z: -8.5}
+  - {x: 18, y: -2, z: -7}
+  - {x: 18, y: -2, z: -5.5}
+  - {x: 18, y: -2, z: -4}
+  - {x: 18, y: -2, z: -2.5}
+  - {x: 18, y: -2, z: -1}
+  - {x: 18, y: -2, z: 0.5}
+  - {x: 18, y: -2, z: 2}
+  - {x: 18, y: -2, z: 3.5}
+  - {x: 18, y: -2, z: 5}
+  - {x: 18, y: -2, z: 6.5}
+  - {x: 18, y: -2, z: 8}
+  - {x: 18, y: -2, z: 9.5}
+  - {x: 18, y: -2, z: 11}
+  - {x: 18, y: -2, z: 12.5}
+  - {x: 18, y: -2, z: 14}
+  - {x: 18, y: -2, z: 15.5}
+  - {x: 18, y: -2, z: 18.5}
+  - {x: 18, y: -2, z: 20}
+  - {x: 18, y: -2, z: 21.5}
+  - {x: 18, y: -2, z: 23}
+  - {x: 18, y: -0.5, z: -25}
+  - {x: 18, y: -0.5, z: -23.5}
+  - {x: 18, y: -0.5, z: -22}
+  - {x: 18, y: -0.5, z: -20.5}
+  - {x: 18, y: -0.5, z: -19}
+  - {x: 18, y: -0.5, z: -17.5}
+  - {x: 18, y: -0.5, z: -16}
+  - {x: 18, y: -0.5, z: -14.5}
+  - {x: 18, y: -0.5, z: -13}
+  - {x: 18, y: -0.5, z: -11.5}
+  - {x: 18, y: -0.5, z: -10}
+  - {x: 18, y: -0.5, z: -8.5}
+  - {x: 18, y: -0.5, z: -7}
+  - {x: 18, y: -0.5, z: -5.5}
+  - {x: 18, y: -0.5, z: -4}
+  - {x: 18, y: -0.5, z: -2.5}
+  - {x: 18, y: -0.5, z: -1}
+  - {x: 18, y: -0.5, z: 0.5}
+  - {x: 18, y: -0.5, z: 2}
+  - {x: 18, y: -0.5, z: 3.5}
+  - {x: 18, y: -0.5, z: 5}
+  - {x: 18, y: -0.5, z: 6.5}
+  - {x: 18, y: -0.5, z: 8}
+  - {x: 18, y: -0.5, z: 9.5}
+  - {x: 18, y: -0.5, z: 11}
+  - {x: 18, y: -0.5, z: 12.5}
+  - {x: 18, y: -0.5, z: 14}
+  - {x: 18, y: -0.5, z: 15.5}
+  - {x: 18, y: -0.5, z: 17}
+  - {x: 18, y: -0.5, z: 18.5}
+  - {x: 18, y: -0.5, z: 20}
+  - {x: 18, y: -0.5, z: 21.5}
+  - {x: 18, y: -0.5, z: 23}
+  - {x: 18, y: 1, z: -25}
+  - {x: 18, y: 1, z: -23.5}
+  - {x: 18, y: 1, z: -22}
+  - {x: 18, y: 1, z: -20.5}
+  - {x: 18, y: 1, z: -19}
+  - {x: 18, y: 1, z: -17.5}
+  - {x: 18, y: 1, z: -16}
+  - {x: 18, y: 1, z: -14.5}
+  - {x: 18, y: 1, z: -13}
+  - {x: 18, y: 1, z: -11.5}
+  - {x: 18, y: 1, z: -10}
+  - {x: 18, y: 1, z: -8.5}
+  - {x: 18, y: 1, z: -7}
+  - {x: 18, y: 1, z: -5.5}
+  - {x: 18, y: 1, z: -4}
+  - {x: 18, y: 1, z: -2.5}
+  - {x: 18, y: 1, z: -1}
+  - {x: 18, y: 1, z: 0.5}
+  - {x: 18, y: 1, z: 2}
+  - {x: 18, y: 1, z: 3.5}
+  - {x: 18, y: 1, z: 5}
+  - {x: 18, y: 1, z: 6.5}
+  - {x: 18, y: 1, z: 8}
+  - {x: 18, y: 1, z: 9.5}
+  - {x: 18, y: 1, z: 11}
+  - {x: 18, y: 1, z: 12.5}
+  - {x: 18, y: 1, z: 14}
+  - {x: 18, y: 1, z: 15.5}
+  - {x: 18, y: 1, z: 17}
+  - {x: 18, y: 1, z: 18.5}
+  - {x: 18, y: 1, z: 20}
+  - {x: 18, y: 1, z: 21.5}
+  - {x: 18, y: 1, z: 23}
+  - {x: 18, y: 2.5, z: -25}
+  - {x: 18, y: 2.5, z: -23.5}
+  - {x: 18, y: 2.5, z: -22}
+  - {x: 18, y: 2.5, z: -20.5}
+  - {x: 18, y: 2.5, z: -19}
+  - {x: 18, y: 2.5, z: -17.5}
+  - {x: 18, y: 2.5, z: -16}
+  - {x: 18, y: 2.5, z: -14.5}
+  - {x: 18, y: 2.5, z: -13}
+  - {x: 18, y: 2.5, z: -11.5}
+  - {x: 18, y: 2.5, z: -10}
+  - {x: 18, y: 2.5, z: -8.5}
+  - {x: 18, y: 2.5, z: -7}
+  - {x: 18, y: 2.5, z: -5.5}
+  - {x: 18, y: 2.5, z: -4}
+  - {x: 18, y: 2.5, z: -2.5}
+  - {x: 18, y: 2.5, z: -1}
+  - {x: 18, y: 2.5, z: 0.5}
+  - {x: 18, y: 2.5, z: 2}
+  - {x: 18, y: 2.5, z: 3.5}
+  - {x: 18, y: 2.5, z: 5}
+  - {x: 18, y: 2.5, z: 6.5}
+  - {x: 18, y: 2.5, z: 8}
+  - {x: 18, y: 2.5, z: 9.5}
+  - {x: 18, y: 2.5, z: 11}
+  - {x: 18, y: 2.5, z: 12.5}
+  - {x: 18, y: 2.5, z: 14}
+  - {x: 18, y: 2.5, z: 15.5}
+  - {x: 18, y: 2.5, z: 17}
+  - {x: 18, y: 2.5, z: 18.5}
+  - {x: 18, y: 2.5, z: 20}
+  - {x: 18, y: 2.5, z: 21.5}
+  - {x: 18, y: 2.5, z: 23}
+  - {x: 19.5, y: -3.5, z: -25}
+  - {x: 19.5, y: -3.5, z: -23.5}
+  - {x: 19.5, y: -3.5, z: -22}
+  - {x: 19.5, y: -3.5, z: -20.5}
+  - {x: 19.5, y: -3.5, z: -19}
+  - {x: 19.5, y: -3.5, z: -17.5}
+  - {x: 19.5, y: -3.5, z: -16}
+  - {x: 19.5, y: -3.5, z: -14.5}
+  - {x: 19.5, y: -3.5, z: -13}
+  - {x: 19.5, y: -3.5, z: -11.5}
+  - {x: 19.5, y: -3.5, z: -10}
+  - {x: 19.5, y: -3.5, z: -8.5}
+  - {x: 19.5, y: -3.5, z: -7}
+  - {x: 19.5, y: -3.5, z: -5.5}
+  - {x: 19.5, y: -3.5, z: -4}
+  - {x: 19.5, y: -3.5, z: -2.5}
+  - {x: 19.5, y: -3.5, z: -1}
+  - {x: 19.5, y: -3.5, z: 0.5}
+  - {x: 19.5, y: -3.5, z: 2}
+  - {x: 19.5, y: -3.5, z: 3.5}
+  - {x: 19.5, y: -3.5, z: 5}
+  - {x: 19.5, y: -3.5, z: 6.5}
+  - {x: 19.5, y: -3.5, z: 8}
+  - {x: 19.5, y: -3.5, z: 9.5}
+  - {x: 19.5, y: -3.5, z: 11}
+  - {x: 19.5, y: -3.5, z: 12.5}
+  - {x: 19.5, y: -3.5, z: 14}
+  - {x: 19.5, y: -3.5, z: 20}
+  - {x: 19.5, y: -3.5, z: 21.5}
+  - {x: 19.5, y: -3.5, z: 23}
+  - {x: 19.5, y: -2, z: -25}
+  - {x: 19.5, y: -2, z: -23.5}
+  - {x: 19.5, y: -2, z: -22}
+  - {x: 19.5, y: -2, z: -20.5}
+  - {x: 19.5, y: -2, z: -19}
+  - {x: 19.5, y: -2, z: -17.5}
+  - {x: 19.5, y: -2, z: -16}
+  - {x: 19.5, y: -2, z: -14.5}
+  - {x: 19.5, y: -2, z: -13}
+  - {x: 19.5, y: -2, z: -11.5}
+  - {x: 19.5, y: -2, z: -10}
+  - {x: 19.5, y: -2, z: -8.5}
+  - {x: 19.5, y: -2, z: -7}
+  - {x: 19.5, y: -2, z: -5.5}
+  - {x: 19.5, y: -2, z: -4}
+  - {x: 19.5, y: -2, z: -2.5}
+  - {x: 19.5, y: -2, z: -1}
+  - {x: 19.5, y: -2, z: 0.5}
+  - {x: 19.5, y: -2, z: 2}
+  - {x: 19.5, y: -2, z: 3.5}
+  - {x: 19.5, y: -2, z: 5}
+  - {x: 19.5, y: -2, z: 6.5}
+  - {x: 19.5, y: -2, z: 8}
+  - {x: 19.5, y: -2, z: 9.5}
+  - {x: 19.5, y: -2, z: 11}
+  - {x: 19.5, y: -2, z: 12.5}
+  - {x: 19.5, y: -2, z: 14}
+  - {x: 19.5, y: -2, z: 15.5}
+  - {x: 19.5, y: -2, z: 20}
+  - {x: 19.5, y: -2, z: 21.5}
+  - {x: 19.5, y: -2, z: 23}
+  - {x: 19.5, y: -0.5, z: -25}
+  - {x: 19.5, y: -0.5, z: -23.5}
+  - {x: 19.5, y: -0.5, z: -22}
+  - {x: 19.5, y: -0.5, z: -20.5}
+  - {x: 19.5, y: -0.5, z: -19}
+  - {x: 19.5, y: -0.5, z: -17.5}
+  - {x: 19.5, y: -0.5, z: -16}
+  - {x: 19.5, y: -0.5, z: -14.5}
+  - {x: 19.5, y: -0.5, z: -13}
+  - {x: 19.5, y: -0.5, z: -11.5}
+  - {x: 19.5, y: -0.5, z: -10}
+  - {x: 19.5, y: -0.5, z: -8.5}
+  - {x: 19.5, y: -0.5, z: -7}
+  - {x: 19.5, y: -0.5, z: -5.5}
+  - {x: 19.5, y: -0.5, z: -4}
+  - {x: 19.5, y: -0.5, z: -2.5}
+  - {x: 19.5, y: -0.5, z: -1}
+  - {x: 19.5, y: -0.5, z: 0.5}
+  - {x: 19.5, y: -0.5, z: 2}
+  - {x: 19.5, y: -0.5, z: 3.5}
+  - {x: 19.5, y: -0.5, z: 5}
+  - {x: 19.5, y: -0.5, z: 6.5}
+  - {x: 19.5, y: -0.5, z: 8}
+  - {x: 19.5, y: -0.5, z: 9.5}
+  - {x: 19.5, y: -0.5, z: 11}
+  - {x: 19.5, y: -0.5, z: 12.5}
+  - {x: 19.5, y: -0.5, z: 14}
+  - {x: 19.5, y: -0.5, z: 15.5}
+  - {x: 19.5, y: -0.5, z: 17}
+  - {x: 19.5, y: -0.5, z: 18.5}
+  - {x: 19.5, y: -0.5, z: 20}
+  - {x: 19.5, y: -0.5, z: 21.5}
+  - {x: 19.5, y: -0.5, z: 23}
+  - {x: 19.5, y: 1, z: -25}
+  - {x: 19.5, y: 1, z: -23.5}
+  - {x: 19.5, y: 1, z: -22}
+  - {x: 19.5, y: 1, z: -20.5}
+  - {x: 19.5, y: 1, z: -19}
+  - {x: 19.5, y: 1, z: -17.5}
+  - {x: 19.5, y: 1, z: -16}
+  - {x: 19.5, y: 1, z: -14.5}
+  - {x: 19.5, y: 1, z: -13}
+  - {x: 19.5, y: 1, z: -11.5}
+  - {x: 19.5, y: 1, z: -10}
+  - {x: 19.5, y: 1, z: -8.5}
+  - {x: 19.5, y: 1, z: -7}
+  - {x: 19.5, y: 1, z: -5.5}
+  - {x: 19.5, y: 1, z: -4}
+  - {x: 19.5, y: 1, z: -2.5}
+  - {x: 19.5, y: 1, z: -1}
+  - {x: 19.5, y: 1, z: 0.5}
+  - {x: 19.5, y: 1, z: 2}
+  - {x: 19.5, y: 1, z: 3.5}
+  - {x: 19.5, y: 1, z: 5}
+  - {x: 19.5, y: 1, z: 6.5}
+  - {x: 19.5, y: 1, z: 8}
+  - {x: 19.5, y: 1, z: 9.5}
+  - {x: 19.5, y: 1, z: 11}
+  - {x: 19.5, y: 1, z: 12.5}
+  - {x: 19.5, y: 1, z: 14}
+  - {x: 19.5, y: 1, z: 15.5}
+  - {x: 19.5, y: 1, z: 17}
+  - {x: 19.5, y: 1, z: 18.5}
+  - {x: 19.5, y: 1, z: 20}
+  - {x: 19.5, y: 1, z: 21.5}
+  - {x: 19.5, y: 1, z: 23}
+  - {x: 19.5, y: 2.5, z: -25}
+  - {x: 19.5, y: 2.5, z: -23.5}
+  - {x: 19.5, y: 2.5, z: -22}
+  - {x: 19.5, y: 2.5, z: -20.5}
+  - {x: 19.5, y: 2.5, z: -19}
+  - {x: 19.5, y: 2.5, z: -17.5}
+  - {x: 19.5, y: 2.5, z: -16}
+  - {x: 19.5, y: 2.5, z: -14.5}
+  - {x: 19.5, y: 2.5, z: -13}
+  - {x: 19.5, y: 2.5, z: -11.5}
+  - {x: 19.5, y: 2.5, z: -10}
+  - {x: 19.5, y: 2.5, z: -8.5}
+  - {x: 19.5, y: 2.5, z: -7}
+  - {x: 19.5, y: 2.5, z: -5.5}
+  - {x: 19.5, y: 2.5, z: -4}
+  - {x: 19.5, y: 2.5, z: -2.5}
+  - {x: 19.5, y: 2.5, z: -1}
+  - {x: 19.5, y: 2.5, z: 0.5}
+  - {x: 19.5, y: 2.5, z: 2}
+  - {x: 19.5, y: 2.5, z: 3.5}
+  - {x: 19.5, y: 2.5, z: 5}
+  - {x: 19.5, y: 2.5, z: 6.5}
+  - {x: 19.5, y: 2.5, z: 8}
+  - {x: 19.5, y: 2.5, z: 9.5}
+  - {x: 19.5, y: 2.5, z: 11}
+  - {x: 19.5, y: 2.5, z: 12.5}
+  - {x: 19.5, y: 2.5, z: 14}
+  - {x: 19.5, y: 2.5, z: 15.5}
+  - {x: 19.5, y: 2.5, z: 17}
+  - {x: 19.5, y: 2.5, z: 18.5}
+  - {x: 19.5, y: 2.5, z: 20}
+  - {x: 19.5, y: 2.5, z: 21.5}
+  - {x: 19.5, y: 2.5, z: 23}
+  - {x: 21, y: -3.5, z: -25}
+  - {x: 21, y: -3.5, z: -23.5}
+  - {x: 21, y: -3.5, z: -22}
+  - {x: 21, y: -3.5, z: -20.5}
+  - {x: 21, y: -3.5, z: -19}
+  - {x: 21, y: -3.5, z: -17.5}
+  - {x: 21, y: -3.5, z: -16}
+  - {x: 21, y: -3.5, z: -14.5}
+  - {x: 21, y: -3.5, z: -13}
+  - {x: 21, y: -3.5, z: -11.5}
+  - {x: 21, y: -3.5, z: -10}
+  - {x: 21, y: -3.5, z: -8.5}
+  - {x: 21, y: -3.5, z: -7}
+  - {x: 21, y: -3.5, z: -5.5}
+  - {x: 21, y: -3.5, z: -4}
+  - {x: 21, y: -3.5, z: -2.5}
+  - {x: 21, y: -3.5, z: -1}
+  - {x: 21, y: -3.5, z: 0.5}
+  - {x: 21, y: -3.5, z: 2}
+  - {x: 21, y: -3.5, z: 3.5}
+  - {x: 21, y: -3.5, z: 5}
+  - {x: 21, y: -3.5, z: 6.5}
+  - {x: 21, y: -3.5, z: 8}
+  - {x: 21, y: -3.5, z: 9.5}
+  - {x: 21, y: -3.5, z: 11}
+  - {x: 21, y: -3.5, z: 12.5}
+  - {x: 21, y: -3.5, z: 14}
+  - {x: 21, y: -3.5, z: 18.5}
+  - {x: 21, y: -3.5, z: 20}
+  - {x: 21, y: -3.5, z: 21.5}
+  - {x: 21, y: -3.5, z: 23}
+  - {x: 21, y: -2, z: -25}
+  - {x: 21, y: -2, z: -23.5}
+  - {x: 21, y: -2, z: -22}
+  - {x: 21, y: -2, z: -20.5}
+  - {x: 21, y: -2, z: -19}
+  - {x: 21, y: -2, z: -17.5}
+  - {x: 21, y: -2, z: -16}
+  - {x: 21, y: -2, z: -14.5}
+  - {x: 21, y: -2, z: -13}
+  - {x: 21, y: -2, z: -11.5}
+  - {x: 21, y: -2, z: -10}
+  - {x: 21, y: -2, z: -8.5}
+  - {x: 21, y: -2, z: -7}
+  - {x: 21, y: -2, z: -5.5}
+  - {x: 21, y: -2, z: -4}
+  - {x: 21, y: -2, z: -2.5}
+  - {x: 21, y: -2, z: -1}
+  - {x: 21, y: -2, z: 0.5}
+  - {x: 21, y: -2, z: 2}
+  - {x: 21, y: -2, z: 3.5}
+  - {x: 21, y: -2, z: 5}
+  - {x: 21, y: -2, z: 6.5}
+  - {x: 21, y: -2, z: 8}
+  - {x: 21, y: -2, z: 9.5}
+  - {x: 21, y: -2, z: 11}
+  - {x: 21, y: -2, z: 12.5}
+  - {x: 21, y: -2, z: 14}
+  - {x: 21, y: -2, z: 15.5}
+  - {x: 21, y: -2, z: 17}
+  - {x: 21, y: -2, z: 18.5}
+  - {x: 21, y: -2, z: 20}
+  - {x: 21, y: -2, z: 21.5}
+  - {x: 21, y: -2, z: 23}
+  - {x: 21, y: -0.5, z: -25}
+  - {x: 21, y: -0.5, z: -23.5}
+  - {x: 21, y: -0.5, z: -22}
+  - {x: 21, y: -0.5, z: -20.5}
+  - {x: 21, y: -0.5, z: -19}
+  - {x: 21, y: -0.5, z: -17.5}
+  - {x: 21, y: -0.5, z: -16}
+  - {x: 21, y: -0.5, z: -14.5}
+  - {x: 21, y: -0.5, z: -13}
+  - {x: 21, y: -0.5, z: -11.5}
+  - {x: 21, y: -0.5, z: -10}
+  - {x: 21, y: -0.5, z: -8.5}
+  - {x: 21, y: -0.5, z: -7}
+  - {x: 21, y: -0.5, z: -5.5}
+  - {x: 21, y: -0.5, z: -4}
+  - {x: 21, y: -0.5, z: -2.5}
+  - {x: 21, y: -0.5, z: -1}
+  - {x: 21, y: -0.5, z: 0.5}
+  - {x: 21, y: -0.5, z: 2}
+  - {x: 21, y: -0.5, z: 3.5}
+  - {x: 21, y: -0.5, z: 5}
+  - {x: 21, y: -0.5, z: 6.5}
+  - {x: 21, y: -0.5, z: 8}
+  - {x: 21, y: -0.5, z: 9.5}
+  - {x: 21, y: -0.5, z: 11}
+  - {x: 21, y: -0.5, z: 12.5}
+  - {x: 21, y: -0.5, z: 14}
+  - {x: 21, y: -0.5, z: 15.5}
+  - {x: 21, y: -0.5, z: 17}
+  - {x: 21, y: -0.5, z: 18.5}
+  - {x: 21, y: -0.5, z: 20}
+  - {x: 21, y: -0.5, z: 21.5}
+  - {x: 21, y: -0.5, z: 23}
+  - {x: 21, y: 1, z: -25}
+  - {x: 21, y: 1, z: -23.5}
+  - {x: 21, y: 1, z: -22}
+  - {x: 21, y: 1, z: -20.5}
+  - {x: 21, y: 1, z: -19}
+  - {x: 21, y: 1, z: -17.5}
+  - {x: 21, y: 1, z: -16}
+  - {x: 21, y: 1, z: -14.5}
+  - {x: 21, y: 1, z: -13}
+  - {x: 21, y: 1, z: -11.5}
+  - {x: 21, y: 1, z: -10}
+  - {x: 21, y: 1, z: -8.5}
+  - {x: 21, y: 1, z: -7}
+  - {x: 21, y: 1, z: -5.5}
+  - {x: 21, y: 1, z: -4}
+  - {x: 21, y: 1, z: -2.5}
+  - {x: 21, y: 1, z: -1}
+  - {x: 21, y: 1, z: 0.5}
+  - {x: 21, y: 1, z: 2}
+  - {x: 21, y: 1, z: 3.5}
+  - {x: 21, y: 1, z: 5}
+  - {x: 21, y: 1, z: 6.5}
+  - {x: 21, y: 1, z: 8}
+  - {x: 21, y: 1, z: 9.5}
+  - {x: 21, y: 1, z: 11}
+  - {x: 21, y: 1, z: 12.5}
+  - {x: 21, y: 1, z: 14}
+  - {x: 21, y: 1, z: 15.5}
+  - {x: 21, y: 1, z: 17}
+  - {x: 21, y: 1, z: 18.5}
+  - {x: 21, y: 1, z: 20}
+  - {x: 21, y: 1, z: 21.5}
+  - {x: 21, y: 1, z: 23}
+  - {x: 21, y: 2.5, z: -25}
+  - {x: 21, y: 2.5, z: -23.5}
+  - {x: 21, y: 2.5, z: -22}
+  - {x: 21, y: 2.5, z: -20.5}
+  - {x: 21, y: 2.5, z: -19}
+  - {x: 21, y: 2.5, z: -17.5}
+  - {x: 21, y: 2.5, z: -16}
+  - {x: 21, y: 2.5, z: -14.5}
+  - {x: 21, y: 2.5, z: -13}
+  - {x: 21, y: 2.5, z: -11.5}
+  - {x: 21, y: 2.5, z: -10}
+  - {x: 21, y: 2.5, z: -8.5}
+  - {x: 21, y: 2.5, z: -7}
+  - {x: 21, y: 2.5, z: -5.5}
+  - {x: 21, y: 2.5, z: -4}
+  - {x: 21, y: 2.5, z: -2.5}
+  - {x: 21, y: 2.5, z: -1}
+  - {x: 21, y: 2.5, z: 0.5}
+  - {x: 21, y: 2.5, z: 2}
+  - {x: 21, y: 2.5, z: 3.5}
+  - {x: 21, y: 2.5, z: 5}
+  - {x: 21, y: 2.5, z: 6.5}
+  - {x: 21, y: 2.5, z: 8}
+  - {x: 21, y: 2.5, z: 9.5}
+  - {x: 21, y: 2.5, z: 11}
+  - {x: 21, y: 2.5, z: 12.5}
+  - {x: 21, y: 2.5, z: 14}
+  - {x: 21, y: 2.5, z: 15.5}
+  - {x: 21, y: 2.5, z: 17}
+  - {x: 21, y: 2.5, z: 18.5}
+  - {x: 21, y: 2.5, z: 20}
+  - {x: 21, y: 2.5, z: 21.5}
+  - {x: 21, y: 2.5, z: 23}
+  - {x: 22.5, y: -3.5, z: -25}
+  - {x: 22.5, y: -3.5, z: -23.5}
+  - {x: 22.5, y: -3.5, z: -22}
+  - {x: 22.5, y: -3.5, z: -20.5}
+  - {x: 22.5, y: -3.5, z: -19}
+  - {x: 22.5, y: -3.5, z: -17.5}
+  - {x: 22.5, y: -3.5, z: -16}
+  - {x: 22.5, y: -3.5, z: -14.5}
+  - {x: 22.5, y: -3.5, z: -13}
+  - {x: 22.5, y: -3.5, z: -11.5}
+  - {x: 22.5, y: -3.5, z: -10}
+  - {x: 22.5, y: -3.5, z: -8.5}
+  - {x: 22.5, y: -3.5, z: -7}
+  - {x: 22.5, y: -3.5, z: -5.5}
+  - {x: 22.5, y: -3.5, z: -4}
+  - {x: 22.5, y: -3.5, z: -2.5}
+  - {x: 22.5, y: -3.5, z: -1}
+  - {x: 22.5, y: -3.5, z: 0.5}
+  - {x: 22.5, y: -3.5, z: 2}
+  - {x: 22.5, y: -3.5, z: 3.5}
+  - {x: 22.5, y: -3.5, z: 5}
+  - {x: 22.5, y: -3.5, z: 6.5}
+  - {x: 22.5, y: -3.5, z: 8}
+  - {x: 22.5, y: -3.5, z: 9.5}
+  - {x: 22.5, y: -3.5, z: 11}
+  - {x: 22.5, y: -3.5, z: 12.5}
+  - {x: 22.5, y: -3.5, z: 14}
+  - {x: 22.5, y: -3.5, z: 15.5}
+  - {x: 22.5, y: -3.5, z: 17}
+  - {x: 22.5, y: -3.5, z: 18.5}
+  - {x: 22.5, y: -3.5, z: 20}
+  - {x: 22.5, y: -3.5, z: 21.5}
+  - {x: 22.5, y: -3.5, z: 23}
+  - {x: 22.5, y: -2, z: -25}
+  - {x: 22.5, y: -2, z: -23.5}
+  - {x: 22.5, y: -2, z: -22}
+  - {x: 22.5, y: -2, z: -20.5}
+  - {x: 22.5, y: -2, z: -19}
+  - {x: 22.5, y: -2, z: -17.5}
+  - {x: 22.5, y: -2, z: -16}
+  - {x: 22.5, y: -2, z: -14.5}
+  - {x: 22.5, y: -2, z: -13}
+  - {x: 22.5, y: -2, z: -11.5}
+  - {x: 22.5, y: -2, z: -10}
+  - {x: 22.5, y: -2, z: -8.5}
+  - {x: 22.5, y: -2, z: -7}
+  - {x: 22.5, y: -2, z: -5.5}
+  - {x: 22.5, y: -2, z: -4}
+  - {x: 22.5, y: -2, z: -2.5}
+  - {x: 22.5, y: -2, z: -1}
+  - {x: 22.5, y: -2, z: 0.5}
+  - {x: 22.5, y: -2, z: 2}
+  - {x: 22.5, y: -2, z: 3.5}
+  - {x: 22.5, y: -2, z: 5}
+  - {x: 22.5, y: -2, z: 6.5}
+  - {x: 22.5, y: -2, z: 8}
+  - {x: 22.5, y: -2, z: 9.5}
+  - {x: 22.5, y: -2, z: 11}
+  - {x: 22.5, y: -2, z: 12.5}
+  - {x: 22.5, y: -2, z: 14}
+  - {x: 22.5, y: -2, z: 15.5}
+  - {x: 22.5, y: -2, z: 17}
+  - {x: 22.5, y: -2, z: 18.5}
+  - {x: 22.5, y: -2, z: 20}
+  - {x: 22.5, y: -2, z: 21.5}
+  - {x: 22.5, y: -2, z: 23}
+  - {x: 22.5, y: -0.5, z: -25}
+  - {x: 22.5, y: -0.5, z: -23.5}
+  - {x: 22.5, y: -0.5, z: -22}
+  - {x: 22.5, y: -0.5, z: -20.5}
+  - {x: 22.5, y: -0.5, z: -19}
+  - {x: 22.5, y: -0.5, z: -17.5}
+  - {x: 22.5, y: -0.5, z: -16}
+  - {x: 22.5, y: -0.5, z: -14.5}
+  - {x: 22.5, y: -0.5, z: -13}
+  - {x: 22.5, y: -0.5, z: -11.5}
+  - {x: 22.5, y: -0.5, z: -10}
+  - {x: 22.5, y: -0.5, z: -8.5}
+  - {x: 22.5, y: -0.5, z: -7}
+  - {x: 22.5, y: -0.5, z: -5.5}
+  - {x: 22.5, y: -0.5, z: -4}
+  - {x: 22.5, y: -0.5, z: -2.5}
+  - {x: 22.5, y: -0.5, z: -1}
+  - {x: 22.5, y: -0.5, z: 0.5}
+  - {x: 22.5, y: -0.5, z: 2}
+  - {x: 22.5, y: -0.5, z: 3.5}
+  - {x: 22.5, y: -0.5, z: 5}
+  - {x: 22.5, y: -0.5, z: 6.5}
+  - {x: 22.5, y: -0.5, z: 8}
+  - {x: 22.5, y: -0.5, z: 9.5}
+  - {x: 22.5, y: -0.5, z: 11}
+  - {x: 22.5, y: -0.5, z: 12.5}
+  - {x: 22.5, y: -0.5, z: 14}
+  - {x: 22.5, y: -0.5, z: 15.5}
+  - {x: 22.5, y: -0.5, z: 17}
+  - {x: 22.5, y: -0.5, z: 18.5}
+  - {x: 22.5, y: -0.5, z: 20}
+  - {x: 22.5, y: -0.5, z: 21.5}
+  - {x: 22.5, y: -0.5, z: 23}
+  - {x: 22.5, y: 1, z: -25}
+  - {x: 22.5, y: 1, z: -23.5}
+  - {x: 22.5, y: 1, z: -22}
+  - {x: 22.5, y: 1, z: -20.5}
+  - {x: 22.5, y: 1, z: -19}
+  - {x: 22.5, y: 1, z: -17.5}
+  - {x: 22.5, y: 1, z: -16}
+  - {x: 22.5, y: 1, z: -14.5}
+  - {x: 22.5, y: 1, z: -13}
+  - {x: 22.5, y: 1, z: -11.5}
+  - {x: 22.5, y: 1, z: -10}
+  - {x: 22.5, y: 1, z: -8.5}
+  - {x: 22.5, y: 1, z: -7}
+  - {x: 22.5, y: 1, z: -5.5}
+  - {x: 22.5, y: 1, z: -4}
+  - {x: 22.5, y: 1, z: -2.5}
+  - {x: 22.5, y: 1, z: -1}
+  - {x: 22.5, y: 1, z: 0.5}
+  - {x: 22.5, y: 1, z: 2}
+  - {x: 22.5, y: 1, z: 3.5}
+  - {x: 22.5, y: 1, z: 5}
+  - {x: 22.5, y: 1, z: 6.5}
+  - {x: 22.5, y: 1, z: 8}
+  - {x: 22.5, y: 1, z: 9.5}
+  - {x: 22.5, y: 1, z: 11}
+  - {x: 22.5, y: 1, z: 12.5}
+  - {x: 22.5, y: 1, z: 14}
+  - {x: 22.5, y: 1, z: 15.5}
+  - {x: 22.5, y: 1, z: 17}
+  - {x: 22.5, y: 1, z: 18.5}
+  - {x: 22.5, y: 1, z: 20}
+  - {x: 22.5, y: 1, z: 21.5}
+  - {x: 22.5, y: 1, z: 23}
+  - {x: 22.5, y: 2.5, z: -25}
+  - {x: 22.5, y: 2.5, z: -23.5}
+  - {x: 22.5, y: 2.5, z: -22}
+  - {x: 22.5, y: 2.5, z: -20.5}
+  - {x: 22.5, y: 2.5, z: -19}
+  - {x: 22.5, y: 2.5, z: -17.5}
+  - {x: 22.5, y: 2.5, z: -16}
+  - {x: 22.5, y: 2.5, z: -14.5}
+  - {x: 22.5, y: 2.5, z: -13}
+  - {x: 22.5, y: 2.5, z: -11.5}
+  - {x: 22.5, y: 2.5, z: -10}
+  - {x: 22.5, y: 2.5, z: -8.5}
+  - {x: 22.5, y: 2.5, z: -7}
+  - {x: 22.5, y: 2.5, z: -5.5}
+  - {x: 22.5, y: 2.5, z: -4}
+  - {x: 22.5, y: 2.5, z: -2.5}
+  - {x: 22.5, y: 2.5, z: -1}
+  - {x: 22.5, y: 2.5, z: 0.5}
+  - {x: 22.5, y: 2.5, z: 2}
+  - {x: 22.5, y: 2.5, z: 3.5}
+  - {x: 22.5, y: 2.5, z: 5}
+  - {x: 22.5, y: 2.5, z: 6.5}
+  - {x: 22.5, y: 2.5, z: 8}
+  - {x: 22.5, y: 2.5, z: 9.5}
+  - {x: 22.5, y: 2.5, z: 11}
+  - {x: 22.5, y: 2.5, z: 12.5}
+  - {x: 22.5, y: 2.5, z: 14}
+  - {x: 22.5, y: 2.5, z: 15.5}
+  - {x: 22.5, y: 2.5, z: 17}
+  - {x: 22.5, y: 2.5, z: 18.5}
+  - {x: 22.5, y: 2.5, z: 20}
+  - {x: 22.5, y: 2.5, z: 21.5}
+  - {x: 22.5, y: 2.5, z: 23}
+  - {x: 24, y: -3.5, z: -25}
+  - {x: 24, y: -3.5, z: -23.5}
+  - {x: 24, y: -3.5, z: -22}
+  - {x: 24, y: -3.5, z: -20.5}
+  - {x: 24, y: -3.5, z: -19}
+  - {x: 24, y: -3.5, z: -17.5}
+  - {x: 24, y: -3.5, z: -16}
+  - {x: 24, y: -3.5, z: -14.5}
+  - {x: 24, y: -3.5, z: -13}
+  - {x: 24, y: -3.5, z: -11.5}
+  - {x: 24, y: -3.5, z: -10}
+  - {x: 24, y: -3.5, z: -8.5}
+  - {x: 24, y: -3.5, z: -7}
+  - {x: 24, y: -3.5, z: -5.5}
+  - {x: 24, y: -3.5, z: -4}
+  - {x: 24, y: -3.5, z: -2.5}
+  - {x: 24, y: -3.5, z: -1}
+  - {x: 24, y: -3.5, z: 0.5}
+  - {x: 24, y: -3.5, z: 2}
+  - {x: 24, y: -3.5, z: 3.5}
+  - {x: 24, y: -3.5, z: 5}
+  - {x: 24, y: -3.5, z: 6.5}
+  - {x: 24, y: -3.5, z: 8}
+  - {x: 24, y: -3.5, z: 9.5}
+  - {x: 24, y: -3.5, z: 11}
+  - {x: 24, y: -3.5, z: 12.5}
+  - {x: 24, y: -3.5, z: 14}
+  - {x: 24, y: -3.5, z: 15.5}
+  - {x: 24, y: -3.5, z: 17}
+  - {x: 24, y: -3.5, z: 18.5}
+  - {x: 24, y: -3.5, z: 20}
+  - {x: 24, y: -3.5, z: 21.5}
+  - {x: 24, y: -3.5, z: 23}
+  - {x: 24, y: -2, z: -25}
+  - {x: 24, y: -2, z: -23.5}
+  - {x: 24, y: -2, z: -22}
+  - {x: 24, y: -2, z: -20.5}
+  - {x: 24, y: -2, z: -19}
+  - {x: 24, y: -2, z: -17.5}
+  - {x: 24, y: -2, z: -16}
+  - {x: 24, y: -2, z: -14.5}
+  - {x: 24, y: -2, z: -13}
+  - {x: 24, y: -2, z: -11.5}
+  - {x: 24, y: -2, z: -10}
+  - {x: 24, y: -2, z: -8.5}
+  - {x: 24, y: -2, z: -7}
+  - {x: 24, y: -2, z: -5.5}
+  - {x: 24, y: -2, z: -4}
+  - {x: 24, y: -2, z: -2.5}
+  - {x: 24, y: -2, z: -1}
+  - {x: 24, y: -2, z: 0.5}
+  - {x: 24, y: -2, z: 2}
+  - {x: 24, y: -2, z: 3.5}
+  - {x: 24, y: -2, z: 5}
+  - {x: 24, y: -2, z: 6.5}
+  - {x: 24, y: -2, z: 8}
+  - {x: 24, y: -2, z: 9.5}
+  - {x: 24, y: -2, z: 11}
+  - {x: 24, y: -2, z: 12.5}
+  - {x: 24, y: -2, z: 14}
+  - {x: 24, y: -2, z: 15.5}
+  - {x: 24, y: -2, z: 17}
+  - {x: 24, y: -2, z: 18.5}
+  - {x: 24, y: -2, z: 20}
+  - {x: 24, y: -2, z: 21.5}
+  - {x: 24, y: -2, z: 23}
+  - {x: 24, y: -0.5, z: -25}
+  - {x: 24, y: -0.5, z: -23.5}
+  - {x: 24, y: -0.5, z: -22}
+  - {x: 24, y: -0.5, z: -20.5}
+  - {x: 24, y: -0.5, z: -19}
+  - {x: 24, y: -0.5, z: -17.5}
+  - {x: 24, y: -0.5, z: -16}
+  - {x: 24, y: -0.5, z: -14.5}
+  - {x: 24, y: -0.5, z: -13}
+  - {x: 24, y: -0.5, z: -11.5}
+  - {x: 24, y: -0.5, z: -10}
+  - {x: 24, y: -0.5, z: -8.5}
+  - {x: 24, y: -0.5, z: -7}
+  - {x: 24, y: -0.5, z: -5.5}
+  - {x: 24, y: -0.5, z: -4}
+  - {x: 24, y: -0.5, z: -2.5}
+  - {x: 24, y: -0.5, z: -1}
+  - {x: 24, y: -0.5, z: 0.5}
+  - {x: 24, y: -0.5, z: 2}
+  - {x: 24, y: -0.5, z: 3.5}
+  - {x: 24, y: -0.5, z: 5}
+  - {x: 24, y: -0.5, z: 6.5}
+  - {x: 24, y: -0.5, z: 8}
+  - {x: 24, y: -0.5, z: 9.5}
+  - {x: 24, y: -0.5, z: 11}
+  - {x: 24, y: -0.5, z: 12.5}
+  - {x: 24, y: -0.5, z: 14}
+  - {x: 24, y: -0.5, z: 15.5}
+  - {x: 24, y: -0.5, z: 17}
+  - {x: 24, y: -0.5, z: 18.5}
+  - {x: 24, y: -0.5, z: 20}
+  - {x: 24, y: -0.5, z: 21.5}
+  - {x: 24, y: -0.5, z: 23}
+  - {x: 24, y: 1, z: -25}
+  - {x: 24, y: 1, z: -23.5}
+  - {x: 24, y: 1, z: -22}
+  - {x: 24, y: 1, z: -20.5}
+  - {x: 24, y: 1, z: -19}
+  - {x: 24, y: 1, z: -17.5}
+  - {x: 24, y: 1, z: -16}
+  - {x: 24, y: 1, z: -14.5}
+  - {x: 24, y: 1, z: -13}
+  - {x: 24, y: 1, z: -11.5}
+  - {x: 24, y: 1, z: -10}
+  - {x: 24, y: 1, z: -8.5}
+  - {x: 24, y: 1, z: -7}
+  - {x: 24, y: 1, z: -5.5}
+  - {x: 24, y: 1, z: -4}
+  - {x: 24, y: 1, z: -2.5}
+  - {x: 24, y: 1, z: -1}
+  - {x: 24, y: 1, z: 0.5}
+  - {x: 24, y: 1, z: 2}
+  - {x: 24, y: 1, z: 3.5}
+  - {x: 24, y: 1, z: 5}
+  - {x: 24, y: 1, z: 6.5}
+  - {x: 24, y: 1, z: 8}
+  - {x: 24, y: 1, z: 9.5}
+  - {x: 24, y: 1, z: 11}
+  - {x: 24, y: 1, z: 12.5}
+  - {x: 24, y: 1, z: 14}
+  - {x: 24, y: 1, z: 15.5}
+  - {x: 24, y: 1, z: 17}
+  - {x: 24, y: 1, z: 18.5}
+  - {x: 24, y: 1, z: 20}
+  - {x: 24, y: 1, z: 21.5}
+  - {x: 24, y: 1, z: 23}
+  - {x: 24, y: 2.5, z: -25}
+  - {x: 24, y: 2.5, z: -23.5}
+  - {x: 24, y: 2.5, z: -22}
+  - {x: 24, y: 2.5, z: -20.5}
+  - {x: 24, y: 2.5, z: -19}
+  - {x: 24, y: 2.5, z: -17.5}
+  - {x: 24, y: 2.5, z: -16}
+  - {x: 24, y: 2.5, z: -14.5}
+  - {x: 24, y: 2.5, z: -13}
+  - {x: 24, y: 2.5, z: -11.5}
+  - {x: 24, y: 2.5, z: -10}
+  - {x: 24, y: 2.5, z: -8.5}
+  - {x: 24, y: 2.5, z: -7}
+  - {x: 24, y: 2.5, z: -5.5}
+  - {x: 24, y: 2.5, z: -4}
+  - {x: 24, y: 2.5, z: -2.5}
+  - {x: 24, y: 2.5, z: -1}
+  - {x: 24, y: 2.5, z: 0.5}
+  - {x: 24, y: 2.5, z: 2}
+  - {x: 24, y: 2.5, z: 3.5}
+  - {x: 24, y: 2.5, z: 5}
+  - {x: 24, y: 2.5, z: 6.5}
+  - {x: 24, y: 2.5, z: 8}
+  - {x: 24, y: 2.5, z: 9.5}
+  - {x: 24, y: 2.5, z: 11}
+  - {x: 24, y: 2.5, z: 12.5}
+  - {x: 24, y: 2.5, z: 14}
+  - {x: 24, y: 2.5, z: 15.5}
+  - {x: 24, y: 2.5, z: 17}
+  - {x: 24, y: 2.5, z: 18.5}
+  - {x: 24, y: 2.5, z: 20}
+  - {x: 24, y: 2.5, z: 21.5}
+  - {x: 24, y: 2.5, z: 23}
+  - {x: 25.5, y: -3.5, z: -23.5}
+  - {x: 25.5, y: -3.5, z: -22}
+  - {x: 25.5, y: -3.5, z: -20.5}
+  - {x: 25.5, y: -3.5, z: -19}
+  - {x: 25.5, y: -3.5, z: -17.5}
+  - {x: 25.5, y: -3.5, z: -16}
+  - {x: 25.5, y: -3.5, z: -14.5}
+  - {x: 25.5, y: -3.5, z: -13}
+  - {x: 25.5, y: -3.5, z: -11.5}
+  - {x: 25.5, y: -3.5, z: -10}
+  - {x: 25.5, y: -3.5, z: -8.5}
+  - {x: 25.5, y: -3.5, z: -7}
+  - {x: 25.5, y: -3.5, z: -5.5}
+  - {x: 25.5, y: -3.5, z: -4}
+  - {x: 25.5, y: -3.5, z: -2.5}
+  - {x: 25.5, y: -3.5, z: -1}
+  - {x: 25.5, y: -3.5, z: 0.5}
+  - {x: 25.5, y: -3.5, z: 2}
+  - {x: 25.5, y: -3.5, z: 3.5}
+  - {x: 25.5, y: -3.5, z: 5}
+  - {x: 25.5, y: -3.5, z: 6.5}
+  - {x: 25.5, y: -3.5, z: 8}
+  - {x: 25.5, y: -3.5, z: 9.5}
+  - {x: 25.5, y: -3.5, z: 11}
+  - {x: 25.5, y: -3.5, z: 12.5}
+  - {x: 25.5, y: -3.5, z: 14}
+  - {x: 25.5, y: -3.5, z: 15.5}
+  - {x: 25.5, y: -3.5, z: 17}
+  - {x: 25.5, y: -3.5, z: 18.5}
+  - {x: 25.5, y: -3.5, z: 20}
+  - {x: 25.5, y: -3.5, z: 21.5}
+  - {x: 25.5, y: -3.5, z: 23}
+  - {x: 25.5, y: -2, z: -23.5}
+  - {x: 25.5, y: -2, z: -22}
+  - {x: 25.5, y: -2, z: -20.5}
+  - {x: 25.5, y: -2, z: -19}
+  - {x: 25.5, y: -2, z: -17.5}
+  - {x: 25.5, y: -2, z: -16}
+  - {x: 25.5, y: -2, z: -14.5}
+  - {x: 25.5, y: -2, z: -13}
+  - {x: 25.5, y: -2, z: -11.5}
+  - {x: 25.5, y: -2, z: -10}
+  - {x: 25.5, y: -2, z: -8.5}
+  - {x: 25.5, y: -2, z: -7}
+  - {x: 25.5, y: -2, z: -5.5}
+  - {x: 25.5, y: -2, z: -4}
+  - {x: 25.5, y: -2, z: -2.5}
+  - {x: 25.5, y: -2, z: -1}
+  - {x: 25.5, y: -2, z: 0.5}
+  - {x: 25.5, y: -2, z: 2}
+  - {x: 25.5, y: -2, z: 3.5}
+  - {x: 25.5, y: -2, z: 5}
+  - {x: 25.5, y: -2, z: 6.5}
+  - {x: 25.5, y: -2, z: 8}
+  - {x: 25.5, y: -2, z: 9.5}
+  - {x: 25.5, y: -2, z: 11}
+  - {x: 25.5, y: -2, z: 12.5}
+  - {x: 25.5, y: -2, z: 14}
+  - {x: 25.5, y: -2, z: 15.5}
+  - {x: 25.5, y: -2, z: 17}
+  - {x: 25.5, y: -2, z: 18.5}
+  - {x: 25.5, y: -2, z: 20}
+  - {x: 25.5, y: -2, z: 21.5}
+  - {x: 25.5, y: -2, z: 23}
+  - {x: 25.5, y: -0.5, z: -23.5}
+  - {x: 25.5, y: -0.5, z: -22}
+  - {x: 25.5, y: -0.5, z: -20.5}
+  - {x: 25.5, y: -0.5, z: -19}
+  - {x: 25.5, y: -0.5, z: -17.5}
+  - {x: 25.5, y: -0.5, z: -16}
+  - {x: 25.5, y: -0.5, z: -14.5}
+  - {x: 25.5, y: -0.5, z: -13}
+  - {x: 25.5, y: -0.5, z: -11.5}
+  - {x: 25.5, y: -0.5, z: -10}
+  - {x: 25.5, y: -0.5, z: -8.5}
+  - {x: 25.5, y: -0.5, z: -7}
+  - {x: 25.5, y: -0.5, z: -5.5}
+  - {x: 25.5, y: -0.5, z: -4}
+  - {x: 25.5, y: -0.5, z: -2.5}
+  - {x: 25.5, y: -0.5, z: -1}
+  - {x: 25.5, y: -0.5, z: 0.5}
+  - {x: 25.5, y: -0.5, z: 2}
+  - {x: 25.5, y: -0.5, z: 3.5}
+  - {x: 25.5, y: -0.5, z: 5}
+  - {x: 25.5, y: -0.5, z: 6.5}
+  - {x: 25.5, y: -0.5, z: 8}
+  - {x: 25.5, y: -0.5, z: 9.5}
+  - {x: 25.5, y: -0.5, z: 11}
+  - {x: 25.5, y: -0.5, z: 12.5}
+  - {x: 25.5, y: -0.5, z: 14}
+  - {x: 25.5, y: -0.5, z: 15.5}
+  - {x: 25.5, y: -0.5, z: 17}
+  - {x: 25.5, y: -0.5, z: 18.5}
+  - {x: 25.5, y: -0.5, z: 20}
+  - {x: 25.5, y: -0.5, z: 21.5}
+  - {x: 25.5, y: -0.5, z: 23}
+  - {x: 25.5, y: 1, z: -25}
+  - {x: 25.5, y: 1, z: -23.5}
+  - {x: 25.5, y: 1, z: -22}
+  - {x: 25.5, y: 1, z: -20.5}
+  - {x: 25.5, y: 1, z: -19}
+  - {x: 25.5, y: 1, z: -17.5}
+  - {x: 25.5, y: 1, z: -16}
+  - {x: 25.5, y: 1, z: -14.5}
+  - {x: 25.5, y: 1, z: -13}
+  - {x: 25.5, y: 1, z: -11.5}
+  - {x: 25.5, y: 1, z: -10}
+  - {x: 25.5, y: 1, z: -8.5}
+  - {x: 25.5, y: 1, z: -7}
+  - {x: 25.5, y: 1, z: -5.5}
+  - {x: 25.5, y: 1, z: -4}
+  - {x: 25.5, y: 1, z: -2.5}
+  - {x: 25.5, y: 1, z: -1}
+  - {x: 25.5, y: 1, z: 0.5}
+  - {x: 25.5, y: 1, z: 2}
+  - {x: 25.5, y: 1, z: 3.5}
+  - {x: 25.5, y: 1, z: 5}
+  - {x: 25.5, y: 1, z: 6.5}
+  - {x: 25.5, y: 1, z: 8}
+  - {x: 25.5, y: 1, z: 9.5}
+  - {x: 25.5, y: 1, z: 11}
+  - {x: 25.5, y: 1, z: 12.5}
+  - {x: 25.5, y: 1, z: 14}
+  - {x: 25.5, y: 1, z: 15.5}
+  - {x: 25.5, y: 1, z: 17}
+  - {x: 25.5, y: 1, z: 18.5}
+  - {x: 25.5, y: 1, z: 20}
+  - {x: 25.5, y: 1, z: 21.5}
+  - {x: 25.5, y: 1, z: 23}
+  - {x: 25.5, y: 2.5, z: -25}
+  - {x: 25.5, y: 2.5, z: -23.5}
+  - {x: 25.5, y: 2.5, z: -22}
+  - {x: 25.5, y: 2.5, z: -20.5}
+  - {x: 25.5, y: 2.5, z: -19}
+  - {x: 25.5, y: 2.5, z: -17.5}
+  - {x: 25.5, y: 2.5, z: -16}
+  - {x: 25.5, y: 2.5, z: -14.5}
+  - {x: 25.5, y: 2.5, z: -13}
+  - {x: 25.5, y: 2.5, z: -11.5}
+  - {x: 25.5, y: 2.5, z: -10}
+  - {x: 25.5, y: 2.5, z: -8.5}
+  - {x: 25.5, y: 2.5, z: -7}
+  - {x: 25.5, y: 2.5, z: -5.5}
+  - {x: 25.5, y: 2.5, z: -4}
+  - {x: 25.5, y: 2.5, z: -2.5}
+  - {x: 25.5, y: 2.5, z: -1}
+  - {x: 25.5, y: 2.5, z: 0.5}
+  - {x: 25.5, y: 2.5, z: 2}
+  - {x: 25.5, y: 2.5, z: 3.5}
+  - {x: 25.5, y: 2.5, z: 5}
+  - {x: 25.5, y: 2.5, z: 6.5}
+  - {x: 25.5, y: 2.5, z: 8}
+  - {x: 25.5, y: 2.5, z: 9.5}
+  - {x: 25.5, y: 2.5, z: 11}
+  - {x: 25.5, y: 2.5, z: 12.5}
+  - {x: 25.5, y: 2.5, z: 14}
+  - {x: 25.5, y: 2.5, z: 15.5}
+  - {x: 25.5, y: 2.5, z: 17}
+  - {x: 25.5, y: 2.5, z: 18.5}
+  - {x: 25.5, y: 2.5, z: 20}
+  - {x: 25.5, y: 2.5, z: 21.5}
+  - {x: 25.5, y: 2.5, z: 23}
+  - {x: 27, y: -3.5, z: -23.5}
+  - {x: 27, y: -3.5, z: -22}
+  - {x: 27, y: -3.5, z: -20.5}
+  - {x: 27, y: -3.5, z: -19}
+  - {x: 27, y: -3.5, z: -17.5}
+  - {x: 27, y: -3.5, z: -16}
+  - {x: 27, y: -3.5, z: -14.5}
+  - {x: 27, y: -3.5, z: -13}
+  - {x: 27, y: -3.5, z: -11.5}
+  - {x: 27, y: -3.5, z: -10}
+  - {x: 27, y: -3.5, z: -8.5}
+  - {x: 27, y: -3.5, z: -7}
+  - {x: 27, y: -3.5, z: -5.5}
+  - {x: 27, y: -3.5, z: -4}
+  - {x: 27, y: -3.5, z: -2.5}
+  - {x: 27, y: -3.5, z: -1}
+  - {x: 27, y: -3.5, z: 0.5}
+  - {x: 27, y: -3.5, z: 2}
+  - {x: 27, y: -3.5, z: 3.5}
+  - {x: 27, y: -3.5, z: 5}
+  - {x: 27, y: -3.5, z: 6.5}
+  - {x: 27, y: -3.5, z: 8}
+  - {x: 27, y: -3.5, z: 9.5}
+  - {x: 27, y: -3.5, z: 11}
+  - {x: 27, y: -3.5, z: 12.5}
+  - {x: 27, y: -3.5, z: 14}
+  - {x: 27, y: -3.5, z: 15.5}
+  - {x: 27, y: -3.5, z: 17}
+  - {x: 27, y: -3.5, z: 18.5}
+  - {x: 27, y: -3.5, z: 20}
+  - {x: 27, y: -3.5, z: 21.5}
+  - {x: 27, y: -3.5, z: 23}
+  - {x: 27, y: -2, z: -23.5}
+  - {x: 27, y: -2, z: -22}
+  - {x: 27, y: -2, z: -20.5}
+  - {x: 27, y: -2, z: -19}
+  - {x: 27, y: -2, z: -17.5}
+  - {x: 27, y: -2, z: -16}
+  - {x: 27, y: -2, z: -14.5}
+  - {x: 27, y: -2, z: -13}
+  - {x: 27, y: -2, z: -11.5}
+  - {x: 27, y: -2, z: -10}
+  - {x: 27, y: -2, z: -8.5}
+  - {x: 27, y: -2, z: -7}
+  - {x: 27, y: -2, z: -5.5}
+  - {x: 27, y: -2, z: -4}
+  - {x: 27, y: -2, z: -2.5}
+  - {x: 27, y: -2, z: -1}
+  - {x: 27, y: -2, z: 0.5}
+  - {x: 27, y: -2, z: 2}
+  - {x: 27, y: -2, z: 3.5}
+  - {x: 27, y: -2, z: 5}
+  - {x: 27, y: -2, z: 6.5}
+  - {x: 27, y: -2, z: 8}
+  - {x: 27, y: -2, z: 9.5}
+  - {x: 27, y: -2, z: 11}
+  - {x: 27, y: -2, z: 12.5}
+  - {x: 27, y: -2, z: 14}
+  - {x: 27, y: -2, z: 15.5}
+  - {x: 27, y: -2, z: 17}
+  - {x: 27, y: -2, z: 18.5}
+  - {x: 27, y: -2, z: 20}
+  - {x: 27, y: -2, z: 21.5}
+  - {x: 27, y: -2, z: 23}
+  - {x: 27, y: -0.5, z: -23.5}
+  - {x: 27, y: -0.5, z: -22}
+  - {x: 27, y: -0.5, z: -20.5}
+  - {x: 27, y: -0.5, z: -19}
+  - {x: 27, y: -0.5, z: -17.5}
+  - {x: 27, y: -0.5, z: -16}
+  - {x: 27, y: -0.5, z: -14.5}
+  - {x: 27, y: -0.5, z: -13}
+  - {x: 27, y: -0.5, z: -11.5}
+  - {x: 27, y: -0.5, z: -10}
+  - {x: 27, y: -0.5, z: -8.5}
+  - {x: 27, y: -0.5, z: -7}
+  - {x: 27, y: -0.5, z: -5.5}
+  - {x: 27, y: -0.5, z: -4}
+  - {x: 27, y: -0.5, z: -2.5}
+  - {x: 27, y: -0.5, z: -1}
+  - {x: 27, y: -0.5, z: 0.5}
+  - {x: 27, y: -0.5, z: 2}
+  - {x: 27, y: -0.5, z: 3.5}
+  - {x: 27, y: -0.5, z: 5}
+  - {x: 27, y: -0.5, z: 6.5}
+  - {x: 27, y: -0.5, z: 8}
+  - {x: 27, y: -0.5, z: 9.5}
+  - {x: 27, y: -0.5, z: 11}
+  - {x: 27, y: -0.5, z: 12.5}
+  - {x: 27, y: -0.5, z: 14}
+  - {x: 27, y: -0.5, z: 15.5}
+  - {x: 27, y: -0.5, z: 17}
+  - {x: 27, y: -0.5, z: 18.5}
+  - {x: 27, y: -0.5, z: 20}
+  - {x: 27, y: -0.5, z: 21.5}
+  - {x: 27, y: -0.5, z: 23}
+  - {x: 27, y: 1, z: -23.5}
+  - {x: 27, y: 1, z: -22}
+  - {x: 27, y: 1, z: -20.5}
+  - {x: 27, y: 1, z: -19}
+  - {x: 27, y: 1, z: -17.5}
+  - {x: 27, y: 1, z: -16}
+  - {x: 27, y: 1, z: -14.5}
+  - {x: 27, y: 1, z: -13}
+  - {x: 27, y: 1, z: -11.5}
+  - {x: 27, y: 1, z: -10}
+  - {x: 27, y: 1, z: -8.5}
+  - {x: 27, y: 1, z: -7}
+  - {x: 27, y: 1, z: -5.5}
+  - {x: 27, y: 1, z: -4}
+  - {x: 27, y: 1, z: -2.5}
+  - {x: 27, y: 1, z: -1}
+  - {x: 27, y: 1, z: 0.5}
+  - {x: 27, y: 1, z: 2}
+  - {x: 27, y: 1, z: 3.5}
+  - {x: 27, y: 1, z: 5}
+  - {x: 27, y: 1, z: 6.5}
+  - {x: 27, y: 1, z: 8}
+  - {x: 27, y: 1, z: 9.5}
+  - {x: 27, y: 1, z: 11}
+  - {x: 27, y: 1, z: 12.5}
+  - {x: 27, y: 1, z: 14}
+  - {x: 27, y: 1, z: 15.5}
+  - {x: 27, y: 1, z: 17}
+  - {x: 27, y: 1, z: 18.5}
+  - {x: 27, y: 1, z: 20}
+  - {x: 27, y: 1, z: 21.5}
+  - {x: 27, y: 1, z: 23}
+  - {x: 27, y: 2.5, z: -25}
+  - {x: 27, y: 2.5, z: -23.5}
+  - {x: 27, y: 2.5, z: -22}
+  - {x: 27, y: 2.5, z: -20.5}
+  - {x: 27, y: 2.5, z: -19}
+  - {x: 27, y: 2.5, z: -17.5}
+  - {x: 27, y: 2.5, z: -16}
+  - {x: 27, y: 2.5, z: -14.5}
+  - {x: 27, y: 2.5, z: -13}
+  - {x: 27, y: 2.5, z: -11.5}
+  - {x: 27, y: 2.5, z: -10}
+  - {x: 27, y: 2.5, z: -8.5}
+  - {x: 27, y: 2.5, z: -7}
+  - {x: 27, y: 2.5, z: -5.5}
+  - {x: 27, y: 2.5, z: -4}
+  - {x: 27, y: 2.5, z: -2.5}
+  - {x: 27, y: 2.5, z: -1}
+  - {x: 27, y: 2.5, z: 0.5}
+  - {x: 27, y: 2.5, z: 2}
+  - {x: 27, y: 2.5, z: 3.5}
+  - {x: 27, y: 2.5, z: 5}
+  - {x: 27, y: 2.5, z: 6.5}
+  - {x: 27, y: 2.5, z: 8}
+  - {x: 27, y: 2.5, z: 9.5}
+  - {x: 27, y: 2.5, z: 11}
+  - {x: 27, y: 2.5, z: 12.5}
+  - {x: 27, y: 2.5, z: 14}
+  - {x: 27, y: 2.5, z: 15.5}
+  - {x: 27, y: 2.5, z: 17}
+  - {x: 27, y: 2.5, z: 18.5}
+  - {x: 27, y: 2.5, z: 20}
+  - {x: 27, y: 2.5, z: 21.5}
+  - {x: 27, y: 2.5, z: 23}
+  - {x: 28.5, y: -3.5, z: -23.5}
+  - {x: 28.5, y: -3.5, z: -22}
+  - {x: 28.5, y: -3.5, z: -20.5}
+  - {x: 28.5, y: -3.5, z: -19}
+  - {x: 28.5, y: -3.5, z: -17.5}
+  - {x: 28.5, y: -3.5, z: -16}
+  - {x: 28.5, y: -3.5, z: -14.5}
+  - {x: 28.5, y: -3.5, z: -13}
+  - {x: 28.5, y: -3.5, z: -11.5}
+  - {x: 28.5, y: -3.5, z: -10}
+  - {x: 28.5, y: -3.5, z: -8.5}
+  - {x: 28.5, y: -3.5, z: -7}
+  - {x: 28.5, y: -3.5, z: -2.5}
+  - {x: 28.5, y: -3.5, z: -1}
+  - {x: 28.5, y: -3.5, z: 0.5}
+  - {x: 28.5, y: -3.5, z: 5}
+  - {x: 28.5, y: -3.5, z: 6.5}
+  - {x: 28.5, y: -3.5, z: 8}
+  - {x: 28.5, y: -3.5, z: 9.5}
+  - {x: 28.5, y: -3.5, z: 11}
+  - {x: 28.5, y: -3.5, z: 12.5}
+  - {x: 28.5, y: -3.5, z: 14}
+  - {x: 28.5, y: -3.5, z: 15.5}
+  - {x: 28.5, y: -3.5, z: 17}
+  - {x: 28.5, y: -3.5, z: 18.5}
+  - {x: 28.5, y: -3.5, z: 20}
+  - {x: 28.5, y: -3.5, z: 21.5}
+  - {x: 28.5, y: -3.5, z: 23}
+  - {x: 28.5, y: -2, z: -23.5}
+  - {x: 28.5, y: -2, z: -22}
+  - {x: 28.5, y: -2, z: -20.5}
+  - {x: 28.5, y: -2, z: -19}
+  - {x: 28.5, y: -2, z: -17.5}
+  - {x: 28.5, y: -2, z: -16}
+  - {x: 28.5, y: -2, z: -14.5}
+  - {x: 28.5, y: -2, z: -13}
+  - {x: 28.5, y: -2, z: -11.5}
+  - {x: 28.5, y: -2, z: -10}
+  - {x: 28.5, y: -2, z: -8.5}
+  - {x: 28.5, y: -2, z: -7}
+  - {x: 28.5, y: -2, z: -5.5}
+  - {x: 28.5, y: -2, z: -4}
+  - {x: 28.5, y: -2, z: -2.5}
+  - {x: 28.5, y: -2, z: -1}
+  - {x: 28.5, y: -2, z: 0.5}
+  - {x: 28.5, y: -2, z: 5}
+  - {x: 28.5, y: -2, z: 6.5}
+  - {x: 28.5, y: -2, z: 8}
+  - {x: 28.5, y: -2, z: 9.5}
+  - {x: 28.5, y: -2, z: 11}
+  - {x: 28.5, y: -2, z: 12.5}
+  - {x: 28.5, y: -2, z: 14}
+  - {x: 28.5, y: -2, z: 15.5}
+  - {x: 28.5, y: -2, z: 17}
+  - {x: 28.5, y: -2, z: 18.5}
+  - {x: 28.5, y: -2, z: 20}
+  - {x: 28.5, y: -2, z: 21.5}
+  - {x: 28.5, y: -2, z: 23}
+  - {x: 28.5, y: -0.5, z: -23.5}
+  - {x: 28.5, y: -0.5, z: -22}
+  - {x: 28.5, y: -0.5, z: -20.5}
+  - {x: 28.5, y: -0.5, z: -19}
+  - {x: 28.5, y: -0.5, z: -17.5}
+  - {x: 28.5, y: -0.5, z: -16}
+  - {x: 28.5, y: -0.5, z: -14.5}
+  - {x: 28.5, y: -0.5, z: -13}
+  - {x: 28.5, y: -0.5, z: -11.5}
+  - {x: 28.5, y: -0.5, z: -10}
+  - {x: 28.5, y: -0.5, z: -8.5}
+  - {x: 28.5, y: -0.5, z: -7}
+  - {x: 28.5, y: -0.5, z: -5.5}
+  - {x: 28.5, y: -0.5, z: -4}
+  - {x: 28.5, y: -0.5, z: -2.5}
+  - {x: 28.5, y: -0.5, z: -1}
+  - {x: 28.5, y: -0.5, z: 0.5}
+  - {x: 28.5, y: -0.5, z: 3.5}
+  - {x: 28.5, y: -0.5, z: 5}
+  - {x: 28.5, y: -0.5, z: 6.5}
+  - {x: 28.5, y: -0.5, z: 8}
+  - {x: 28.5, y: -0.5, z: 9.5}
+  - {x: 28.5, y: -0.5, z: 11}
+  - {x: 28.5, y: -0.5, z: 12.5}
+  - {x: 28.5, y: -0.5, z: 14}
+  - {x: 28.5, y: -0.5, z: 15.5}
+  - {x: 28.5, y: -0.5, z: 17}
+  - {x: 28.5, y: -0.5, z: 18.5}
+  - {x: 28.5, y: -0.5, z: 20}
+  - {x: 28.5, y: -0.5, z: 21.5}
+  - {x: 28.5, y: -0.5, z: 23}
+  - {x: 28.5, y: 1, z: -23.5}
+  - {x: 28.5, y: 1, z: -22}
+  - {x: 28.5, y: 1, z: -20.5}
+  - {x: 28.5, y: 1, z: -19}
+  - {x: 28.5, y: 1, z: -17.5}
+  - {x: 28.5, y: 1, z: -16}
+  - {x: 28.5, y: 1, z: -14.5}
+  - {x: 28.5, y: 1, z: -13}
+  - {x: 28.5, y: 1, z: -11.5}
+  - {x: 28.5, y: 1, z: -10}
+  - {x: 28.5, y: 1, z: -8.5}
+  - {x: 28.5, y: 1, z: -7}
+  - {x: 28.5, y: 1, z: -5.5}
+  - {x: 28.5, y: 1, z: -4}
+  - {x: 28.5, y: 1, z: -2.5}
+  - {x: 28.5, y: 1, z: -1}
+  - {x: 28.5, y: 1, z: 0.5}
+  - {x: 28.5, y: 1, z: 2}
+  - {x: 28.5, y: 1, z: 3.5}
+  - {x: 28.5, y: 1, z: 5}
+  - {x: 28.5, y: 1, z: 6.5}
+  - {x: 28.5, y: 1, z: 8}
+  - {x: 28.5, y: 1, z: 9.5}
+  - {x: 28.5, y: 1, z: 11}
+  - {x: 28.5, y: 1, z: 12.5}
+  - {x: 28.5, y: 1, z: 14}
+  - {x: 28.5, y: 1, z: 15.5}
+  - {x: 28.5, y: 1, z: 17}
+  - {x: 28.5, y: 1, z: 18.5}
+  - {x: 28.5, y: 1, z: 20}
+  - {x: 28.5, y: 1, z: 21.5}
+  - {x: 28.5, y: 1, z: 23}
+  - {x: 28.5, y: 2.5, z: -25}
+  - {x: 28.5, y: 2.5, z: -23.5}
+  - {x: 28.5, y: 2.5, z: -22}
+  - {x: 28.5, y: 2.5, z: -20.5}
+  - {x: 28.5, y: 2.5, z: -19}
+  - {x: 28.5, y: 2.5, z: -17.5}
+  - {x: 28.5, y: 2.5, z: -16}
+  - {x: 28.5, y: 2.5, z: -14.5}
+  - {x: 28.5, y: 2.5, z: -13}
+  - {x: 28.5, y: 2.5, z: -11.5}
+  - {x: 28.5, y: 2.5, z: -10}
+  - {x: 28.5, y: 2.5, z: -8.5}
+  - {x: 28.5, y: 2.5, z: -7}
+  - {x: 28.5, y: 2.5, z: -5.5}
+  - {x: 28.5, y: 2.5, z: -4}
+  - {x: 28.5, y: 2.5, z: -2.5}
+  - {x: 28.5, y: 2.5, z: -1}
+  - {x: 28.5, y: 2.5, z: 0.5}
+  - {x: 28.5, y: 2.5, z: 2}
+  - {x: 28.5, y: 2.5, z: 3.5}
+  - {x: 28.5, y: 2.5, z: 5}
+  - {x: 28.5, y: 2.5, z: 6.5}
+  - {x: 28.5, y: 2.5, z: 8}
+  - {x: 28.5, y: 2.5, z: 9.5}
+  - {x: 28.5, y: 2.5, z: 11}
+  - {x: 28.5, y: 2.5, z: 12.5}
+  - {x: 28.5, y: 2.5, z: 14}
+  - {x: 28.5, y: 2.5, z: 15.5}
+  - {x: 28.5, y: 2.5, z: 17}
+  - {x: 28.5, y: 2.5, z: 18.5}
+  - {x: 28.5, y: 2.5, z: 20}
+  - {x: 28.5, y: 2.5, z: 21.5}
+  - {x: 28.5, y: 2.5, z: 23}
+  m_Dering: 1
+--- !u!4 &1157145217
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157145215}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1096.75, y: 5.75, z: 4.8}
+  m_LocalScale: {x: 1.4000001, y: 1, z: 1.4000001}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1304152158
 GameObject:
   m_ObjectHideFlags: 0
@@ -10794,3 +16757,6 @@ SceneRoots:
   - {fileID: 2060997622}
   - {fileID: 233047865}
   - {fileID: 989536988}
+  - {fileID: 1157145217}
+  - {fileID: 895539471}
+  - {fileID: 1009656360}

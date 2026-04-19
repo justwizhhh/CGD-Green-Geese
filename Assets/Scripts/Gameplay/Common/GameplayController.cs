@@ -89,6 +89,7 @@ public class GameplayController : MonoBehaviour
     public string F_MusicBusName;
     public FMODUnity.EventReference F_PauseSoundEvent;
     public FMODUnity.EventReference F_UnpauseSoundEvent;
+    public FMODUnity.EventReference F_DestroyPhaseBeginEvent;
 
     // Events
     [HideInInspector] public UnityEvent<List<PlayerController>, List<CinemachineCamera>> m_SearchPhaseStarted 
@@ -550,13 +551,19 @@ public class GameplayController : MonoBehaviour
         Destroy_UI.GetNewCameras(destroy_level_info.GameplayCameraBrains);
         Destroy_UI.UpdatePlayerScoreUI(current_player_score);
 
-        TransitionComplete = EnableAllPlayers;
+        TransitionComplete = Destroy_ReEnablePlayers;
 
         m_DestroyPhaseStarted.Invoke();
 
         anim.SetTrigger("DestroyIntro");
 
         DynamicGI.UpdateEnvironment();
+    }
+
+    private void Destroy_ReEnablePlayers()
+    {
+        FMODUnity.RuntimeManager.PlayOneShot(F_DestroyPhaseBeginEvent);
+        EnableAllPlayers();
     }
 
     // End of the Destroy phase

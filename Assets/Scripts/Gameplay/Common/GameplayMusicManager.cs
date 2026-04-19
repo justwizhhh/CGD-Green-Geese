@@ -21,6 +21,9 @@ public class GameplayMusicManager : MonoBehaviour
     FMOD.Studio.EventInstance DestroyMusic;
     [SerializeField] FMODUnity.EventReference SearchMusicEvent;
     FMOD.Studio.EventInstance SearchMusic;
+    [SerializeField] FMODUnity.EventReference SuddenDeathMusicEvent;
+    FMOD.Studio.EventInstance SuddenDeathMusic;
+    [SerializeField] FMODUnity.EventReference GameOverJingleEvent;
 
     private GameplayController gameplay;
 
@@ -30,6 +33,7 @@ public class GameplayMusicManager : MonoBehaviour
 
         DestroyMusic = FMODUnity.RuntimeManager.CreateInstance(DestroyMusicEvent);
         SearchMusic = FMODUnity.RuntimeManager.CreateInstance(SearchMusicEvent);
+        SuddenDeathMusic = FMODUnity.RuntimeManager.CreateInstance(SuddenDeathMusicEvent);
 
         gameplay.m_SearchPhaseStarted.AddListener(LoadSearchPhaseMusic);
         gameplay.m_SearchPhaseEnded.AddListener(UnloadSearchPhaseMusic);
@@ -120,6 +124,8 @@ public class GameplayMusicManager : MonoBehaviour
     private void LoadSuddenDeathMusic()
     {
         Debug.Log("MUSIC TRIGGER - Sudden Death");
+        DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        SuddenDeathMusic.start();
         // Start playing sudden death music here
     }
 
@@ -127,6 +133,7 @@ public class GameplayMusicManager : MonoBehaviour
     {
         Debug.Log("MUSIC TRIGGER - Destroy Phase End");
         DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        SuddenDeathMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         // Start fade-out for destroy phase music here - function parameters can be ignored here
     }
 
@@ -142,6 +149,7 @@ public class GameplayMusicManager : MonoBehaviour
     {
         StopAllAudio();
         Debug.Log("MUSIC TRIGGER - Results Screen Loaded");
+        FMODUnity.RuntimeManager.PlayOneShot(GameOverJingleEvent);
         // Start playing results screen music here
     }
 

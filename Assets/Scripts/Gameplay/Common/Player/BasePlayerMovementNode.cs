@@ -29,6 +29,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float PlayerKnockbackDamping;
     public float WallKnockbackForce;
     public float WallKnockbackAngleTolerance;
+    public FMODUnity.EventReference WallKnocbackSound;
     public float KnockbackDelayTime = 0.2f;
     public float AttachUpwardsForce;
 
@@ -401,6 +402,8 @@ public class BasePlayerMovementNode : BasePlayerNode
                     knockback_dir * (PlayerKnockbackForce
                         * (player.rb.linearVelocity.sqrMagnitude * PlayerKnockbackDamping)),
                     ForceMode.Impulse);
+                FMODUnity.RuntimeManager.PlayOneShot(WallKnocbackSound);
+
                 StartCoroutine(StartBumpTimer());
             }
             else
@@ -409,9 +412,8 @@ public class BasePlayerMovementNode : BasePlayerNode
                 int layer = LayerMask.NameToLayer("Foreground");
                 if (collision.gameObject.layer == layer)
                 {
-                    RaycastHit[] wall_check = Physics.SphereCastAll(
+                    RaycastHit[] wall_check = Physics.RaycastAll(
                         player.rb.position,
-                        GetPlayerBounds().size.x,
                         player.transform.forward,
                         Mathf.Infinity);
 
@@ -426,6 +428,7 @@ public class BasePlayerMovementNode : BasePlayerNode
                                 
                                 Vector3 knockback_dir = new Vector3(hit.normal.normalized.x + vertical_offset, 0, hit.normal.normalized.z + vertical_offset);
                                 player.rb.AddForce(knockback_dir.normalized * WallKnockbackForce, ForceMode.Impulse);
+                                FMODUnity.RuntimeManager.PlayOneShot(WallKnocbackSound);
 
                                 StartCoroutine(StartBumpTimer());
                                 break;

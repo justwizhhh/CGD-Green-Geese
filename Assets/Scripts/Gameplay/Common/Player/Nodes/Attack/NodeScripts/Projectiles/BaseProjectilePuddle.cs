@@ -12,8 +12,6 @@ public class PaintPuddle : MonoBehaviour
     public float ShrinkDelay;
     public float ShrinkSpeed;
 
-    public FMODUnity.EventReference splatevent;
-
     protected bool can_shrink = false;
 
     protected MeshRenderer mesh;
@@ -28,8 +26,6 @@ public class PaintPuddle : MonoBehaviour
         // Assign random transparency to the puddle
         mesh.material.SetColor("_BaseColor", new Color(1, 1, 1, Random.Range(0.75f, 1f)));
         
-        FMODUnity.RuntimeManager.PlayOneShot(splatevent);
-
         StartCoroutine(ShrinkTimer());
     }
 

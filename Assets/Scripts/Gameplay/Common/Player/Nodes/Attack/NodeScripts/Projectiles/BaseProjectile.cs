@@ -13,6 +13,7 @@ public class BaseProjectile : MonoBehaviour
     public float ShootForce;
     public GameObject CollisionPool;
     public bool ForceSpawnCollisionPool;
+    public FMODUnity.EventReference f_despawnSound;
 
     private Vector3 startPos;
 
@@ -88,6 +89,8 @@ public class BaseProjectile : MonoBehaviour
 
     protected void Destroy()
     {
+        Invoke("DelayedSoundEffect", Random.Range(0.0f, 0.2f));
+
         if (particles != null)
         {
             particles.Play();
@@ -96,5 +99,10 @@ public class BaseProjectile : MonoBehaviour
         }
 
         gameObject.SetActive(false);
+    }
+
+    private void DelayedSoundEffect()
+    {
+        FMODUnity.RuntimeManager.PlayOneShot(f_despawnSound);
     }
 }

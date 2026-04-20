@@ -35,6 +35,12 @@ public class BaseProjectile : MonoBehaviour
         rb.AddForce(transform.forward * ShootForce, ForceMode.Impulse);
 
         damage_trigger.canAttack = true;
+        damage_trigger.HitCollisionEvent.AddListener(Explode);
+    }
+
+    private void OnDisable()
+    {
+        damage_trigger.HitCollisionEvent.RemoveListener(Explode);
     }
 
     public virtual void Update()
@@ -53,13 +59,18 @@ public class BaseProjectile : MonoBehaviour
     public virtual void OnTriggerEnter(Collider other)
     {
         if ((other.gameObject.layer == LayerMask.NameToLayer("Foreground")
-            || other.gameObject.GetComponent<IAttackReciever>() != null)
+            || other.gameObject.GetComponent<IAttackReciever>() != null
+            || other.gameObject.CompareTag("Player"))
             && other.gameObject.GetComponent<BaseProjectile>() != null)
         {
-            SpawnCollisionPool();
-
-            Destroy();
+            Explode();
         }
+    }
+
+    private void Explode()
+    {
+        SpawnCollisionPool();
+        Destroy();
     }
 
     protected void SpawnCollisionPool()

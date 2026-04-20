@@ -41,6 +41,19 @@ public class TitlescreenUI : BaseMenuUI
         }
     }
 
+    /*
+    public override void MenuCancel(int user_id)
+    {
+        base.MenuCancel(user_id);
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                Application.Quit();
+            }
+        }
+    }*/
+
     private void LoadMainMenu()
     {
         gameObject.SetActive(false);

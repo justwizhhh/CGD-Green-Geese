@@ -56,7 +56,7 @@ Transform:
   m_GameObject: {fileID: 144293332339845122}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.38268343, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: 1.253, y: 0.254, z: 0.016}
+  m_LocalPosition: {x: 1, y: 0.254, z: 0.016}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -218,6 +218,11 @@ MonoBehaviour:
   knockback_per_velocity: 5
   invincibility_time: 0.3
   InvincibilityMaterial: {fileID: 2100000, guid: 68ee5a4ea82325d4ebb108470d28a1eb, type: 2}
+  RumbleHitTime: 0
+  RumbleHitIntensity: 0
+  RumbleHeavyHitTime: 0
+  RumbleDeathTime: 0
+  RumbleDeathIntensity: 0
   _slowMotionHitCamera: {fileID: 375472503470825049}
   _slowMotionDeathCamera: {fileID: 5291977634973781106}
   slowMotionCooldown: 4
@@ -773,7 +778,7 @@ Transform:
   m_GameObject: {fileID: 2391994799686149710}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.38268343, z: 0, w: 0.92387956}
-  m_LocalPosition: {x: -1.313, y: 0.347, z: 0.073}
+  m_LocalPosition: {x: -1, y: 0.347, z: 0.073}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1234,15 +1239,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5dae85fd58e059642b15329d00224559, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.22593269
+      value: -0.072
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5dae85fd58e059642b15329d00224559, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.03854446
+      value: -0.159
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5dae85fd58e059642b15329d00224559, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.22593279
+      value: -0.072
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5dae85fd58e059642b15329d00224559, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2060,15 +2065,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5dae85fd58e059642b15329d00224559, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.23628354
+      value: 0.072
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5dae85fd58e059642b15329d00224559, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.09534125
+      value: -0.159
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5dae85fd58e059642b15329d00224559, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.23628353
+      value: -0.072
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5dae85fd58e059642b15329d00224559, type: 3}
       propertyPath: m_LocalRotation.w

@@ -399,7 +399,7 @@ public class BasePlayerMovementNode : BasePlayerNode
                 knockback_dir = new Vector3(knockback_dir.x, 0, knockback_dir.z);
 
                 player.rb.AddForce(
-                    knockback_dir * (PlayerKnockbackForce
+                    knockback_dir.normalized * (PlayerKnockbackForce
                         * (player.rb.linearVelocity.sqrMagnitude * PlayerKnockbackDamping)),
                     ForceMode.Impulse);
                 FMODUnity.RuntimeManager.PlayOneShot(WallKnocbackSound);
@@ -413,7 +413,7 @@ public class BasePlayerMovementNode : BasePlayerNode
                 if (collision.gameObject.layer == layer)
                 {
                     RaycastHit[] wall_check = Physics.RaycastAll(
-                        player.rb.position,
+                        player.rb.position + player.rb.linearVelocity.normalized,
                         player.transform.forward,
                         Mathf.Infinity);
 

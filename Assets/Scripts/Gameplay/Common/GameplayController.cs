@@ -784,6 +784,7 @@ public class GameplayController : MonoBehaviour
             if (refresh_nodes)
                 player._nodeManager.RefreshNodes();
 
+            player.rb.linearVelocity = new Vector3(0, player.rb.linearVelocity.y, 0);
             player._nodeManager.DisableCornerUI();
             player._nodeManager.DisableNodeUI();
             player.health.ForceRemoveHitFlash();

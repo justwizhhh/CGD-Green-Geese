@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class AxeNode : BasePlayerAttackNode
 {
+    [SerializeField] private FMODUnity.EventReference ChargeEvent;
+    
     private float current_charge_timer;
 
     private Canvas ui;
@@ -93,7 +95,11 @@ public class AxeNode : BasePlayerAttackNode
             {
                 charge_activated = true;
                 if (current_charge_timer == 0)
+                {
                     chargeStartTime = Time.timeSinceLevelLoad;
+                    FMODUnity.RuntimeManager.PlayOneShot(ChargeEvent);
+                }
+                    
                 ui_sprite.gameObject.SetActive(true);
             }
         }

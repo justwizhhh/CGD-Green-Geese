@@ -5,6 +5,7 @@ public class CircusBallNode : BasePlayerAttackNode
 {
     [SerializeField] private float throwForce;
 
+    [SerializeField] FMODUnity.EventReference ChargeEvent;
     [SerializeField] FMODUnity.EventReference ThrowEvent;
 
     private float current_throw_timer;
@@ -70,7 +71,10 @@ public class CircusBallNode : BasePlayerAttackNode
         charge_activated = !charge_activated;
 
         if (charge_activated)
+        {
             ui_sprite.gameObject.SetActive(true);
+            FMODUnity.RuntimeManager.PlayOneShot(ChargeEvent);
+        }
     }
 
     private void Update()

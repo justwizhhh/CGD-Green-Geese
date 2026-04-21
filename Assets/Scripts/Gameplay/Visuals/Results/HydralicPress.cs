@@ -91,6 +91,12 @@ public class HydralicPress : MonoBehaviour
         }
         player.transform.localScale = new Vector3(1, 0.1f, 1);
 
+        // Reduce the player's movemement node's collider in order to properly flatten them
+        foreach (Collider col in player.controller.nodeManager._movement_node.GetComponentsInChildren<CapsuleCollider>())
+        {
+            col.gameObject.transform.localScale = Vector3.one * 0.1f;
+        }
+
         if (!crushSFX.IsNull)
             FMODUnity.RuntimeManager.PlayOneShot(crushSFX);
     }

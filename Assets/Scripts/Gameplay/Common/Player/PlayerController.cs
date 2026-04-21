@@ -304,6 +304,12 @@ public class PlayerController : MonoBehaviour
         }
         rb.linearDamping = 1;
         rb.useGravity = true;
+
+        // Unflatten the player's movement node
+        foreach (Collider col in nodeManager._movement_node.GetComponentsInChildren<CapsuleCollider>())
+        {
+            col.gameObject.transform.localScale = Vector3.one;
+        }
     }
 
     private void ToggleDamping()

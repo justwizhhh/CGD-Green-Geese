@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ResultsScreenMenuUI : BaseMenuUI
 {
@@ -9,13 +7,6 @@ public class ResultsScreenMenuUI : BaseMenuUI
     // Gives players the option to start a new match or go back to the menu, at the end of a game
     //
     // -----------------------------
-
-    private ResultsScreenUI main_ui;
-
-    private void Awake()
-    {
-        main_ui = GetComponentInParent<ResultsScreenUI>();
-    }
 
     public override void OnDisable()
     {
@@ -29,11 +20,12 @@ public class ResultsScreenMenuUI : BaseMenuUI
 
     public override void MenuNavigate(int user_id, Vector2 direction)
     {
-        base.MenuNavigate(user_id, direction);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed && !fade_animator.is_fading)
+            if (is_input_allowed)
             {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
+
                 current_selection = Mathf.Clamp(
                 current_selection + (int)Mathf.Sign(direction.y * -1),
                 0, MenuButtons.Count - 1);
@@ -45,12 +37,35 @@ public class ResultsScreenMenuUI : BaseMenuUI
 
     public override void MenuConfirm(int user_id)
     {
-        base.MenuConfirm(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed && !fade_animator.is_fading)
+            if (is_input_allowed)
             {
+                FMODUnity.RuntimeManager.PlayOneShot(MenuSelectEvent);
+
                 MenuButtons[current_selection].onClick.Invoke();
+            }
+        }
+    }
+
+    public override void MenuAny(int user_id)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                
+            }
+        }
+    }
+
+    public virtual void MenuCancel(int user_id)
+    {
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                
             }
         }
     }

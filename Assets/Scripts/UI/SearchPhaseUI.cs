@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -12,6 +13,11 @@ public class SearchPhaseUI : MonoBehaviour
     //
     // -----------------------------
 
+    public int FlashingTime;
+    public float FlashingTimeDelay;
+    public Color FlashingTimeColor;
+
+    [Space(10)]
     public TMP_Text TimerUI;
     public TMP_Text RoundUI;
 
@@ -22,6 +28,7 @@ public class SearchPhaseUI : MonoBehaviour
     [Space(10)]
     public PlayerIconUI PlayerIconUIPrefab;
 
+    private bool is_timer_flashing;
     private float player_score_width;
 
     private List<PlayerIconUI> player_icons = new List<PlayerIconUI>();
@@ -39,6 +46,9 @@ public class SearchPhaseUI : MonoBehaviour
 
     private void OnEnable()
     {
+        is_timer_flashing = false;
+        TimerUI.color = Color.white;
+
         gameplay.m_UpdateTimeUI.AddListener(UpdateTimeUI);
         gameplay.m_UpdateRoundUI.AddListener(UpdateRoundUI);
 
@@ -100,6 +110,24 @@ public class SearchPhaseUI : MonoBehaviour
         else
         {
             TimerUI.text = GenerateTimeString(new_time);
+        }
+
+        if (new_time <= FlashingTime + 1 && !is_timer_flashing)
+        {
+            StartCoroutine(TimerFlashTimer());
+            is_timer_flashing = true;
+        }
+    }
+
+    private IEnumerator TimerFlashTimer()
+    {
+        while (enabled)
+        {
+            TimerUI.color = Color.white;
+            yield return new WaitForSeconds(FlashingTimeDelay);
+
+            TimerUI.color = FlashingTimeColor;
+            yield return new WaitForSeconds(FlashingTimeDelay);
         }
     }
 

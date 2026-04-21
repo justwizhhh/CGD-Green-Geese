@@ -92,7 +92,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private FMODUnity.EventReference SlowSound;
 
     private BasePlayerMovementNode current_movement_node;
-    private PlayerController controller;
+    [HideInInspector] public PlayerController controller;
     private Rigidbody rb;
 
     float fixedDeltaTime;

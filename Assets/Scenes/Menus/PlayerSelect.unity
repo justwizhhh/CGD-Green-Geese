@@ -3411,6 +3411,26 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 529.7999
       objectReference: {fileID: 0}
+    - target: {fileID: 2644480229196102961, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.4833655
+      objectReference: {fileID: 0}
+    - target: {fileID: 2644480229196102961, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.05435055
+      objectReference: {fileID: 0}
+    - target: {fileID: 2644480229196102961, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.8682583
+      objectReference: {fileID: 0}
+    - target: {fileID: 2644480229196102961, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.09762863
+      objectReference: {fileID: 0}
+    - target: {fileID: 2644480229196102961, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -121.79
+      objectReference: {fileID: 0}
     - target: {fileID: 2755786450009301234, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -3467,6 +3487,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerSlot (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5213880475535789582, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: ReadyText
       value: 
@@ -3481,12 +3505,16 @@ PrefabInstance:
       objectReference: {fileID: 1505574185}
     - target: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: RobotBodyTypes.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: 'RobotBodyTypes.Array.data[3]'
       value: 
       objectReference: {fileID: 17484117}
+    - target: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: 'RobotBodyTypes.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1308792259}
     - target: {fileID: 5396793963725258914, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: m_LocalScale.x
       value: -55
@@ -3719,6 +3747,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6335536795226089282, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
   m_PrefabInstance: {fileID: 1308792256}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1308792259 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7726036135821618608, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+  m_PrefabInstance: {fileID: 1308792256}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2bcf0fb2718f0489e682ac052a57c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1308792260 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
@@ -5345,6 +5384,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5213880475535789582, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: ReadyText
       value: 
@@ -5359,12 +5402,16 @@ PrefabInstance:
       objectReference: {fileID: 171353427}
     - target: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: RobotBodyTypes.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: 'RobotBodyTypes.Array.data[3]'
       value: 
       objectReference: {fileID: 1668111394}
+    - target: {fileID: 5240817746789655958, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+      propertyPath: 'RobotBodyTypes.Array.data[4]'
+      value: 
+      objectReference: {fileID: 4839019043137913362}
     - target: {fileID: 5396793963725258914, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
       propertyPath: m_LocalRotation.w
       value: -0.4993876
@@ -5556,6 +5603,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6335536795226089282, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
   m_PrefabInstance: {fileID: 4839019043137913360}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4839019043137913362 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7726036135821618608, guid: 1ec85f8a9714ee64a8691fcc776976d1, type: 3}
+  m_PrefabInstance: {fileID: 4839019043137913360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba2bcf0fb2718f0489e682ac052a57c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

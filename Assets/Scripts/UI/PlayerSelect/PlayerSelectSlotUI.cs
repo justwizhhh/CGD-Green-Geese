@@ -152,7 +152,7 @@ public class PlayerSelectSlotUI : MonoBehaviour
             }
 
             // Exit the player select screen and go back to the titlescreen
-            if (input_active && AssignedUser.MenuInput_Cancel)
+            if (input_active && AssignedUser.MenuInput_Cancel && !fade_animator.is_fading)
             {
                 fade_animator.PlayFadeOutAnimation(LoadTitlescreen);
             }

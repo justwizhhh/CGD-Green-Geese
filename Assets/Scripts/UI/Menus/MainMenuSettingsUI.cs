@@ -19,7 +19,7 @@ public class MainMenuSettingsUI : BaseMenuUI
         base.MenuNavigate(user_id, direction);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 current_selection = Mathf.Clamp(
                 current_selection + (int)Mathf.Sign(direction.y * -1),
@@ -36,7 +36,7 @@ public class MainMenuSettingsUI : BaseMenuUI
         base.MenuConfirm(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 MenuButtons[current_selection].onClick.Invoke();
             }
@@ -48,7 +48,7 @@ public class MainMenuSettingsUI : BaseMenuUI
         base.MenuCancel(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 PlayFadeAnim(LoadMenuScreen);
             }

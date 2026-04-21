@@ -107,10 +107,12 @@ public class BaseMenuUI : MonoBehaviour
         }
     }
 
-    protected IEnumerator InputDelayTimer()
+    public IEnumerator InputDelayTimer()
     {
         is_input_allowed = false;
+
         yield return new WaitForSeconds(InputDelayTime);
+
         is_input_allowed = true;
         StopCoroutine(InputDelayTimer());
     }
@@ -119,7 +121,7 @@ public class BaseMenuUI : MonoBehaviour
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
 
@@ -132,7 +134,7 @@ public class BaseMenuUI : MonoBehaviour
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 FMODUnity.RuntimeManager.PlayOneShot(MenuSelectEvent);
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
@@ -144,7 +146,7 @@ public class BaseMenuUI : MonoBehaviour
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
@@ -156,7 +158,7 @@ public class BaseMenuUI : MonoBehaviour
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Any.");
             }
@@ -167,7 +169,7 @@ public class BaseMenuUI : MonoBehaviour
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 
             }
@@ -178,7 +180,7 @@ public class BaseMenuUI : MonoBehaviour
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 
             }

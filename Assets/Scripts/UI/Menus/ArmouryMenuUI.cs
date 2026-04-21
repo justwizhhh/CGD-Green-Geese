@@ -121,7 +121,7 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
             {
-                if (is_input_allowed)
+                if (is_input_allowed && !fade_animator.is_fading)
                 {
                     base.MenuNavigate(user_id, direction);
 
@@ -156,7 +156,7 @@ public class ArmouryMenuUI : BaseMenuUI
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 if (!isViewing)
                 {
@@ -186,7 +186,7 @@ public class ArmouryMenuUI : BaseMenuUI
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 if (isViewing)
                 {

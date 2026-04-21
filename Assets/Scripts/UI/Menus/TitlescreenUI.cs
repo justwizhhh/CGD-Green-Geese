@@ -35,7 +35,6 @@ public class TitlescreenUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-
                 PlayFadeAnim(LoadMainMenu);
             }
         }

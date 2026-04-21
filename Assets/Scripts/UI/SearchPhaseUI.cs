@@ -106,6 +106,10 @@ public class SearchPhaseUI : MonoBehaviour
         if (new_time <= 0)
         {
             TimerUI.text = "00";
+
+            is_timer_flashing = false;
+            TimerUI.color = Color.white;
+            StopCoroutine(TimerFlashTimer());
         }
         else
         {

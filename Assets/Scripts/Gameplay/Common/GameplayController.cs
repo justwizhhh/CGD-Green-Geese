@@ -437,6 +437,7 @@ public class GameplayController : MonoBehaviour
         // Object updates
         EnableAllPlayers();
         PlayerInvincibilityOn();
+        PlayerResultsScreenStateOff();
         search_level_info.InitialiseIntro(players);
 
         // Data/variable updates
@@ -635,6 +636,7 @@ public class GameplayController : MonoBehaviour
         // Object updates
         EnableAllPlayers();
         PlayerInvincibilityOn();
+        PlayerResultsScreenStateOn();
         foreach (var player in players)
         {
             player.nodeManager.DisableCornerUI();
@@ -837,6 +839,22 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.health.CanReceiveKnockback = false;
+        }
+    }
+
+    public void PlayerResultsScreenStateOn()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.movementAbility = false;
+        }
+    }
+
+    public void PlayerResultsScreenStateOff()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.movementAbility = true;
         }
     }
 

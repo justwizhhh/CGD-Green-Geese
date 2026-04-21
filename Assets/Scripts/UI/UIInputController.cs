@@ -92,20 +92,6 @@ public class UIInputController : MonoBehaviour
             any_input_time = 0;
         }
 
-        if (user.MenuInput_ArmouryInspect)
-        {
-            if (viewer_input_time == 0)
-            {
-                OnViewerEvent.Invoke(user.input.user.index);
-                user.MenuInput_ArmouryInspect = false;
-            }
-            viewer_input_time++;
-        }
-        else
-        {
-            viewer_input_time = 0;
-        }
-
         if (user.MenuInput_ArmouryRotate != Vector2.zero)
         {
             OnRotateEvent.Invoke(user.input.user.index, user.MenuInput_ArmouryRotate);

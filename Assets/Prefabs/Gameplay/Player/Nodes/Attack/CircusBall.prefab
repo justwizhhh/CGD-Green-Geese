@@ -123,7 +123,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1338017057013938776}
   serializedVersion: 5
-  m_Mass: 2
+  m_Mass: 0.5
   m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -160,11 +160,11 @@ MonoBehaviour:
   CooldownRechargeParticles: {fileID: 0}
   F_CooldownRechargeEvent:
     Guid:
-      Data1: 1125920519
-      Data2: 1302467332
-      Data3: -519868493
-      Data4: -1949796931
-    Path: event:/Blank
+      Data1: 1405409471
+      Data2: 1111906403
+      Data3: 318930838
+      Data4: 495131219
+    Path: event:/Player/Weapons/Weapon Recharge
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -206,6 +206,13 @@ MonoBehaviour:
       Data4: -1949796931
     Path: event:/Blank
   throwForce: 45
+  ChargeEvent:
+    Guid:
+      Data1: -1479162937
+      Data2: 1176618013
+      Data3: -1595976299
+      Data4: -231497701
+    Path: event:/Player/Charge
   ThrowEvent:
     Guid:
       Data1: -1550485818
@@ -228,8 +235,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damage: 20
   knockback: 35
-  minimumDamageVelocity: 10
+  minimumDamageVelocity: 13
   maximumVelocity: 50
+  maxOverlapDistance: 0.2
+  skimCollisionMinDistance: 1.8
+  skimCollisionForce: 35
+  flattenNormalY: 1
   BallSound:
     Guid:
       Data1: -1567531854
@@ -255,6 +266,9 @@ MonoBehaviour:
   OnStay: 0
   Parryable: 1
   canAttack: 0
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0

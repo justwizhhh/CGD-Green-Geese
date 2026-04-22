@@ -138,7 +138,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5663893, y: 0.7395958, z: 0.88}
+  m_Size: {x: 1.6, y: 0.8, z: 0.88}
   m_Center: {x: -0.34319463, y: -0.09596361, z: -1.4534858e-22}
 --- !u!1 &6792045595388552221
 GameObject:
@@ -439,11 +439,11 @@ MonoBehaviour:
     Path: event:/Blank
   F_ChargeSoundEvent:
     Guid:
-      Data1: 1475395293
-      Data2: 1306794623
-      Data3: 1327179692
-      Data4: -687958618
-    Path: event:/Player/Weapons/Flipper/Flipper Hit
+      Data1: -1479162937
+      Data2: 1176618013
+      Data3: -1595976299
+      Data4: -231497701
+    Path: event:/Player/Charge
   ProjectilePrefab: {fileID: 1949733018979717729, guid: 2e41498a1e1dee64bac159031c73d887, type: 3}
   ProjectileSpawnPosition: {fileID: 3180325815881280175}
   ProjectilePoolSize: 2
@@ -466,6 +466,9 @@ MonoBehaviour:
   OnStay: 0
   Parryable: 0
   canAttack: 0
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
@@ -491,8 +494,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9105421235567076957}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 1
+  m_Mass: 0.5
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -654,6 +657,10 @@ PrefabInstance:
     - target: {fileID: 7383460845110029027, guid: a83a50b37b73a234aa1bc38843bdae2f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7665258997949111064, guid: a83a50b37b73a234aa1bc38843bdae2f, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

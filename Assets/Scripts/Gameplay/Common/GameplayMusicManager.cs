@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -21,6 +20,9 @@ public class GameplayMusicManager : MonoBehaviour
     FMOD.Studio.EventInstance DestroyMusic;
     [SerializeField] FMODUnity.EventReference SearchMusicEvent;
     FMOD.Studio.EventInstance SearchMusic;
+    [SerializeField] FMODUnity.EventReference SuddenDeathMusicEvent;
+    FMOD.Studio.EventInstance SuddenDeathMusic;
+    [SerializeField] FMODUnity.EventReference GameOverJingleEvent;
 
     private GameplayController gameplay;
 
@@ -30,6 +32,7 @@ public class GameplayMusicManager : MonoBehaviour
 
         DestroyMusic = FMODUnity.RuntimeManager.CreateInstance(DestroyMusicEvent);
         SearchMusic = FMODUnity.RuntimeManager.CreateInstance(SearchMusicEvent);
+        SuddenDeathMusic = FMODUnity.RuntimeManager.CreateInstance(SuddenDeathMusicEvent);
 
         gameplay.m_SearchPhaseStarted.AddListener(LoadSearchPhaseMusic);
         gameplay.m_SearchPhaseEnded.AddListener(UnloadSearchPhaseMusic);
@@ -85,15 +88,12 @@ public class GameplayMusicManager : MonoBehaviour
 
             }
         }
-
-        // Start playing search phase music here - function parameters can be ignored here
     }
 
     private void UnloadSearchPhaseMusic()
     {
         Debug.Log("MUSIC TRIGGER - Search Phase End");
         SearchMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-        // Start fade-out for search phase music here
     }
 
     private void LoadDestroyPhaseMusic()
@@ -114,35 +114,32 @@ public class GameplayMusicManager : MonoBehaviour
             DestroyMusic.start();
             DestroyMusic.setParameterByName("Round 2", 1.0f);
         }
-        // Start playing destroy phase music here
     }
 
     private void LoadSuddenDeathMusic()
     {
         Debug.Log("MUSIC TRIGGER - Sudden Death");
-        // Start playing sudden death music here
+        DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+        SuddenDeathMusic.start();
     }
 
     private void UnloadDestroyPhaseMusic(int winning_player, List<int> player_score)
     {
         Debug.Log("MUSIC TRIGGER - Destroy Phase End");
         DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-        // Start fade-out for destroy phase music here - function parameters can be ignored here
+        SuddenDeathMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
     }
 
     private void LoadGameCompleteMusic(int winning_player)
     {
-        
         Debug.Log("MUSIC TRIGGER - Game Completed");
-        // Start fade-out for destroy phase music here - function parameters can be ignored here
-        // Here the game is completed, and we're just about to transition into the results screen
     }
 
     private void LoadResultsScreenMusic()
     {
         StopAllAudio();
         Debug.Log("MUSIC TRIGGER - Results Screen Loaded");
-        // Start playing results screen music here
+        FMODUnity.RuntimeManager.PlayOneShot(GameOverJingleEvent);
     }
 
     private void StopAllAudio()

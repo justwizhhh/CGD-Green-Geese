@@ -41,7 +41,15 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
             if ((collision.gameObject.CompareTag("Player") && collision.body && collision.body.GetComponentInParent<HurtBox>())
                 && team_owner == Owner.None)
             {
-                CheckCollision(collision);
+                // Only deal damage if the object's speed is higher than that of the target player
+                Rigidbody player_rb = collision.gameObject.GetComponentInParent<Rigidbody>();
+                if (player_rb != null)
+                {
+                    if (velocity >= player_rb.linearVelocity.magnitude)
+                    {
+                        CheckCollision(collision);
+                    }
+                }
             }
         }
     }

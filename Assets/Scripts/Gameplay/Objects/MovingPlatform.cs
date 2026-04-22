@@ -18,12 +18,20 @@ public class MovingPlatform : MonoBehaviour
     private GameObject[] checkpoint;
     private int currentTarget = 1;
 
-    private List<Rigidbody> whatOnPlatform = new List<Rigidbody>();
+    private Vector3 current_velocity;
+    private Vector3 last_pos;
+    private bool push_player_back;
+
+    private Rigidbody rb;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
     void Start()
     {
         transform.position = checkpoint[0].transform.position;
-        Debug.Log("Start");
         StartCoroutine(MovePlatform());
     }
 
@@ -31,10 +39,12 @@ public class MovingPlatform : MonoBehaviour
     {
         while (true)
         {
-            Debug.Log("Moving");
-            while ((checkpoint[currentTarget].transform.position - transform.position).sqrMagnitude > 0.01f)
+            while ((checkpoint[currentTarget].transform.position - rb.position).sqrMagnitude > 0.01f)
             {
-                transform.position = Vector3.MoveTowards(transform.position, checkpoint[currentTarget].transform.position, moveSpeed * Time.deltaTime);
+                current_velocity = Vector3.MoveTowards(rb.position, checkpoint[currentTarget].transform.position, moveSpeed * Time.deltaTime);
+                rb.MovePosition(current_velocity);
+
+                last_pos = rb.position;
                 yield return null;
             }
             currentTarget++;
@@ -44,8 +54,47 @@ public class MovingPlatform : MonoBehaviour
                 currentTarget = 0;
             }
 
+            push_player_back = true;
+
+            current_velocity = Vector3.zero;
+            last_pos = rb.position;
+
             yield return new WaitForSeconds(waitTime);
         }
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        var player = other.gameObject.GetComponentInParent<PlayerController>();
+        if (player != null)
+        {
+            player.IsPlayerBeingPushed = true;
+        }
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        var player = other.gameObject.GetComponentInParent<PlayerController>();
+        if (player != null)
+        {
+            if (push_player_back)
+            {
+                player.rb.AddForce((rb.position - last_pos) * -1);
+                push_player_back = false;
+            }
+            else
+            {
+                player.rb.AddForce(rb.position - last_pos);
+            }
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        var player = other.gameObject.GetComponentInParent<PlayerController>();
+        if (player != null)
+        {
+            player.IsPlayerBeingPushed = false;
+        }
+    }
 }

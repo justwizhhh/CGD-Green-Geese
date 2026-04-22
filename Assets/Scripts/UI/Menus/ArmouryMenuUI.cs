@@ -121,7 +121,7 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
             {
-                if (is_input_allowed)
+                if (is_input_allowed && !fade_animator.is_fading)
                 {
                     base.MenuNavigate(user_id, direction);
 
@@ -151,12 +151,11 @@ public class ArmouryMenuUI : BaseMenuUI
         }
     }
 
-    //Possible extra: press A to play the node's attack or movement animation
     public override void MenuConfirm(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 if (!isViewing)
                 {
@@ -169,15 +168,6 @@ public class ArmouryMenuUI : BaseMenuUI
 
                     FMODUnity.RuntimeManager.PlayOneShot(F_ZoomInEvent);
                 }
-
-                if (currentNode.GetType() == typeof(BasePlayerAttackNode)) 
-                {
-                    //Play Attack Animations
-                }
-                else if (currentNode.GetType() == typeof(BasePlayerMovementNode))
-                {
-                    //Play Movement Animations
-                }
             }
         }
     }
@@ -186,7 +176,7 @@ public class ArmouryMenuUI : BaseMenuUI
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 if (isViewing)
                 {

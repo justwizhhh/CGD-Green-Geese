@@ -51,12 +51,15 @@ MonoBehaviour:
   OnStay: 1
   Parryable: 1
   canAttack: 0
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
-  damage: 5
+  damage: 10
   minDamage: 0
-  knockback: 45
+  knockback: 40
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
@@ -287,8 +290,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7135233052627284173}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 1
+  m_Mass: 0.5
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -335,7 +338,7 @@ MonoBehaviour:
   IsAttacking: 0
   chargeDuration: 0
   attackDuration: 0.3
-  coolDownDuration: 3
+  coolDownDuration: 4
   damage_triggers:
   - {fileID: 261400874838075795}
   main_damage_trigger: {fileID: 261400874838075795}

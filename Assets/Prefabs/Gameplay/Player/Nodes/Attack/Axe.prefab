@@ -259,10 +259,13 @@ MonoBehaviour:
   OnStay: 0
   Parryable: 1
   canAttack: 0
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
-  damage: 12
+  damage: 15
   minDamage: 0
   knockback: 30
   minKnockback: 0
@@ -342,9 +345,9 @@ MonoBehaviour:
   cooldownStartTime: 0
   charge_activated: 0
   IsAttacking: 0
-  chargeDuration: 1
+  chargeDuration: 1.25
   attackDuration: 0.25
-  coolDownDuration: 1
+  coolDownDuration: 1.25
   damage_triggers:
   - {fileID: 7389174139445139656}
   main_damage_trigger: {fileID: 7389174139445139656}
@@ -378,6 +381,13 @@ MonoBehaviour:
       Data3: -519868493
       Data4: -1949796931
     Path: event:/Blank
+  ChargeEvent:
+    Guid:
+      Data1: -1479162937
+      Data2: 1176618013
+      Data3: -1595976299
+      Data4: -231497701
+    Path: event:/Player/Charge
 --- !u!95 &7253674114898154807
 Animator:
   serializedVersion: 7
@@ -408,8 +418,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5735275788212614781}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 2
+  m_Mass: 0.5
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -795,6 +805,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717815538204794240, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3922349616147361534, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3922349616147361534, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6305572952582115220, guid: fbcd1e45f7ed44d4d9cf74808a5e4b5b, type: 3}

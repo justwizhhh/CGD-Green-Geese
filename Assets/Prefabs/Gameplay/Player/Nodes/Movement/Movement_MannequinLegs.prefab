@@ -39,7 +39,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 536957324835679031}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: def3bc7196ea6b8458f70a45c6463e84, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -326,9 +326,16 @@ MonoBehaviour:
   MidairMoveForce: 40
   PlayerKnockbackForce: 5
   PlayerKnockbackDamping: 0.025
-  WallKnockbackForce: 10
+  WallKnockbackForce: 20
   WallKnockbackAngleTolerance: 0.25
-  KnockbackDelayTime: 0.2
+  WallKnocbackSound:
+    Guid:
+      Data1: 2134409157
+      Data2: 1293374692
+      Data3: 1688274840
+      Data4: -2114337166
+    Path: event:/Player/Impact
+  KnockbackDelayTime: 0.1
   AttachUpwardsForce: 5
   TurnSpeed: 180
   MaxTurnSpeed: 15
@@ -392,11 +399,11 @@ MonoBehaviour:
         m_CallState: 2
   MovementSoundEvent:
     Guid:
-      Data1: -1839748830
-      Data2: 1230725276
-      Data3: -1190078050
-      Data4: -1738925573
-    Path: event:/Player/Movement/Tank Treads Driving
+      Data1: 1125920519
+      Data2: 1302467332
+      Data3: -519868493
+      Data4: -1949796931
+    Path: event:/Blank
   speed: 0
   speedModifierWhileTurning: 0.5
   reverseRotationAngle: 190

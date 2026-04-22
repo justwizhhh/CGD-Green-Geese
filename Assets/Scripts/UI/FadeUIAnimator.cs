@@ -8,7 +8,7 @@ public class FadeUIAnimator : MonoBehaviour
     public bool ForceFadeIn;
     public float ForceAnimDelay;
 
-    private bool is_fading;
+    [HideInInspector] public bool is_fading;
     private Animator animator;
 
     private void Awake()
@@ -42,8 +42,9 @@ public class FadeUIAnimator : MonoBehaviour
 
     public IEnumerator PlayFadeInAnimation()
     {
+        is_fading = true;
         yield return new WaitForSeconds(ForceAnimDelay);
-        
+
         animator = GetComponent<Animator>();
         animator.SetTrigger("FadeIn");
         animator.Update(Time.deltaTime);
@@ -55,7 +56,11 @@ public class FadeUIAnimator : MonoBehaviour
         animator.Update(Time.deltaTime);
         is_fading = true;
         yield return new WaitForSeconds(animator.GetCurrentAnimatorClipInfo(0)[0].clip.length);
-        is_fading = false;
         action.DynamicInvoke();
+    }
+
+    public void ResetIsFading()
+    {
+        is_fading = false;
     }
 }

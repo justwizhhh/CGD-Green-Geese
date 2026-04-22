@@ -13,10 +13,11 @@ public class BaseProjectile : MonoBehaviour
     public float ShootForce;
     public GameObject CollisionPool;
     public bool ForceSpawnCollisionPool;
+    public FMODUnity.EventReference f_despawnSound;
 
     private Vector3 startPos;
 
-    private DamageTrigger damage_trigger;
+    [HideInInspector] public DamageTrigger damage_trigger;
     private ParticleSystem particles;
     private Rigidbody rb;
     
@@ -34,6 +35,12 @@ public class BaseProjectile : MonoBehaviour
         rb.AddForce(transform.forward * ShootForce, ForceMode.Impulse);
 
         damage_trigger.canAttack = true;
+        damage_trigger.HitCollisionEvent.AddListener(Explode);
+    }
+
+    private void OnDisable()
+    {
+        damage_trigger.HitCollisionEvent.RemoveListener(Explode);
     }
 
     public virtual void Update()
@@ -52,13 +59,18 @@ public class BaseProjectile : MonoBehaviour
     public virtual void OnTriggerEnter(Collider other)
     {
         if ((other.gameObject.layer == LayerMask.NameToLayer("Foreground")
-            || other.gameObject.GetComponent<IAttackReciever>() != null)
+            || other.gameObject.GetComponent<IAttackReciever>() != null
+            || other.gameObject.CompareTag("Player"))
             && other.gameObject.GetComponent<BaseProjectile>() != null)
         {
-            SpawnCollisionPool();
-
-            Destroy();
+            Explode();
         }
+    }
+
+    private void Explode()
+    {
+        SpawnCollisionPool();
+        Destroy();
     }
 
     protected void SpawnCollisionPool()
@@ -88,6 +100,8 @@ public class BaseProjectile : MonoBehaviour
 
     protected void Destroy()
     {
+        Invoke("DelayedSoundEffect", Random.Range(0.0f, 0.2f));
+
         if (particles != null)
         {
             particles.Play();
@@ -96,5 +110,10 @@ public class BaseProjectile : MonoBehaviour
         }
 
         gameObject.SetActive(false);
+    }
+
+    private void DelayedSoundEffect()
+    {
+        FMODUnity.RuntimeManager.PlayOneShot(f_despawnSound);
     }
 }

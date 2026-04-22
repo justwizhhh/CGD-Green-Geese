@@ -4861,8 +4861,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.35, y: 1.35, z: 1.35}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8342832029148961672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4884,12 +4884,15 @@ MonoBehaviour:
   OnStay: 0
   Parryable: 1
   canAttack: 1
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
   damage: 15
   minDamage: 0
-  knockback: 10
+  knockback: 15
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
@@ -4977,6 +4980,14 @@ MonoBehaviour:
   ShootForce: 130
   CollisionPool: {fileID: 3662740802418854327, guid: dfccc7da8567acd49800819e00368aee, type: 3}
   ForceSpawnCollisionPool: 0
+  f_despawnSound:
+    Guid:
+      Data1: -388656389
+      Data2: 1293045356
+      Data3: 921959320
+      Data4: 2086744120
+    Path: event:/Player/Weapons/Loosey Goosey/LG Splat
+  damage_trigger: {fileID: 0}
   PoolSpawnDelayTime: 0.1
   ConstantPoolSpawnTime: 0.1
 --- !u!33 &6920503349278340659

@@ -54,7 +54,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Oil Pump
-  NodeIconUI: {fileID: 21300000, guid: addc16418f4591f49a45dd40f8ba27ae, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: 4203b8315e5688b45a2bdd9238b44981, type: 3}
   DetachBehind: 1
   CooldownRechargeParticles: {fileID: 7878614329316780206}
   F_CooldownRechargeEvent:
@@ -70,7 +70,7 @@ MonoBehaviour:
   IsAttacking: 0
   chargeDuration: 1
   attackDuration: 0.125
-  coolDownDuration: 10
+  coolDownDuration: 8
   damage_triggers:
   - {fileID: -7149539546716800731}
   main_damage_trigger: {fileID: -7149539546716800731}
@@ -85,11 +85,11 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   F_WpnUseEvent:
     Guid:
-      Data1: -1548392623
-      Data2: 1263068353
-      Data3: -1883550033
-      Data4: 166296188
-    Path: event:/Player/Weapons/Loosey Goosey/LG Fire
+      Data1: -1566765609
+      Data2: 1186579480
+      Data3: -987041889
+      Data4: 1654581528
+    Path: event:/Player/Weapons/Petrol Gun/PG Shot
   F_WpnCoolEvent:
     Guid:
       Data1: 1125920519
@@ -106,11 +106,11 @@ MonoBehaviour:
     Path: event:/Blank
   F_ChargeSoundEvent:
     Guid:
-      Data1: 1475395293
-      Data2: 1306794623
-      Data3: 1327179692
-      Data4: -687958618
-    Path: event:/Player/Weapons/Flipper/Flipper Hit
+      Data1: -1479162937
+      Data2: 1176618013
+      Data3: -1595976299
+      Data4: -231497701
+    Path: event:/Player/Charge
   ProjectilePrefab: {fileID: 6950208937164659960, guid: ac600e81a1a33424fa10aa14553c8ed2, type: 3}
   ProjectileSpawnPosition: {fileID: 6378825613266985900}
   ProjectilePoolSize: 3
@@ -145,8 +145,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2283530693999138773}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 1
+  m_Mass: 0.5
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -201,8 +201,11 @@ MonoBehaviour:
   DirectionalKnockback: 0
   owningPlayer: {fileID: 0}
   OnStay: 0
-  Parryable: 1
+  Parryable: 0
   canAttack: 0
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
@@ -439,8 +442,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 12.11, y: 16.58, z: 5}
-  m_Center: {x: -1, y: -2, z: 0}
+  m_Size: {x: 17.564161, y: 19.623837, z: 5.0000005}
+  m_Center: {x: 1.7271037, y: -0.47808117, z: 0.0000002005251}
 --- !u!1001 &3772393763825258641
 PrefabInstance:
   m_ObjectHideFlags: 0

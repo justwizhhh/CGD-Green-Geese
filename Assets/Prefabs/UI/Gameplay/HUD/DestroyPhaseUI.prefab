@@ -1625,6 +1625,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 003a8716d7044b44d83361f1e3d9ceb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  FlashingTime: 20
+  FlashingTimeDelay: 0.25
+  FlashingTimeColor: {r: 1, g: 0, b: 0, a: 1}
   TimerUI: {fileID: 1511810828508041552}
   RoundUI: {fileID: 4680489477318663649}
   EndOfRoundPlayerUI: {fileID: 6602992126857074765}
@@ -1872,10 +1875,6 @@ PrefabInstance:
     - target: {fileID: 1386165054439251280, guid: 052cef9dc98875649a1bf39bc3312659, type: 3}
       propertyPath: m_AnchorMin.y
       value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1386165054439251280, guid: 052cef9dc98875649a1bf39bc3312659, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 166.727
       objectReference: {fileID: 0}
     - target: {fileID: 1386165054439251280, guid: 052cef9dc98875649a1bf39bc3312659, type: 3}
       propertyPath: m_SizeDelta.y

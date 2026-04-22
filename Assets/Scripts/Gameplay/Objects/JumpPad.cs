@@ -5,6 +5,7 @@ public class JumpPad : MonoBehaviour
 {
     [SerializeField] private float jumpForce = 10;
     [SerializeField] private float cooldownTime = 0.5f;
+    public FMODUnity.EventReference f_bounceEvent;
 
     private Animator anim;
     private bool bouncing = false;
@@ -21,7 +22,6 @@ public class JumpPad : MonoBehaviour
         if (bouncing)
             return;
 
-        //Gets rigidbody of the parent of colliding object
         Rigidbody rb = other.GetComponentInParent<Rigidbody>();
 
         if (rb == null)
@@ -33,6 +33,8 @@ public class JumpPad : MonoBehaviour
             rb.linearVelocity = new Vector3(vel.x, 0, vel.y);
             rb.position = new Vector3(transform.position.x, rb.position.y, transform.position.z);
             rb.AddForce(gameObject.transform.up * jumpForce, ForceMode.VelocityChange);
+
+            FMODUnity.RuntimeManager.PlayOneShot(f_bounceEvent);
 
             bouncing = true;
             StartCoroutine(BounceCooldown());

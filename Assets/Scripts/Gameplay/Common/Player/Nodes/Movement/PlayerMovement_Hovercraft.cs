@@ -54,9 +54,12 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
 
             if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)
             {
-                player.rb.AddForce(
+                if (player.IsPlayerAbleToMove)
+                {
+                    player.rb.AddForce(
                     forward * MoveForce,
                     ForceMode.Acceleration);
+                }
             }
         }
         else

@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [DisallowMultipleComponent]
 
@@ -85,6 +86,17 @@ public class Outline : MonoBehaviour {
 
     // Cache renderers
     renderers = GetComponentsInChildren<Renderer>();
+
+        List<Renderer> renderersList = renderers.ToList();
+        for (int i = 0; i < renderersList.Count; i++)
+        {
+            if (renderers[i] is ParticleSystemRenderer)
+            {
+                renderersList.Remove(renderersList[i]);
+            }
+        }
+
+        renderers = renderers = renderersList.ToArray();
 
     // Instantiate outline materials
     outlineMaskMaterial = Instantiate(Resources.Load<Material>(@"Materials/OutlineMask"));
@@ -163,10 +175,13 @@ public class Outline : MonoBehaviour {
 
             if (!stop)
             {
-                materials.Add(outlineMaskMaterial);
-                materials.Add(outlineFillMaterial);
+                if (!(renderer is ParticleSystemRenderer))
+                {
+                    materials.Add(outlineMaskMaterial);
+                    materials.Add(outlineFillMaterial);
 
-                renderer.materials = materials.ToArray();
+                    renderer.materials = materials.ToArray();
+                }
             }
         }
 

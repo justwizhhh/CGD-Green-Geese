@@ -16,7 +16,6 @@ public class LocalUser : MonoBehaviour
     public bool MenuInput_Submit;
     public bool MenuInput_Cancel;
     public bool MenuInput_Any;
-    public bool MenuInput_ArmouryInspect;
     public Vector2 MenuInput_ArmouryRotate;
 
     [Space(10)]
@@ -73,11 +72,6 @@ public class LocalUser : MonoBehaviour
     public void OnAny(InputValue value)
     {
         MenuInput_Any = value.isPressed;
-    }
-
-    public void OnArmouryInspect(InputValue value)
-    {
-        MenuInput_ArmouryInspect = value.isPressed;
     }
 
     public void OnArmouryRotate(InputValue value)

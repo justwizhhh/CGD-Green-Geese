@@ -54,7 +54,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   NodeName: Glue Gun
-  NodeIconUI: {fileID: 21300000, guid: addc16418f4591f49a45dd40f8ba27ae, type: 3}
+  NodeIconUI: {fileID: 21300000, guid: 4f38549cfbe4bec45a7f9d90fa945ff4, type: 3}
   DetachBehind: 1
   CooldownRechargeParticles: {fileID: 684107864638369236}
   F_CooldownRechargeEvent:
@@ -70,7 +70,7 @@ MonoBehaviour:
   IsAttacking: 0
   chargeDuration: 1
   attackDuration: 0.125
-  coolDownDuration: 12
+  coolDownDuration: 8
   damage_triggers:
   - {fileID: 4308294231048050985}
   main_damage_trigger: {fileID: 4308294231048050985}
@@ -85,11 +85,11 @@ MonoBehaviour:
     rotation_offset: {x: 0, y: 0, z: 0}
   F_WpnUseEvent:
     Guid:
-      Data1: -1548392623
-      Data2: 1263068353
-      Data3: -1883550033
-      Data4: 166296188
-    Path: event:/Player/Weapons/Loosey Goosey/LG Fire
+      Data1: 188937826
+      Data2: 1137044137
+      Data3: -224101223
+      Data4: 937574986
+    Path: event:/Player/Weapons/Glue Gun/GG Shot
   F_WpnCoolEvent:
     Guid:
       Data1: 1125920519
@@ -106,11 +106,11 @@ MonoBehaviour:
     Path: event:/Blank
   F_ChargeSoundEvent:
     Guid:
-      Data1: 1475395293
-      Data2: 1306794623
-      Data3: 1327179692
-      Data4: -687958618
-    Path: event:/Player/Weapons/Flipper/Flipper Hit
+      Data1: -1479162937
+      Data2: 1176618013
+      Data3: -1595976299
+      Data4: -231497701
+    Path: event:/Player/Charge
   ProjectilePrefab: {fileID: 3429012960139378823, guid: 62b18321992ec2e47acbc1943b630be5, type: 3}
   ProjectileSpawnPosition: {fileID: 4710425323770858910}
   ProjectilePoolSize: 9
@@ -146,8 +146,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 238837320720551192}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 1
+  m_Mass: 0.5
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -204,6 +204,9 @@ MonoBehaviour:
   OnStay: 0
   Parryable: 1
   canAttack: 0
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0

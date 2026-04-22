@@ -51,10 +51,13 @@ MonoBehaviour:
   OnStay: 1
   Parryable: 1
   canAttack: 0
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
-  damage: 5
+  damage: 7
   minDamage: 0
   knockback: 15
   minKnockback: 0
@@ -87,8 +90,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.2, y: 2, z: 7.1809473}
-  m_Center: {x: 0, y: 0, z: 3.2015152}
+  m_Size: {x: 2.2, y: 3, z: 7.1809473}
+  m_Center: {x: 0, y: 0, z: 3.84}
 --- !u!1 &3640437552599346204
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,7 +158,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3640437552599346204}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 0.5
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -259,7 +262,7 @@ MonoBehaviour:
       Data3: -519868493
       Data4: -1949796931
     Path: event:/Blank
-  chargeUpDuration: 0.25
+  chargeUpDuration: 0.2
 --- !u!114 &7517187354310372597
 MonoBehaviour:
   m_ObjectHideFlags: 0

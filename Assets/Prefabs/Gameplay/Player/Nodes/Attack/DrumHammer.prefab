@@ -613,8 +613,8 @@ GameObject:
   - component: {fileID: 6231848253960558457}
   - component: {fileID: 2481542322594015073}
   - component: {fileID: 3487444772239237921}
-  - component: {fileID: 2658191060700940861}
-  m_Layer: 0
+  - component: {fileID: 4310265743778876563}
+  m_Layer: 7
   m_Name: OurLittleSecret
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -689,8 +689,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &2658191060700940861
-CapsuleCollider:
+--- !u!65 &4310265743778876563
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -707,11 +707,9 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5000001
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0.000000059604645, y: 0, z: -0.00000008940697}
+  serializedVersion: 3
+  m_Size: {x: 1.000001, y: 2.83, z: 1.0000011}
+  m_Center: {x: 0.0000000596047, y: 0.0000009536743, z: -0.0000003278256}
 --- !u!1 &2524936373836242736
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,8 +865,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2632526127966797037}
   serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 2
+  m_Mass: 0.5
+  m_LinearDamping: 0.5
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -905,8 +903,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5, y: 2.5, z: 0.5}
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Size: {x: 0.5, y: 2.347493, z: 0.5}
+  m_Center: {x: 0, y: 0.92374593, z: 0}
 --- !u!135 &462014964358932856
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -943,14 +941,14 @@ MonoBehaviour:
   NodeName: Hammer
   NodeIconUI: {fileID: 21300000, guid: 72d0b4d6981c2a54497cb6b541f6dc9c, type: 3}
   DetachBehind: 1
-  CooldownRechargeParticles: {fileID: 0}
+  CooldownRechargeParticles: {fileID: 1232074604436824177}
   F_CooldownRechargeEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: 1405409471
+      Data2: 1111906403
+      Data3: 318930838
+      Data4: 495131219
+    Path: event:/Player/Weapons/Weapon Recharge
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
@@ -1536,10 +1534,13 @@ MonoBehaviour:
   OnStay: 0
   Parryable: 1
   canAttack: 0
+  HitCollisionEvent:
+    m_PersistentCalls:
+      m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
-  damage: 8
+  damage: 7
   minDamage: 0
   knockback: 15
   minKnockback: 0
@@ -2935,6 +2936,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+--- !u!198 &1232074604436824177 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3717315459216260306, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}
+  m_PrefabInstance: {fileID: 2490415707533843619}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8901416968553003419 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6415259429253932344, guid: 505201ee484cd2f4795c2bef59ceb9ab, type: 3}

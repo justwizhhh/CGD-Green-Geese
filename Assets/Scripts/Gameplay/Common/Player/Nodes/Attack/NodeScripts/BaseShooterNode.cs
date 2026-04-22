@@ -21,7 +21,7 @@ public class BaseShooterNode : BasePlayerAttackNode
 
     protected bool is_in_cool_down;
 
-    protected List<GameObject> pooled_projectiles = new List<GameObject>();
+    protected List<BaseProjectile> pooled_projectiles = new List<BaseProjectile>();
 
     private float current_throw_timer;
 
@@ -41,7 +41,7 @@ public class BaseShooterNode : BasePlayerAttackNode
             GameObject new_projectile = Instantiate(ProjectilePrefab, transform);
 
             new_projectile.SetActive(false);
-            pooled_projectiles.Add(new_projectile);
+            pooled_projectiles.Add(new_projectile.GetComponent<BaseProjectile>());
         }
         ui = GetComponentInChildren<Canvas>();
         ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
@@ -91,14 +91,15 @@ public class BaseShooterNode : BasePlayerAttackNode
 
     public virtual void ShootProjectile()
     {
-        foreach (GameObject projectile in pooled_projectiles)
+        foreach (BaseProjectile projectile in pooled_projectiles)
         {
-            if (!projectile.activeSelf)
+            if (!projectile.gameObject.activeSelf)
             {
-                projectile.transform.parent = null;
-                projectile.transform.position = ProjectileSpawnPosition.position;
-                projectile.transform.rotation = ProjectileSpawnPosition.rotation;
-                projectile.SetActive(true);
+                projectile.gameObject.transform.parent = null;
+                projectile.gameObject.transform.position = ProjectileSpawnPosition.position;
+                projectile.gameObject.transform.rotation = ProjectileSpawnPosition.rotation;
+                projectile.damage_trigger._Owner = player._owner;
+                projectile.gameObject.SetActive(true);
 
                 break;
             }
@@ -167,8 +168,11 @@ public class BaseShooterNode : BasePlayerAttackNode
 
         current_throw_timer = 0;
         charge_activated = false;
+
+        ui.enabled = true;
         ui_mask.sizeDelta = new Vector2(0, 0);
         ui_sprite.gameObject.SetActive(false);
+        
         anim.SetBool("Charging", false);
     }
 
@@ -180,6 +184,8 @@ public class BaseShooterNode : BasePlayerAttackNode
 
         current_throw_timer = 0;
         charge_activated = false;
+
+        ui.enabled = false;
         ui_mask.sizeDelta = new Vector2(0, 0);
         ui_sprite.gameObject.SetActive(false);
 

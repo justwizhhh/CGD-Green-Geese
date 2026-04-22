@@ -17,8 +17,10 @@ public class ShieldParryTrigger : MonoBehaviour
             if (other.GetComponentInParent<PlayerController>() != GetComponentInParent<PlayerController>())
             {
                 // Check if the current weapon is actually in attacking state
-                BasePlayerAttackNode weapon = null;
-                other.TryGetComponent(out weapon);
+                BasePlayerAttackNode weapon = other.GetComponent<BasePlayerAttackNode>();
+                if (weapon == null)
+                    weapon = other.GetComponentInParent<BasePlayerAttackNode>();
+
                 if (weapon != null)
                 {
                     if (weapon.IsAttacking && weapon.main_damage_trigger.Parryable)

@@ -207,6 +207,7 @@ public class AttachNodeManager : MonoBehaviour
             if (value == node)
             {
                 BasePlayerNode oldNode = _attachedNodes[key];
+                DisplayOutline(oldNode, true);
                 ChangeOutlineColor(oldNode, false);
                 ChangeOutlineColor(node, false);
                 StartCoroutine(RemoveMaterialID(oldNode));
@@ -359,12 +360,9 @@ public class AttachNodeManager : MonoBehaviour
     public void OnInputMovementAction(bool value)
     {
         // Make sure the player is not triggering any movement action if they're trying to attach a new node
-        if (selectedMovementNode == null)
+        if (_movement_node != null)
         {
-            if (_movement_node != null)
-            {
-                _movement_node.OnAction(value);
-            }
+            _movement_node.OnAction(value);
         }
     }
 

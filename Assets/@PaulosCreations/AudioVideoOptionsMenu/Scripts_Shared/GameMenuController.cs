@@ -6,7 +6,7 @@ namespace PaulosMenuController
     public class GameMenuController : BaseMenuUI
     {
         [Space(10)]
-        public GameObject MainMenuUI;
+        public MainMenuUI MainMenuUIObj;
         public ScrollRect ScrollArea;
         public RectTransform ScrollButtonContainer;
 
@@ -14,9 +14,8 @@ namespace PaulosMenuController
         public int ResolutionIndex;
         public Button[] ResolutionButtons;
 
-        public int RenderScaleIndex;
-        public Button[] RenderScaleButtons;
-        public Slider RenderScaleSlider;
+        public int WindowModeIndex;
+        public Button[] WindowModeButtons;
 
         [Space(10)]
         public int MusicVolumeIndex;
@@ -60,9 +59,9 @@ namespace PaulosMenuController
                             ResolutionButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
-                        else if (current_selection == RenderScaleIndex)
+                        else if (current_selection == WindowModeIndex)
                         {
-                            RenderScaleButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
+                            WindowModeButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
                         else if (current_selection == MusicVolumeIndex)
@@ -160,11 +159,6 @@ namespace PaulosMenuController
             }
         }
 
-        public void UpdateRenderSlider(float change)
-        {
-            RenderScaleSlider.value += change;
-        }
-
         public void UpdateMusicVolumeSlider(float change)
         {
             MusicVolumeSlider.value += change;
@@ -183,7 +177,8 @@ namespace PaulosMenuController
         private void LoadMenuScreenAnim()
         {
             gameObject.SetActive(false);
-            MainMenuUI.SetActive(true);
+            MainMenuUIObj.current_selection = 2;
+            MainMenuUIObj.gameObject.SetActive(true);
         }
 
         public void ForcePlayMoveSound()

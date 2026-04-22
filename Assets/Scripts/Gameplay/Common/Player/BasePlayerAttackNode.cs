@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class BasePlayerAttackNode : BasePlayerNode
@@ -33,7 +32,6 @@ public class BasePlayerAttackNode : BasePlayerNode
     public FMODUnity.EventReference F_WpnCoolEvent;
     public FMODUnity.EventReference F_AmbienceEvent;
     FMOD.Studio.EventInstance F_Ambience;
-
 
     public virtual void Awake()
     {
@@ -104,7 +102,7 @@ public class BasePlayerAttackNode : BasePlayerNode
         int foregroundMask = LayerMask.GetMask("Foreground");
         foreach (Collider col in colliders)
         {
-            // These are bitwise operations to make every child collider ignore the "Foreground" layer. No I don't like them either
+            // Bitwise operations are used here to make every child collider ignore the "Foreground" layer
             col.excludeLayers |= foregroundMask;
             if (col.GetComponent<DamageTrigger>() == null)
             {

@@ -18,7 +18,7 @@ public class TitlescreenUI : BaseMenuUI
 
         if (MainMenuResetter.instance != null)
         {
-            MainMenuUIObject.current_selection = 0;
+            MainMenuUIObject.current_selection = MainMenuResetter.instance.MenuSelection;
             LoadMainMenu();
 
             Destroy(MainMenuResetter.instance.gameObject);
@@ -35,11 +35,23 @@ public class TitlescreenUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-
                 PlayFadeAnim(LoadMainMenu);
             }
         }
     }
+
+    /*
+    public override void MenuCancel(int user_id)
+    {
+        base.MenuCancel(user_id);
+        if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
+        {
+            if (is_input_allowed)
+            {
+                Application.Quit();
+            }
+        }
+    }*/
 
     private void LoadMainMenu()
     {

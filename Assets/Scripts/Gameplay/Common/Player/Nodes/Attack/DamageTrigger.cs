@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(Collider))]
 public class DamageTrigger : MonoBehaviour, ITeamReciever
@@ -18,6 +19,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public bool OnStay = false;
     public bool Parryable = true;
     public bool canAttack = false;
+
+    [HideInInspector] public UnityEvent HitCollisionEvent = new UnityEvent();
 
     //do once bool so the popcorn gun only goes off once if using onStay
     //please make true before doing attack, and made true after cool down in the node scripts
@@ -104,10 +107,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
         if (attackReciever != null && canAttack)
         {
-            
             if (IsDirectionalKnockback)
             {
-                //i dont know what this does. please dont touch it
                 direction = (other.transform.position - owningPlayer.transform.position).normalized;
 
                 Vector3 horizontalDirection = new Vector3(direction.x, 0, direction.z).normalized;
@@ -163,6 +164,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             {
                 doOnce = false;
             }
+
+            HitCollisionEvent.Invoke();
         }
     }
 

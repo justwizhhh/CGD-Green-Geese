@@ -5,6 +5,7 @@ public class CircusBallNode : BasePlayerAttackNode
 {
     [SerializeField] private float throwForce;
 
+    [SerializeField] FMODUnity.EventReference ChargeEvent;
     [SerializeField] FMODUnity.EventReference ThrowEvent;
 
     private float current_throw_timer;
@@ -23,7 +24,7 @@ public class CircusBallNode : BasePlayerAttackNode
 
     public override void Awake()
     {
-        GetComponent<MeshRenderer>().material.color = Random.ColorHSV(0, 1, 1, 1, 1, 1);
+        GetComponent<MeshRenderer>().material.SetColor("_BaseColor", Random.ColorHSV(0, 1, 1, 1, 1, 1));
 
         ui = GetComponentInChildren<Canvas>();
         ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
@@ -43,6 +44,8 @@ public class CircusBallNode : BasePlayerAttackNode
 
         charge_activated = false;
         current_throw_timer = 0;
+
+        ui.enabled = true;
         ui_sprite.gameObject.SetActive(false);
     }
 
@@ -50,6 +53,8 @@ public class CircusBallNode : BasePlayerAttackNode
     {
         charge_activated = false;
         current_throw_timer = 0;
+
+        ui.enabled = false;
         ui_mask.sizeDelta = new Vector2(0, 0);
         ui_sprite.gameObject.SetActive(false);
 
@@ -66,7 +71,10 @@ public class CircusBallNode : BasePlayerAttackNode
         charge_activated = !charge_activated;
 
         if (charge_activated)
+        {
             ui_sprite.gameObject.SetActive(true);
+            FMODUnity.RuntimeManager.PlayOneShot(ChargeEvent);
+        }
     }
 
     private void Update()
@@ -121,7 +129,6 @@ public class CircusBallNode : BasePlayerAttackNode
     {
         nodeManager = GetComponentInParent<AttachNodeManager>();
         nodeManager.DetachNode(this);
-        //nodeManager.AttachNode(, Instantiate(dudArm), false);
 
         ui.enabled = false;
         ui_sprite.gameObject.SetActive(false);
@@ -133,6 +140,6 @@ public class CircusBallNode : BasePlayerAttackNode
         }
 
         GetComponentInParent<Rigidbody>().AddForce(nodeManager.transform.forward * throwForce, ForceMode.VelocityChange);
-        this.enabled = false;
+        enabled = false;
     }
 }

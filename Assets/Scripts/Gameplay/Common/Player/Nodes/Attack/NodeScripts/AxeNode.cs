@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class AxeNode : BasePlayerAttackNode
 {
+    [SerializeField] private FMODUnity.EventReference ChargeEvent;
+    
     private float current_charge_timer;
 
     private Canvas ui;
@@ -16,12 +18,15 @@ public class AxeNode : BasePlayerAttackNode
         base.Awake();
         
         ui = GetComponentInChildren<Canvas>();
-        ui_slider = ui.GetComponentInChildren<Slider>();
-        ui_sprite = ui_slider.transform.GetChild(0).GetComponent<RectTransform>();
-        ui_animator = ui.GetComponentInChildren<Animator>();
+        if (ui != null)
+        {
+            ui_slider = ui.GetComponentInChildren<Slider>();
+            ui_sprite = ui_slider.transform.GetChild(0).GetComponent<RectTransform>();
+            ui_animator = ui.GetComponentInChildren<Animator>();
 
-        ui_sprite.gameObject.SetActive(false);
-        ui.enabled = false;
+            ui_sprite.gameObject.SetActive(false);
+            ui.enabled = false;
+        }
     }
 
     private void ColliderToggle(bool active)
@@ -90,7 +95,11 @@ public class AxeNode : BasePlayerAttackNode
             {
                 charge_activated = true;
                 if (current_charge_timer == 0)
+                {
                     chargeStartTime = Time.timeSinceLevelLoad;
+                    FMODUnity.RuntimeManager.PlayOneShot(ChargeEvent);
+                }
+                    
                 ui_sprite.gameObject.SetActive(true);
             }
         }

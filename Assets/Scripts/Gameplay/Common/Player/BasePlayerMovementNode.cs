@@ -29,6 +29,7 @@ public class BasePlayerMovementNode : BasePlayerNode
     public float PlayerKnockbackDamping;
     public float WallKnockbackForce;
     public float WallKnockbackAngleTolerance;
+    public FMODUnity.EventReference WallKnocbackSound;
     public float KnockbackDelayTime = 0.2f;
     public float AttachUpwardsForce;
 
@@ -253,7 +254,6 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// </summary>
     public virtual void UpdateGroundCheck()
     {
-        // Maybe we change this back to vector3.up? Might be buggy? idk
         Ray ground_ray = new Ray(player.rb.position, -transform.up);
         RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, groundedRadius);
 
@@ -263,7 +263,8 @@ public class BasePlayerMovementNode : BasePlayerNode
         {
             if (hit.rigidbody != player.rb && 
                 (hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground")
-                || hit.collider.gameObject.layer == LayerMask.NameToLayer("Pickable")))
+                || hit.collider.gameObject.layer == LayerMask.NameToLayer("Pickable"))
+                || (hit.collider.gameObject.CompareTag("Player") && hit.collider.GetComponent<PlayerController>() == null))
             {
                 if (hit.distance <= groundedRadius / 2)
                 {
@@ -309,15 +310,21 @@ public class BasePlayerMovementNode : BasePlayerNode
 
             for (int i = 0; i < ray_offsets.Length; i++)
             {
-                Physics.Raycast(
+                bool ray_bool = Physics.Raycast(
                     player.rb.position + ray_offsets[i],
                     -transform.up,
                     out slope_checks[i],
                     Mathf.Infinity,
                     ForegroundLayer);
 
-                slope_hit_points[i] = slope_checks[i].point;
-                slope_hit_normals[i] = slope_checks[i].normal;
+                if (ray_bool)
+                {
+                    if (!slope_checks[i].collider.gameObject.CompareTag("ForegroundWall"))
+                    {
+                        slope_hit_points[i] = slope_checks[i].point;
+                        slope_hit_normals[i] = slope_checks[i].normal;
+                    }
+                }
 
                 Debug.DrawRay(slope_hit_points[i], slope_hit_normals[i], Color.red);
 
@@ -395,9 +402,11 @@ public class BasePlayerMovementNode : BasePlayerNode
                 knockback_dir = new Vector3(knockback_dir.x, 0, knockback_dir.z);
 
                 player.rb.AddForce(
-                    knockback_dir * (PlayerKnockbackForce
+                    knockback_dir.normalized * (PlayerKnockbackForce
                         * (player.rb.linearVelocity.sqrMagnitude * PlayerKnockbackDamping)),
                     ForceMode.Impulse);
+                FMODUnity.RuntimeManager.PlayOneShot(WallKnocbackSound);
+
                 StartCoroutine(StartBumpTimer());
             }
             else
@@ -407,7 +416,7 @@ public class BasePlayerMovementNode : BasePlayerNode
                 if (collision.gameObject.layer == layer)
                 {
                     RaycastHit[] wall_check = Physics.RaycastAll(
-                        player.rb.position,
+                        player.rb.position + player.rb.linearVelocity.normalized,
                         player.transform.forward,
                         Mathf.Infinity);
 
@@ -416,10 +425,13 @@ public class BasePlayerMovementNode : BasePlayerNode
                     {
                         if (hit.collider == collision.collider)
                         {
-                            if (hit.normal.y <= WallKnockbackAngleTolerance && hit.normal.y >= -WallKnockbackAngleTolerance)
+                            if (hit.collider.gameObject.CompareTag("ForegroundWall") || (hit.normal.y <= WallKnockbackAngleTolerance && hit.normal.y >= -WallKnockbackAngleTolerance))
                             {
-                                Vector3 knockback_dir = new Vector3(hit.normal.normalized.x, 0, hit.normal.normalized.z);
-                                player.rb.AddForce(knockback_dir * WallKnockbackForce, ForceMode.Impulse);
+                                float vertical_offset = 1 + hit.normal.y;
+                                
+                                Vector3 knockback_dir = new Vector3(hit.normal.normalized.x + vertical_offset, 0, hit.normal.normalized.z + vertical_offset);
+                                player.rb.AddForce(knockback_dir.normalized * WallKnockbackForce, ForceMode.Impulse);
+                                FMODUnity.RuntimeManager.PlayOneShot(WallKnocbackSound);
 
                                 StartCoroutine(StartBumpTimer());
                                 break;

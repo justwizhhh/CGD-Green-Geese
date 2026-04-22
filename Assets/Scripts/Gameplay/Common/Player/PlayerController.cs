@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class PlayerController : MonoBehaviour
     public bool movementAbility = false;
     public bool IsPlayerInvincible = false;
     public bool IsPlayerBeingPushed = false;
+    public bool IsPlayerAbleToMove = true;
 
     [Space()]
     [Header("REQUIRED")]
@@ -49,6 +51,7 @@ public class PlayerController : MonoBehaviour
     [HideInInspector] public List<BasePlayerState> states = new List<BasePlayerState>();
 
     [HideInInspector] public Color nodeUIColour;
+    [HideInInspector] public Gamepad thisController;
 
     private void Awake()
     {
@@ -301,6 +304,12 @@ public class PlayerController : MonoBehaviour
         }
         rb.linearDamping = 1;
         rb.useGravity = true;
+
+        // Unflatten the player's movement node(s)
+        foreach (Collider col in nodeManager._movement_node.GetComponentsInChildren<CapsuleCollider>())
+        {
+            col.gameObject.transform.localScale = Vector3.one;
+        }
     }
 
     private void ToggleDamping()
@@ -319,7 +328,6 @@ public class PlayerController : MonoBehaviour
         }
         Invoke("ToggleDamping", 0.1f);
         rb.useGravity = false;
-        Debug.Log(rb.linearDamping);
     }
 
     /// <summary>

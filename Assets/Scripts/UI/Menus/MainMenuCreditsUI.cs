@@ -9,7 +9,7 @@ public class MainMenuCreditsUI : BaseMenuUI
     // -----------------------------
 
     [Space(10)]
-    public GameObject MainMenuUI;
+    public MainMenuUI MainMenuUIObj;
 
     [Space(10)]
     public GameObject[] CreditsTextBoxes;
@@ -29,7 +29,7 @@ public class MainMenuCreditsUI : BaseMenuUI
         base.MenuNavigate(user_id, direction);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 if (direction.x != 0)
                 {
@@ -50,7 +50,7 @@ public class MainMenuCreditsUI : BaseMenuUI
         base.MenuConfirm(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 PlayFadeAnim(LoadMainMenu);
             }
@@ -62,7 +62,7 @@ public class MainMenuCreditsUI : BaseMenuUI
         base.MenuCancel(user_id);
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {
-            if (is_input_allowed)
+            if (is_input_allowed && !fade_animator.is_fading)
             {
                 PlayFadeAnim(LoadMainMenu);
             }
@@ -72,7 +72,8 @@ public class MainMenuCreditsUI : BaseMenuUI
     private void LoadMainMenu()
     {
         gameObject.SetActive(false);
-        MainMenuUI.SetActive(true);
+        MainMenuUIObj.current_selection = 3;
+        MainMenuUIObj.gameObject.SetActive(true);
     }
 
     private void ToggleCreditsTextbox()

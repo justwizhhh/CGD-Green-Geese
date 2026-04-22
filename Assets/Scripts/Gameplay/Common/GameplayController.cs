@@ -89,6 +89,7 @@ public class GameplayController : MonoBehaviour
     public string F_MusicBusName;
     public FMODUnity.EventReference F_PauseSoundEvent;
     public FMODUnity.EventReference F_UnpauseSoundEvent;
+    public FMODUnity.EventReference F_DestroyPhaseBeginEvent;
 
     // Events
     [HideInInspector] public UnityEvent<List<PlayerController>, List<CinemachineCamera>> m_SearchPhaseStarted 
@@ -436,6 +437,7 @@ public class GameplayController : MonoBehaviour
         // Object updates
         EnableAllPlayers();
         PlayerInvincibilityOn();
+        PlayerResultsScreenStateOff();
         search_level_info.InitialiseIntro(players);
 
         // Data/variable updates
@@ -550,13 +552,19 @@ public class GameplayController : MonoBehaviour
         Destroy_UI.GetNewCameras(destroy_level_info.GameplayCameraBrains);
         Destroy_UI.UpdatePlayerScoreUI(current_player_score);
 
-        TransitionComplete = EnableAllPlayers;
+        TransitionComplete = Destroy_ReEnablePlayers;
 
         m_DestroyPhaseStarted.Invoke();
 
         anim.SetTrigger("DestroyIntro");
 
         DynamicGI.UpdateEnvironment();
+    }
+
+    private void Destroy_ReEnablePlayers()
+    {
+        FMODUnity.RuntimeManager.PlayOneShot(F_DestroyPhaseBeginEvent);
+        EnableAllPlayers();
     }
 
     // End of the Destroy phase
@@ -628,10 +636,14 @@ public class GameplayController : MonoBehaviour
         // Object updates
         EnableAllPlayers();
         PlayerInvincibilityOn();
+        PlayerResultsScreenStateOn();
         foreach (var player in players)
         {
             player.nodeManager.DisableCornerUI();
             player.nodeManager.DisableNodeUI();
+
+            // Only let the player spin around and not move on the result screen
+            player.IsPlayerAbleToMove = false;
         }
 
         ResultsScreenManager results = FindFirstObjectByType<ResultsScreenManager>();
@@ -745,11 +757,14 @@ public class GameplayController : MonoBehaviour
                 player.IsMovementActive = true;
                 player.IsPlayerInvincible = false;
                 player.IsPlayerBeingPushed = false;
+                player.IsPlayerAbleToMove = true;
+                player.rb.linearDamping = 1;
                 player.EnableCollision(true);
                 player._nodeManager.RefreshNodes();
                 player._nodeManager.EnableCornerUI();
                 player.health.enabled = true;
                 player.health.ResetHealth();
+                player.health.ForceRemoveHitFlash();
                 player.RemoveAllPlayerStates();
                 player.HighlightRingMesh.enabled = true;
             }
@@ -771,8 +786,10 @@ public class GameplayController : MonoBehaviour
             if (refresh_nodes)
                 player._nodeManager.RefreshNodes();
 
+            player.rb.linearVelocity = new Vector3(0, player.rb.linearVelocity.y, 0);
             player._nodeManager.DisableCornerUI();
             player._nodeManager.DisableNodeUI();
+            player.health.ForceRemoveHitFlash();
             player.RemoveAllPlayerStates();
             player.HighlightRingMesh.enabled = false;
         }
@@ -822,6 +839,22 @@ public class GameplayController : MonoBehaviour
         foreach (PlayerController player in players)
         {
             player.health.CanReceiveKnockback = false;
+        }
+    }
+
+    public void PlayerResultsScreenStateOn()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.movementAbility = false;
+        }
+    }
+
+    public void PlayerResultsScreenStateOff()
+    {
+        foreach (PlayerController player in players)
+        {
+            player.movementAbility = true;
         }
     }
 

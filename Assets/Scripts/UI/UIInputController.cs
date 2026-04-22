@@ -21,7 +21,6 @@ public class UIInputController : MonoBehaviour
     private int confirm_input_time;
     private int cancel_input_time;
     private int any_input_time;
-    private int viewer_input_time;
 
     private LocalUser user;
 
@@ -92,27 +91,9 @@ public class UIInputController : MonoBehaviour
             any_input_time = 0;
         }
 
-        if (user.MenuInput_ArmouryInspect)
-        {
-            if (viewer_input_time == 0)
-            {
-                OnViewerEvent.Invoke(user.input.user.index);
-                user.MenuInput_ArmouryInspect = false;
-            }
-            viewer_input_time++;
-        }
-        else
-        {
-            viewer_input_time = 0;
-        }
-
         if (user.MenuInput_ArmouryRotate != Vector2.zero)
         {
             OnRotateEvent.Invoke(user.input.user.index, user.MenuInput_ArmouryRotate);
-        }
-        else
-        {
-
         }
     }
 }

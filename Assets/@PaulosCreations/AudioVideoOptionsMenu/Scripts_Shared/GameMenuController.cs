@@ -47,7 +47,6 @@ namespace PaulosMenuController
 
         public override void MenuNavigate(int user_id, Vector2 direction)
         {
-            base.MenuNavigate(user_id, direction);
             if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
             {
                 if (is_input_allowed)
@@ -56,21 +55,25 @@ namespace PaulosMenuController
                     {
                         if (current_selection == ResolutionIndex)
                         {
+                            FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
                             ResolutionButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
                         else if (current_selection == WindowModeIndex)
                         {
+                            FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
                             WindowModeButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
                         else if (current_selection == MusicVolumeIndex)
                         {
+                            FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
                             MusicVolumeButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
                         else if (current_selection == SoundVolumeIndex)
                         {
+                            FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
                             SoundVolumeButtons[(int)((direction.x + 1) / 2)].onClick.Invoke();
                             StartCoroutine(InputDelayTimer());
                         }
@@ -92,8 +95,8 @@ namespace PaulosMenuController
                                     current_selection--;
                             }
                         }
-                            
 
+                        FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
                         MenuButtons[current_selection].Select();
                         GetButtonScrollRect();
                     }

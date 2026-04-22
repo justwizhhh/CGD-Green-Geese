@@ -295,7 +295,7 @@ namespace PaulosVideoMenu_URP
             antiAliasingIndex = newSetting;
             switch (antiAliasingIndex)
             {
-                default:  case 0: CurrentSettings.AntiAliaslevel = 0; break;
+                case 0: CurrentSettings.AntiAliaslevel = 0; break;
                 case 1: CurrentSettings.AntiAliaslevel = 2; break;
                 case 2: CurrentSettings.AntiAliaslevel = 4; break;
                 case 3: CurrentSettings.AntiAliaslevel = 8; break;
@@ -316,7 +316,23 @@ namespace PaulosVideoMenu_URP
                 newSetting = 0;
 
             CurrentSettings.TextureQuality = newSetting;
-    }
+
+            switch (CurrentSettings.TextureQuality)
+            {
+                case 0:
+                    textureQualityText.text = "Full";
+                    break;
+                case 1:
+                    textureQualityText.text = "Half";
+                    break;
+                case 2:
+                    textureQualityText.text = "Quarter";
+                    break;
+                case 3:
+                    textureQualityText.text = "Eighth";
+                    break;
+            }
+        }
 
     public void UI_SetAnisotropicMode(int _anisotropicMode)
     {
@@ -542,7 +558,15 @@ namespace PaulosVideoMenu_URP
             if (_varsLoaded.AntiAliaslevel != 0)
                 antiAliasingText.SetText("{0}x", _varsLoaded.AntiAliaslevel);
             else antiAliasingText.text = "Off";
-        }
+
+                switch (_varsLoaded.AntiAliaslevel)
+                {
+                    case 0: antiAliasingIndex = 0; break;
+                    case 2: antiAliasingIndex = 1; break;
+                    case 4: antiAliasingIndex = 2; break;
+                    case 8: antiAliasingIndex = 3; break;
+                }
+            }
 
         if (renderScaleUsed == SettingsUsedState.used)
         {
@@ -640,7 +664,15 @@ namespace PaulosVideoMenu_URP
                 menu_controller.is_anisotropic_level_hidden = false;
             }
 
-        CurrentSettings.Qualitylevel = _varsLoaded.Qualitylevel;
+            switch (_varsLoaded.AnisotropicLevel)
+            {
+                case 2: anisotropicLevelIndex = 0; break;
+                case 4: anisotropicLevelIndex = 1; break;
+                case 8: anisotropicLevelIndex = 2; break;
+                case 16: anisotropicLevelIndex = 3; break;
+            }
+
+            CurrentSettings.Qualitylevel = _varsLoaded.Qualitylevel;
         CurrentSettings.ResolutionX = _varsLoaded.ResolutionX;
         CurrentSettings.ResolutionY = _varsLoaded.ResolutionY;
         CurrentSettings.RenderScale = _varsLoaded.RenderScale;

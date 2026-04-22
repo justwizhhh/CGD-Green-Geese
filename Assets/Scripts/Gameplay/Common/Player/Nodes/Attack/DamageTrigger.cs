@@ -107,10 +107,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
         if (attackReciever != null && canAttack)
         {
-            
             if (IsDirectionalKnockback)
             {
-                //i dont know what this does. please dont touch it
                 direction = (other.transform.position - owningPlayer.transform.position).normalized;
 
                 Vector3 horizontalDirection = new Vector3(direction.x, 0, direction.z).normalized;

@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class RandomSpawner : MonoBehaviour
 {
@@ -26,6 +28,7 @@ public class RandomSpawner : MonoBehaviour
     [Tooltip("How big of a radius should the script check when scanning for overlapping foreground colliders?")]
     public float CollisionCheckRadius;
     public float CollisionAngleMax;
+    public float ObjectColCheckRadius;
 
     [Space(10)]
     public GameObject bound1;
@@ -126,6 +129,21 @@ public class RandomSpawner : MonoBehaviour
             if (Physics.CheckSphere(spawn_pos, CollisionCheckRadius))
             {
                 valid_spawn = false;
+            }
+
+            // Check for specific object types to make sure they are not spawning right above them
+            RaycastHit[] obj_check = Physics.SphereCastAll(spawn_pos, ObjectColCheckRadius, Vector3.down);
+            foreach (var hit in obj_check)
+            {
+                if (hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground"))
+                {
+                    if (hit.collider.gameObject.GetComponent<JumpPad>())
+                    {
+                        valid_spawn = false;
+                    }
+
+                    break;
+                }
             }
 
             // Check if the floor below the object is flat ground or not

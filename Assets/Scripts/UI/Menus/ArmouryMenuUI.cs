@@ -151,7 +151,6 @@ public class ArmouryMenuUI : BaseMenuUI
         }
     }
 
-    //Possible extra: press A to play the node's attack or movement animation
     public override void MenuConfirm(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
@@ -168,15 +167,6 @@ public class ArmouryMenuUI : BaseMenuUI
                     viewPrompt.SetActive(false);
 
                     FMODUnity.RuntimeManager.PlayOneShot(F_ZoomInEvent);
-                }
-
-                if (currentNode.GetType() == typeof(BasePlayerAttackNode)) 
-                {
-                    //Play Attack Animations
-                }
-                else if (currentNode.GetType() == typeof(BasePlayerMovementNode))
-                {
-                    //Play Movement Animations
                 }
             }
         }

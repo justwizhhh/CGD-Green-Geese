@@ -22,7 +22,6 @@ public class JumpPad : MonoBehaviour
         if (bouncing)
             return;
 
-        //Gets rigidbody of the parent of colliding object
         Rigidbody rb = other.GetComponentInParent<Rigidbody>();
 
         if (rb == null)

@@ -140,6 +140,6 @@ public class CircusBallNode : BasePlayerAttackNode
         }
 
         GetComponentInParent<Rigidbody>().AddForce(nodeManager.transform.forward * throwForce, ForceMode.VelocityChange);
-        this.enabled = false;
+        enabled = false;
     }
 }

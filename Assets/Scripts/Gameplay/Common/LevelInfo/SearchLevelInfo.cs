@@ -20,12 +20,9 @@ public class SearchLevelInfo : MonoBehaviour
         }
     }
 
-    //public List<Transform> PlayerSpawnPoints = new List<Transform>();
     public List<SearchPhaseVariant> searchArenaVariants = new List<SearchPhaseVariant>();
 
     [HideInInspector] public SearchPhaseVariant currentArenaVarient;
-    
-
 
     [Space(15)]
     [Header("Camera Settings")]

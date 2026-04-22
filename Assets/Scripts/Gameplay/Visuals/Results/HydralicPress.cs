@@ -7,7 +7,6 @@ public class HydralicPress : MonoBehaviour
     [SerializeField] private FMODUnity.EventReference startMovingSFX;
     [SerializeField] private FMODUnity.EventReference crushSFX;
 
-
     [Range(0, 5)]
     [SerializeField] private float verticalMovement;
 
@@ -40,7 +39,6 @@ public class HydralicPress : MonoBehaviour
         player = other.gameObject.GetComponentInParent<PlayerHealth>();
         
     }
-
 
     private void Update()
     {

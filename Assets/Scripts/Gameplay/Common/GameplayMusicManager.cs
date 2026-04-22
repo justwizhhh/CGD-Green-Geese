@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -89,15 +88,12 @@ public class GameplayMusicManager : MonoBehaviour
 
             }
         }
-
-        // Start playing search phase music here - function parameters can be ignored here
     }
 
     private void UnloadSearchPhaseMusic()
     {
         Debug.Log("MUSIC TRIGGER - Search Phase End");
         SearchMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-        // Start fade-out for search phase music here
     }
 
     private void LoadDestroyPhaseMusic()
@@ -118,7 +114,6 @@ public class GameplayMusicManager : MonoBehaviour
             DestroyMusic.start();
             DestroyMusic.setParameterByName("Round 2", 1.0f);
         }
-        // Start playing destroy phase music here
     }
 
     private void LoadSuddenDeathMusic()
@@ -126,7 +121,6 @@ public class GameplayMusicManager : MonoBehaviour
         Debug.Log("MUSIC TRIGGER - Sudden Death");
         DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         SuddenDeathMusic.start();
-        // Start playing sudden death music here
     }
 
     private void UnloadDestroyPhaseMusic(int winning_player, List<int> player_score)
@@ -134,15 +128,11 @@ public class GameplayMusicManager : MonoBehaviour
         Debug.Log("MUSIC TRIGGER - Destroy Phase End");
         DestroyMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
         SuddenDeathMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-        // Start fade-out for destroy phase music here - function parameters can be ignored here
     }
 
     private void LoadGameCompleteMusic(int winning_player)
     {
-        
         Debug.Log("MUSIC TRIGGER - Game Completed");
-        // Start fade-out for destroy phase music here - function parameters can be ignored here
-        // Here the game is completed, and we're just about to transition into the results screen
     }
 
     private void LoadResultsScreenMusic()
@@ -150,7 +140,6 @@ public class GameplayMusicManager : MonoBehaviour
         StopAllAudio();
         Debug.Log("MUSIC TRIGGER - Results Screen Loaded");
         FMODUnity.RuntimeManager.PlayOneShot(GameOverJingleEvent);
-        // Start playing results screen music here
     }
 
     private void StopAllAudio()

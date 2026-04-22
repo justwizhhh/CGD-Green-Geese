@@ -18,7 +18,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [HideInInspector] public UnityEvent<Owner> m_PlayerAttacked = new UnityEvent<Owner>();
 
     [Space]
-
     [Header("Reaction Parameters")]
     public float KnockbackMultiplier;
     [SerializeField] private float knockback_per_velocity = 2;
@@ -52,12 +51,10 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [SerializeField] private float HitFlashTime;
 
     [Space]
-
     [Header("VFX Damage (Contains Hit Position / Hit Direction)")]
     [SerializeField] private UltEvents.UltEvent<Vector3, Vector3> damage_event;
 
     [Space]
-
     [Header("VFX Events Current Health")]
     [Space]
     [SerializeField] private UltEvents.UltEvent reset_VFX_event;
@@ -80,13 +77,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     private bool health_status_changed = false;
 
     [Space]
-
     [Header("Death Trigger (contains Vector3 to parse into something)")]
     [SerializeField] private UltEvents.UltEvent<Vector3> death_event;
     [SerializeField] private bool destroy_on_death = true;
 
     [Space]
-
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference DeathSound;
     [SerializeField] private FMODUnity.EventReference SlowSound;
@@ -206,7 +201,6 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
             }
         }
     }
-
 
     public void TakeKnockback(Attack attack, bool is_damage_dependent = true)
     {

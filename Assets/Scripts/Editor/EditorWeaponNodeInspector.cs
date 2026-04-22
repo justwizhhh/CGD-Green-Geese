@@ -4,10 +4,6 @@ using UnityEditor;
 [CustomEditor(typeof(BasePlayerAttackNode), true)]
 public class EditorWeaponNodeInspector : Editor
 {
-    
-
-    
-
     public override void OnInspectorGUI()
     {
         BasePlayerAttackNode node = (BasePlayerAttackNode)target;
@@ -86,10 +82,6 @@ public class EditorWeaponNodeInspector : Editor
 
     void DrawFMODEvent(DamageTrigger trigger, string label)
     {
-        // I have no clue how this works.
-        // Googling it FMOD says it's doesn't work without using a seperate scriptable object
-        // I asked chatgpt as a joke and it made this function which just works
-        // I still don't get SerializedObjects dammit
         SerializedObject so = new SerializedObject(trigger);
         SerializedProperty prop = so.FindProperty("impactEvent");
         EditorGUILayout.PropertyField(prop, new GUIContent(label));

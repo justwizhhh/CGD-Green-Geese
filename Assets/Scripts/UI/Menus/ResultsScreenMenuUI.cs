@@ -59,7 +59,7 @@ public class ResultsScreenMenuUI : BaseMenuUI
         }
     }
 
-    public virtual void MenuCancel(int user_id)
+    public override void MenuCancel(int user_id)
     {
         if ((!IsUsedByAllUsers && user_id == 0) || IsUsedByAllUsers)
         {

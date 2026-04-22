@@ -465,8 +465,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 213f80002fdcf904bba2fa9fa8e6cb93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  description: 'Toolbox\n\nA rusty toolbox filled with unusually explosive scrap
-    parts. Who''s keeping this many bombs in their workshop anyway!? '
+  description: Toolbox\n\nA rusty toolbox filled with unusually explosive scrap parts.
+    Who's keeping this many bombs in their workshop, anyway!?
 --- !u!95 &90688675
 Animator:
   serializedVersion: 7
@@ -1320,7 +1320,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   description: Airbag\nOpponent showing signs of road rage? Slam hard on the horn
     to activate the airbag. If it gets popped, a large blast of air blasts attacks
-    away and stuns them!
+    away and stuns the opponent!
 --- !u!95 &389557637
 Animator:
   serializedVersion: 7
@@ -1654,7 +1654,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   description: Tank Treads\n\nA reliable method of travel across all terrains.\nA
-    great all-rounder
+    great all-rounder.
 --- !u!95 &447997562
 Animator:
   serializedVersion: 7
@@ -2249,9 +2249,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 213f80002fdcf904bba2fa9fa8e6cb93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  description: Loosey Goosey\nSomehow, strapping a paintbrush to a paint bucket creates
+  description: Loosey Goosey\nSomehow, strapping a paintbrush to a paint can create
     a lethal ranged weapon. Make your shots count - you'd rather watch paint dry
-    than wait for the reload
+    than wait for the reload.
 --- !u!95 &572505362
 Animator:
   serializedVersion: 7
@@ -2510,7 +2510,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   description: Spider Legs\n\nA sturdy, slow-moving movement type for those who want
-    to turn quickly and instill fear in their foes
+    to turn quickly and instill fear in their foes.
 --- !u!95 &617170417
 Animator:
   serializedVersion: 7
@@ -2753,7 +2753,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   description: Kart Wheels\n\nSpeed around with a modded-out go-kart and run circles
-    around your enemy
+    around your enemy.
 --- !u!114 &685593000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2966,7 +2966,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 1597804809}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0
+  m_Size: 0.5206391
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2984,14 +2984,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.408805, g: 0.408805, b: 0.408805, a: 1}
+  m_Color: {r: 0.29559743, g: 0.29559743, b: 0.29559743, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: d6eec020e3499c0469d86499d805b17c, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3000,7 +3000,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 12
 --- !u!222 &694355657
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3910,7 +3910,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 906210006}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3922,7 +3922,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -90}
+  m_AnchoredPosition: {x: -0.000015258789, y: -90.00003}
   m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &906210008
@@ -4031,8 +4031,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 213f80002fdcf904bba2fa9fa8e6cb93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  description: Glue Gun\n\nA hot glue gun jammed full of glue sticks. Fire three
-    shots forward and cause a sticky situation
+  description: Glue Gun\nA hot glue gun jammed full of glue sticks. Three times the
+    ammo means three times the effect! Fires glue in a spread ahead of you, making
+    it more difficult to move around.
 --- !u!95 &906210012
 Animator:
   serializedVersion: 7
@@ -4429,7 +4430,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   description: 'Popcorn Cannon\n\nA highly-pressurised popcorn machine modified to
-    amplify the lethality of each kernel.\nTL;DR: Hits hard, tastes good'
+    amplify the lethality of each kernel.\nTL;DR: Hits hard, tastes good.'
 --- !u!95 &969260786
 Animator:
   serializedVersion: 7
@@ -4951,7 +4952,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   description: Monster Wheels\n\nTear up the arena with these quick but sturdy monster
-    truck wheels. The decals also boost your "cool points"
+    truck wheels. The decals also boost your "cool points".
 --- !u!95 &1014735718
 Animator:
   serializedVersion: 7
@@ -6704,8 +6705,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 213f80002fdcf904bba2fa9fa8e6cb93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  description: Flipper\n\nAn oversized novelty kitchen utensil. Inefficient at eating
-    ice cream with, but great at sending your opponent flying
+  description: Flipper\n\nAn oversized novelty kitchen utensil. Inefficient for flipping
+    burgers, but great at sending your opponent flying.
 --- !u!95 &1350053832
 Animator:
   serializedVersion: 7
@@ -7042,7 +7043,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   description: Hammer\n\nA pair of drumsticks forced into the side of a snare to
-    form a brutal hammer
+    form a brutal hammer.
 --- !u!95 &1385792867
 Animator:
   serializedVersion: 7
@@ -7375,8 +7376,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 213f80002fdcf904bba2fa9fa8e6cb93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  description: Oil Pump\n\nSpray a stream of oil forwards, causing a slippery inconvenience
-    for all who drive through it
+  description: Oil Pump\nIf you like to play dirty, then this is the weapon for you.
+    Create a slippery oil slick and watch your opponents spin out! Just don't get
+    caught in it yourself...
 --- !u!95 &1493743436
 Animator:
   serializedVersion: 7
@@ -7979,14 +7981,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.81761, g: 0.81761, b: 0.81761, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: d6eec020e3499c0469d86499d805b17c, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -7995,7 +7997,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 12
 --- !u!222 &1597804811
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8552,8 +8554,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 213f80002fdcf904bba2fa9fa8e6cb93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  description: Hoverboard\n\nIt hovers! It boards! What else would you need? One
-    of our fastest, but most slippery, modes of transport yet
+  description: Hoverboard\n\nIt hovers! It boards! What more could you want? Difficult
+    to control with poor handling, but\nwicked fast.
 --- !u!114 &1669147463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9567,7 +9569,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   description: Goose Legs\n\nCartoonishly charming pair of mechanical goose legs
-    painted green. Waddles at an average pace but with quick turns
+    painted green. Waddles at an average pace, but turns quickly.
 --- !u!114 &1933621748
 MonoBehaviour:
   m_ObjectHideFlags: 0

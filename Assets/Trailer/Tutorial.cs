@@ -1,6 +1,10 @@
 /*
 Camera recorder tutorial
 
+Reminder
+-------
+Use 'PageUp', 'PageDown', and 'Home' (from the DebugKeys object) to move between scenes during gameplay!!!
+
 Set Up
 -------
 First you want to open up the recorder!

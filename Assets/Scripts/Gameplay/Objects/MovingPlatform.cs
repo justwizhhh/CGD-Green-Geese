@@ -32,7 +32,6 @@ public class MovingPlatform : MonoBehaviour
     void Start()
     {
         transform.position = checkpoint[0].transform.position;
-        Debug.Log("Start");
         StartCoroutine(MovePlatform());
     }
 

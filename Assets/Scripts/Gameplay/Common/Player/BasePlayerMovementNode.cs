@@ -254,7 +254,6 @@ public class BasePlayerMovementNode : BasePlayerNode
     /// </summary>
     public virtual void UpdateGroundCheck()
     {
-        // Maybe we change this back to vector3.up? Might be buggy? idk
         Ray ground_ray = new Ray(player.rb.position, -transform.up);
         RaycastHit[] ground_check = Physics.SphereCastAll(ground_ray, groundedRadius);
 
@@ -264,7 +263,8 @@ public class BasePlayerMovementNode : BasePlayerNode
         {
             if (hit.rigidbody != player.rb && 
                 (hit.collider.gameObject.layer == LayerMask.NameToLayer("Foreground")
-                || hit.collider.gameObject.layer == LayerMask.NameToLayer("Pickable")))
+                || hit.collider.gameObject.layer == LayerMask.NameToLayer("Pickable"))
+                || (hit.collider.gameObject.CompareTag("Player") && hit.collider.GetComponent<PlayerController>() == null))
             {
                 if (hit.distance <= groundedRadius / 2)
                 {
@@ -310,17 +310,20 @@ public class BasePlayerMovementNode : BasePlayerNode
 
             for (int i = 0; i < ray_offsets.Length; i++)
             {
-                Physics.Raycast(
+                bool ray_bool = Physics.Raycast(
                     player.rb.position + ray_offsets[i],
                     -transform.up,
                     out slope_checks[i],
                     Mathf.Infinity,
                     ForegroundLayer);
 
-                if (!slope_checks[i].collider.gameObject.CompareTag("ForegroundWall"))
+                if (ray_bool)
                 {
-                    slope_hit_points[i] = slope_checks[i].point;
-                    slope_hit_normals[i] = slope_checks[i].normal;
+                    if (!slope_checks[i].collider.gameObject.CompareTag("ForegroundWall"))
+                    {
+                        slope_hit_points[i] = slope_checks[i].point;
+                        slope_hit_normals[i] = slope_checks[i].normal;
+                    }
                 }
 
                 Debug.DrawRay(slope_hit_points[i], slope_hit_normals[i], Color.red);

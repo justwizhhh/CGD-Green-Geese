@@ -42,11 +42,11 @@ public class MovingPlatform : MonoBehaviour
         {
             while ((checkpoint[currentTarget].transform.position - rb.position).sqrMagnitude > 0.01f)
             {
-                current_velocity = Vector3.MoveTowards(rb.position, checkpoint[currentTarget].transform.position, moveSpeed * Time.fixedDeltaTime);
+                current_velocity = Vector3.MoveTowards(rb.position, checkpoint[currentTarget].transform.position, moveSpeed * Time.deltaTime);
                 rb.MovePosition(current_velocity);
 
                 last_pos = rb.position;
-                yield return new WaitForFixedUpdate();
+                yield return null;
             }
             currentTarget++;
 

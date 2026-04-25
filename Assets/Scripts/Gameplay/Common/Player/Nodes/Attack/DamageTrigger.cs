@@ -19,6 +19,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public bool OnStay = false;
     public bool Parryable = true;
     public bool canAttack = false;
+    public bool CheckWholeBody = false;
 
     [HideInInspector] public UnityEvent HitCollisionEvent = new UnityEvent();
 
@@ -103,7 +104,11 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     private void AttackFunction(Collider other, bool disableAttack)
     {
-        IAttackReciever attackReciever = other.GetComponent<IAttackReciever>();
+        IAttackReciever attackReciever = null;
+        if (CheckWholeBody)
+            other.GetComponentInParent<IAttackReciever>();
+        else
+            other.GetComponent<IAttackReciever>();
 
         if (attackReciever != null && canAttack)
         {
@@ -112,7 +117,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 direction = (other.transform.position - owningPlayer.transform.position).normalized;
 
                 Vector3 horizontalDirection = new Vector3(direction.x, 0, direction.z).normalized;
-                
+
                 float verticalComp = Mathf.Sin(DirectionalKnockback * Mathf.Deg2Rad);
                 float horizontalComp = Mathf.Cos(DirectionalKnockback * Mathf.Deg2Rad);
 
@@ -155,7 +160,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             if (appliedStatusEffect != null)
             {
                 other.GetComponentInParent<PlayerController>().AssignPlayerState(
-                    appliedStatusEffect, 
+                    appliedStatusEffect,
                     statusEffectTime,
                     statusEffectStackTime);
             }

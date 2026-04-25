@@ -19,6 +19,10 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     [Space(10)]
     [SerializeField] private bool flattenNormalY;
 
+    [Space(10)]
+    [SerializeField] private float damageAnimTime;
+    [SerializeField] private GameObject damageAnimation;
+
     [Space]
     [Header("Audio")]
     [SerializeField] FMODUnity.EventReference BallSound;
@@ -38,17 +42,13 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
         float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
         if (velocity >= minimumDamageVelocity && velocity < maximumVelocity)
         {
-            if ((collision.gameObject.CompareTag("Player") && collision.body && collision.body.GetComponentInParent<HurtBox>())
-                && team_owner == Owner.None)
+            if ((collision.collider.gameObject.GetComponent<PlayerHealth>() || (collision.collider.gameObject.GetComponentInParent<PlayerHealth>())
+                && team_owner == Owner.None))
             {
-                // Only deal damage if the object's speed is higher than that of the target player
-                Rigidbody player_rb = collision.gameObject.GetComponentInParent<Rigidbody>();
+                Rigidbody player_rb = collision.collider.gameObject.GetComponentInParent<Rigidbody>();
                 if (player_rb != null)
                 {
-                    if (velocity >= player_rb.linearVelocity.magnitude)
-                    {
-                        CheckCollision(collision);
-                    }
+                    CheckCollision(collision);
                 }
             }
         }
@@ -99,5 +99,22 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
             if (knockback != 0)
                 reciever.TakeKnockback(attack);
         }
+
+        if (recievers.Length > 0)
+        {
+            enabled = false;
+        }
+    }
+
+    private void OnEnable()
+    {
+        if (damageAnimation != null)
+            damageAnimation.SetActive(true);
+    }
+
+    private void OnDisable()
+    {
+        if (damageAnimation != null)
+            damageAnimation.SetActive(false);
     }
 }

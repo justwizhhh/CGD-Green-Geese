@@ -19,7 +19,6 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     public bool OnStay = false;
     public bool Parryable = true;
     public bool canAttack = false;
-    public bool CheckWholeBody = false;
 
     [HideInInspector] public UnityEvent HitCollisionEvent = new UnityEvent();
 
@@ -104,11 +103,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     private void AttackFunction(Collider other, bool disableAttack)
     {
-        IAttackReciever attackReciever = null;
-        if (CheckWholeBody)
-            other.GetComponentInParent<IAttackReciever>();
-        else
-            other.GetComponent<IAttackReciever>();
+        IAttackReciever attackReciever = other.GetComponent<IAttackReciever>();
 
         if (attackReciever != null && canAttack)
         {

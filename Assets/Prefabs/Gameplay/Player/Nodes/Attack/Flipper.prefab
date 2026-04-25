@@ -51,15 +51,16 @@ MonoBehaviour:
   OnStay: 1
   Parryable: 1
   canAttack: 0
+  CheckWholeBody: 0
   HitCollisionEvent:
     m_PersistentCalls:
       m_Calls: []
   doOnce: 1
   hitMinDistance: 0
   hitMaxDistance: 0
-  damage: 10
+  damage: 12
   minDamage: 0
-  knockback: 40
+  knockback: 45
   minKnockback: 0
   appliedStatusEffect: {fileID: 0}
   statusEffectTime: 0
@@ -338,7 +339,7 @@ MonoBehaviour:
   IsAttacking: 0
   chargeDuration: 0
   attackDuration: 0.3
-  coolDownDuration: 4
+  coolDownDuration: 3.5
   damage_triggers:
   - {fileID: 261400874838075795}
   main_damage_trigger: {fileID: 261400874838075795}

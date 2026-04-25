@@ -213,7 +213,7 @@ public class GameplayController : MonoBehaviour
     private void CreatePlayers()
     {
         players.Clear();
-        InputConfigurator input_config = (InputConfigurator)FindFirstObjectByType(typeof(InputConfigurator));
+        InputConfigurator input_config = FindFirstObjectByType<InputConfigurator>(FindObjectsInactive.Include);
 
         for (int i = 0; i < users.Count; i++)
         {

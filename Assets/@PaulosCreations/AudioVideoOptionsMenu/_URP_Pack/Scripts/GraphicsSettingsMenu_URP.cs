@@ -388,12 +388,12 @@ namespace PaulosVideoMenu_URP
             return;
 
             int newSetting = anisotropicLevelIndex + _anisotropicLevel;
-            if (newSetting >= 3)
+            if (newSetting > 3)
                 newSetting = 0;
-            if (newSetting < 0)
-                newSetting = 3;
 
-            switch (anisotropicLevelIndex)
+            anisotropicLevelIndex = newSetting;
+
+            switch (newSetting)
             {
                 case 0: newSetting = 2; break;
                 case 1: newSetting = 4; break;
@@ -401,8 +401,7 @@ namespace PaulosVideoMenu_URP
                 case 3: newSetting = 16; break;
             }
 
-            anisotropicLevelIndex = newSetting;
-            CurrentSettings.AnisotropicLevel = _anisotropicLevel;
+            CurrentSettings.AnisotropicLevel = newSetting;
 
             anisoFilteringLevelText.SetText("{0}x", CurrentSettings.AnisotropicLevel);
         }
@@ -412,6 +411,9 @@ namespace PaulosVideoMenu_URP
     {
         if (isApplying)
             return;
+
+        antiAliasingIndex = 1;
+        anisotropicLevelIndex = 1;
 
         ApplySettings(DefaultSettingsConverted);
             SaveMenuVariables();

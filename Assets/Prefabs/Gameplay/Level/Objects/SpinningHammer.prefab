@@ -327,7 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 8
+  damage: 5
   knockback: 30
   minimumDamageVelocity: 3
   maximumVelocity: 5000
@@ -335,6 +335,8 @@ MonoBehaviour:
   skimCollisionMinDistance: 1.8
   skimCollisionForce: 40
   flattenNormalY: 1
+  damageAnimTime: 0
+  damageAnimation: {fileID: 0}
   BallSound:
     Guid:
       Data1: 1582914443

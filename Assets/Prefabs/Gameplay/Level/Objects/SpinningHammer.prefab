@@ -327,7 +327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 155dd5932fd80d24789d384e5c0f07aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 8
+  damage: 5
   knockback: 30
   minimumDamageVelocity: 3
   maximumVelocity: 5000
@@ -335,6 +335,8 @@ MonoBehaviour:
   skimCollisionMinDistance: 1.8
   skimCollisionForce: 40
   flattenNormalY: 1
+  damageAnimTime: 0
+  damageAnimation: {fileID: 0}
   BallSound:
     Guid:
       Data1: 1582914443
@@ -352,6 +354,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1149305042915740086}
   - component: {fileID: 3536319660944718762}
+  - component: {fileID: 7582053013822053718}
   m_Layer: 6
   m_Name: HammerJointPivot
   m_TagString: Untagged
@@ -401,6 +404,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!136 &7582053013822053718
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7211964922249808938}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &8012421918361177782
 GameObject:
   m_ObjectHideFlags: 0

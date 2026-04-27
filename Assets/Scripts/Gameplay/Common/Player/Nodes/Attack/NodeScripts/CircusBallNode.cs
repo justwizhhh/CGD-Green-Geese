@@ -1,9 +1,11 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class CircusBallNode : BasePlayerAttackNode
 {
     [SerializeField] private float throwForce;
+    [SerializeField] private float damageColTime;
 
     [SerializeField] FMODUnity.EventReference ChargeEvent;
     [SerializeField] FMODUnity.EventReference ThrowEvent;
@@ -18,13 +20,12 @@ public class CircusBallNode : BasePlayerAttackNode
     private Animator ui_animator;
 
     private AttachNodeManager nodeManager;
-
-    [SerializeField]
-    private BasePlayerAttackNode dudArm;
+    private DamagePhysics damagePhysics;
 
     public override void Awake()
     {
         GetComponent<MeshRenderer>().material.SetColor("_BaseColor", Random.ColorHSV(0, 1, 1, 1, 1, 1));
+        damagePhysics = GetComponent<DamagePhysics>();
 
         ui = GetComponentInChildren<Canvas>();
         ui_mask = ui.GetComponentInChildren<Mask>().rectTransform;
@@ -34,6 +35,12 @@ public class CircusBallNode : BasePlayerAttackNode
         ui_arrow_size = ui_sprite.rect;
 
         ui.enabled = false;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        main_damage_trigger.HitCollisionEvent.RemoveListener(DisableDamageTrigger);
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -57,6 +64,8 @@ public class CircusBallNode : BasePlayerAttackNode
         ui.enabled = false;
         ui_mask.sizeDelta = new Vector2(0, 0);
         ui_sprite.gameObject.SetActive(false);
+
+        DisableDamageTrigger();
 
         base.OnNodeDetatch(pointDetachedFrom);
         enabled = false;
@@ -139,7 +148,22 @@ public class CircusBallNode : BasePlayerAttackNode
             throwSound.start();
         }
 
+        damagePhysics.enabled = true;
+        StartCoroutine(DisableDamageTriggerTimer());
+
         GetComponentInParent<Rigidbody>().AddForce(nodeManager.transform.forward * throwForce, ForceMode.VelocityChange);
         enabled = false;
+    }
+
+    private void DisableDamageTrigger()
+    {
+        damagePhysics.enabled = false;
+        StopCoroutine(DisableDamageTriggerTimer());
+    }
+
+    private IEnumerator DisableDamageTriggerTimer()
+    {
+        yield return new WaitForSeconds(damageColTime);
+        DisableDamageTrigger();
     }
 }

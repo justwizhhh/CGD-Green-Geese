@@ -2359,6 +2359,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1681873196}
     m_Modifications:
+    - target: {fileID: -5845517411098912800, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
+      propertyPath: m_AngularDamping
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 1249378465392073889, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.21152
@@ -2402,6 +2406,10 @@ PrefabInstance:
     - target: {fileID: 1338017057013938776, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
       propertyPath: m_Name
       value: CircusBall
+      objectReference: {fileID: 0}
+    - target: {fileID: 5232315662693540794, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
+      propertyPath: m_Radius
+      value: 0.1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3448,7 +3456,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1249378465392073889, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.15152
+      value: 8.55
       objectReference: {fileID: 0}
     - target: {fileID: 1249378465392073889, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3456,7 +3464,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1249378465392073889, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.0113297
+      value: 3.97
       objectReference: {fileID: 0}
     - target: {fileID: 1249378465392073889, guid: 5af756a8e031b9b4581df5058e412cbb, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4155,7 +4163,6 @@ Transform:
   - {fileID: 1725698205}
   - {fileID: 1471384261}
   - {fileID: 927864553}
-  - {fileID: 1365637937}
   - {fileID: 2044440360}
   - {fileID: 1436879386}
   - {fileID: 731968084}
@@ -4175,6 +4182,7 @@ Transform:
   - {fileID: 1546482159}
   - {fileID: 1016838689}
   - {fileID: 1932610169}
+  - {fileID: 1365637937}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1683480580 stripped
@@ -5711,7 +5719,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 542439882626372252, guid: 773614eb00859a14fba97e06517df76d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 9.99
+      value: -30.57
       objectReference: {fileID: 0}
     - target: {fileID: 542439882626372252, guid: 773614eb00859a14fba97e06517df76d, type: 3}
       propertyPath: m_LocalPosition.y

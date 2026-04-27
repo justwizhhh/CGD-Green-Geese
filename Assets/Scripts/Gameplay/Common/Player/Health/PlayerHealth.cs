@@ -292,6 +292,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
                 mesh.enabled = true;
         }
 
+        foreach (var sprite in GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            sprite.enabled = true;
+        }
+
         // Re-enable all VFX-related trigger logic
         major_damage_event_triggered = false;
         minor_damage_event_triggered = false;
@@ -525,6 +530,11 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
         foreach (var mesh in meshes)
         {
             mesh.enabled = false;
+        }
+
+        foreach (var sprite in GetComponentsInChildren<SpriteRenderer>(true))
+        {
+            sprite.enabled = false;
         }
 
         if (!DeathSound.IsNull)

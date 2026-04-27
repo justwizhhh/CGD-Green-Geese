@@ -112,7 +112,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 direction = (other.transform.position - owningPlayer.transform.position).normalized;
 
                 Vector3 horizontalDirection = new Vector3(direction.x, 0, direction.z).normalized;
-                
+
                 float verticalComp = Mathf.Sin(DirectionalKnockback * Mathf.Deg2Rad);
                 float horizontalComp = Mathf.Cos(DirectionalKnockback * Mathf.Deg2Rad);
 
@@ -155,7 +155,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             if (appliedStatusEffect != null)
             {
                 other.GetComponentInParent<PlayerController>().AssignPlayerState(
-                    appliedStatusEffect, 
+                    appliedStatusEffect,
                     statusEffectTime,
                     statusEffectStackTime);
             }

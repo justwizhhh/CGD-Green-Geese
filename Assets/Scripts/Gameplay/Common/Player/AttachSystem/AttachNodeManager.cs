@@ -784,11 +784,11 @@ public class AttachNodeManager : MonoBehaviour
             {
                 if (Display)
                 {
-                    outline.enabled = true;
+                    outline.ForceEnable();
                 }
                 else
                 {
-                    outline.enabled = false;
+                    outline.ForceDisable();
                 }
 
                 outline.UpdateMaterialProperties();

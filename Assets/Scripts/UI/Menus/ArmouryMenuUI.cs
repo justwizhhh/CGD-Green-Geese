@@ -20,6 +20,7 @@ public class ArmouryMenuUI : BaseMenuUI
     public ScrollRect ScrollArea;
     public RectTransform ScrollButtonContainer;
     public Vector3 NodeSpawnOffset;
+    public float NodeZoomOffset;
     public TMP_Text NodeDescriptionText;
     public RectTransform DescriptionArea;
 
@@ -57,10 +58,10 @@ public class ArmouryMenuUI : BaseMenuUI
         {
             if (isNodeMoving)
             {
-                currentNode.transform.position = Vector3.MoveTowards(currentNode.transform.position, new Vector3(0,1,-7.5f), WeaponMoveSpeed * Time.deltaTime);
-                if (Vector3.Distance(currentNode.transform.position, new Vector3(0, 0, -7.5f)) < 0.001f)
+                currentNode.transform.position = Vector3.MoveTowards(currentNode.transform.position, new Vector3(0,1, NodeZoomOffset), WeaponMoveSpeed * Time.deltaTime);
+                if (Vector3.Distance(currentNode.transform.position, new Vector3(0, 0, NodeZoomOffset)) < 0.001f)
                 {
-                    currentNode.transform.position = new Vector3(0, 0, -7.5f);
+                    currentNode.transform.position = new Vector3(0, 0, NodeZoomOffset);
                     isNodeMoving = false;
                 }
             }

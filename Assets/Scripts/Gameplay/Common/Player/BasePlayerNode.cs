@@ -29,6 +29,8 @@ public class BasePlayerNode : MonoBehaviour
     [HideInInspector] public bool charge_activated;
     protected bool cooldown_started;
 
+    [HideInInspector] public bool selected;
+
     protected AttachNodeManager.AttachPoint nodeAttachPoint;
     protected PlayerController player;
 

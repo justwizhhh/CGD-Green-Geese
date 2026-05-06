@@ -35,6 +35,7 @@ public class InputConfigurator : MonoBehaviour
     private Scene local_scene;
     private IEnumerator currentLoad;
 
+    public static InputConfigurator instance;
 
     [Space(10)]
     [Header("Music")]
@@ -49,6 +50,11 @@ public class InputConfigurator : MonoBehaviour
 
         local_scene = SceneManager.GetActiveScene();
 
+        if (instance != null)
+        {
+            Destroy(instance.gameObject);
+        }
+        instance = this;
         DontDestroyOnLoad(gameObject);
     }
 
@@ -183,6 +189,11 @@ public class InputConfigurator : MonoBehaviour
                 if (ready_num >= 2)
                 {
                     is_input_allowed = false;
+                    foreach (var user in UserSlotsUI)
+                    {
+                        user.DisableInput();
+                    }
+
                     StartCoroutine(DelayStartGame());
                 }
             }

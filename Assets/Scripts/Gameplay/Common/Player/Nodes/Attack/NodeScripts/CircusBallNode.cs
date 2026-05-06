@@ -52,6 +52,8 @@ public class CircusBallNode : BasePlayerAttackNode
         charge_activated = false;
         current_throw_timer = 0;
 
+        DisableDamageTrigger();
+
         ui.enabled = true;
         ui_sprite.gameObject.SetActive(false);
     }

@@ -724,7 +724,10 @@ public class AttachNodeManager : MonoBehaviour
             weaponPickupUI.AssignCamera(playerController.cam);
             weaponPickupUI.boundUIObject = node.transform;
             selectedAttackNode = (BasePlayerAttackNode)node;
-            ChangeOutlineColor(selectedAttackNode, true);
+            
+            if (!selectedAttackNode.selected)
+                ChangeOutlineColor(selectedAttackNode, true);
+
             // Update the names and colors of the player's currently-attached weapons for node hover-over UI
             for (int i = 0; i < attackAttachPoints.Length; i++)
             {
@@ -750,7 +753,9 @@ public class AttachNodeManager : MonoBehaviour
             movementPickupUI.AssignCamera(playerController.cam);
             movementPickupUI.boundUIObject = node.transform;
             selectedMovementNode = (BasePlayerMovementNode)node;
-            ChangeOutlineColor(selectedMovementNode, true);
+            if (!selectedMovementNode.selected)
+                ChangeOutlineColor(selectedMovementNode, true);
+
             if (_movement_node != null)
             {
                 movementPickupUI.SetPopupButtonColor(0, equippedNodeColor);
@@ -779,11 +784,11 @@ public class AttachNodeManager : MonoBehaviour
             {
                 if (Display)
                 {
-                    outline.ForceEnable();
+                    outline.enabled = true;
                 }
                 else
                 {
-                    outline.ForceDisable();
+                    outline.enabled = false;
                 }
 
                 outline.UpdateMaterialProperties();
@@ -808,6 +813,8 @@ public class AttachNodeManager : MonoBehaviour
                     outlineColorBlock.SetColor("_OutlineColor", outline.OutlineColor);
                     r.SetPropertyBlock(outlineColorBlock);
                 }
+
+                node.selected = selected;
             }
         }
     }

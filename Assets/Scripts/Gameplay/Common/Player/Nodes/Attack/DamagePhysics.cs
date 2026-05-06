@@ -39,16 +39,19 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
     private void OnCollisionEnter(Collision collision)
     {
         // For some reason, stationary circus balls have unusually high velocities, so 'maximumVelocity' will hopefully catch that and stop dealing damage when not moving
-        float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
-        if (velocity >= minimumDamageVelocity && velocity < maximumVelocity)
+        if (enabled)
         {
-            if ((collision.collider.gameObject.GetComponent<PlayerHealth>() || (collision.collider.gameObject.GetComponentInParent<PlayerHealth>())
-                && team_owner == Owner.None))
+            float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
+            if (velocity >= minimumDamageVelocity && velocity < maximumVelocity)
             {
-                Rigidbody player_rb = collision.collider.gameObject.GetComponentInParent<Rigidbody>();
-                if (player_rb != null)
+                if ((collision.collider.gameObject.GetComponent<PlayerHealth>() || (collision.collider.gameObject.GetComponentInParent<PlayerHealth>())
+                    && team_owner == Owner.None))
                 {
-                    CheckCollision(collision);
+                    Rigidbody player_rb = collision.collider.gameObject.GetComponentInParent<Rigidbody>();
+                    if (player_rb != null)
+                    {
+                        CheckCollision(collision);
+                    }
                 }
             }
         }

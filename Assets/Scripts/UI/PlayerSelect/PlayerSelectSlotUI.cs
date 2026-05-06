@@ -164,6 +164,11 @@ public class PlayerSelectSlotUI : MonoBehaviour
         input_active = true;
     }
 
+    public void DisableInput()
+    {
+        input_active = false;
+    }
+
     private void EnableConnectionInput()
     {
         player_slot_active = true;

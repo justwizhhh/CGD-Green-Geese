@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6846903270281968303}
+  - component: {fileID: 7625532725943291207}
   m_Layer: 7
   m_Name: DamageAnimation
   m_TagString: Untagged
@@ -32,6 +33,18 @@ Transform:
   - {fileID: 6241906080294397052}
   m_Father: {fileID: 1249378465392073889}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7625532725943291207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229748928134832112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7320a147dd856a4aac2df7ad360e120, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1338017057013938776
 GameObject:
   m_ObjectHideFlags: 0
@@ -201,6 +214,7 @@ MonoBehaviour:
   chargeStartTime: 0
   cooldownStartTime: 0
   charge_activated: 0
+  selected: 0
   IsAttacking: 0
   chargeDuration: 0.7
   attackDuration: 0
@@ -301,7 +315,6 @@ MonoBehaviour:
   OnStay: 0
   Parryable: 1
   canAttack: 0
-  CheckWholeBody: 1
   HitCollisionEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -340,7 +353,6 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
-  outline_active: 1
 --- !u!1 &5373975019256412720
 GameObject:
   m_ObjectHideFlags: 0

@@ -23,15 +23,6 @@ public class DestroyLevelInfo : MonoBehaviour
     public void InitialiseIntro(List<PlayerController> players)
     {
         Shader.SetGlobalInteger("_GlobalSeachArena", 0);
-        // Ready players into position
-        for (int i = 0; i < players.Count; i++)
-        {
-            var player = players[i];
-            player.transform.position = PlayerSpawnPoints[i].position;
-            player.transform.rotation = PlayerSpawnPoints[i].rotation;
-            player.AssignCamera(GameplayCameraBrains[i]);
-            GameplayCameraTargets.AddMember(player.transform, 1, 1);
-        }
 
         // Load a randomised arena layout
         foreach (GameObject arena in ArenaLayouts)
@@ -39,6 +30,18 @@ public class DestroyLevelInfo : MonoBehaviour
             arena.SetActive(false);
         }
         ArenaLayouts[Random.Range(0, ArenaLayouts.Count)].SetActive(true);
+
+        // Ready players into position
+        for (int i = 0; i < players.Count; i++)
+        {
+            var player = players[i];
+
+            player.transform.position = PlayerSpawnPoints[i].position;
+            player.transform.rotation = PlayerSpawnPoints[i].rotation;
+            player.rb.linearVelocity = Vector3.zero;
+            player.AssignCamera(GameplayCameraBrains[i]);
+            GameplayCameraTargets.AddMember(player.transform, 1, 1);
+        }
     }
 
     public void InitialiseOutro()

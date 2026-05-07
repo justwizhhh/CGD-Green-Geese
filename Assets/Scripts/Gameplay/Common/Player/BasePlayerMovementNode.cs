@@ -415,24 +415,24 @@ public class BasePlayerMovementNode : BasePlayerNode
                 int layer = LayerMask.NameToLayer("Foreground");
                 if (collision.gameObject.layer == layer)
                 {
-                    RaycastHit[] wall_check = Physics.RaycastAll(
-                        player.rb.position + player.rb.linearVelocity.normalized,
-                        player.transform.forward,
+                    RaycastHit[] wall_check = Physics.SphereCastAll(
+                        player.rb.position + player.rb.linearVelocity,
+                        GetPlayerBounds().size.x,
+                        -collision.contacts[0].normal,
                         Mathf.Infinity);
 
                     // Iterate through and check for all horizontal surfaces that are probably walls
                     foreach (RaycastHit hit in wall_check)
                     {
-                        if (hit.collider == collision.collider)
+                        if (hit.collider == collision.collider && player.IsMovementActive)
                         {
                             if (hit.collider.gameObject.CompareTag("ForegroundWall") || (hit.normal.y <= WallKnockbackAngleTolerance && hit.normal.y >= -WallKnockbackAngleTolerance))
                             {
-                                float vertical_offset = 1 + hit.normal.y;
-                                
-                                Vector3 knockback_dir = new Vector3(hit.normal.normalized.x + vertical_offset, 0, hit.normal.normalized.z + vertical_offset);
+                                Vector3 knockback_dir = new Vector3(hit.normal.x, 0, hit.normal.z);
                                 player.rb.AddForce(knockback_dir.normalized * WallKnockbackForce, ForceMode.Impulse);
                                 FMODUnity.RuntimeManager.PlayOneShot(WallKnocbackSound);
 
+                                Debug.Log("Yeah");
                                 StartCoroutine(StartBumpTimer());
                                 break;
                             }

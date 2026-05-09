@@ -760,6 +760,7 @@ public class GameplayController : MonoBehaviour
                 player.IsPlayerAbleToMove = true;
                 player.rb.linearDamping = 1;
                 player.rb.linearVelocity = Vector3.zero;
+                player.transform.localScale = Vector3.one;
                 player.EnableCollision(true);
                 player._nodeManager.RefreshNodes();
                 player._nodeManager.EnableCornerUI();

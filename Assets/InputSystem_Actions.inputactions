@@ -542,7 +542,7 @@
                     "path": "<Keyboard>/enter",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard&Mouse",
+                    "groups": ";Keyboard&Mouse;KeyboardP1;KeyboardP2",
                     "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -561,10 +561,10 @@
                 {
                     "name": "",
                     "id": "06193d04-6cd5-462d-ba24-86528863ee3d",
-                    "path": "<Keyboard>/q",
+                    "path": "<Keyboard>/backspace",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard&Mouse",
+                    "groups": ";Keyboard&Mouse;KeyboardP1;KeyboardP2",
                     "action": "PauseQuitLeft",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -583,10 +583,10 @@
                 {
                     "name": "",
                     "id": "23368950-f235-4a2e-8d72-16ea9f4114b7",
-                    "path": "<Keyboard>/e",
+                    "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": ";Keyboard&Mouse;KeyboardP1;KeyboardP2",
                     "action": "PauseQuitRight",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -837,7 +837,7 @@
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;KeyboardP1",
                     "action": "Navigate",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -845,10 +845,10 @@
                 {
                     "name": "up",
                     "id": "eb480147-c587-4a33-85ed-eb0ab9942c43",
-                    "path": "<Keyboard>/upArrow",
+                    "path": "<Keyboard>/t",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;KeyboardP2",
                     "action": "Navigate",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -859,7 +859,7 @@
                     "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;KeyboardP1",
                     "action": "Navigate",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -867,10 +867,10 @@
                 {
                     "name": "down",
                     "id": "85d264ad-e0a0-4565-b7ff-1a37edde51ac",
-                    "path": "<Keyboard>/downArrow",
+                    "path": "<Keyboard>/g",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;KeyboardP2",
                     "action": "Navigate",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -881,7 +881,7 @@
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;KeyboardP1",
                     "action": "Navigate",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -889,10 +889,10 @@
                 {
                     "name": "left",
                     "id": "cea9b045-a000-445b-95b8-0c171af70a3b",
-                    "path": "<Keyboard>/leftArrow",
+                    "path": "<Keyboard>/f",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;KeyboardP2",
                     "action": "Navigate",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -903,7 +903,7 @@
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;KeyboardP1",
                     "action": "Navigate",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -911,10 +911,10 @@
                 {
                     "name": "right",
                     "id": "4cda81dc-9edd-4e03-9d7c-a71a14345d0b",
-                    "path": "<Keyboard>/rightArrow",
+                    "path": "<Keyboard>/h",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard&Mouse",
+                    "groups": "Keyboard&Mouse;KeyboardP2",
                     "action": "Navigate",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -1297,7 +1297,7 @@
                 },
                 {
                     "devicePath": "<Mouse>",
-                    "isOptional": false,
+                    "isOptional": true,
                     "isOR": false
                 }
             ]
@@ -1341,6 +1341,28 @@
             "devices": [
                 {
                     "devicePath": "<XRController>",
+                    "isOptional": false,
+                    "isOR": false
+                }
+            ]
+        },
+        {
+            "name": "KeyboardP1",
+            "bindingGroup": "KeyboardP1",
+            "devices": [
+                {
+                    "devicePath": "<Keyboard>",
+                    "isOptional": false,
+                    "isOR": false
+                }
+            ]
+        },
+        {
+            "name": "KeyboardP2",
+            "bindingGroup": "KeyboardP2",
+            "devices": [
+                {
+                    "devicePath": "<Keyboard>",
                     "isOptional": false,
                     "isOR": false
                 }

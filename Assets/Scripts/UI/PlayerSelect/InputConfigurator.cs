@@ -11,7 +11,7 @@ public class InputConfigurator : MonoBehaviour
     // before gameplay begins
 
     [Header("Input Settings")]
-    public List<string> InvalidDevices = new List<string>();
+    public LocalUser UserPrefab;
 
     [Space(10)]
     [Header("Menu Settings")]
@@ -29,7 +29,6 @@ public class InputConfigurator : MonoBehaviour
     private List<LocalUser> user_inputs = new List<LocalUser>();
 
     private bool is_input_allowed;
-    private PlayerInputManager input_manager;
     private FadeUIAnimator fade_animator;
 
     private Scene local_scene;
@@ -45,7 +44,6 @@ public class InputConfigurator : MonoBehaviour
 
     private void Awake()
     {
-        input_manager = GetComponent<PlayerInputManager>();
         fade_animator = FindFirstObjectByType<FadeUIAnimator>();
 
         local_scene = SceneManager.GetActiveScene();
@@ -73,83 +71,31 @@ public class InputConfigurator : MonoBehaviour
         PSMusic = FMODUnity.RuntimeManager.CreateInstance(PSMusicEvent);
         PSMusic.start();
 
-        input_manager.onPlayerJoined += GetConnectedPlayer;
-        input_manager.onPlayerLeft += GetDisconnectedPlayer;
-
-        InputSystem.onDeviceChange += CheckPlayerDevices;
-
+        AutoConnectPlayers();
         StartCoroutine(DelayUserInput());
     }
 
-    private void OnDisable()
+    public void AutoConnectPlayers()
     {
-        input_manager.onPlayerJoined -= GetConnectedPlayer;
-        input_manager.onPlayerLeft -= GetDisconnectedPlayer;
-
-        InputSystem.onDeviceChange -= CheckPlayerDevices;
-    }
-
-    public void CheckPlayerDevices(InputDevice device, InputDeviceChange change)
-    {
-        // If a player disconnects their controller, remove them the player select menu
-        if (change == InputDeviceChange.Disconnected)
+        for (int i = 0; i < 2; i++)
         {
-            GetDisconnectedPlayer(user_inputs.Find(x => x.input.devices.Count == 0).input);
-        }
-    }
-
-    public void GetConnectedPlayer(PlayerInput new_input)
-    {
-        LocalUser user = new_input.GetComponent<LocalUser>();
-        if (!user_inputs.Contains(user))
-        {
-            // Get rid of the UI input controller from the menu screen if they have one
-            if (user.transform.childCount > 0)
+            LocalUser user = Instantiate(UserPrefab);
+            if (!user_inputs.Contains(user))
             {
-                Destroy(user.transform.GetChild(0).gameObject);
-            }
-
-            user_inputs.Add(user);
-
-
-            for (int i = 0; i < UserSlotsUI.Count; i++)
-            {
-                if (UserSlotsUI[i].AssignedUser == null)
+                // Get rid of the UI input controller from the menu screen if they have one
+                if (user.transform.childCount > 0)
                 {
-                    UserSlotsUI[i].AssignedUser = user;
-                    break;
+                    Destroy(user.transform.GetChild(0).gameObject);
                 }
-            }
 
-            if (!PlayerJoinEvent.IsNull)
-            {
-                FMODUnity.RuntimeManager.PlayOneShot(PlayerJoinEvent);
-            }
-        }
+                if (i == 0)
+                    user.input.SwitchCurrentControlScheme("KeyboardP1", Keyboard.current);
+                else
+                    user.input.SwitchCurrentControlScheme("KeyboardP2", Keyboard.current);
 
-        UpdateUISlots();
-    }
-
-    public void GetDisconnectedPlayer(PlayerInput new_input)
-    {
-        LocalUser user = new_input.GetComponent<LocalUser>();
-        if (user_inputs.Contains(user))
-        {
-            user_inputs.Remove(new_input.GetComponent<LocalUser>());
-            for (int i = 0; i < UserSlotsUI.Count; i++)
-            {
-                if (UserSlotsUI[i].AssignedUser == user)
-                {
-                    UserSlotsUI[i].AssignedUser = null;
-                    break;
-                }
-            }
-
-            Destroy(new_input.gameObject);
-
-            if (!MenuReturnEvent.IsNull)
-            {
-                FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
+                user_inputs.Add(user);
+                UserSlotsUI[i].AssignedUser = user;
+                UserSlotsUI[i].UserNumber = i + 1;
             }
         }
 
@@ -218,7 +164,6 @@ public class InputConfigurator : MonoBehaviour
 
     public IEnumerator StartGame()
     {
-        input_manager.enabled = false;
         LoadSceneParameters loadParams = new LoadSceneParameters
         {
             loadSceneMode = LoadSceneMode.Additive

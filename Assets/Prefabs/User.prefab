@@ -49,12 +49,15 @@ MonoBehaviour:
   MenuInput_Submit: 0
   MenuInput_Cancel: 0
   MenuInput_Any: 0
+  MenuInput_ArmouryRotate: {x: 0, y: 0}
   GameplayInput_Movement: {x: 0, y: 0}
   GameplayInput_FaceButtons: 00000000
   GameplayInput_leftBody: 0
   GameplayInput_rightBody: 0
   GameplayInput_movementDown: 0
   GameplayInput_Pause: 0
+  GameplayInput_PauseQuitLeft: 0
+  GameplayInput_PauseQuitRight: 0
   input: {fileID: 0}
 --- !u!114 &302241808157409644
 MonoBehaviour:
@@ -82,7 +85,7 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents: []
   m_NeverAutoSwitchControlSchemes: 1
-  m_DefaultControlScheme: Gamepad
+  m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: UI
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}

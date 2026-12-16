@@ -8,6 +8,7 @@ public class PlayerSelectSlotUI : MonoBehaviour
 {
     [HideInInspector] public bool IsReady = false;
     public LocalUser AssignedUser;
+    public int UserNumber;
 
     [Space(10)]
     public GameObject DisconnectedUI;
@@ -67,7 +68,7 @@ public class PlayerSelectSlotUI : MonoBehaviour
             DisconnectedUI.SetActive(false);
             ConnectedUI.SetActive(true);
 
-            ConnectedMainText.SetText("Player " + (AssignedUser.input.user.index + 1) + " has connected!");
+            ConnectedMainText.SetText("Player " + UserNumber + " has connected!");
             ConnectedMainText.color = panel_image.color;
 
             Invoke("EnableConnectionInput", ConnectionInputDelay);

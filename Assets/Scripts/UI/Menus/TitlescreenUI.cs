@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TitlescreenUI : BaseMenuUI
 {
@@ -40,7 +39,7 @@ public class TitlescreenUI : BaseMenuUI
         }
     }
 
-    /*
+    /* Not needed anymore, quitting functionality moved to Main Menu screen
     public override void MenuCancel(int user_id)
     {
         base.MenuCancel(user_id);

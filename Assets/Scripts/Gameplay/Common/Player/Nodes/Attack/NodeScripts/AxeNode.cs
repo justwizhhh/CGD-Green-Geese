@@ -167,9 +167,11 @@ public class AxeNode : BasePlayerAttackNode
         IsAttacking = true;
         main_damage_trigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
+
         main_damage_trigger.canAttack = false;
         ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+
         DeactivateCooldownMaterials();
         IsAttacking = false;
     }

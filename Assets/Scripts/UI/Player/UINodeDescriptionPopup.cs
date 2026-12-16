@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 
 public class UINodeDescriptionPopup : MonoBehaviour
@@ -29,9 +28,7 @@ public class UINodeDescriptionPopup : MonoBehaviour
         }
 
         backgrounds[num].SetActive(true);
-
     }
-
 
     private void LateUpdate()
     {

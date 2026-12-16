@@ -54,7 +54,7 @@ public class ResultsScreenMenuUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-                
+                // Perform action
             }
         }
     }
@@ -65,10 +65,10 @@ public class ResultsScreenMenuUI : BaseMenuUI
         {
             if (is_input_allowed)
             {
-                
+                // Perform action
             }
         }
     }
 
-    // UI button functions can be found in ResultsScreenUI.cs
+    // Note: UI button functions can be found in ResultsScreenUI.cs
 }

@@ -114,7 +114,6 @@ public class MovementAction_Dash : BaseMovementAction
 #if !UNITY_EDITOR
         EndAttack();
         is_on_cooldown = false;
-
 #endif
     }
 }

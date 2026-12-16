@@ -26,11 +26,11 @@ public class PlayerNodePickup : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         PlayerController player;
-        if (other.TryGetComponent<PlayerController>(out player))
+        if (other.TryGetComponent(out player))
         {
             // Hot-swap player movement node
             BasePlayerMovementNode movement;
-            if (TryGetComponent<BasePlayerMovementNode>(out movement))
+            if (TryGetComponent(out movement))
             {
                 player.SwitchMovementNode(movement);
             }
@@ -38,7 +38,7 @@ public class PlayerNodePickup : MonoBehaviour
             {
                 // Hot-swap player attack node
                 BasePlayerAttackNode attack;
-                if (TryGetComponent<BasePlayerAttackNode>(out attack))
+                if (TryGetComponent(out attack))
                 {
                     player.SwitchAttackNode(attack);
                 }

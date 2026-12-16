@@ -10,9 +10,7 @@ public class KnockbackTrigger : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private FMODUnity.EventReference impactEvent;
 
-
     private Owner currentTeam;
-
 
     private void OnTriggerEnter(Collider other)
     {
@@ -31,7 +29,7 @@ public class KnockbackTrigger : MonoBehaviour
                 soundPath = impactEvent.Guid
             };
             attackReciever.TakeKnockback(attack);
-            Debug.Log("knocked back");
+            Debug.Log("Knockback successfully applied");
         }
     }
 }

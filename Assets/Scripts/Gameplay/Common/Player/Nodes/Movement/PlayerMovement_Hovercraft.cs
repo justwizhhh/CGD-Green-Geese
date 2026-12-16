@@ -29,7 +29,9 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
             if (targetAngleDifference > 3f)
             {
                 //Calculate rotation direction god I hate quaternions so much
-                Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
+                Quaternion rot = Quaternion.Slerp(
+                    Quaternion.identity, 
+                    targetRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
 
                 // Increase damping when approaching target angle
                 float targetSlowDown = 1;
@@ -41,15 +43,11 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
                 //Add turn speed
                 player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * TurnSpeed * targetSlowDown);
 
-
                 //Add damping to avoid overshooting end target
                 player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
 
             }
 
-            // TO DO ADD BACKWARDS CABALITIES WHEN INPUT PERFECTLY BACKWARD
-
-            
             Vector3 forward = (Vector3.ProjectOnPlane(new Vector3(input.x, 0f, input.y), player.transform.up) * input.magnitude);
 
             if (player.rb.linearVelocity.sqrMagnitude < MaxMoveSpeed)
@@ -64,15 +62,14 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
         }
         else
         {
-            //Rotation
+            // Rotation
             Vector3 angularVelocity = player.rb.angularVelocity;
             if (angularVelocity.sqrMagnitude > 0.5f)
             {
-                //Add damping
+                // Add damping
                 player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
             }
         }
-
     }
 
     public override void OnNodeActive(AttachNodeManager.AttachPoint pointAttachedTo)
@@ -92,7 +89,7 @@ public class PlayerMovement_Hovercraft : BasePlayerMovementNode
         base.OnNodeDetatch(pointDetachedFrom);
     }
 
-    /*
+    /* EARLY VERSION OF MOVEMENT CODE
     [SerializeField] private bool disallowMultiMovement = false;
     [SerializeField] private float zeroband = 0.8f;
 

@@ -44,8 +44,5 @@ public class DestroyLevelInfo : MonoBehaviour
         }
     }
 
-    public void InitialiseOutro()
-    {
-
-    }
+    public void InitialiseOutro() { }
 }

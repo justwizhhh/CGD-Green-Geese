@@ -4,7 +4,6 @@ using UnityEngine;
 public class SimpleCogScript : MonoBehaviour
 {
     [SerializeField]
-    //time befoer despawning
     public float DespawnTime;
     public float SpawnForce;
     public float SpawnAngleRange;
@@ -22,7 +21,6 @@ public class SimpleCogScript : MonoBehaviour
         damageTrigger.canAttack = true;
         rb = GetComponent<Rigidbody>();
         
-        //reset do once set ouchy trigger to false, start coroutine
         doOnce = true;
         damageTrigger.canAttack = false;
 
@@ -36,7 +34,6 @@ public class SimpleCogScript : MonoBehaviour
 
     IEnumerator Despawn()
     {
-        //wait for despawn time
         yield return new WaitForSeconds(DespawnTime);
         damageTrigger.canAttack = false;
         gameObject.SetActive(false);
@@ -44,7 +41,7 @@ public class SimpleCogScript : MonoBehaviour
 
     public void OnTriggerExit(Collider other)
     {
-        //first time you exit trigger turn do once off, turn attack trigger on (so it doesnt hurt you when you put the cog down)
+        // Prevent damaging yourself by only enabling damage collision when the player moves away from it
         if (doOnce)
         {
             damageTrigger.canAttack = true;

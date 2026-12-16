@@ -48,7 +48,7 @@ public class GameplayController : MonoBehaviour
 
     public PlayerController[] GetPlayers()
     { 
-            return players.ToArray();  
+        return players.ToArray();  
     }
 
     public bool IsGamePaused;
@@ -145,8 +145,7 @@ public class GameplayController : MonoBehaviour
     {
         if (instance != null)
         {
-            //PANIC THERE SHOULDNT BE 2!!!
-            Debug.LogError("OH NO THERE IS 2 GAMEPLAY CONTROLLERS PANIC!!!");
+            Debug.LogError("Duplicate 'GameplayController' objects detected! Deleting duplicate...");
             Destroy(gameObject);
         }
         else
@@ -159,7 +158,7 @@ public class GameplayController : MonoBehaviour
             users = FindObjectsByType<LocalUser>(FindObjectsSortMode.InstanceID).ToList();
             users.Reverse();
 
-            // Debug - if no users can be found, create new ones
+            // DEBUG - if no users can be found, create new ones
             if (users.Count == 0)
             {
                 for (int i = 0; i < TotalPlayers; i++)

@@ -123,6 +123,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed && !fade_animator.is_fading)
             {
+                // Perform action
                 FMODUnity.RuntimeManager.PlayOneShot(MenuMoveEvent);
 
                 //Debug.Log("Player " + (user_id + 1).ToString() + " is Navigating.");
@@ -136,7 +137,9 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed && !fade_animator.is_fading)
             {
+                // Perform action
                 FMODUnity.RuntimeManager.PlayOneShot(MenuSelectEvent);
+
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Confirm.");
             }
         }
@@ -148,7 +151,9 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed && !fade_animator.is_fading)
             {
+                // Perform action
                 FMODUnity.RuntimeManager.PlayOneShot(MenuReturnEvent);
+
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Cancel.");
             }
         }
@@ -160,6 +165,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed && !fade_animator.is_fading)
             {
+                // Perform action
                 //Debug.Log("Player " + (user_id + 1).ToString() + " has pressed Any.");
             }
         }
@@ -171,7 +177,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed && !fade_animator.is_fading)
             {
-                
+                // Perform action
             }
         }
     }
@@ -182,7 +188,7 @@ public class BaseMenuUI : MonoBehaviour
         {
             if (is_input_allowed && !fade_animator.is_fading)
             {
-                
+                // Perform action
             }
         }
     }

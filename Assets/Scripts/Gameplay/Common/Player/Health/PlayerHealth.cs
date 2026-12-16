@@ -94,7 +94,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     [HideInInspector] public float current_health;
     private bool is_player_flashing;
     private Dictionary<BasePlayerAttackNode, float> node_last_hit = new Dictionary<BasePlayerAttackNode, float>();
-    private float last_slowMo = -100; // allow first slowmo frame 1
+    private float last_slowMo = -100; // Allow first slowmo frame 1
 
     void Start()
     {
@@ -320,9 +320,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     {
         if (current_health < 0)
         {
-            //die
             death_event.InvokeSafe(transform.position);
-            //controller.rb.
             DramaticSlowMotion(attack, true);
             Invoke("Die", deathDelayTime);
         }
@@ -515,7 +513,7 @@ public class PlayerHealth : MonoBehaviour, IAttackReciever
     {
         if (destroy_on_death)
         {
-            if (fixedDeltaTime != 0) //Handle slow-mo deaths
+            if (fixedDeltaTime != 0) //Handle slow-mo death animations
             {
                 Time.fixedDeltaTime = fixedDeltaTime;
                 Time.timeScale = 1;

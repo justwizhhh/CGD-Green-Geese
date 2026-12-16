@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class DebugGameplayController : MonoBehaviour
 {
@@ -27,8 +26,7 @@ public class DebugGameplayController : MonoBehaviour
     {
         if (instance != null)
         {
-            // There are 2 in the scene but let's not panic
-            Debug.LogError("Oh no. There are 2 DebugGameplayControllers.");
+            Debug.LogWarning("Duplicate 'DebugGameplayController' objects detected! Deleting duplicate...");
             Destroy(gameObject);
         }
         else
@@ -64,7 +62,7 @@ public class DebugGameplayController : MonoBehaviour
 
             if (PlayerSpawnPoints.Length <= i)
             {
-                //panic and use 000
+                // Use a default center position in the scene if no spawn points have been initialised
                 new_player.transform.position = PlayerSpawnPoints[0].position + new Vector3(0, 10, 0);
             }
             else

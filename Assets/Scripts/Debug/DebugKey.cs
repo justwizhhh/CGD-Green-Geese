@@ -19,8 +19,7 @@ public class DebugKey : MonoBehaviour
             this.enabled = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
         var controller = GameplayController.instance;
         

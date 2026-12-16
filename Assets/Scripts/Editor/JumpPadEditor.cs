@@ -1,5 +1,4 @@
 using UnityEditor;
-using UnityEngine;
 
 [CustomEditor(typeof(Tredmill))]
 public class JumpPadEditor : Editor
@@ -23,7 +22,6 @@ public class JumpPadEditor : Editor
         m_material = serializedObject.FindProperty("material");
         m_TurnsOnOff = serializedObject.FindProperty("TurnsOnOff");
         m_repeatRate = serializedObject.FindProperty("repeatRate");
-
     }
 
     public override void OnInspectorGUI()
@@ -34,13 +32,9 @@ public class JumpPadEditor : Editor
 
         if (!m_isJumpPad.boolValue)
         {
-
-            
-
             tredmill.DirectionIndex = EditorGUILayout.Popup("Direction", tredmill.DirectionIndex, Direction);
 
             EditorGUILayout.PropertyField(m_material);
-
         }
         EditorGUI.BeginChangeCheck();
 

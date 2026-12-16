@@ -25,7 +25,7 @@ public class ShieldNode : BasePlayerAttackNode
         player.IsPlayerInvincible = false;
     }
 
-    //Begin inflation of airbag
+    // Begin inflation of airbag
     public override void OnAttack(bool input, bool updateChargeTime)
     {
         if (input && !IsAttacking && !IsPopped)
@@ -40,16 +40,17 @@ public class ShieldNode : BasePlayerAttackNode
         }
     }
 
-    //Airbag inflation animation
+    // Airbag inflation animation
     IEnumerator AttackWait()
     {
         IsAttacking = true;
         player.IsPlayerInvincible = true;
-        //Inflate Sound
+
+        // Inflate Sound
         anim.SetBool("Attack", true);
         yield return new WaitForSeconds(attackDuration);
 
-        //Deflate Sound
+        // Deflate Sound
         anim.SetBool("Attack", false);
         yield return new WaitForSeconds(coolDownDuration);
 
@@ -76,7 +77,7 @@ public class ShieldNode : BasePlayerAttackNode
         IsAttacking = false;
     }
 
-    //Burst animation and enabling of windbox
+    // Burst animation and enabling of windbox (what actually applies stunning and knockback on the opponent player)
     IEnumerator BurstWait()
     {
         anim.SetBool("Pop", true);

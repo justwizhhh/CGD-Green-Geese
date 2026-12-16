@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class DamagePhysics : MonoBehaviour, ITeamReciever
@@ -44,7 +43,8 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
             float velocity = GetComponent<Rigidbody>().linearVelocity.magnitude;
             if (velocity >= minimumDamageVelocity && velocity < maximumVelocity)
             {
-                if ((collision.collider.gameObject.GetComponent<PlayerHealth>() || (collision.collider.gameObject.GetComponentInParent<PlayerHealth>())
+                if ((collision.collider.gameObject.GetComponent<PlayerHealth>() 
+                    || (collision.collider.gameObject.GetComponentInParent<PlayerHealth>())
                     && team_owner == Owner.None))
                 {
                     Rigidbody player_rb = collision.collider.gameObject.GetComponentInParent<Rigidbody>();
@@ -59,11 +59,11 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
 
     private void CheckCollision(Collision collision)
     {
-        //Find all IAttackRecievers above the collider (in the hierarchy)
+        // Find all IAttackRecievers above the collider (in the hierarchy)
         IAttackReciever[] recievers = collision.collider.GetComponentsInParent<IAttackReciever>();
 
         if (recievers.Length == 0)
-            return; // no point calculating damage if there is nothing to damage
+            return; // No point calculating damage if there is nothing to damage
 
         ContactPoint contactPoint = collision.GetContact(0);
         Vector3 contactPosition = contactPoint.point;
@@ -78,8 +78,9 @@ public class DamagePhysics : MonoBehaviour, ITeamReciever
         // Move the player out of the collision to prevent overlaps
         collision.rigidbody.position -= normal * maxOverlapDistance;
 
-        // if the player's collider is only skimming the other collider, still apply a minimum force to push them away
-        if (Vector3.Distance(contactPoint.otherCollider.transform.position, contactPosition) > skimCollisionMinDistance)
+        // If the player's collider is only skimming the other collider, still apply a minimum force to push them away
+        if (Vector3.Distance(contactPoint.otherCollider.transform.position, contactPosition) 
+            > skimCollisionMinDistance)
         {
             collision.rigidbody.AddForce(-normal * skimCollisionForce, ForceMode.Impulse);
         }

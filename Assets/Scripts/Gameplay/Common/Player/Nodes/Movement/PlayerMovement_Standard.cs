@@ -8,7 +8,7 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
     [Range(0, 1)]
     [SerializeField] private float speedModifierWhileTurning = 0.8f;
 
-    [Tooltip("Any value above 180 will always fail effectively disabling it")]
+    [Tooltip("Any value above 180 will always fail, effectively disabling it")]
     [Range(90, 190)]
     [SerializeField] private float reverseRotationAngle = 190;
 
@@ -49,7 +49,9 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
             if (targetAngleDifference > 3f && targetAngleDifference < reverseRotationAngle) // Allow for reverse / forward
             {
                 // Calculate rotation direction
-                Quaternion rot = Quaternion.Slerp(Quaternion.identity, targetRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
+                Quaternion rot = Quaternion.Slerp(
+                    Quaternion.identity, 
+                    targetRotation * Quaternion.Inverse(player.rb.rotation), 1.0f);
 
                 // Increase damping when approaching target angle
                 float targetSlowDown = 1;
@@ -58,12 +60,10 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
                     targetSlowDown = Mathf.Lerp(0, 1, targetAngleDifference / 20);
                 }
 
-                //Add turn speed
+                // Add turn speed
                 player.rb.AddTorque(new Vector3(rot.x, rot.y, rot.z).normalized * turn_speed * targetSlowDown);
 
-
-                //Add damping to avoid overshooting end target
-
+                // Add damping to avoid overshooting end target
                 player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
 
             }
@@ -77,7 +77,8 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
             {
                 if (player.IsPlayerAbleToMove)
                 {
-                    float turningSpeedMod = Mathf.Lerp(1, speedModifierWhileTurning, Mathf.Clamp01((targetAngleDifference - 3) / 10));
+                    float turningSpeedMod = 
+                        Mathf.Lerp(1, speedModifierWhileTurning, Mathf.Clamp01((targetAngleDifference - 3) / 10));
                     player.rb.AddForce(
                         forward * force * turningSpeedMod,
                         ForceMode.Acceleration);
@@ -86,11 +87,11 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
         }
         else
         {
-            //Rotation
+            // Rotation
             Vector3 angularVelocity = player.rb.angularVelocity;
             if (angularVelocity.sqrMagnitude > 0.5f)
             {
-                //Add damping
+                // Add damping
                 player.rb.AddTorque(-player.rb.angularVelocity * MaxTurnSpeed);
             }
 
@@ -104,7 +105,8 @@ public class PlayerMovement_Standard : BasePlayerMovementNode
                     if (player.IsPlayerAbleToMove)
                     {
                         Vector3 oppositeForce = (velocity * -1) * DecelerationTime * Time.fixedDeltaTime;
-                        player.rb.AddForce(new Vector3(oppositeForce.x, 0, oppositeForce.z), ForceMode.Acceleration);
+                        player.rb.AddForce(
+                            new Vector3(oppositeForce.x, 0, oppositeForce.z), ForceMode.Acceleration);
                     }
                 }
             }

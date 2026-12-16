@@ -5,7 +5,6 @@ using UnityEngine;
 
 public class AttachNodeManager : MonoBehaviour
 {
-
     public GameObject owningPlayer;
 
     public enum AttachPoint
@@ -79,18 +78,18 @@ public class AttachNodeManager : MonoBehaviour
 
     /// ============ UI VARIABLES ==============
 
-    //Currently selected nodes
+    // Currently selected nodes
     private BasePlayerAttackNode selectedAttackNode;
     private BasePlayerMovementNode selectedMovementNode;
 
-    //Individual UIs for each implementation
+    // Individual UIs for each implementation
     private UIControllerAttachPopup movementPickupUI;
     private UIControllerAttachPopup weaponPickupUI;
     private UIControllerAttachPopup movementCornerUI;
     private UIControllerAttachPopup weaponCornerUI;
     //private UINodeDescriptionPopup descriptionUI;
 
-    //Counters for attaching each attachment
+    // Counters for attaching each attachment
     private bool[] faceStartPressInRange = new bool[4];
     private float[] faceButtonAttachValues = new float[4];
     private float movementAttachValue = 0;
@@ -141,9 +140,18 @@ public class AttachNodeManager : MonoBehaviour
 
         // Create corner node pick-up UI
         // Position is set early to make sure they don't flash on the first frame of loading the game
-        movementCornerUI = Instantiate(movementPickup_CornerUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
-        weaponCornerUI = Instantiate(weaponPickup_CornerUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
-
+        movementCornerUI = Instantiate(
+            movementPickup_CornerUIPrefab, 
+            Vector2.one * canvas.pixelRect.width, 
+            Quaternion.identity, 
+            parent.transform)
+            .GetComponent<UIControllerAttachPopup>();
+        weaponCornerUI = Instantiate(
+            weaponPickup_CornerUIPrefab, 
+            Vector2.one * canvas.pixelRect.width, 
+            Quaternion.identity, 
+            parent.transform)
+            .GetComponent<UIControllerAttachPopup>();
 
         if (!playerController.movementAbility) 
         {
@@ -151,8 +159,18 @@ public class AttachNodeManager : MonoBehaviour
         }
 
         // Create node-position-specific pick-up UI
-        movementPickupUI = Instantiate(movementPickup_NodeUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
-        weaponPickupUI = Instantiate(weaponPickup_NodeUIPrefab, Vector2.one * canvas.pixelRect.width, Quaternion.identity, parent.transform).GetComponent<UIControllerAttachPopup>();
+        movementPickupUI = Instantiate(
+            movementPickup_NodeUIPrefab, 
+            Vector2.one * canvas.pixelRect.width, 
+            Quaternion.identity, 
+            parent.transform)
+            .GetComponent<UIControllerAttachPopup>();
+        weaponPickupUI = Instantiate(
+            weaponPickup_NodeUIPrefab, 
+            Vector2.one * canvas.pixelRect.width, 
+            Quaternion.identity, 
+            parent.transform)
+            .GetComponent<UIControllerAttachPopup>();
         movementPickupUI.followNodePosition = true;
         weaponPickupUI.followNodePosition = true;
 
@@ -288,12 +306,12 @@ public class AttachNodeManager : MonoBehaviour
         RefreshUI(true, new_node);
     }
 
-    // Separate functions were made here incase weapon info needs to be reset when its equipped later down the line?
+    // Separate functions were made here in case weapon info needs to be reset when its equipped later down the line?
     public void SwitchAttackNode(BasePlayerAttackNode new_node, int number = 0, bool disable_old = true)
     {
         DisplayOutline(new_node, false);
 
-        //DETACH EXISTING!
+        // Detach existing node
         BasePlayerAttackNode oldNode = GetWeaponNodes(number);
         if (oldNode != null)
         {
@@ -320,7 +338,7 @@ public class AttachNodeManager : MonoBehaviour
         new_node.transform.localPosition = offsetData.position_offset;
         new_node.transform.localRotation = Quaternion.Euler(offsetData.rotation_offset);
 
-        //Reference to player for angle knockback - David
+        // Reference to player for angle knockback - David
         if (new_node.main_damage_trigger != null)
             new_node.main_damage_trigger.owningPlayer = owningPlayer;
 
@@ -422,7 +440,6 @@ public class AttachNodeManager : MonoBehaviour
         CheckInputMovementButtons();
     }
 
-    // My god this code is full of so many for loops this is awful
     private void CheckInputFaceButtons()
     {
         bool[] faceButtons = playerController.user.GameplayInput_FaceButtons;

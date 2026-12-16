@@ -70,8 +70,6 @@ public class Flamethrower : BasePlayerAttackNode
 
     private void DisableAttack()
     {
-        // audio:
-        // set loop to false
         FlameSound.setParameterByName("loop", 0.0f);
 
         Debug.Log("Attack over");

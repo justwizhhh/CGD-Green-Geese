@@ -5,7 +5,6 @@ public class ProderNode : BasePlayerAttackNode
 {
     public override void OnAttack(bool input, bool updateChargeTime)
     {
-        
 
         if (input && !IsAttacking)
         {
@@ -21,9 +20,11 @@ public class ProderNode : BasePlayerAttackNode
         IsAttacking = true;
         anim.SetTrigger("Attack");
         yield return new WaitForSeconds(attackDuration);
+
         main_damage_trigger.canAttack = false;
         ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+
         DeactivateCooldownMaterials();
         IsAttacking = false;
     }

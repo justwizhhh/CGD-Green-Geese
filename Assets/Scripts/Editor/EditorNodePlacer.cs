@@ -20,13 +20,14 @@ public class EditorNodePlacer : EditorWindow
 
     public static void ShowWindow(BasePlayerAttackNode node)
     {
-        //Show existing window instance. If one doesn't exist, make one.
+        // Show existing window instance. If one doesn't exist, make one.
         EditorNodePlacer window = EditorWindow.GetWindow<EditorNodePlacer>("Weapon Node Previewer");
         window.baseNode = node;
         window.previous_position = node.transform.position;
         window.previous_rotation = node.transform.rotation;
         window.SpawnDummyPlayer(node.transform.position);
     }
+
     void OnGUI()
     {
         using (var l = new EditorGUILayout.HorizontalScope())
@@ -51,7 +52,6 @@ public class EditorNodePlacer : EditorWindow
 
             EditorGUILayout.EndVertical();
         }
-
     }
 
     private void Update()
@@ -71,16 +71,15 @@ public class EditorNodePlacer : EditorWindow
 
     private void OnDestroy()
     {
-        //Remove the dummy hand
+        // Remove dummy player preview if exiting node placer UI
         DestroyImmediate(_dummyPlayer);
         if (baseNode != null) 
         {
-            //Return node to original position before preview
+            // Return node to original position before preview
             baseNode.transform.position = previous_position;
             baseNode.transform.rotation = previous_rotation;
         }
     }
-
 
     private void SpawnDummyPlayer(Vector3 position)
     {
@@ -89,5 +88,4 @@ public class EditorNodePlacer : EditorWindow
         _dummyPlayer.name = "DummyPlayer";
         _dummyPlayer.hideFlags = HideFlags.HideAndDontSave;
     }
-
 }

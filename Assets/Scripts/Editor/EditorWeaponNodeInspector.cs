@@ -10,7 +10,8 @@ public class EditorWeaponNodeInspector : Editor
 
         DrawDefaultInspector(); // draws fields in child classes
 
-        // Make sure triggers are current. probably bad for performance doing this per inspector update but whatever
+        // Make sure triggers are current
+        // Probably bad for performance doing this per inspector update but whatever
         node.RefreshTriggers();
         serializedObject.Update();
 
@@ -63,12 +64,10 @@ public class EditorWeaponNodeInspector : Editor
 
         serializedObject.ApplyModifiedProperties();
 
-
         if (GUILayout.Button("Disable Highlight"))
         {
             DisableAllOtherHighlights(node);
         }
-
     }
 
     void DisableAllOtherHighlights(BasePlayerAttackNode node) 
@@ -78,7 +77,6 @@ public class EditorWeaponNodeInspector : Editor
             trigger.canAttack = false;
         }
     }
-
 
     void DrawFMODEvent(DamageTrigger trigger, string label)
     {

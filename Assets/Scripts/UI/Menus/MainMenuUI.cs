@@ -82,7 +82,6 @@ public class MainMenuUI : BaseMenuUI
     }
 
     // Load player select screen
-
     public void LoadPlayerSelect()
     {
         PlayFadeAnim(LoadPlayerSelectAnim);
@@ -96,7 +95,6 @@ public class MainMenuUI : BaseMenuUI
     }
 
     // Load options screen
-
     public void LoadOptionsScreen()
     {
         PlayFadeAnim(LoadOptionsScreenAnim);
@@ -109,7 +107,6 @@ public class MainMenuUI : BaseMenuUI
     }
 
     // Load armoury screen
-
     public void LoadArmoury()
     {
         PlayFadeAnim(LoadArmouryAnim);
@@ -117,13 +114,10 @@ public class MainMenuUI : BaseMenuUI
 
     private void LoadArmouryAnim()
     {
-        //MainMusic.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
-
         SceneManager.LoadScene("Armoury");
     }
 
     // Load credits screen
-
     public void LoadCreditsScreen()
     {
         PlayFadeAnim(LoadCreditsScreenAnim);
@@ -136,7 +130,6 @@ public class MainMenuUI : BaseMenuUI
     }
 
     // Miscellaneous menu options
-
     public void BackToTitlescreen()
     {
         gameObject.SetActive(false);

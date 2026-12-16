@@ -32,11 +32,14 @@ public class FlipperNode : BasePlayerAttackNode
         main_damage_trigger.doOnce = true;
         anim.SetTrigger("Attack");
         yield return new WaitForSeconds(chargeUpDuration);
+
         main_damage_trigger.canAttack = true;
         yield return new WaitForSeconds(attackDuration);
+
         main_damage_trigger.canAttack = false;
         ActivateCooldownMaterials();
         yield return new WaitForSeconds(coolDownDuration);
+
         DeactivateCooldownMaterials();
         IsAttacking = false;
         main_damage_trigger.doOnce = true;

@@ -87,7 +87,7 @@ public class PlayerIconUI : MonoBehaviour
         if (assigned_camera != null)
         {
             transform.position = assigned_camera.OutputCamera.WorldToScreenPoint(
-                        assigned_player.rb.position) + new Vector3(0, VerticalOffset, 0);
+                assigned_player.rb.position) + new Vector3(0, VerticalOffset, 0);
         }
     }
 }

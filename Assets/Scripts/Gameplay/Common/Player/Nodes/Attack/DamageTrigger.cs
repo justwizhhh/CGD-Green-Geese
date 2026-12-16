@@ -12,20 +12,19 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
     private Vector3 direction;
 
-    [HideInInspector]
-    public GameObject owningPlayer;
+    [HideInInspector] public GameObject owningPlayer;
 
-    //when the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
+    // When the trigger is likely to be activated while the player is in the trigger, for example the popcorn gun
     public bool OnStay = false;
     public bool Parryable = true;
     public bool canAttack = false;
 
     [HideInInspector] public UnityEvent HitCollisionEvent = new UnityEvent();
 
-    //do once bool so the popcorn gun only goes off once if using onStay
-    //please make true before doing attack, and made true after cool down in the node scripts
-    [HideInInspector]
-    public bool doOnce = true;
+    // Used for weapons that might only go off once if using onStay (e.g the Popcorn Cannon)
+    // Note: make sure to set to 'true' before doing an attack,
+    // as well as after cooldown ends in the node's dedicated script(s)
+    [HideInInspector] public bool doOnce = true;
 
     public Owner _Owner { get => currentTeam; set => currentTeam = value; }
 
@@ -50,7 +49,7 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
 
 
     private BasePlayerAttackNode _AttackNode;
-    private Collider thisCollider; // for Editor stuff
+    private Collider thisCollider; // Editor-only reference
     private Owner currentTeam;
 
     private void Awake()
@@ -79,26 +78,20 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
         GetComponent<Collider>().isTrigger = true;
     }
 
-
     private void OnTriggerEnter(Collider other)
     {
-        //if not using OnStay
         if (!OnStay)
         {
-            //call attack function like normal
             AttackFunction(other, false);
         }
     }
     private void OnTriggerStay(Collider other)
     {
-        //if using OnStay and doOnce is ready
         if (OnStay && doOnce && canAttack)
         {
-            //Call Attack function, because using do once, disable attack is true
             AttackFunction(other, true);
         }
-        //In the weapon after the cool downs doOnce should be reset to True
-        //PLEASE DONT FORGET THIS
+        // Note: Make sure 'doOnce' is set back to 'true' in the weapon's dedicated script after cooldown
     }
 
     private void AttackFunction(Collider other, bool disableAttack)
@@ -116,7 +109,8 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
                 float verticalComp = Mathf.Sin(DirectionalKnockback * Mathf.Deg2Rad);
                 float horizontalComp = Mathf.Cos(DirectionalKnockback * Mathf.Deg2Rad);
 
-                Vector3 knockbackDirection = ((horizontalDirection * horizontalComp) + (Vector3.up * verticalComp)).normalized;
+                Vector3 knockbackDirection = 
+                    ((horizontalDirection * horizontalComp) + (Vector3.up * verticalComp)).normalized;
                 direction = knockbackDirection;
             }
             else
@@ -170,14 +164,13 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
     }
 
 #if UNITY_EDITOR
-
     private void OnDrawGizmos()
     {
         if (canAttack == true) 
         {
             if (thisCollider == null)
                 FindTriggerCollider();
-            if (thisCollider == null) // if STILL null
+            if (thisCollider == null)
             {
                 Debug.Log($"{gameObject.name} - Remember to add a collider with IsTrigger set to true!");
                 return;
@@ -199,6 +192,5 @@ public class DamageTrigger : MonoBehaviour, ITeamReciever
             Gizmos.DrawLine(maxStart, maxStart + (transform.forward * hitMaxDistance));
         }
     }
-
 #endif
 }

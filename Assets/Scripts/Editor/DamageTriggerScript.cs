@@ -1,5 +1,4 @@
 using UnityEditor;
-using UnityEngine;
 
 [CustomEditor(typeof(DamageTrigger))]
 public class DamageTriggerEditor : Editor
